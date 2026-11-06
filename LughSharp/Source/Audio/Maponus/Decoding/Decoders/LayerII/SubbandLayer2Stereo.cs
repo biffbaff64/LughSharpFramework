@@ -28,13 +28,14 @@ namespace LughSharp.Source.Audio.Maponus.Decoding.Decoders.LayerII;
 /// public class for layer II subbands in stereo mode.
 /// </summary>
 [PublicAPI]
-public class SubbandLayer2Stereo : SubbandLayer2
+public class SubbandLayer2Stereo( int subbandnumber )
+    : SubbandLayer2( subbandnumber )
 {
     protected readonly float[] Channel2C          = [ 0 ];
     protected readonly int[]   Channel2Codelength = [ 0 ];
     protected readonly float[] Channel2D          = [ 0 ];
     protected readonly float[] Channel2Factor     = [ 0 ];
-    protected readonly float[] Channel2Samples;
+    protected readonly float[] Channel2Samples    = new float[ 3 ];
     protected          int     Channel2Allocation;
     protected          float   Channel2Scalefactor1;
     protected          float   Channel2Scalefactor2;
@@ -42,12 +43,6 @@ public class SubbandLayer2Stereo : SubbandLayer2
     protected          int     Channel2Scfsi;
 
     // ========================================================================
-
-    public SubbandLayer2Stereo( int subbandnumber )
-        : base( subbandnumber )
-    {
-        Channel2Samples = new float[ 3 ];
-    }
 
     /// <summary>
     /// </summary>

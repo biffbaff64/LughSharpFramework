@@ -28,14 +28,10 @@ namespace LughSharp.Source.Audio.Maponus.Decoding.Decoders.LayerI;
 /// public class for layer I subbands in joint stereo mode.
 /// </summary>
 [PublicAPI]
-public class SubbandLayer1IntensityStereo : SubbandLayer1
+public class SubbandLayer1IntensityStereo( int subbandnumber )
+    : SubbandLayer1( subbandnumber )
 {
     protected float Channel2Scalefactor;
-
-    public SubbandLayer1IntensityStereo( int subbandnumber )
-        : base( subbandnumber )
-    {
-    }
 
     /// <summary>
     /// </summary>

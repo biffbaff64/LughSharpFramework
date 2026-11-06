@@ -25,78 +25,73 @@
 namespace LughSharp.Source.Utils.Logging;
 
 /// <summary>
-/// Manages states that are driven by simple Enum values, as defined in <see cref="StateID"/>.
+/// Manages states that are driven by simple Enum values, as defined in <see cref="LughStateID"/>.
 /// </summary>
 [PublicAPI]
 public class EnumStateIDManager
 {
     // Property to read the current state publicly
-    public StateID CurrentState => _currentState;
+    public LughStateID CurrentState { get; private set; }
 
     // Optional: Event triggered whenever the state changes
-    public event Action<StateID, StateID>? OnStateChanged;
+    public event Action< LughStateID, LughStateID >? OnStateChanged;
 
     // ========================================================================
-    
-    // Backing field to hold the current state
-    private StateID _currentState;
 
-    // ========================================================================
-    
     /// <summary>
     /// Initializes the StateManager with a default starting state.
     /// </summary>
-    public EnumStateIDManager(StateID initialState = StateID.StateSetup)
+    public EnumStateIDManager( LughStateID initialState = LughStateID.StateSetup )
     {
-        _currentState = initialState;
+        CurrentState = initialState;
     }
 
     /// <summary>
     /// Sets a new state.
     /// </summary>
-    public void SetState(StateID newState)
+    public void SetState( LughStateID newState )
     {
-        if (_currentState == newState) return;
+        if ( CurrentState == newState ) return;
 
-        StateID previousState = _currentState;
-        _currentState = newState;
+        LughStateID previousState = CurrentState;
+        CurrentState = newState;
 
         // Trigger event if anyone is listening
-        OnStateChanged?.Invoke(previousState, _currentState);
+        OnStateChanged?.Invoke( previousState, CurrentState );
     }
 
     /// <summary>
     /// Compares a supplied state against the current state.
     /// Returns 0 if equal, 1 if supplied is greater, -1 if supplied is less.
     /// </summary>
-    public int CompareToCurrent(StateID suppliedState)
+    public int CompareToCurrent( LughStateID suppliedState )
     {
         // Enums implement IComparable natively
-        return suppliedState.CompareTo(_currentState);
+        return suppliedState.CompareTo( CurrentState );
     }
 
     /// <summary>
     /// Helper method to quickly check if a supplied state is greater than the current state.
     /// </summary>
-    public bool IsSuppliedStateGreater(StateID suppliedState)
+    public bool IsSuppliedStateGreater( LughStateID suppliedState )
     {
-        return (int)suppliedState > (int)_currentState;
+        return ( int )suppliedState > ( int )CurrentState;
     }
 
     /// <summary>
     /// Helper method to quickly check if a supplied state is less than the current state.
     /// </summary>
-    public bool IsSuppliedStateLess(StateID suppliedState)
+    public bool IsSuppliedStateLess( LughStateID suppliedState )
     {
-        return (int)suppliedState < (int)_currentState;
+        return ( int )suppliedState < ( int )CurrentState;
     }
 
     /// <summary>
     /// Helper method to quickly check if a supplied state is equal to the current state.
     /// </summary>
-    public bool IsSuppliedStateEqual(StateID suppliedState)
+    public bool IsSuppliedStateEqual( LughStateID suppliedState )
     {
-        return _currentState == suppliedState;
+        return CurrentState == suppliedState;
     }
 }
 

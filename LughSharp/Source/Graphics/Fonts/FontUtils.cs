@@ -37,7 +37,8 @@ namespace LughSharp.Source.Graphics.Fonts;
 /// </para>
 /// </summary>
 [PublicAPI]
-public class FontUtils
+[UnstableApi( "This is currently unsafe to use, FreetypeFontGenerator is not yet stable." )]
+public static class FontUtils
 {
     /// <summary>
     /// Creates a <see cref="BitmapFont"/> from the specified font file, size, and color.

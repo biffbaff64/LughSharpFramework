@@ -26,7 +26,7 @@ namespace LughSharp.Source.Audio.Maponus.Decoding;
 
 /// <summary>
 /// A Type-safe representation of the the supported output channel constants.
-/// This class is immutable and, hence, is thread safe.
+/// This class is immutable and thread safe.
 /// </summary>
 [PublicAPI]
 public class OutputChannels
@@ -68,6 +68,8 @@ public class OutputChannels
     public static readonly OutputChannels Both    = new( BothChannels );
     public static readonly OutputChannels DownMix = new( DownmixChannels );
 
+    // ========================================================================
+    
     private readonly int _outputChannels;
 
     // ========================================================================
@@ -87,9 +89,7 @@ public class OutputChannels
     /// Retrieves the code representing the desired output channels. Will be one of LEFT_CHANNEL,
     /// RIGHT_CHANNEL, BOTH_CHANNELS or DOWNMIX_CHANNELS.
     /// </summary>
-    /// <returns>
-    /// the channel code represented by this instance.
-    /// </returns>
+    /// <returns> the channel code represented by this instance. </returns>
     public virtual int ChannelsOutputCode => _outputChannels;
 
     /// <summary>

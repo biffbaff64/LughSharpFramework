@@ -98,9 +98,11 @@ public class GLOnlyTextureData : ITextureData
     }
 
     /// <summary>
-    /// 
+    /// Prepare the texture data for use.
     /// </summary>
-    /// <exception cref="LughRuntimeException"></exception>
+    /// <exception cref="LughRuntimeException">
+    /// Thrown if the texture data is already prepared.
+    /// </exception>
     public void Prepare()
     {
         if ( IsPrepared )
@@ -112,9 +114,12 @@ public class GLOnlyTextureData : ITextureData
     }
 
     /// <summary>
-    /// 
+    /// Uploads the pixel data to the OpenGL texture. The caller must bind an OpenGL
+    /// texture. A call to ITextureData.Prepare must preceed a call to this method.
+    /// Any internal data structures created in ITextureData.Prepare should be disposed
+    /// of here.
     /// </summary>
-    /// <param name="target"></param>
+    /// <param name="target"> The OpenGL texture target to upload the pixel data to. </param>
     public void ConsumeCustomData( int target )
     {
         Engine.GL.TexImage2D( target,
@@ -139,16 +144,19 @@ public class GLOnlyTextureData : ITextureData
     /// </summary>
     public ITextureData.TextureType TextureDataType => ITextureData.TextureType.Custom;
 
+    /// <inheritdoc/>
     public int GetPixelFormat()
     {
         return LughFormat.RGBA8888;
     }
 
+    /// <inheritdoc/>
     public Pixmap ConsumePixmap()
     {
         throw new LughRuntimeException( "This TextureData implementation does not return a Pixmap" );
     }
 
+    /// <inheritdoc/>
     public bool ShouldDisposePixmap()
     {
         throw new LughRuntimeException( "This TextureData implementation does not return a Pixmap" );

@@ -72,11 +72,11 @@ public class Animator
         if ( atlasRegion != null )
         {
             TextureRegion[] splits     = atlasRegion.SplitInto( frameWidth, frameHeight );
-            var             AnimFrames = new TextureRegion[ splits.Length ];
+            var             animFrames = new TextureRegion[ splits.Length ];
 
-            Array.Copy( splits, AnimFrames, splits.Length );
+            Array.Copy( splits, animFrames, splits.Length );
 
-            var animation = new Animation< TextureRegion >( frameDuration / 6.0f, AnimFrames )
+            var animation = new Animation< TextureRegion >( frameDuration / 6.0f, animFrames )
             {
                 PlayMode = playMode,
             };
@@ -102,19 +102,19 @@ public class Animator
     /// null if the operation fails.
     /// </returns>
     public Animation< TextureRegion > CreateAnimation( TextureRegion asset,
-                                                        int frameWidth,
-                                                        int frameHeight,
-                                                        float frameDuration = 1.0f,
-                                                        AnimationMode playMode = AnimationMode.Loop )
+                                                       int frameWidth,
+                                                       int frameHeight,
+                                                       float frameDuration = 1.0f,
+                                                       AnimationMode playMode = AnimationMode.Loop )
     {
         Guard.Against.Null( asset );
 
         TextureRegion[] splits     = asset.SplitInto( frameWidth, frameHeight );
-        var             AnimFrames = new TextureRegion[ splits.Length ];
+        var             animFrames = new TextureRegion[ splits.Length ];
 
-        Array.Copy( splits, AnimFrames, splits.Length );
+        Array.Copy( splits, animFrames, splits.Length );
 
-        var animation = new Animation< TextureRegion >( frameDuration / 6f, AnimFrames )
+        var animation = new Animation< TextureRegion >( frameDuration / 6f, animFrames )
         {
             PlayMode = playMode
         };

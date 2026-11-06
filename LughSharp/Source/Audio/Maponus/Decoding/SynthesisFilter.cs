@@ -25,9 +25,9 @@
 namespace LughSharp.Source.Audio.Maponus.Decoding;
 
 /// <summary>
-/// A class for the synthesis filter bank. This class does a fast downsampling from 32,
-/// 44.1 or 48 kHz to 8 kHz, if ULAW is defined. Frequencies above 4 kHz are removed by
-/// ignoring higher subbands.
+/// A class for the synthesis filter bank. This class does a fast downsampling
+/// from 32, 44.1 or 48kHz to 8kHz, if ULAW is defined. Frequencies above 4kHz
+/// are removed by ignoring higher subbands.
 /// </summary>
 [PublicAPI]
 public class SynthesisFilter
@@ -180,6 +180,8 @@ public class SynthesisFilter
     private float[]? _eq;
     private float[]  _tmpOut = null!;
 
+    // ========================================================================
+    
     /// <summary>
     /// Contructor.
     /// The scalefactor scales the calculated float pcm samples to short values

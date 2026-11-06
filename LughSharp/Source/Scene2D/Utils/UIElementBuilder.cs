@@ -31,10 +31,11 @@ using LughSharp.Source.Scene2D.UI.Styles;
 namespace LughSharp.Source.Scene2D.Utils;
 
 /// <summary>
-/// A collection of convenience methods for creating UI elements in a Scene2D context.
+/// A collection of static convenience methods for creating UI elements
+/// in a Scene2D context.
 /// </summary>
 [PublicAPI]
-public class UIElementBuilder
+public static class UIElementBuilder
 {
     /// <summary>
     /// Updates the stage, if it is not null, and isDrawingStage is true.

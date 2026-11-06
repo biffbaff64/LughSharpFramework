@@ -43,6 +43,10 @@ public static class BmpUtils
 
     // ========================================================================
 
+    /// <summary>
+    /// Analyse a bitmap file and extract its header information.
+    /// </summary>
+    /// <param name="filePath">The path to the bitmap file.</param>
     public static void AnalyseBitmap( string filePath )
     {
         try
@@ -98,6 +102,10 @@ public static class BmpUtils
         }
     }
 
+    /// <summary>
+    /// Analyse a bitmap file and extract its header information.
+    /// </summary>
+    /// <param name="bmp">The bitmap object to analyze.</param>
     public static void AnalyseBitmap( Bitmap bmp )
     {
         try
@@ -164,6 +172,12 @@ public static class BmpUtils
         }
     }
 
+    /// <summary>
+    /// Analyse a bitmap file and extract its header information.
+    /// </summary>
+    /// <param name="bmpData">The byte array containing the bitmap data.</param>
+    /// <param name="showResults">Whether to display the analysis results.</param>
+    /// <exception cref="ArgumentException">Thrown if the BMP data is invalid.</exception>
     public static void AnalyseBitmap( byte[] bmpData, bool showResults = false )
     {
         if ( ( bmpData == null ) || ( bmpData.Length == 0 ) )

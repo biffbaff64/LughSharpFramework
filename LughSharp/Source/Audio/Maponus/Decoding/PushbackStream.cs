@@ -29,11 +29,12 @@ using Exception = System.Exception;
 namespace LughSharp.Source.Audio.Maponus.Decoding;
 
 /// <summary>
-/// A PushbackStream is a stream that can "push back" or "unread" data. This is useful in
-/// situations where it is convenient for a fragment of code to read an indefinite number
-/// of data bytes that are delimited by a particular byte value; after reading the terminating
-/// byte, the code fragment can "unread" it, so that the next read operation on the input stream
-/// will reread the byte that was pushed back.
+/// A PushbackStream is a stream that can "push back" or "unread" data. This is
+/// useful in situations where it is convenient for a fragment of code to read
+/// an indefinite number of data bytes that are delimited by a particular byte
+/// value; after reading the terminating byte, the code fragment can "unread" it,
+/// so that the next read operation on the input stream will reread the byte that
+/// was pushed back.
 /// </summary>
 [PublicAPI]
 public class PushbackStream

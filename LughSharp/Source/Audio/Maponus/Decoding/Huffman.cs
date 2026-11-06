@@ -676,20 +676,20 @@ public class Huffman
         [ 0, 12 ], [ 0, 13 ], [ 2, 1 ], [ 0, 14 ], [ 0, 15 ]
     ];
 
-    private static   Huffman[] _huffmanTable = null!; //Simulate extern struct
-    private readonly int[]     _hlen;                 //pointer to array[xlen][ylen]
+    private static Huffman[] _huffmanTable = null!; // Simulate extern struct
 
-    private readonly int      _linbits;    //number of linbits
-    private readonly int      _linmax;     //max number to be stored in linbits
-    private readonly int      _refRenamed; //a positive value indicates a reference
-    private readonly int[]    _table;      //pointer to array[xlen][ylen]
-    private readonly char     _tablename0; //string, containing table_description
-    private readonly char     _tablename1; //string, containing table_description
-    private readonly char     _tablename2; //string, containing table_description
-    private readonly int      _treelen;    //length of decoder tree
-    private readonly int[][]? _val;        //decoder tree
-    private readonly int      _xlen;       //max. x-index+
-    private readonly int      _ylen;       //max. y-index+
+    private readonly int[]    _hlen;       // pointer to array[xlen][ylen]
+    private readonly int      _linbits;    // number of linbits
+    private readonly int      _linmax;     // max number to be stored in linbits
+    private readonly int      _refRenamed; // a positive value indicates a reference
+    private readonly int[]    _table;      // pointer to array[xlen][ylen]
+    private readonly char     _tablename0; // string, containing table_description
+    private readonly char     _tablename1; // string, containing table_description
+    private readonly char     _tablename2; // string, containing table_description
+    private readonly int      _treelen;    // length of decoder tree
+    private readonly int[][]? _val;        // decoder tree
+    private readonly int      _xlen;       // max. x-index+
+    private readonly int      _ylen;       // max. y-index+
 
     /// <summary>
     /// Computes all Huffman Tables.

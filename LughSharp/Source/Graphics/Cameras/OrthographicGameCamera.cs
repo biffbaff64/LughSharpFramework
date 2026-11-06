@@ -79,13 +79,13 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// The type of viewport to use for rendering. This determines the size and aspect
     /// ratio of the camera's view.
     /// <para>
-    /// Default is <see cref="Viewport.ViewportType.Stretch"/>. Other valid options include:
-    /// <see cref="Viewport.ViewportType.Fit"/>, <see cref="Viewport.ViewportType.Extended"/>,
-    /// <see cref="Viewport.ViewportType.Fill"/>, <see cref="Viewport.ViewportType.Screen"/>,
-    /// and <see cref="Viewport.ViewportType.Scaling"/>.
+    /// Default is <see cref="Viewports.ViewportType.Stretch"/>. Other valid options include:
+    /// <see cref="Viewports.ViewportType.Fit"/>, <see cref="Viewports.ViewportType.Extended"/>,
+    /// <see cref="Viewports.ViewportType.Fill"/>, <see cref="Viewports.ViewportType.Screen"/>,
+    /// and <see cref="Viewports.ViewportType.Scaling"/>.
     /// </para>
     /// </summary>
-    public Viewport.ViewportType ViewportType { get; set; } = Viewport.ViewportType.Stretch;
+    public ViewportType ViewportType { get; set; } = ViewportType.Stretch;
 
     public bool    IsInUse          { get; set; }
     public bool    IsLerpingEnabled { get; set; }
@@ -137,7 +137,7 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// <param name="name"> The name of the camera. </param>
     public OrthographicGameCamera( float sceneWidth,
                                    float sceneHeight,
-                                   Viewport.ViewportType viewportType = Viewport.ViewportType.Stretch,
+                                   ViewportType viewportType = ViewportType.Stretch,
                                    float ppm = CameraData.DefaultPPM,
                                    string name = "" )
     {
@@ -156,32 +156,32 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
         // Add the viewport
         switch ( viewportType )
         {
-            case Viewport.ViewportType.Fit:
+            case ViewportType.Fit:
                 SetFitViewport();
 
                 break;
 
-            case Viewport.ViewportType.Stretch:
+            case ViewportType.Stretch:
                 SetStretchViewport();
 
                 break;
 
-            case Viewport.ViewportType.Extended:
+            case ViewportType.Extended:
                 SetExtendedViewport();
 
                 break;
 
-            case Viewport.ViewportType.Fill:
+            case ViewportType.Fill:
                 SetFillViewport();
 
                 break;
 
-            case Viewport.ViewportType.Screen:
+            case ViewportType.Screen:
                 SetScreenViewport();
 
                 break;
 
-            case Viewport.ViewportType.Scaling:
+            case ViewportType.Scaling:
                 SetScalingViewport( Scaling.None ); //TODO: Add Scaling
 
                 break;
@@ -287,6 +287,29 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
 
             Camera.Position.Set( temp );
             Camera.Update();
+        }
+    }
+
+    /// <summary>
+    /// Updates the camera's zoom level towards a target zoom level at a specified speed.
+    /// </summary>
+    /// <param name="targetZoom"> The target zoom level to approach. </param>
+    /// <param name="speed"> The speed at which the zoom level should approach the target. </param>
+    public void UpdateZoom( float targetZoom, float speed )
+    {
+        if ( CameraZoom < targetZoom )
+        {
+            if ( ( CameraZoom += speed ) > targetZoom )
+            {
+                CameraZoom = targetZoom;
+            }
+        }
+        else if ( CameraZoom > targetZoom )
+        {
+            if ( ( CameraZoom -= speed ) < targetZoom )
+            {
+                CameraZoom = targetZoom;
+            }
         }
     }
 

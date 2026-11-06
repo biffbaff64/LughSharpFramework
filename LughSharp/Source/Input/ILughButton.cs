@@ -49,8 +49,19 @@ public interface ILughButton
 
     // ========================================================================
 
+    /// <summary>
+    /// Is this button pressed?
+    /// </summary>
     bool IsPressed  { get; set; }
+    
+    /// <summary>
+    /// Is this button disabled?
+    /// </summary>
     bool IsDisabled { get; set; }
+    
+    /// <summary>
+    /// Is this button drawable?
+    /// </summary>
     bool IsDrawable { get; set; }
 
     // ========================================================================

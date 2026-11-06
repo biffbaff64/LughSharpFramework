@@ -97,4 +97,7 @@
         <!-- Local builds and ProjectReference consumers don't get runtimes\ resolution, so copy the x64 set flat to the output. -->
         <None Include="runtimes\win-x64\native\*.dll" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Pack="false"/>
     </ItemGroup>
+    <ItemGroup>
+      <Folder Include="Source\Input\Controllers\Mappings\" />
+    </ItemGroup>
 </Project>

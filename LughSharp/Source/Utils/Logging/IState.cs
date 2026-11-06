@@ -27,7 +27,7 @@ namespace LughSharp.Source.Utils.Logging;
 [PublicAPI]
 public interface IState
 {
-    StateID ID { get; }
+    LughStateID ID { get; }
 
     void OnEnter( object? transitionData = null );
     void OnUpdate();

@@ -40,16 +40,6 @@ namespace LughSharp.Source.Graphics.Viewports;
 [PublicAPI]
 public abstract class Viewport
 {
-    public enum ViewportType
-    {
-        Extended,
-        Fill,
-        Fit,
-        Stretch,
-        Screen,
-        Scaling
-    }
-
     // ========================================================================
 
     public Camera? Camera       { get; set; }

@@ -55,13 +55,13 @@ public interface IGameCamera
     /// The type of viewport to use for rendering. This determines the size and aspect
     /// ratio of the camera's view.
     /// <para>
-    /// Default is <see cref="Viewport.ViewportType.Stretch"/>. Other valid options include:
-    /// <see cref="Viewport.ViewportType.Fit"/>, <see cref="Viewport.ViewportType.Extended"/>,
-    /// <see cref="Viewport.ViewportType.Fill"/>, <see cref="Viewport.ViewportType.Screen"/>,
-    /// and <see cref="Viewport.ViewportType.Scaling"/>.
+    /// Default is <see cref="Viewports.ViewportType.Stretch"/>. Other valid options include:
+    /// <see cref="Viewports.ViewportType.Fit"/>, <see cref="Viewports.ViewportType.Extended"/>,
+    /// <see cref="Viewports.ViewportType.Fill"/>, <see cref="Viewports.ViewportType.Screen"/>,
+    /// and <see cref="Viewports.ViewportType.Scaling"/>.
     /// </para>
     /// </summary>
-    Viewport.ViewportType ViewportType { get; set; }
+    ViewportType ViewportType { get; set; }
 
     string  Name             { get; }
     bool    IsInUse          { get; set; }

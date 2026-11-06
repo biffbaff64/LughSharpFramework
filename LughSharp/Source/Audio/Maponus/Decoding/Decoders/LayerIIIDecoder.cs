@@ -35,15 +35,6 @@ namespace LughSharp.Source.Audio.Maponus.Decoding.Decoders;
 [PublicAPI]
 public class LayerIIIDecoder : IFrameDecoder
 {
-    private const int Sslimit = 18;
-    private const int Sblimit = 32;
-
-    private static readonly int[][] _slen =
-    [
-        [ 0, 0, 0, 0, 3, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4 ],
-        [ 0, 1, 2, 3, 0, 1, 2, 3, 1, 2, 3, 1, 2, 3, 2, 3 ]
-    ];
-
     public static readonly int[] Pretab = [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 3, 3, 3, 2, 0 ];
 
     public static readonly float[] TwoToNegativeHalfPow =
@@ -91,20 +82,6 @@ public class LayerIIIDecoder : IFrameDecoder
     [
         0.0f, 0.26794919f, 0.57735027f, 1.0f, 1.73205081f, 3.73205081f, 9.9999999e10f, -3.73205081f, -1.73205081f,
         -1.0f, -0.57735027f, -0.26794919f, 0.0f, 0.26794919f, 0.57735027f, 1.0f
-    ];
-
-    private static int[][]? _reorderTable; // Generated on demand
-
-    private static readonly float[] _cs =
-    [
-        0.857492925712f, 0.881741997318f, 0.949628649103f, 0.983314592492f, 0.995517816065f, 0.999160558175f,
-        0.999899195243f, 0.999993155067f
-    ];
-
-    private static readonly float[] _ca =
-    [
-        -0.5144957554270f, -0.4717319685650f, -0.3133774542040f, -0.1819131996110f, -0.0945741925262f,
-        -0.0409655828852f, -0.0141985685725f, -0.00369997467375f
     ];
 
     public static readonly float[][] Win =
@@ -161,7 +138,35 @@ public class LayerIIIDecoder : IFrameDecoder
         [ [ 8, 8, 5, 0 ], [ 15, 12, 9, 0 ], [ 6, 18, 9, 0 ] ]
     ];
 
+    public readonly int[] V = [ 0 ];
+    public readonly int[] W = [ 0 ];
+    public readonly int[] X = [ 0 ];
+    public readonly int[] Y = [ 0 ];
+
     // ========================================================================
+
+    private const int Sslimit = 18;
+    private const int Sblimit = 32;
+
+    private static readonly int[][] _slen =
+    [
+        [ 0, 0, 0, 0, 3, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4 ],
+        [ 0, 1, 2, 3, 0, 1, 2, 3, 1, 2, 3, 1, 2, 3, 2, 3 ]
+    ];
+
+    private static int[][]? _reorderTable; // Generated on demand
+
+    private static readonly float[] _cs =
+    [
+        0.857492925712f, 0.881741997318f, 0.949628649103f, 0.983314592492f, 0.995517816065f, 0.999160558175f,
+        0.999899195243f, 0.999993155067f
+    ];
+
+    private static readonly float[] _ca =
+    [
+        -0.5144957554270f, -0.4717319685650f, -0.3133774542040f, -0.1819131996110f, -0.0945741925262f,
+        -0.0409655828852f, -0.0141985685725f, -0.00369997467375f
+    ];
 
     private readonly AudioBase?        _buffer;
     private readonly int               _channels;
@@ -184,13 +189,6 @@ public class LayerIIIDecoder : IFrameDecoder
     private readonly Layer3SideInfo    _sideInfo;
     private readonly Bitstream         _stream;
     private readonly int               _whichChannels;
-
-    // ========================================================================
-
-    public readonly int[] V = [ 0 ];
-    public readonly int[] W = [ 0 ];
-    public readonly int[] X = [ 0 ];
-    public readonly int[] Y = [ 0 ];
 
     private BitReserve _bitReserve;
     private int        _checkSumHuff;

@@ -143,7 +143,7 @@ public class VirtualController()
         // so modify so that the result is now clockwise.
         float angle = Math.Abs( GetJoystickAngle() - 360 );
 
-        Dir joyDir = DirectionTranslationMap.map[ ( Index )( angle / 10 ) ].Translated;
+        Dir joyDir = DirectionTranslationMap.Map[ ( Index )( angle / 10 ) ].Translated;
 
         LastRegisteredDirection = joyDir;
 
@@ -190,45 +190,45 @@ public class VirtualController()
     public class DirectionTranslationMap
     {
         //@formatter:off
-        public static readonly Movement.DirectionValue[] map =
+        public static readonly Movement.DirectionValue[] Map =
         {
-/* 00 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up ),
-/* 01 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up ),
-/* 02 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up ),
-/* 03 */ new( Movement.DirectionRight, Movement.DirectionUp,    Dir.UpRight ),
-/* 04 */ new( Movement.DirectionRight, Movement.DirectionUp,    Dir.UpRight ),
-/* 05 */ new( Movement.DirectionRight, Movement.DirectionUp,    Dir.UpRight ),
-/* 06 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right ),
-/* 07 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right ),
-/* 08 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right ),
-/* 09 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right ),
-/* 10 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right ),
-/* 11 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right ),
-/* 12 */ new( Movement.DirectionRight, Movement.DirectionDown,  Dir.DownRight ),
-/* 13 */ new( Movement.DirectionRight, Movement.DirectionDown,  Dir.DownRight ),
-/* 14 */ new( Movement.DirectionRight, Movement.DirectionDown,  Dir.DownRight ),
-/* 15 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down ),
-/* 16 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down ),
-/* 17 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down ),
-/* 18 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down ),
-/* 19 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down ),
-/* 20 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down ),
-/* 21 */ new( Movement.DirectionLeft,  Movement.DirectionDown,  Dir.DownLeft ),
-/* 22 */ new( Movement.DirectionLeft,  Movement.DirectionDown,  Dir.DownLeft ),
-/* 23 */ new( Movement.DirectionLeft,  Movement.DirectionDown,  Dir.DownLeft ),
-/* 24 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left ),
-/* 25 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left ),
-/* 26 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left ),
-/* 27 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left ),
-/* 28 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left ),
-/* 29 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left ),
-/* 30 */ new( Movement.DirectionLeft,  Movement.DirectionUp,    Dir.UpLeft ),
-/* 31 */ new( Movement.DirectionLeft,  Movement.DirectionUp,    Dir.UpLeft ),
-/* 32 */ new( Movement.DirectionLeft,  Movement.DirectionUp,    Dir.UpLeft ),
-/* 33 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up ),
-/* 34 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up ),
-/* 35 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up ),
-/* 36 */ new( Movement.DirectionStill, Movement.DirectionStill, Dir.Still ),
+/* 00 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up,        "Up       " ),
+/* 01 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up,        "Up       " ),
+/* 02 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up,        "Up       " ),
+/* 03 */ new( Movement.DirectionRight, Movement.DirectionUp,    Dir.UpRight,   "UpRight  " ),
+/* 04 */ new( Movement.DirectionRight, Movement.DirectionUp,    Dir.UpRight,   "UpRight  " ),
+/* 05 */ new( Movement.DirectionRight, Movement.DirectionUp,    Dir.UpRight,   "UpRight  " ),
+/* 06 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right,     "Right    " ),
+/* 07 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right,     "Right    " ),
+/* 08 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right,     "Right    " ),
+/* 09 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right,     "Right    " ),
+/* 10 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right,     "Right    " ),
+/* 11 */ new( Movement.DirectionRight, Movement.DirectionStill, Dir.Right,     "Right    " ),
+/* 12 */ new( Movement.DirectionRight, Movement.DirectionDown,  Dir.DownRight, "DownRight" ),
+/* 13 */ new( Movement.DirectionRight, Movement.DirectionDown,  Dir.DownRight, "DownRight" ),
+/* 14 */ new( Movement.DirectionRight, Movement.DirectionDown,  Dir.DownRight, "DownRight" ),
+/* 15 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down,      "Down     " ),
+/* 16 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down,      "Down     " ),
+/* 17 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down,      "Down     " ),
+/* 18 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down,      "Down     " ),
+/* 19 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down,      "Down     " ),
+/* 20 */ new( Movement.DirectionStill, Movement.DirectionDown,  Dir.Down,      "Down     " ),
+/* 21 */ new( Movement.DirectionLeft,  Movement.DirectionDown,  Dir.DownLeft,  "DownLeft " ),
+/* 22 */ new( Movement.DirectionLeft,  Movement.DirectionDown,  Dir.DownLeft,  "DownLeft " ),
+/* 23 */ new( Movement.DirectionLeft,  Movement.DirectionDown,  Dir.DownLeft,  "DownLeft " ),
+/* 24 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left,      "Left     " ),
+/* 25 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left,      "Left     " ),
+/* 26 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left,      "Left     " ),
+/* 27 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left,      "Left     " ),
+/* 28 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left,      "Left     " ),
+/* 29 */ new( Movement.DirectionLeft,  Movement.DirectionStill, Dir.Left,      "Left     " ),
+/* 30 */ new( Movement.DirectionLeft,  Movement.DirectionUp,    Dir.UpLeft,    "UpLeft   " ),
+/* 31 */ new( Movement.DirectionLeft,  Movement.DirectionUp,    Dir.UpLeft,    "UpLeft   " ),
+/* 32 */ new( Movement.DirectionLeft,  Movement.DirectionUp,    Dir.UpLeft,    "UpLeft   " ),
+/* 33 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up,        "Up       " ),
+/* 34 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up,        "Up       " ),
+/* 35 */ new( Movement.DirectionStill, Movement.DirectionUp,    Dir.Up,        "Up       " ),
+/* 36 */ new( Movement.DirectionStill, Movement.DirectionStill, Dir.Still,     "Still    " ),
         };
         //@formatter:on
     }

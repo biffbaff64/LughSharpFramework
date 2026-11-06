@@ -24,29 +24,46 @@
 
 namespace LughSharp.Source.Input;
 
+/// <summary>
+/// A simple button that can be pressed and released. This button is not drawable,
+/// and can be used to trigger actions in response to user input.
+/// </summary>
 [PublicAPI]
 public class LughSwitch : ILughButton
 {
+    /// <inheritdoc />
     public bool IsPressed  { get; set; } = false;
+
+    /// <inheritdoc />
     public bool IsDisabled { get; set; } = false;
-    public bool IsDrawable { get; set; } = false;
+
+    /// <summary>
+    /// Is this button drawable. In this case, it is always false.
+    /// </summary>
+    public bool IsDrawable
+    {
+        get => false;
+        set;
+    }
 
     // ========================================================================
 
     /// <inheritdoc/>
-    public bool CheckPress( int touchX, int touchY )
+    public virtual bool CheckPress( int touchX, int touchY )
     {
+        // Always return false, as this button has no visual component.
         return false;
     }
 
     /// <inheritdoc/>
-    public bool CheckRelease( int touchX, int touchY )
+    public virtual bool CheckRelease( int touchX, int touchY )
     {
+        // Always return false, as this button has no visual component.
         return false;
     }
 
     /// <inheritdoc/>
-    public void Press()
+    public virtual void Press()
     {
         if ( !IsDisabled )
         {
@@ -55,13 +72,13 @@ public class LughSwitch : ILughButton
     }
 
     /// <inheritdoc/>
-    public void PressConditional( bool condition )
+    public virtual void PressConditional( bool condition )
     {
         IsPressed = condition;
     }
 
     /// <inheritdoc/>
-    public void Release()
+    public virtual void Release()
     {
         if ( !IsDisabled )
         {
@@ -70,19 +87,19 @@ public class LughSwitch : ILughButton
     }
 
     /// <inheritdoc/>
-    public void ToggleDisabled()
+    public virtual void ToggleDisabled()
     {
         IsDisabled = !IsDisabled;
     }
 
     /// <inheritdoc/>
-    public void TogglePressed()
+    public virtual void TogglePressed()
     {
         IsPressed = !IsPressed;
     }
 
     /// <inheritdoc/>
-    public ILughButton.LughButtonType GetSwitchType()
+    public virtual ILughButton.LughButtonType GetSwitchType()
     {
         return ILughButton.LughButtonType.Switch;
     }

@@ -29,7 +29,7 @@ namespace LughSharp.Source.Utils.Logging;
 /// <see cref="EnumStateIDManager"/>.
 /// </summary>
 [PublicAPI]
-public enum StateID
+public enum LughStateID
 {
     StateSetup,
     StatePaused,

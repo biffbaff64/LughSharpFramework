@@ -28,7 +28,7 @@ ISSUES:
 - AssetManager needs an update to support Json files
 
 - The framework is currently using NewtonSoft.Json AND System.Text.Json. Until LughSharp.Json
-  is ready, pick ONE of the others and remove the 3rd.
+  is ready, pick ONE of the others and remove the other.
 
 - Scene2D/UI/SelectBox - Has problems involving initial startup state, item selection. I'm
 - currently debugging but having difficulty finding the problem.
@@ -49,11 +49,6 @@ ISSUES:
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 - Try to include sample code in the documentation comments where possible and appropriate.
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-- Rename class Graphics.OpenGL.OpenGL - DONE
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -223,52 +218,52 @@ LUGHSHARP/SOURCE/AUDIO/MAPONUS/DECODING
     - DONE - DONE - DONE - DecoderException
     - DONE - DONE - DONE - Equalizer
     - DONE - DONE - DONE - Header
-    -      -      -      - Huffman
-    -      -      -      - OutputChannels
-    -      -      -      - PushbackStream
-    -      -      -      - SampleBuffer
-    -      -      -      - SynthesisFilter
+    - DONE - IP   - DONE - Huffman
+    - DONE - DONE - DONE - OutputChannels
+    - DONE - DONE - DONE - PushbackStream
+    - DONE - DONE - DONE - SampleBuffer
+    - DONE - IP   - DONE - SynthesisFilter
 
 LUGHSHARP/SOURCE/AUDIO/MAPONUS/DECODING/DECODERS
 ------------------------------------------------
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      -      - ASubband
-    -      -      -      - IFrameDecoder
-    -      -      -      - LayerIDecoder
-    -      -      -      - LayerIIDecoder
-    -      -      -      - LayerIIIDecoder
+    - DONE -      - DONE - ASubband
+    - DONE - DONE - DONE - IFrameDecoder
+    - DONE - DONE - DONE - LayerIDecoder
+    - DONE - DONE - DONE - LayerIIDecoder
+    - IP   - IP   - DONE - LayerIIIDecoder
 
 LUGHSHARP/SOURCE/AUDIO/MAPONUS/DECODING/DECODERS/LAYERI
 -------------------------------------------------------
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      -      - SubbandLayer1
-    -      -      -      - SubbandLayer1IntensityStereo
-    -      -      -      - SubbandLayer1Stereo
+    - DONE - IP   - DONE - SubbandLayer1
+    - DONE - IP   - DONE - SubbandLayer1IntensityStereo
+    - DONE - IP   - DONE - SubbandLayer1Stereo
 
 LUGHSHARP/SOURCE/AUDIO/MAPONUS/DECODING/DECODERS/LAYERII
 --------------------------------------------------------
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      -      - SubbandLayer2
-    -      -      -      - SubbandLayer2IntensityStereo
-    -      -      -      - SubbandLayer2Stereo
+    - IP   - IP   - DONE - SubbandLayer2
+    - DONE - IP   - DONE - SubbandLayer2IntensityStereo
+    - DONE - IP   - DONE - SubbandLayer2Stereo
 
 LUGHSHARP/SOURCE/AUDIO/MAPONUS/DECODING/DECODERS/LAYERIII
 ---------------------------------------------------------
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      -      - ChannelData
-    -      -      -      - GranuleInfo
-    -      -      -      - Layer3SideInfo
-    -      -      -      - SBI
-    -      -      -      - ScaleFactorData
-    -      -      -      - ScaleFactorTable
+    - DONE -      - DONE - ChannelData
+    - DONE -      - DONE - GranuleInfo
+    - DONE -      - DONE - Layer3SideInfo
+    - DONE -      - DONE - SBI
+    - DONE -      - DONE - ScaleFactorData
+    - DONE -      - DONE - ScaleFactorTable
 
 LUGHSHARP/SOURCE/AUDIO/MAPONUS/IO
 ---------------------------------
@@ -417,6 +412,7 @@ LUGHSHARP/SOURCE/GRAPHICS/CAMERAS
     - DONE - DONE - DONE - OrthographicGameCamera
     - DONE - DONE - DONE - PerspectiveCamera
     - DONE - DONE - DONE - Shake
+    - DONE -      - DONE - Zoom
 
 LUGHSHARP/SOURCE/GRAPHICS/FONTS
 -------------------------------
@@ -491,10 +487,10 @@ LUGHSHARP/SOURCE/GRAPHICS/G3D
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      -      - 
-    -      -      -      - 
-    -      -      -      - 
-    -      -      -      - 
+    - TBC  - TBC  - TBC  - 
+    - TBC  - TBC  - TBC  - 
+    - TBC  - TBC  - TBC  - 
+    - TBC  - TBC  - TBC  - 
 
 LUGHSHARP/SOURCE/GRAPHICS/IMAGES
 --------------------------------
@@ -758,7 +754,6 @@ LUGHSHARP/SOURCE/INPUT
       CODE   DOCU   FOOTER
       ----   ----   ------
     - DONE - DONE - DONE - AbstractInput
-    - IP   - IP   - DONE - GestureDetector          - Mobile devices, do i keep this?
     - DONE - DONE - DONE - IInput
     - DONE - DONE - DONE - IInputProcessor
     - DONE - DONE - DONE - ILughButton
@@ -769,9 +764,39 @@ LUGHSHARP/SOURCE/INPUT
     - DONE - DONE - DONE - ITextInputWrapper
     - DONE - DONE - DONE - LughSwitch
     - DONE - DONE - DONE - NativeInputConfiguration
+    - DONE - DONE - DONE - VirtualController
+
+LUGHSHARP/SOURCE/INPUT/CONTROLLERS
+----------------------------------
+
+      CODE   DOCU   FOOTER
+      ----   ----   ------
+    -      -      -      - ControllerAdapter
+    -      -      -      - ControllerManagerStub
+    -      -      -      - Controllers
+    -      -      -      - ControlType
+    - DONE - DONE - DONE - IController
+    -      -      -      - IControllerListener
+    -      -      -      - IControllerManager
+    -      -      -      - PovDirection
+
+LUGHSHARP/SOURCE/INPUT/CONTROLLERS/MAPPINGS
+-------------------------------------------
+
+      CODE   DOCU   FOOTER
+      ----   ----   ------
+    -      -      -      - 
+    -      -      -      - 
+    -      -      -      - 
+
+LUGHSHARP/SOURCE/INPUT/MOBILE
+-----------------------------
+
+      CODE   DOCU   FOOTER
+      ----   ----   ------
+    - IP   - IP   - DONE - GestureDetector          - Mobile devices, do i keep this?
     -      -      - DONE - RemoteInput
     -      -      - DONE - RemoteSender
-    - DONE - DONE - DONE - VirtualController
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1235,11 +1260,11 @@ LUGHSHARP/SOURCE/UTILS/LOGGING
     - DONE - DONE - DONE - IPreferences
     - DONE - DONE - DONE - IState
     - DONE - DONE - DONE - Logger
+    - DONE - DONE - DONE - LughStateID
     - DONE - DONE - DONE - PerformanceCounter
     - DONE - DONE - DONE - PerformanceCounters
     - DONE - DONE - DONE - Preferences
     - DONE - DONE - DONE - PropertiesUtils
-    - DONE - DONE - DONE - StateID
     - DONE - DONE - DONE - StateMachine
     - DONE - DONE - DONE - Stats
     - DONE - DONE - DONE - SystemMeters

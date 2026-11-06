@@ -25,25 +25,25 @@
 namespace LughSharp.Source.Utils.Logging;
 
 /// <summary>
-/// The manager acts as a central registry for <see cref="StateID"/> states. It
+/// The manager acts as a central registry for <see cref="LughStateID"/> states. It
 /// handles safe transitions, guards against illegal jumps, and drives the active
 /// state's update loop.
 /// </summary>
-/// <seealso cref="StateID"/>
+/// <seealso cref="LughStateID"/>
 [PublicAPI]
 public class StateMachine
 {
     public IState?  CurrentState   => _currentState;
-    public StateID? CurrentStateID => _currentState?.ID;
+    public LughStateID? CurrentStateID => _currentState?.ID;
 
     /// <summary>
     /// Optional: Triggered when a transition completes successfully
     /// </summary>
-    public event Action< StateID, StateID >? OnStateTransitioned;
+    public event Action< LughStateID, LughStateID >? OnStateTransitioned;
 
     // ========================================================================
     
-    private Dictionary< StateID, IState > _states = new();
+    private Dictionary< LughStateID, IState > _states = new();
     private IState?                       _currentState;
 
     // ========================================================================
@@ -61,7 +61,7 @@ public class StateMachine
     /// <summary>
     /// Safely changes the active state, handling exit/enter cycles and passing payloads.
     /// </summary>
-    public void ChangeState( StateID nextStateID, object? dataPayload = null )
+    public void ChangeState( LughStateID nextStateID, object? dataPayload = null )
     {
         if ( !_states.TryGetValue( nextStateID, out IState? nextState ) )
         {
@@ -86,7 +86,7 @@ public class StateMachine
             _currentState.OnExit();
         }
 
-        StateID? previousID = _currentState?.ID;
+        LughStateID? previousID = _currentState?.ID;
 
         // Swap and Initialize the new state
         _currentState = nextState;
@@ -109,15 +109,15 @@ public class StateMachine
     /// <summary>
     /// Hard rules dictating which states can legally flow into others.
     /// </summary>
-    private bool ValidateTransition( StateID current, StateID target )
+    private bool ValidateTransition( LughStateID current, LughStateID target )
     {
         return ( current, target ) switch
                {
                    // Cannot pause if the system is completely closed
-                   (StateID.StateClosed, StateID.StatePaused) => false,
+                   (LughStateID.StateClosed, LughStateID.StatePaused) => false,
 
                    // Cannot open something that is already zooming out
-                   (StateID.StateZoomOut, StateID.StateOpen) => false,
+                   (LughStateID.StateZoomOut, LughStateID.StateOpen) => false,
 
                    // Allow everything else by default
                    _ => true

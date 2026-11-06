@@ -25,8 +25,8 @@
 namespace LughSharp.Source.Audio.Maponus.Decoding;
 
 /// <summary>
-/// The SampleBuffer class implements an output buffer that provides storage for a
-/// fixed size block of samples.
+/// The SampleBuffer class implements an output buffer that provides storage
+/// for a fixed size block of samples.
 /// </summary>
 [PublicAPI]
 public class SampleBuffer : AudioBase

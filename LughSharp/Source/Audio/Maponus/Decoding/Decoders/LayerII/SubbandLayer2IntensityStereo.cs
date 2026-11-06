@@ -28,18 +28,16 @@ namespace LughSharp.Source.Audio.Maponus.Decoding.Decoders.LayerII;
 /// public class for layer II subbands in joint stereo mode.
 /// </summary>
 [PublicAPI]
-public class SubbandLayer2IntensityStereo : SubbandLayer2
+public class SubbandLayer2IntensityStereo( int subbandnumber )
+    : SubbandLayer2( subbandnumber )
 {
     protected float Channel2Scalefactor1;
     protected float Channel2Scalefactor2;
     protected float Channel2Scalefactor3;
     protected int   Channel2Scfsi;
 
-    public SubbandLayer2IntensityStereo( int subbandnumber )
-        : base( subbandnumber )
-    {
-    }
-
+    // ========================================================================
+    
     /// <summary>
     /// </summary>
     public override void ReadScaleFactorSelection( Bitstream stream, Crc16? crc )
