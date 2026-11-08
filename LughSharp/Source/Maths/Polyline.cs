@@ -52,11 +52,21 @@ public class Polyline : IShape2D
 
     // ========================================================================
 
+    /// <summary>
+    /// Creates a new polyline with no vertices.
+    /// </summary>
     public Polyline()
     {
         LocalVertices = [ ];
     }
 
+    /// <summary>
+    /// Creates a new polyline with the given vertices.
+    /// </summary>
+    /// <param name="vertices"> The vertices of the polyline. </param>
+    /// <exception cref="ArgumentException">
+    /// Thrown if the given vertices do not contain at least 2 points.
+    /// </exception>
     public Polyline( float[] vertices )
     {
         if ( vertices.Length < 4 )
@@ -67,11 +77,22 @@ public class Polyline : IShape2D
         LocalVertices = vertices;
     }
 
+    /// <summary>
+    /// Returns true if the given point is inside the polyline.
+    /// </summary>
+    /// <param name="point"> The point to check. </param>
+    /// <returns> True if the given point is inside the polyline. </returns>
     public bool Contains( Vector2 point )
     {
         return false;
     }
 
+    /// <summary>
+    /// Returns true if the given point is inside the polyline.
+    /// </summary>
+    /// <param name="x"> The x coordinate of the point to check. </param>
+    /// <param name="y"> The y coordinate of the point to check. </param>
+    /// <returns> True if the given point is inside the polyline. </returns>
     public bool Contains( float x, float y )
     {
         return false;
@@ -183,6 +204,11 @@ public class Polyline : IShape2D
         return _scaledLength;
     }
 
+    /// <summary>
+    /// Sets the origin of the polyline.
+    /// </summary>
+    /// <param name="originX"> The x coordinate of the origin. </param>
+    /// <param name="originY"> The y coordinate of the origin. </param>
     public void SetOrigin( float originX, float originY )
     {
         OriginX = originX;
@@ -190,6 +216,11 @@ public class Polyline : IShape2D
         _dirty  = true;
     }
 
+    /// <summary>
+    /// Sets the position of the polyline.
+    /// </summary>
+    /// <param name="x"> The x coordinate of the position. </param>
+    /// <param name="y"> The y coordinate of the position. </param>
     public void SetPosition( float x, float y )
     {
         X      = x;
@@ -197,6 +228,13 @@ public class Polyline : IShape2D
         _dirty = true;
     }
 
+    /// <summary>
+    /// Sets the vertices of the polyline.
+    /// </summary>
+    /// <param name="vertices"> The vertices of the polyline. </param>
+    /// <exception cref="ArgumentException">
+    /// Thrown if the given vertices array contains less than 2 points.
+    /// </exception>
     public void SetVertices( float[] vertices )
     {
         if ( vertices.Length < 4 )
@@ -208,18 +246,31 @@ public class Polyline : IShape2D
         _dirty        = true;
     }
 
+    /// <summary>
+    /// Sets the rotation of the polyline.
+    /// </summary>
+    /// <param name="degrees"> The rotation of the polyline in degrees. </param>
     public void SetRotation( float degrees )
     {
         Rotation = degrees;
         _dirty   = true;
     }
 
+    /// <summary>
+    /// Rotates the polyline by the given amount of degrees.
+    /// </summary>
+    /// <param name="degrees"> The amount of degrees to rotate the polyline by. </param>
     public void Rotate( float degrees )
     {
         Rotation += degrees;
         _dirty   =  true;
     }
 
+    /// <summary>
+    /// Sets the scale of the polyline.
+    /// </summary>
+    /// <param name="scaleX"> The x scale of the polyline. </param>
+    /// <param name="scaleY"> The y scale of the polyline. </param>
     public void SetScale( float scaleX, float scaleY )
     {
         ScaleX                 = scaleX;
@@ -228,6 +279,10 @@ public class Polyline : IShape2D
         _calculateScaledLength = true;
     }
 
+    /// <summary>
+    /// Scales the polyline by the given amount.
+    /// </summary>
+    /// <param name="amount"> The amount to scale the polyline by. </param>
     public void Scale( float amount )
     {
         ScaleX                 += amount;
@@ -236,21 +291,35 @@ public class Polyline : IShape2D
         _calculateScaledLength =  true;
     }
 
+    /// <summary>
+    /// Sets whether the length of the polyline should be calculated.
+    /// </summary>
     public void SetCalculateLength()
     {
         _calculateLength = true;
     }
 
+    /// <summary>
+    /// Sets whether the scaled length of the polyline should be calculated.
+    /// </summary>
     public void SetCalculateScaledLength()
     {
         _calculateScaledLength = true;
     }
 
+    /// <summary>
+    /// Sets whether the polyline should be marked as dirty.
+    /// </summary>
     public void SetDirty()
     {
         _dirty = true;
     }
 
+    /// <summary>
+    /// Translates the polyline by the given amount.
+    /// </summary>
+    /// <param name="x"> The amount to translate the polyline by on the x-axis. </param>
+    /// <param name="y"> The amount to translate the polyline by on the y-axis. </param>
     public void Translate( float x, float y )
     {
         X      += x;

@@ -39,6 +39,8 @@ public class Plane
         Front
     }
 
+    // ========================================================================
+    
     /// <summary>
     /// Constructs a new plane with all values set to 0
     /// </summary>
@@ -81,10 +83,14 @@ public class Plane
         Set( point1, point2, point3 );
     }
 
+    /// <summary>
+    /// Returns the normal of the plane.
+    /// </summary>
     /// <returns> The normal </returns>
     public Vector3 Normal { get; } = new();
 
     /// <summary>
+    /// Returns the distance to the origin.
     /// </summary>
     /// <returns>The distance to the origin</returns>
     public float DistanceToOrigin { get; private set; }
@@ -193,13 +199,14 @@ public class Plane
     }
 
     /// <summary>
+    /// Sets the plane to the given point and normal.
     /// </summary>
-    /// <param name="pointX"></param>
-    /// <param name="pointY"></param>
-    /// <param name="pointZ"></param>
-    /// <param name="norX"></param>
-    /// <param name="norY"></param>
-    /// <param name="norZ"></param>
+    /// <param name="pointX">the x coordinate of the point on the plane</param>
+    /// <param name="pointY">the y coordinate of the point on the plane</param>
+    /// <param name="pointZ">the z coordinate of the point on the plane</param>
+    /// <param name="norX">the x coordinate of the normal of the plane</param>
+    /// <param name="norY">the y coordinate of the normal of the plane</param>
+    /// <param name="norZ">the z coordinate of the normal of the plane</param>
     public void Set( float pointX, float pointY, float pointZ, float norX, float norY, float norZ )
     {
         Normal.Set( norX, norY, norZ );

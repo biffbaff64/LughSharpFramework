@@ -25,10 +25,26 @@
 
 namespace LughSharp.Source.Input.Controllers;
 
+/// <summary>
+/// Represents the directional state reported by a controller point-of-view control,
+/// such as a POV hat or directional pad.
+/// <para>
+/// Values identify the neutral position, the four cardinal directions, and the four
+/// diagonal directions that may be reported by a controller.
+/// </para>
+/// </summary>
 [PublicAPI]
 public enum PovDirection
 {
-    
+    Center,
+    North,
+    South,
+    East,
+    West,
+    NorthEast,
+    SouthEast,
+    NorthWest,
+    SouthWest
 }
 
 // ============================================================================

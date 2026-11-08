@@ -22,15 +22,103 @@
 // //  SOFTWARE.
 // // /////////////////////////////////////////////////////////////////////////////
 
-
 namespace LughSharp.Source.Input.Controllers;
 
 [PublicAPI]
 public interface IControllerListener
 {
-    
+    /// <summary>
+    /// A Controller was connected.
+    /// </summary>
+    /// <param name="controller"></param>
+    void Connected( IController controller );
+
+    /// <summary>
+    /// A Controller was disconnected.
+    /// </summary>
+    /// <param name="controller"></param>
+    void Disconnected( IController controller );
+
+    /// <summary>
+    /// A button on the Controller was pressed. The buttonCode is controller specific.
+    /// The <c>LughSharp.Source.Input.Controllers.Mappings</c> folder hosts button
+    /// constants for known controllers.
+    /// </summary>
+    /// <param name="controller"></param>
+    /// <param name="buttonCode"></param>
+    /// <returns> Whether to hand the event to other listeners. </returns>
+    bool ButtonDown( IController controller, int buttonCode );
+
+    /// <summary>
+    /// A button on the Controller was released. The buttonCode is controller specific.
+    /// The <c>LughSharp.Source.Input.Controllers.Mappings</c> folder hosts button
+    /// constants for known controllers.
+    /// </summary>
+    /// <param name="controller"></param>
+    /// <param name="buttonCode"></param>
+    /// <returns> Whether to hand the event to other listeners. </returns>
+    bool ButtonUp( IController controller, int buttonCode );
+
+    /// <summary>
+    /// An axis on the Controller moved. The axisCode is controller specific. The
+    /// axis value is in the range [-1, 1].
+    /// The <c>LughSharp.Source.Input.Controllers.Mappings</c> folder hosts axes
+    /// constants for known controllers.
+    /// </summary>
+    /// <param name="controller"></param>
+    /// <param name="axisCode"></param>
+    /// <param name="value"></param>
+    /// <returns> Whether to hand the event to other listeners. </returns>
+    bool AxisMoved( IController controller, int axisCode, float value );
+
+    /// <summary>
+    /// An POV on the Controller moved. The sliderCode is controller specific.
+    /// The <c>LughSharp.Source.Input.Controllers.Mappings</c> folder hosts POV
+    /// constants for known controllers.
+    /// </summary>
+    /// <param name="controller"></param>
+    /// <param name="povCode"></param>
+    /// <param name="value"></param>
+    /// <returns> Whether to hand the event to other listeners. </returns>
+    bool PovMoved( IController controller, int povCode, PovDirection value );
+
+    /// <summary>
+    /// An x-slider on the Controller moved. The sliderCode is controller specific.
+    /// The <c>LughSharp.Source.Input.Controllers.Mappings</c> folder hosts slider
+    /// constants for known controllers.
+    /// </summary>
+    /// <param name="controller"></param>
+    /// <param name="sliderCode"></param>
+    /// <param name="value"></param>
+    /// <returns> Whether to hand the event to other listeners. </returns>
+    bool XSliderMoved( IController controller, int sliderCode, bool value );
+
+    /// <summary>
+    /// An y-slider on the Controller moved. The sliderCode is controller specific.
+    /// The <c>LughSharp.Source.Input.Controllers.Mappings</c> folder hosts slider
+    /// constants for known controllers.
+    /// </summary>
+    /// <param name="controller"></param>
+    /// <param name="sliderCode"></param>
+    /// <param name="value"></param>
+    /// <returns> Whether to hand the event to other listeners. </returns>
+    bool YSliderMoved( IController controller, int sliderCode, bool value );
+
+    /// <summary>
+    /// An accelerometer value on the <see cref="IController"/> changed. The accelerometerCode
+    /// is controller specific.
+    /// <para>
+    /// The <c>LughSharp.Source.Input.Controllers.Mappings</c> folder hosts slider
+    /// constants for known controllers. The value is a Vector3 representing the
+    /// acceleration on a 3-axis accelerometer in m/s^2.
+    /// </para>
+    /// </summary>
+    /// <param name="controller"></param>
+    /// <param name="accelerometerCode"></param>
+    /// <param name="value"></param>
+    /// <returns> Whether to hand the event to other listeners. </returns>
+    bool AccelerometerMoved( IController controller, int accelerometerCode, Vector3 value );
 }
 
 // ============================================================================
 // ============================================================================
-

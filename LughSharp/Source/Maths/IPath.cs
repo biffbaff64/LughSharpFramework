@@ -28,9 +28,10 @@ namespace LughSharp.Source.Maths;
 public interface IPath< T >
 {
     /// <summary>
+    /// Returns the derivative of the path at t where <tt>0 &lt;= t &lt;= 1.</tt>
     /// </summary>
-    /// <param name="outParam"></param>
-    /// <param name="t"></param>
+    /// <param name="outParam"> The output parameter. </param>
+    /// <param name="t"> The value of t. </param>
     /// <returns></returns>
     T DerivativeAt( in T outParam, in float t );
 

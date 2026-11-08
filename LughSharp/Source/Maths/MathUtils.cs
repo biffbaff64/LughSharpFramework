@@ -28,30 +28,30 @@ namespace LughSharp.Source.Maths;
 public class MathUtils
 {
     public const float NanoToSec = 1 / 1000000000f;
-    public const float Pi          = 3.1415927f;
-    public const float HalfPi     = Pi / 2;
-    public const float Pi2         = Pi * 2;
-    public const float E           = 2.7182818f;
+    public const float Pi        = 3.1415927f;
+    public const float HalfPi    = Pi / 2;
+    public const float Pi2       = Pi * 2;
+    public const float E         = 2.7182818f;
 
     // multiply by this to convert from radians to degrees.
     public const float RadiansToDegrees = 180f / Pi;
-    public const float RadDeg            = RadiansToDegrees;
+    public const float RadDeg           = RadiansToDegrees;
 
     // multiply by this to convert from degrees to radians.
     public const float DegreesToRadians = Pi / 180;
-    public const float DegRad            = DegreesToRadians;
+    public const float DegRad           = DegreesToRadians;
 
-    private const int   SinBits     = 14; // 16KB. Adjust for accuracy.
-    private const int   SinMask     = ~( -1 << SinBits );
-    private const int   SinCount    = SinMask + 1;
-    private const float RadFull     = Pi * 2;
-    private const float DegFull     = 360;
+    private const int   SinBits    = 14; // 16KB. Adjust for accuracy.
+    private const int   SinMask    = ~( -1 << SinBits );
+    private const int   SinCount   = SinMask + 1;
+    private const float RadFull    = Pi * 2;
+    private const float DegFull    = 360;
     private const float RadToIndex = SinCount / RadFull;
     private const float DegToIndex = SinCount / DegFull;
 
     private const int    BigEnoughInt   = 16 * 1024;
     private const double BigEnoughFloor = BigEnoughInt;
-    private const double Ceiling          = 0.9999999;
+    private const double Ceiling        = 0.9999999;
     private const double BigEnoughCeil  = 16384.999999999996;
     private const double BigEnoughRound = BigEnoughInt + 0.5f;
 

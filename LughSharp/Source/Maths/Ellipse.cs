@@ -30,6 +30,11 @@ namespace LughSharp.Source.Maths;
 [PublicAPI]
 public class Ellipse : IShape2D
 {
+    public float X      { get; set; }
+    public float Y      { get; set; }
+    public float Width  { get; set; }
+    public float Height { get; set; }
+
     // ========================================================================
 
     /// <summary>
@@ -108,11 +113,6 @@ public class Ellipse : IShape2D
         Width  = circle.Radius * 2f;
         Height = circle.Radius * 2f;
     }
-
-    public float X      { get; set; }
-    public float Y      { get; set; }
-    public float Width  { get; set; }
-    public float Height { get; set; }
 
     /// <summary>
     /// Checks whether or not this ellipse contains the given point.

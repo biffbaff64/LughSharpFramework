@@ -344,7 +344,7 @@ LUGHSHARP/SOURCE/CONFIG
     - DONE - DONE - DONE - ApplicationConfiguration
     - DONE - DONE - DONE - ApplicationType
     - DONE - DONE - DONE - LibraryVersion
-    - DONE - DONE - DONE - Platform
+    - DONE - DONE - DONE - LughPlatform
     - DONE - DONE - DONE - PlatformFamily
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -771,14 +771,14 @@ LUGHSHARP/SOURCE/INPUT/CONTROLLERS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      -      - ControllerAdapter
-    -      -      -      - ControllerManagerStub
-    -      -      -      - Controllers
-    -      -      -      - ControlType
+    - DONE - DONE - DONE - ControllerAdapter
+    - DONE - DONE - DONE - ControllerManagerAdapter
+    - IP   - IP   - DONE - Controllers
+    - DONE - DONE - DONE - ControlType
     - DONE - DONE - DONE - IController
-    -      -      -      - IControllerListener
-    -      -      -      - IControllerManager
-    -      -      -      - PovDirection
+    - DONE - DONE - DONE - IControllerListener
+    - DONE - DONE - DONE - IControllerManager
+    - DONE - DONE - DONE - PovDirection
 
 LUGHSHARP/SOURCE/INPUT/CONTROLLERS/MAPPINGS
 -------------------------------------------
@@ -918,12 +918,12 @@ LUGHSHARP/SOURCE/MATHS
     -      -      - DONE - Bresenham2
     -      -      - DONE - BSpline
     -      -      - DONE - CatmullRomSpline
-    -      -      - DONE - Circle
+    - DONE - DONE - DONE - Circle
     -      -      - DONE - ConvexHull
     -      -      - DONE - CumulativeDistribution
     -      -      - DONE - DelaunayTriangulator        Unsure about method ComputeTriangles()
     -      -      - DONE - EarClippingTriangulator     Needs some testing
-    -      -      - DONE - Ellipse
+    - DONE - DONE - DONE - Ellipse
     -      -      - DONE - FloatCounter
     -      -      - DONE - FloatMatrixStructs
     -      -      - DONE - Frustrum
@@ -933,25 +933,26 @@ LUGHSHARP/SOURCE/MATHS
     -      -      - DONE - Interpolation
     -      -      - DONE - Interpolator
     -      -      - DONE - Intersector
-    -      -      - DONE - IPath
-    -      -      - DONE - IShape2D
-    -      -      - DONE - IVector
+    - DONE - IP   - DONE - IPath
+    -      -      - DONE - IShape2D             Add more methods / properties?
+    - DONE - DONE - DONE - IVector
     -      -      - DONE - MathUtils
     -      -      - DONE - Matrix3
     -      -      - DONE - Matrix4
     -      -      - DONE - NumberUtils
-    -      -      - DONE - Orientation
-    -      -      - DONE - Plane
-    -      -      - DONE - Point2D
+    - DONE - DONE - DONE - NumericConverter
+    - DONE - IP   - DONE - Orientation          Is this in the right namespace?
+    - DONE - DONE - DONE - Plane
+    - DONE - DONE - DONE - Point2D
     -      -      - DONE - Polygon
-    -      -      - DONE - Polyline
+    - DONE - DONE - DONE - Polyline
     -      -      - DONE - Quaternion
     -      -      - DONE - RandomXS128
-    -      -      - DONE - Rectangle
+    - DONE - DONE - DONE - Rectangle
     -      -      - DONE - SimpleVectors
     -      -      - DONE - Vector2
     -      -      - DONE - Vector3
-    -      -      - DONE - Vector4
+    - IP   - IP   - DONE - Vector4              Needs completing ( see Vector2, Vector3 )
     -      -      - DONE - WindowedMean
 
 LUGHSHARP/SOURCE/MATH/COLLISION
@@ -961,7 +962,7 @@ LUGHSHARP/SOURCE/MATH/COLLISION
       ----   ----   ------
     - DONE - IP   - DONE - BoundingBox
     - DONE - DONE - DONE - Box
-    -      -      - DONE - Ray
+    - DONE - DONE - DONE - Ray
     -      -      - DONE - Segment
     -      -      - DONE - Sphere
 
@@ -1191,6 +1192,7 @@ LUGHSHARP/SOURCE/UTILS
     - DONE - DONE - DONE - DataUtils
     - DONE - DONE - DONE - Dir
     - DONE - DONE - DONE - Direction
+    - DONE - DONE - DONE - GameItem
     // ------------------------------------------
     - IP   - IP   - DONE - GameTime                     May be abandoned
     // ------------------------------------------
@@ -1261,6 +1263,7 @@ LUGHSHARP/SOURCE/UTILS/LOGGING
     - DONE - DONE - DONE - IState
     - DONE - DONE - DONE - Logger
     - DONE - DONE - DONE - LughStateID
+    - IP   - IP   - DONE - MobileAttribute
     - DONE - DONE - DONE - PerformanceCounter
     - DONE - DONE - DONE - PerformanceCounters
     - DONE - DONE - DONE - Preferences

@@ -30,6 +30,10 @@ namespace LughSharp.Source.Maths;
 [PublicAPI]
 public class Circle : IShape2D
 {
+    public float X      { get; set; }
+    public float Y      { get; set; }
+    public float Radius { get; set; }
+
     // ========================================================================
 
     /// <summary>
@@ -87,10 +91,6 @@ public class Circle : IShape2D
         Y      = center.Y;
         Radius = Vector2.Len( center.X - edge.X, center.Y - edge.Y );
     }
-
-    public float X      { get; set; }
-    public float Y      { get; set; }
-    public float Radius { get; set; }
 
     /// <summary>
     /// Checks whether or not this circle contains a given point.

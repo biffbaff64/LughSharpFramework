@@ -174,8 +174,6 @@ public class Polygon : IShape2D
     /// Sets the polygon's world vertices to be recalculated when getting
     /// the <see cref="TransformedVertices"/> Property.
     /// </summary>
-
-    // ReSharper disable once ConvertToAutoPropertyWhenPossible
     public bool Dirty
     {
         get => _dirty;

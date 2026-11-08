@@ -31,13 +31,13 @@ using DotGLFW;
 using JetBrains.Annotations;
 
 using LughSharp.Source;
+using LughSharp.Source.Config;
 using LughSharp.Source.Graphics;
 using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.IO;
 using LughSharp.Source.Maths;
 
 using Image = DotGLFW.Image;
-using Platform = LughSharp.Source.Config.Platform;
 
 namespace DesktopGLBackend.Window;
 
@@ -424,7 +424,7 @@ public class DesktopGLWindow : IDisposable
     /// </summary>
     public static void SetIcon( DotGLFW.Window window, string[] imagePaths, PathType imagePathType )
     {
-        if ( Platform.IsMac )
+        if ( LughPlatform.IsMac )
         {
             return;
         }
@@ -457,7 +457,7 @@ public class DesktopGLWindow : IDisposable
     /// </param>
     public static void SetIcon( DotGLFW.Window window, Pixmap[] images )
     {
-        if ( Platform.IsMac )
+        if ( LughPlatform.IsMac )
         {
             return;
         }

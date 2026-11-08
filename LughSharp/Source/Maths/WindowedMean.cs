@@ -40,6 +40,8 @@ public class WindowedMean
     private bool _dirty = true;
     private int  _lastValue;
 
+    // ========================================================================
+    
     /// <summary>
     /// constructor, window_size specifies the number of samples we will
     /// continuously get the mean and variance from. the class will only
@@ -85,16 +87,17 @@ public class WindowedMean
     }
 
     /// <summary>
+    /// Returns the oldest value in the window.
     /// </summary>
-    /// <returns> the oldest value in the window </returns>
     public virtual float Oldest => _addedValues < _values.Length ? _values[ 0 ] : _values[ _lastValue ];
 
     /// <summary>
+    /// Returns the value last added.
     /// </summary>
-    /// <returns> the value last added </returns>
     public virtual float Latest => _values[ ( _lastValue - 1 ) == -1 ? _values.Length - 1 : _lastValue - 1 ];
 
     /// <summary>
+    /// Returns the lowest value in the window.
     /// </summary>
     public virtual float Lowest
     {
@@ -112,6 +115,7 @@ public class WindowedMean
     }
 
     /// <summary>
+    /// Returns the highest value in the window.
     /// </summary>
     public virtual float Highest
     {

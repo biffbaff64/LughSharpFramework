@@ -125,7 +125,7 @@ public interface ILughButton
     /// <li>ButtonRegion - Essentially an invisible GameButton. </li>
     /// <br/>
     /// </summary>
-    LughButtonType GetSwitchType();
+    LughButtonType GetButtonType();
 }
 
 // ============================================================================

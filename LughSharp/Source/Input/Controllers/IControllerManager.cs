@@ -28,7 +28,25 @@ namespace LughSharp.Source.Input.Controllers;
 [PublicAPI]
 public interface IControllerManager
 {
+    List< IController >         Controllers { get; set; }
+    List< IControllerListener > Listeners   { get; set; }
     
+    /// <summary>
+    /// Adds an <see cref="IControllerListener"/> to the controller manager.
+    /// </summary>
+    /// <param name="listener"> The listener to add. </param>
+    void AddListener( IControllerListener listener );
+
+    /// <summary>
+    /// Removes an <see cref="IControllerListener"/> from the controller manager.
+    /// </summary>
+    /// <param name="listener"> The listener to remove. </param>
+    void RemoveListener( IControllerListener listener );
+
+    /// <summary>
+    /// Clears all <see cref="IControllerListener"/>s from the controller manager.
+    /// </summary>
+    void ClearListeners();
 }
 
 // ============================================================================

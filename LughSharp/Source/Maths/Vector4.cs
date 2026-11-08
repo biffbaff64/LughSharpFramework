@@ -26,23 +26,18 @@ namespace LughSharp.Source.Maths;
 
 [PublicAPI]
 [StructLayout( LayoutKind.Sequential )]
-public struct Vector4 : IEquatable< Vector4 >
+public struct Vector4( float x, float y, float z, float w )
+    : IEquatable< Vector4 >
 {
-    public float X;
-    public float Y;
-    public float Z;
-    public float W;
+    public float X = x;
+    public float Y = y;
+    public float Z = z;
+    public float W = w;
 
     public static Vector4 One => new( 1f, 1f, 1f, 1f );
 
-    public Vector4( float x, float y, float z, float w )
-    {
-        X = x;
-        Y = y;
-        Z = z;
-        W = w;
-    }
-
+    // ========================================================================
+    
     // For shader interop, we need to be able to compare vectors
     public bool Equals( Vector4 other )
     {

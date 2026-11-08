@@ -33,7 +33,7 @@ namespace LughSharp.Source.Config;
 /// <seealso cref="LibraryVersion"/>
 /// <seealso cref="ApplicationConfiguration"/>
 [PublicAPI]
-public static class Platform
+public static class LughPlatform
 {
     public static bool IsWindows { get; private set; } = RuntimeInformation.IsOSPlatform( OSPlatform.Windows );
     public static bool Is64Bit   { get; private set; } = Environment.Is64BitOperatingSystem;
@@ -43,9 +43,9 @@ public static class Platform
 
     // ========================================================================
 
-    public static bool IsIos     { get; private set; } //TODO: For the future, concentrating on desktop for now. 
-    public static bool IsAndroid { get; private set; } //TODO: For the future, concentrating on desktop for now.
-    public static bool IsXBox    { get; private set; } //TODO: For the future, concentrating on desktop for now.
+    public static bool IsIos     { get; private set; } = false; //TODO: For the future, concentrating on desktop for now. 
+    public static bool IsAndroid { get; private set; } = false; //TODO: For the future, concentrating on desktop for now.
+    public static bool IsXBox    { get; private set; } = false; //TODO: For the future, concentrating on desktop for now.
 
     // ========================================================================
 
@@ -127,6 +127,11 @@ public static class Platform
                    var _ => false
                };
     }
+    
+    /// <summary>
+    /// Returns TRUE if the platform is mobile ( either iOS or Android ).
+    /// </summary>
+    public static bool IsMobile => IsIos || IsAndroid;
 
     /// <summary>
     /// Returns a string representation of a new GUID structure.

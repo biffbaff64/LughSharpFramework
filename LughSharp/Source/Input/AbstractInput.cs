@@ -62,7 +62,8 @@ public abstract class AbstractInput : IInput
     // ========================================================================
 
     /// <summary>
-    /// Returns TRUE if the key identified by the supplied <see cref="IInput.Keys"/> key code is pressed.
+    /// Returns TRUE if the key identified by the supplied <see cref="IInput.Keys"/>
+    /// key code is pressed.
     /// </summary>
     public virtual bool IsKeyPressed( int key )
     {

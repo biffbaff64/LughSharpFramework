@@ -210,7 +210,7 @@ public static class Engine
         ShaderConstants.ParseGlslHeader();
 
         // Set the target platform for the users application.
-        Platform.TargetPlatform = appType;
+        LughPlatform.TargetPlatform = appType;
     }
 
     /// <summary>

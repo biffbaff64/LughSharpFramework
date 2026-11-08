@@ -23,12 +23,18 @@
 // // /////////////////////////////////////////////////////////////////////////////
 
 
-namespace LughSharp.Source.Input.Controllers;
+namespace LughSharp.Source.Utils.Logging;
 
 [PublicAPI]
-public class ControllerManagerStub
+[AttributeUsage( AttributeTargets.Class
+               | AttributeTargets.Enum
+               | AttributeTargets.Interface
+               | AttributeTargets.Struct
+               | AttributeTargets.Method
+               | AttributeTargets.Property
+               | AttributeTargets.Delegate )]
+public class MobileAttribute : Attribute
 {
-    
 }
 
 // ============================================================================

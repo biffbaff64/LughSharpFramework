@@ -25,10 +25,17 @@
 
 namespace LughSharp.Source.Input.Controllers;
 
+/// <summary>
+/// An enumeration of the types of controls that a controller can have.
+/// </summary>
 [PublicAPI]
 public enum ControlType
 {
-    
+    Button,
+    Axis,
+    Slider,
+    Pov,
+    Accelerometer
 }
 
 // ============================================================================

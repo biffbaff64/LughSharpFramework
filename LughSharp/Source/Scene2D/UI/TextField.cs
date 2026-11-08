@@ -1800,7 +1800,7 @@ public class TextField : Widget, IStyleable< TextFieldStyle >
         {
             return _tf.FocusTraversal
                 && ( ( character == Tab )
-                  || ( character is CarriageReturn or Newline && ( Platform.IsAndroid || Platform.IsIos ) ) );
+                  || ( character is CarriageReturn or Newline && ( LughPlatform.IsAndroid || LughPlatform.IsIos ) ) );
         }
 
         /// <inheritdoc/>
@@ -1835,7 +1835,7 @@ public class TextField : Widget, IStyleable< TextFieldStyle >
                 return false;
             }
 
-            if ( Platform.IsMac && Engine.Input.IsKeyPressed( IInput.Keys.Sym ) )
+            if ( LughPlatform.IsMac && Engine.Input.IsKeyPressed( IInput.Keys.Sym ) )
             {
                 return true;
             }

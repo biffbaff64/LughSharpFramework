@@ -43,7 +43,6 @@ using LughSharp.Source.Utils.Exceptions;
 using LughSharp.Source.Utils.Logging;
 
 using Monitor = DotGLFW.Monitor;
-using Platform = LughSharp.Source.Config.Platform;
 
 namespace DesktopGLBackend;
 
@@ -159,7 +158,7 @@ public class DesktopGLApplication : IApplication
         // immediately (see CreateWindow) and tracked here.
         Windows.Add( CreateWindow( AppConfig, listener, null ) );
 
-        Engine.Graphics.SetBackend( Platform.TargetPlatform, OglProfile );
+        Engine.Graphics.SetBackend( LughPlatform.TargetPlatform, OglProfile );
     }
 
     // ========================================================================

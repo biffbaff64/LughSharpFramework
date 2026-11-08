@@ -43,11 +43,15 @@ public class LughSwitch : ILughButton
     public bool IsDrawable
     {
         get => false;
-        set;
+        set { }
     }
 
     // ========================================================================
 
+    public LughSwitch()
+    {
+    }
+    
     /// <inheritdoc/>
     public virtual bool CheckPress( int touchX, int touchY )
     {
@@ -99,7 +103,7 @@ public class LughSwitch : ILughButton
     }
 
     /// <inheritdoc/>
-    public virtual ILughButton.LughButtonType GetSwitchType()
+    public virtual ILughButton.LughButtonType GetButtonType()
     {
         return ILughButton.LughButtonType.Switch;
     }

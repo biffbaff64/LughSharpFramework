@@ -25,7 +25,7 @@
 namespace LughSharp.Source.Maths.Collision;
 
 /// <summary>
-/// A Segment is a line in 3-space having a starting and an ending position.
+/// A Segment is a line in 3D-space having a starting and an ending position.
 /// </summary>
 [Serializable]
 [PublicAPI]
