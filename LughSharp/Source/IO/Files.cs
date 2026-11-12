@@ -829,7 +829,7 @@ public class Files : IFiles
         // Handle potential exceptions like PathTooLongException, SecurityException, etc.
         catch ( Exception e )
         {
-            Logger.Error( $"Exception ignored: {e.Message}" );
+            TraceLog.Error( $"Exception ignored: {e.Message}" );
 
             return PathType.Invalid;
         }
@@ -921,10 +921,10 @@ public class Files : IFiles
     /// </summary>
     public static void ListFiles( string directoryPath )
     {
-        Logger.Debug( $"Listing files in directory: {directoryPath}" );
-        Logger.Debug( "--------------------------------" );
+        TraceLog.Debug( $"Listing files in directory: {directoryPath}" );
+        TraceLog.Debug( "--------------------------------" );
 
-        Directory.GetFiles( directoryPath ).ToList().ForEach( f => Logger.Debug( f ) );
+        Directory.GetFiles( directoryPath ).ToList().ForEach( f => TraceLog.Debug( f ) );
     }
 
     /// <summary>
@@ -934,16 +934,16 @@ public class Files : IFiles
     /// </summary>
     public static void DebugPaths()
     {
-        Logger.Debug( $"ExternalPath        : {ExternalPath}" );
-        Logger.Debug( $"InternalPath        : {InternalPath}" );
-        Logger.Debug( $"LocalPath           : {LocalPath}" );
+        TraceLog.Debug( $"ExternalPath        : {ExternalPath}" );
+        TraceLog.Debug( $"InternalPath        : {InternalPath}" );
+        TraceLog.Debug( $"LocalPath           : {LocalPath}" );
         // --------------------------------------------------------------------
-        Logger.Debug( $"AssemblyPath        : {AssemblyPath}" );
-        Logger.Debug( $"AssemblyDirectory   : {AssemblyDirectory}" );
-        Logger.Debug( $"ContentRoot         : {ContentRoot}" );
-        Logger.Debug( $"AssetsPath          : {AssetsRoot}" );
+        TraceLog.Debug( $"AssemblyPath        : {AssemblyPath}" );
+        TraceLog.Debug( $"AssemblyDirectory   : {AssemblyDirectory}" );
+        TraceLog.Debug( $"ContentRoot         : {ContentRoot}" );
+        TraceLog.Debug( $"AssetsPath          : {AssetsRoot}" );
         // --------------------------------------------------------------------
-        Logger.Debug( $"LughSharpUser       : {LughSharpUser}" );
+        TraceLog.Debug( $"LughSharpUser       : {LughSharpUser}" );
     }
 }
 

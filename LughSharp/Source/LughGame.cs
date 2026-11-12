@@ -31,11 +31,27 @@ namespace LughSharp.Source;
 /// Screens are not disposed automatically. You must handle whether you want to
 /// keep screens around or dispose of them when another screen is set.
 /// </b></para>
+/// <para>
+/// This class also provides a mechanism for transitioning between different game
+/// states. The current game state can be accessed through the <see cref="CurrentGameState"/>
+/// property, and is set or changed by calling <see cref="SetGameState"/>. Two
+/// methods, <see cref="EnterGameState"/> and <see cref="ExitGameState"/>, are
+/// provided for transitioning between game states.
+/// </para>
 /// </summary>
 [PublicAPI]
 public abstract class LughGame : IApplicationListener
 {
+    /// <summary>
+    /// Property to read the current state publicly
+    /// </summary>
+    public LughGameState CurrentGameState { get; private set; }
+    
+    // ========================================================================
+
     private bool _isDisposed;
+
+    // ========================================================================
 
     /// <summary>
     /// Sets the current screen. Screen.hide() is called on the old screen, if any,
@@ -57,53 +73,36 @@ public abstract class LughGame : IApplicationListener
         }
     }
 
-    /// <summary>
-    /// Called when the <see cref="IApplication"/> is first created.
-    /// </summary>
+    /// <inheritdoc />
     public virtual void Create()
     {
     }
 
-    /// <summary>
-    /// Update the currently active screen.
-    /// </summary>
+    /// <inheritdoc />
     public virtual void Update( float delta )
     {
         Screen?.Update( delta );
     }
 
-    /// <summary>
-    /// Render the currently active screen.
-    /// </summary>
+    /// <inheritdoc />
     public virtual void Render( float delta )
     {
         Screen?.Render( delta );
     }
 
-    /// <summary>
-    /// Called when the <see cref="IApplication"/> is resized. This can happen at any point
-    /// during a non-paused state but will never happen before a call to <see cref="Create"/>
-    /// </summary>
-    /// <param name="width">The new width in pixels.</param>
-    /// <param name="height">The new height in pixels.</param>
+    /// <inheritdoc />
     public virtual void Resize( int width, int height )
     {
         Screen?.Resize( width, height );
     }
 
-    /// <summary>
-    /// Called when the <see cref="IApplication"/> is paused, usually when it's not active or
-    /// visible on-screen. An Application is also paused before it is destroyed.
-    /// </summary>
+    /// <inheritdoc />
     public virtual void Pause()
     {
         Screen?.Pause();
     }
 
-    /// <summary>
-    /// Called when the <see cref="IApplication"/> is resumed from a paused state,
-    /// usually when it regains focus.
-    /// </summary>
+    /// <inheritdoc />
     public virtual void Resume()
     {
         Screen?.Resume();
@@ -111,10 +110,58 @@ public abstract class LughGame : IApplicationListener
 
     // ========================================================================
 
-    /// <summary>
-    /// Performs application-defined tasks associated with freeing, releasing, or
-    /// resetting unmanaged resources.
-    /// </summary>
+    /// <inheritdoc />
+    public virtual void SetGameState( LughGameState newState )
+    {
+        // Clean up or exit the current state
+        ExitGameState( CurrentGameState );
+
+        TraceLog.Debug( $"--- Transitioned to: {newState} from {CurrentGameState}---" );
+
+        CurrentGameState = newState;
+
+        // Initialize or enter the new state
+        EnterGameState( CurrentGameState );
+    }
+
+    /// <inheritdoc />
+    public virtual void EnterGameState( LughGameState state )
+    {
+    }
+
+    /// <inheritdoc />
+    public virtual void ExitGameState( LughGameState state )
+    {
+    }
+
+    /// <inheritdoc />
+    public int CompareToCurrent( LughGameState suppliedState )
+    {
+        // Enums implement IComparable natively
+        return suppliedState.CompareTo( CurrentGameState );
+    }
+
+    /// <inheritdoc />
+    public bool IsSuppliedStateGreater( LughGameState suppliedState )
+    {
+        return ( int )suppliedState > ( int )CurrentGameState;
+    }
+
+    /// <inheritdoc />
+    public bool IsSuppliedStateLess( LughGameState suppliedState )
+    {
+        return ( int )suppliedState < ( int )CurrentGameState;
+    }
+
+    /// <inheritdoc />
+    public bool IsSuppliedStateEqual( LughGameState suppliedState )
+    {
+        return CurrentGameState == suppliedState;
+    }
+
+    // ========================================================================
+
+    /// <inheritdoc />
     public virtual void Dispose()
     {
         Dispose( true );

@@ -124,7 +124,7 @@ public class AtlasLoader
         
         path = @$"{Files.AssemblyDirectory}{Files.ContentRoot}\{path}";
 
-        Logger.Debug( $"Registering atlas: {path}"  );
+        TraceLog.Debug( $"Registering atlas: {path}"  );
         
         if ( !File.Exists( path ) )
         {

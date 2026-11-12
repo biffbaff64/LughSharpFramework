@@ -85,7 +85,7 @@ public static class Shake
             _positionSave   = camera?.Position ?? Vector3.Zero;
             _camera         = camera;
 
-            Logger.Debug( "Camera Shake Started!" );
+            TraceLog.Debug( "Camera Shake Started!" );
         }
     }
 

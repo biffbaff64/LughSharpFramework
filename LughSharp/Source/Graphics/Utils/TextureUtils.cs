@@ -67,10 +67,10 @@ public class TextureUtils
                                      ( int )TextureParameter.MagFilter,
                                      out int magFilter );
 
-        Logger.Debug( $"[Tex {textureId}] L0 Size: {w}x{h}, InternalFormat: 0x{internalFmt:X}" );
-        Logger.Debug( $"[Tex {textureId}] MinFilter: 0x{minFilter:X}, "
+        TraceLog.Debug( $"[Tex {textureId}] L0 Size: {w}x{h}, InternalFormat: 0x{internalFmt:X}" );
+        TraceLog.Debug( $"[Tex {textureId}] MinFilter: 0x{minFilter:X}, "
                     + $"MagFilter: 0x{magFilter:X}, MaxLevel: {maxLevel}" );
-        Logger.Divider();
+        TraceLog.Divider();
 
         // Restore state
         Engine.GL.BindTexture( TextureTarget.Texture2D, ( uint )prevBinding );

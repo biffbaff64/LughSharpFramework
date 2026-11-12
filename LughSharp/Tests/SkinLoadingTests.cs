@@ -71,11 +71,11 @@ public class SkinLoadingTests
         {
             _ = skin.Get< Color >( "green" );
             
-            Logger.Debug( "green found." );
+            TraceLog.Debug( "green found." );
         }
         catch ( Exception )
         {
-            Logger.Error( "green not found." );
+            TraceLog.Error( "green not found." );
         }
 
         // Verify Font Properties
@@ -83,11 +83,11 @@ public class SkinLoadingTests
         {
             _ = skin.GetFont( "default-font" );
             
-            Logger.Debug( "default-font found." );
+            TraceLog.Debug( "default-font found." );
         }
         catch ( Exception )
         {
-            Logger.Error( "default-font not found." );
+            TraceLog.Error( "default-font not found." );
         }
 
         // Verify TintedDrawable logic
@@ -95,11 +95,11 @@ public class SkinLoadingTests
         {
             _ = skin.GetDrawable( "star" );
             
-            Logger.Debug( "TintedDrawable found." );
+            TraceLog.Debug( "TintedDrawable found." );
         }
         catch ( Exception )
         {
-            Logger.Error( "TintedDrawable not found." );
+            TraceLog.Error( "TintedDrawable not found." );
         }
 
         // Cleanup

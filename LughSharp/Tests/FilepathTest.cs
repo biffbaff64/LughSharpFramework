@@ -40,12 +40,12 @@ public class FilepathTest
     {
         try
         {
-            Logger.Debug( $"Absolute : {Engine.Files.Absolute( "C:/Development/Projects/CSharp/TestProject/bin/Debug/net9.0/PackedImages/objects/rover_wheel.png" ).FullName}" );
-            Logger.Debug( $"Assembly : {Engine.Files.Assembly( "PackedImages/objects/rover_wheel.png" ).FullName}" );
-            Logger.Debug( $"Classpath: {Engine.Files.ClassPath( "PackedImages/objects/rover_wheel.png" ).FullName}" );
-            Logger.Debug( $"External : {Engine.Files.External( "PackedImages/objects/rover_wheel.png" ).FullName}" );
-            Logger.Debug( $"Internal : {Engine.Files.Internal( "PackedImages/objects/rover_wheel.png" ).FullName}" );
-            Logger.Debug( $"Local    : {Engine.Files.Local( "PackedImages/objects/rover_wheel.png" ).FullName}" );
+            TraceLog.Debug( $"Absolute : {Engine.Files.Absolute( "C:/Development/Projects/CSharp/TestProject/bin/Debug/net9.0/PackedImages/objects/rover_wheel.png" ).FullName}" );
+            TraceLog.Debug( $"Assembly : {Engine.Files.Assembly( "PackedImages/objects/rover_wheel.png" ).FullName}" );
+            TraceLog.Debug( $"Classpath: {Engine.Files.ClassPath( "PackedImages/objects/rover_wheel.png" ).FullName}" );
+            TraceLog.Debug( $"External : {Engine.Files.External( "PackedImages/objects/rover_wheel.png" ).FullName}" );
+            TraceLog.Debug( $"Internal : {Engine.Files.Internal( "PackedImages/objects/rover_wheel.png" ).FullName}" );
+            TraceLog.Debug( $"Local    : {Engine.Files.Local( "PackedImages/objects/rover_wheel.png" ).FullName}" );
         }
         catch ( Exception )
         {

@@ -546,21 +546,21 @@ public abstract class GLTexture : IDisposable
     {
         if ( Engine.DevMode )
         {
-            Logger.Divider();
-            Logger.Debug( $"GL Target              : {target}" );
-            Logger.Debug( $"mipLevel               : {miplevel}" );
-            Logger.Debug( $"pixmap.Width           : {pixmap.Width}" );
-            Logger.Debug( $"pixmap.Height          : {pixmap.Height}" );
-            Logger.Debug( $"Bit Depth              : {pixmap.GetBitDepth()}" );
-            Logger.Debug( $"Pixmap ColorType       : {pixmap.Gdx2DPixmap.ColorFormat}" );
-            Logger.Debug( $"Pixmap Pixel Format    : {PixFormat.LughFormatAsString( pixmap.Gdx2DPixmap.ColorFormat )}" );
-            Logger.Debug( $"pixmap.GLFormat        : {pixmap.GLPixelFormat}" );
-            Logger.Debug( $"pixmap.GLFormat Name   : {PixFormat.GLFormatAsString( pixmap.GLPixelFormat )}" );
-            Logger.Debug( $"pixmap.GLInternalFormat: {pixmap.GLInternalPixelFormat}" );
-            Logger.Debug( $"pixmap.GLType          : {pixmap.GLDataType}" );
-            Logger.Debug( $"pixmap.GLType Name     : {PixFormat.GetGLTypeName( pixmap.GLDataType )}" );
-            Logger.Debug( $"Number of Pixels       : {pixmap.Width * pixmap.Height}" );
-            Logger.Debug( $"pixmap.PixelData.Length: {pixmap.PixelData.Length}" );
+            TraceLog.Divider();
+            TraceLog.Debug( $"GL Target              : {target}" );
+            TraceLog.Debug( $"mipLevel               : {miplevel}" );
+            TraceLog.Debug( $"pixmap.Width           : {pixmap.Width}" );
+            TraceLog.Debug( $"pixmap.Height          : {pixmap.Height}" );
+            TraceLog.Debug( $"Bit Depth              : {pixmap.GetBitDepth()}" );
+            TraceLog.Debug( $"Pixmap ColorType       : {pixmap.Gdx2DPixmap.ColorFormat}" );
+            TraceLog.Debug( $"Pixmap Pixel Format    : {PixFormat.LughFormatAsString( pixmap.Gdx2DPixmap.ColorFormat )}" );
+            TraceLog.Debug( $"pixmap.GLFormat        : {pixmap.GLPixelFormat}" );
+            TraceLog.Debug( $"pixmap.GLFormat Name   : {PixFormat.GLFormatAsString( pixmap.GLPixelFormat )}" );
+            TraceLog.Debug( $"pixmap.GLInternalFormat: {pixmap.GLInternalPixelFormat}" );
+            TraceLog.Debug( $"pixmap.GLType          : {pixmap.GLDataType}" );
+            TraceLog.Debug( $"pixmap.GLType Name     : {PixFormat.GetGLTypeName( pixmap.GLDataType )}" );
+            TraceLog.Debug( $"Number of Pixels       : {pixmap.Width * pixmap.Height}" );
+            TraceLog.Debug( $"pixmap.PixelData.Length: {pixmap.PixelData.Length}" );
 
             byte[] a  = pixmap.PixelData;
             var    sb = new StringBuilder();
@@ -576,10 +576,10 @@ public abstract class GLTexture : IDisposable
                     sb.Append( $"{a[ i + j ]:X2}," );
                 }
 
-                Logger.Debug( sb.ToString() );
+                TraceLog.Debug( sb.ToString() );
             }
 
-            Logger.Divider();
+            TraceLog.Divider();
         }
     }
     #endif

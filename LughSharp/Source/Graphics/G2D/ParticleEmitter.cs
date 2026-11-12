@@ -1974,7 +1974,7 @@ public class ParticleEmitter
                                            + "Please download the latest version of the Particle Editor tool and "
                                            + "recreate the file by loading and saving it again.";
 
-                Logger.Error( ErrorMessage );
+                TraceLog.Error( ErrorMessage );
 
                 throw new IOException( ErrorMessage );
             }

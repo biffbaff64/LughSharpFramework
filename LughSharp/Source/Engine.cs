@@ -190,17 +190,19 @@ public static class Engine
     /// accordingly.
     /// </para>
     /// </summary>
-    public static void Initialise( IApplication app, ApplicationType appType, string assetsRoot = "Assets" )
+    public static void Initialise( IApplication app,
+                                   ApplicationType appType,
+                                   string assetsRoot = "Assets" )
     {
         App = app;
+
+        TraceLog.Initialise();
+        TraceLog.EnableDebugLogging();
+        TraceLog.EnableErrorLogging();
 
         CheckEnableDevMode();
         CheckEnableGodMode();
         CheckEnableMobileEmu();
-
-        Logger.Initialise( enableWriteToFile: true );
-        Logger.EnableDebugLogging();
-        Logger.EnableErrorLogging();
 
         Bindings = new GLBindings();
 
@@ -228,7 +230,7 @@ public static class Engine
             DevMode = CheckEnvironmentVar( "DEVMODE", "TRUE" );
         }
 
-        Logger.Debug( $"DevMode: {( DevMode ? "Enabled" : "Disabled" )}" );
+        TraceLog.Debug( $"DevMode: {( DevMode ? "Enabled" : "Disabled" )}" );
     }
 
     /// <summary>
@@ -251,7 +253,21 @@ public static class Engine
             }
         }
 
-        Logger.Debug( $"GodMode: {( GodMode ? "Enabled" : "Disabled" )}" );
+        TraceLog.Debug( $"GodMode: {( GodMode ? "Enabled" : "Disabled" )}" );
+    }
+
+    /// <summary>
+    /// Forces God Mode on or off. Works only in development mode.
+    /// </summary>
+    /// <param name="state"> True to enable God Mode, false to disable it. </param>
+    public static void ForceGodMode( bool state )
+    {
+        if ( DevMode )
+        {
+            GodMode = state;
+
+            TraceLog.Debug( $"GodMode: {( GodMode ? "Enabled" : "Disabled" )}" );
+        }
     }
 
     /// <summary>
@@ -274,7 +290,21 @@ public static class Engine
             }
         }
 
-        Logger.Debug( $"MobileEmu: {( IsMobileOnDesktop ? "Enabled" : "Disabled" )}" );
+        TraceLog.Debug( $"MobileEmu: {( IsMobileOnDesktop ? "Enabled" : "Disabled" )}" );
+    }
+
+    /// <summary>
+    /// Forces the mobile emulator on or off. Works only in development mode.
+    /// </summary>
+    /// <param name="state"> True to enable the mobile emulator, false to disable it. </param>
+    public static void ForceMobileEmu( bool state )
+    {
+        if ( DevMode )
+        {
+            IsMobileOnDesktop = state;
+
+            TraceLog.Debug( $"MobileEmu: {( IsMobileOnDesktop ? "Enabled" : "Disabled" )}" );
+        }
     }
 
     // ========================================================================

@@ -116,7 +116,7 @@ public class PerformanceCounter
     {
         if ( !Valid )
         {
-            Logger.Error( "Invalid data, check if you called PerformanceCounter#stop()" );
+            TraceLog.Error( "Invalid data, check if you called PerformanceCounter#stop()" );
 
             return;
         }

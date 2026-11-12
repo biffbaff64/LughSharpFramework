@@ -2108,7 +2108,7 @@ public unsafe partial class GLBindings : IGLBindings
         {
             if ( name <= 0 )
             {
-                Logger.Error( $"Object handle {name} for {label} cannot be <= 0" );
+                TraceLog.Error( $"Object handle {name} for {label} cannot be <= 0" );
 
                 // No need, in this case, to throw an exception. Just return without
                 // adding a debug label. 
@@ -2136,13 +2136,13 @@ public unsafe partial class GLBindings : IGLBindings
           || Engine.Graphics.SupportsExtension( "GL_ARB_debug_output" ) )
         {
             // glObjectLabel is available through OpenGL or the extension
-            Logger.Debug( "glObjectLabel IS available" );
+            TraceLog.Debug( "glObjectLabel IS available" );
 
             return true;
         }
 
         // glObjectLabel is not available
-        Logger.Debug( "glObjectLabel IS NOT available" );
+        TraceLog.Debug( "glObjectLabel IS NOT available" );
 
         return false;
     }
@@ -6499,7 +6499,7 @@ public unsafe partial class GLBindings : IGLBindings
                                  var _                              => "UNKNOWN"
                              };
 
-        Logger.Error( $"{srcStr}, {typeStr}, {severityStr}, {id}: {message}" );
+        TraceLog.Error( $"{srcStr}, {typeStr}, {severityStr}, {id}: {message}" );
     }
 
     // ========================================================================
@@ -6734,7 +6734,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -6750,7 +6750,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( program == InvalidShaderProgram )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -6766,7 +6766,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -6780,7 +6780,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -6799,7 +6799,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -6813,7 +6813,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -6834,7 +6834,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8093,7 +8093,7 @@ public unsafe partial class GLBindings : IGLBindings
 
     public void GetProgramInterfaceiv( GLint program, GLenum programInterface, GLenum pname, GLint* parameters )
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         if ( !IsProgram( program ) )
         {
@@ -8111,7 +8111,7 @@ public unsafe partial class GLBindings : IGLBindings
 
     public void GetProgramInterfaceiv( GLint program, GLenum programInterface, GLenum pname, ref GLint[] parameters )
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         if ( !IsProgram( program ) )
         {
@@ -8698,12 +8698,12 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8719,7 +8719,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8733,7 +8733,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8754,7 +8754,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8780,7 +8780,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8799,7 +8799,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8815,12 +8815,12 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8865,7 +8865,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8879,7 +8879,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8907,7 +8907,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8921,7 +8921,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8948,7 +8948,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8962,7 +8962,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -8988,7 +8988,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9002,7 +9002,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == InvalidShaderProgram ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9021,7 +9021,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9035,7 +9035,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9054,7 +9054,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9068,7 +9068,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9089,7 +9089,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9103,7 +9103,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9234,7 +9234,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -9248,7 +9248,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsShader( shader ) || ( shader == InvalidShader ) )
         {
-            Logger.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
+            TraceLog.Debug( $"***** Provided Shader {shader} is not a valid GLshader *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -10149,7 +10149,7 @@ public unsafe partial class GLBindings : IGLBindings
     /// <inheritdoc/>
     public void TexImage2D( GLenum target, GLint level, GLint border, Pixmap pixmap, GLbool enabled = true )
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         GetDelegateForFunction< PFNGLTEXIMAGE2DPROC >( "glTexImage2D", out _glTexImage2D );
 
@@ -11576,7 +11576,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == -1 ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -11590,7 +11590,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == -1 ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -11609,7 +11609,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == -1 ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -11623,7 +11623,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == -1 ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -11642,7 +11642,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == -1 ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.
@@ -11656,7 +11656,7 @@ public unsafe partial class GLBindings : IGLBindings
     {
         if ( !Engine.GL.IsProgram( program ) || ( program == -1 ) )
         {
-            Logger.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
+            TraceLog.Debug( $"***** Provided Program {program} is not a valid GLprogram *****" );
         }
 
         // Error checking is done internal to GetDelegateForFunction.

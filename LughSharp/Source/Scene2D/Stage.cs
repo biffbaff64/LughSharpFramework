@@ -1457,12 +1457,12 @@ public class Stage : InputAdapter, IDisposable
 
     public void DebugPrint()
     {
-        Logger.Block();
-        Logger.Debug( "Camera:" );
+        TraceLog.Block();
+        TraceLog.Debug( "Camera:" );
         Viewport.Camera?.Debug();
-        Logger.Debug( $"Width: {Width}, Height: {Height}" );
-        Logger.Debug( $"Num Actors: {Actors.Size}" );
-        Logger.Block();
+        TraceLog.Debug( $"Width: {Width}, Height: {Height}" );
+        TraceLog.Debug( $"Num Actors: {Actors.Size}" );
+        TraceLog.Block();
     }
 
     // ========================================================================

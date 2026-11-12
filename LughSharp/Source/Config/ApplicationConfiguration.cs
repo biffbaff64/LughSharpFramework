@@ -85,7 +85,7 @@ public class ApplicationConfiguration
 
     public GLEmulationType GLEmulation { get; set; } = GLEmulationType.GL20;
     public bool            GLDebug     { get; set; } = false;
-
+    
     /// <summary>
     /// Determines whether the application should pause when it loses focus.
     /// Default is <c>true</c>.

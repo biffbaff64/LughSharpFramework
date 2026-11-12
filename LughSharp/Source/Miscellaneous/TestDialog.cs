@@ -66,7 +66,7 @@ public class TestDialog : Dialog
     /// <param name="obj"> The object specified when the button was added. </param>
     public override void ClickResult( object? obj )
     {
-        Logger.Debug( $"Chosen: {obj}" );
+        TraceLog.Debug( $"Chosen: {obj}" );
     }
 }
 

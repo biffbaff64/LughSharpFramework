@@ -106,7 +106,7 @@ public class GLDebugManager
                                            true );
         }
 
-        Logger.Debug( "GL Debug output enabled" );
+        TraceLog.Debug( "GL Debug output enabled" );
     }
 }
 

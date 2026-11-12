@@ -25,12 +25,12 @@
 namespace LughSharp.Source.Utils.Logging;
 
 /// <summary>
-/// Enum holding State Identifiers for use in combination with
-/// <see cref="EnumStateIDManager"/>.
+/// Enum holding Game State Identifiers for use with <see cref="LughGame.CurrentGameState"/>.
 /// </summary>
 [PublicAPI]
-public enum LughStateID
+public enum LughGameState
 {
+    StateGetReady,
     StateSetup,
     StatePaused,
     StateStartupBegin,
@@ -52,9 +52,6 @@ public enum LughStateID
     // ------------------------------------------
     StateFlashing,
     StateSteady,
-
-    // ------------------------------------------
-    StateGetReady,
 
     // ------------------------------------------
     StateMenuBegin,
@@ -81,8 +78,9 @@ public enum LughStateID
     StateGameWin,
     StateGameLose,
 
-    StateGameOverMessagePrepare,
-    StateGameOverMessage,
+    StateGameOverMessageStart,
+    StateGameOverMessageUpdate,
+    StateGameOverMessageEnd,
     
     // ------------------------------------------
     StateLevelPrepare,
@@ -92,30 +90,14 @@ public enum LughStateID
     StateLevelFinished,
     
     // ------------------------------------------
-    StateDebugHang,
-
-    // ------------------------------------------
     StateEnabled,
     StateDisabled,
     
-    // ------------------------------------------
-    StateMessagePanel,
-    StateSettingsPanel,
-    StateDeveloperPanel,
-    StateWelcomePanel,
-
     // ------------------------------------------
     StatePanelStart,
     StatePanelIntro,
     StatePanelUpdate,
     StatePanelClose,
-    
-    // ------------------------------------------
-
-    /// <summary>
-    /// The next available StateID for extension.
-    /// </summary>
-    NextStateID,
 }
 
 // ============================================================================

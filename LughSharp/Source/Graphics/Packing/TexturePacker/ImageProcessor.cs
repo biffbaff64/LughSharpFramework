@@ -322,13 +322,13 @@ public class ImageProcessor
         }
         catch ( ObjectDisposedException )
         {
-            Logger.Error( $"Bitmap '{name}' has already been disposed!" );
+            TraceLog.Error( $"Bitmap '{name}' has already been disposed!" );
 
             return null; // Or handle the error appropriately
         }
         catch ( ArgumentException ex )
         {
-            Logger.Error( $"ArgumentException accessing Bitmap '{name}': {ex.Message}" );
+            TraceLog.Error( $"ArgumentException accessing Bitmap '{name}': {ex.Message}" );
 
             return null; // Or handle the error appropriately
         }

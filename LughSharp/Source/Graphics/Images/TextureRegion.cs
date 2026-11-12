@@ -207,7 +207,7 @@ public class TextureRegion
 
         if ( height < 0 )
         {
-            Logger.Debug( $"Negative height: {height}, this region will be Y flipped" );
+            TraceLog.Debug( $"Negative height: {height}, this region will be Y flipped" );
         }
 
         float invTexWidth  = 1f / Texture.Width;
@@ -274,7 +274,7 @@ public class TextureRegion
 
         if ( V > V2 )
         {
-            Logger.Debug( $"V: {V} > V2: {V2}, this region will be Y flipped" );
+            TraceLog.Debug( $"V: {V} > V2: {V2}, this region will be Y flipped" );
         }
     }
 
@@ -526,7 +526,7 @@ public class TextureRegion
             if ( ( Texture == null ) || ( Texture.Width == 0 ) )
             {
                 // Handle cases where Texture or its Width is not valid yet
-                Logger.Debug( "Texture, or its Width, is not valid yet" );
+                TraceLog.Debug( "Texture, or its Width, is not valid yet" );
 
                 return 0;
             }
@@ -551,7 +551,7 @@ public class TextureRegion
             if ( ( Texture == null ) || ( Texture.Height == 0 ) )
             {
                 // Handle cases where Texture or its Height is not valid yet
-                Logger.Debug( "Texture, or its Height, is not valid yet" );
+                TraceLog.Debug( "Texture, or its Height, is not valid yet" );
 
                 return 0;
             }

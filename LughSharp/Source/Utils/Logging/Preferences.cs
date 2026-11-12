@@ -80,12 +80,12 @@ public class Preferences : IPreferences
             }
             else
             {
-                Logger.Error( "Invalid root element in preferences file." );
+                TraceLog.Error( "Invalid root element in preferences file." );
             }
         }
         catch ( Exception e )
         {
-            Logger.Error( e.Message );
+            TraceLog.Error( e.Message );
         }
 
         Flush();

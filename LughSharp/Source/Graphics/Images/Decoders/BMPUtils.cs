@@ -62,12 +62,12 @@ public static class BmpUtils
                                            ?? new BitmapFileHeader() );
                     fileHeaderHandle.Free();
 
-                    Logger.Debug( $"--- BMP File Header for: {filePath} ---" );
-                    Logger.Debug( $"Type (BM)       : 0x{fileHeader.FileType:X4}" );
-                    Logger.Debug( $"File Size       : {fileHeader.FileSize} bytes" );
-                    Logger.Debug( $"Reserved #1     : {fileHeader.Reserved1} bytes" );
-                    Logger.Debug( $"Reserved #2     : {fileHeader.Reserved2} bytes" );
-                    Logger.Debug( $"Offset to Pixels: {fileHeader.OffsetToPixelArray} bytes" );
+                    TraceLog.Debug( $"--- BMP File Header for: {filePath} ---" );
+                    TraceLog.Debug( $"Type (BM)       : 0x{fileHeader.FileType:X4}" );
+                    TraceLog.Debug( $"File Size       : {fileHeader.FileSize} bytes" );
+                    TraceLog.Debug( $"Reserved #1     : {fileHeader.Reserved1} bytes" );
+                    TraceLog.Debug( $"Reserved #2     : {fileHeader.Reserved2} bytes" );
+                    TraceLog.Debug( $"Offset to Pixels: {fileHeader.OffsetToPixelArray} bytes" );
                 }
 
                 // ----------------------------------------
@@ -81,24 +81,24 @@ public static class BmpUtils
                                                ?? new BitmapFileInfoHeader() );
                     infoHeaderHandle.Free();
 
-                    Logger.Debug( $"--- BMP Info Header ---" );
-                    Logger.Debug( $"Header Size       : {infoHeader.HeaderSize} bytes" );
-                    Logger.Debug( $"Width             : {infoHeader.Width} pixels" );
-                    Logger.Debug( $"Height            : {infoHeader.Height} pixels" );
-                    Logger.Debug( $"Planes            : {infoHeader.Planes}" );
-                    Logger.Debug( $"Bits per Pixel    : {infoHeader.BitCount}" );
-                    Logger.Debug( $"Compression       : {infoHeader.Compression}" ); // See BMP spec for values (0=BI_RGB, 1=BI_RLE8, etc.)
-                    Logger.Debug( $"Image Size        : {infoHeader.ImageSize} bytes" );
-                    Logger.Debug( $"X Pixels per Meter: {infoHeader.XPixelsPerMeter}" );
-                    Logger.Debug( $"Y Pixels per Meter: {infoHeader.YPixelsPerMeter}" );
-                    Logger.Debug( $"Colors Used       : {infoHeader.ColorsUsed}" );
-                    Logger.Debug( $"Colors Important  : {infoHeader.ImportantColors}" );
+                    TraceLog.Debug( $"--- BMP Info Header ---" );
+                    TraceLog.Debug( $"Header Size       : {infoHeader.HeaderSize} bytes" );
+                    TraceLog.Debug( $"Width             : {infoHeader.Width} pixels" );
+                    TraceLog.Debug( $"Height            : {infoHeader.Height} pixels" );
+                    TraceLog.Debug( $"Planes            : {infoHeader.Planes}" );
+                    TraceLog.Debug( $"Bits per Pixel    : {infoHeader.BitCount}" );
+                    TraceLog.Debug( $"Compression       : {infoHeader.Compression}" ); // See BMP spec for values (0=BI_RGB, 1=BI_RLE8, etc.)
+                    TraceLog.Debug( $"Image Size        : {infoHeader.ImageSize} bytes" );
+                    TraceLog.Debug( $"X Pixels per Meter: {infoHeader.XPixelsPerMeter}" );
+                    TraceLog.Debug( $"Y Pixels per Meter: {infoHeader.YPixelsPerMeter}" );
+                    TraceLog.Debug( $"Colors Used       : {infoHeader.ColorsUsed}" );
+                    TraceLog.Debug( $"Colors Important  : {infoHeader.ImportantColors}" );
                 }
             }
         }
         catch ( Exception ex )
         {
-            Logger.Debug( $"Error reading BMP header: {ex.Message}" );
+            TraceLog.Debug( $"Error reading BMP header: {ex.Message}" );
         }
     }
 
@@ -110,18 +110,18 @@ public static class BmpUtils
     {
         try
         {
-            Logger.Debug( $"--- Bitmap Properties (from object) ---" );
-            Logger.Debug( $"Width                : {bmp.Width} pixels" );
-            Logger.Debug( $"Height               : {bmp.Height} pixels" );
-            Logger.Debug( $"Pixel Format         : {bmp.PixelFormat}" );
-            Logger.Debug( $"Raw Format           : {bmp.RawFormat}" );
-            Logger.Debug( $"Horizontal Resolution: {bmp.HorizontalResolution} DPI" );
-            Logger.Debug( $"Vertical Resolution  : {bmp.VerticalResolution} DPI" );
-            Logger.Debug( $"Flags                : {bmp.Flags} (hex: 0x{bmp.Flags:X})" );
+            TraceLog.Debug( $"--- Bitmap Properties (from object) ---" );
+            TraceLog.Debug( $"Width                : {bmp.Width} pixels" );
+            TraceLog.Debug( $"Height               : {bmp.Height} pixels" );
+            TraceLog.Debug( $"Pixel Format         : {bmp.PixelFormat}" );
+            TraceLog.Debug( $"Raw Format           : {bmp.RawFormat}" );
+            TraceLog.Debug( $"Horizontal Resolution: {bmp.HorizontalResolution} DPI" );
+            TraceLog.Debug( $"Vertical Resolution  : {bmp.VerticalResolution} DPI" );
+            TraceLog.Debug( $"Flags                : {bmp.Flags} (hex: 0x{bmp.Flags:X})" );
 
             // Get more detailed info from PixelFormat
             int bitsPerPixel = System.Drawing.Image.GetPixelFormatSize( bmp.PixelFormat );
-            Logger.Debug( $"Bits per Pixel: {bitsPerPixel}" );
+            TraceLog.Debug( $"Bits per Pixel: {bitsPerPixel}" );
 
             // Check for Alpha Channel
             if ( bmp.PixelFormat is System.Drawing.Imaging.PixelFormat.Format32bppArgb
@@ -130,15 +130,15 @@ public static class BmpUtils
                 or System.Drawing.Imaging.PixelFormat.Format64bppPArgb
                 or System.Drawing.Imaging.PixelFormat.Format16bppArgb1555 )
             {
-                Logger.Debug( "Image has an Alpha channel." );
+                TraceLog.Debug( "Image has an Alpha channel." );
             }
             else if ( ( bmp.Flags & ( int )ImageFlags.HasAlpha ) != 0 ) // Check ImageFlags as well
             {
-                Logger.Debug( "Image *might* have an Alpha channel (via ImageFlags)." );
+                TraceLog.Debug( "Image *might* have an Alpha channel (via ImageFlags)." );
             }
             else
             {
-                Logger.Debug( "Image does NOT seem to have a direct Alpha channel." );
+                TraceLog.Debug( "Image does NOT seem to have a direct Alpha channel." );
             }
 
             // Check if it's Indexed
@@ -146,29 +146,29 @@ public static class BmpUtils
                 or System.Drawing.Imaging.PixelFormat.Format4bppIndexed
                 or System.Drawing.Imaging.PixelFormat.Format8bppIndexed )
             {
-                Logger.Debug( "Image is Indexed (uses a color palette)." );
-                Logger.Debug( $"Number of Palette Entries: {bmp.Palette.Entries.Length}" );
+                TraceLog.Debug( "Image is Indexed (uses a color palette)." );
+                TraceLog.Debug( $"Number of Palette Entries: {bmp.Palette.Entries.Length}" );
             }
             else
             {
-                Logger.Debug( "Image is NOT Indexed (uses direct color)." );
+                TraceLog.Debug( "Image is NOT Indexed (uses direct color)." );
             }
 
             // Get PropertyItems (can contain EXIF data, etc.)
             foreach ( PropertyItem propItem in bmp.PropertyItems )
             {
-                Logger.Debug( $"- PropertyItem ID: 0x{propItem.Id:X}, Type: {propItem.Type}, Length: {propItem.Len}" );
+                TraceLog.Debug( $"- PropertyItem ID: 0x{propItem.Id:X}, Type: {propItem.Type}, Length: {propItem.Len}" );
 
                 //TODO: parse propItem.Value for its meaning
             }
         }
         catch ( NullReferenceException nre )
         {
-            Logger.Error( $"Error: Bitmap object is null: {nre.Message}" );
+            TraceLog.Error( $"Error: Bitmap object is null: {nre.Message}" );
         }
         catch ( Exception e )
         {
-            Logger.Error( e.Message );
+            TraceLog.Error( e.Message );
         }
     }
 

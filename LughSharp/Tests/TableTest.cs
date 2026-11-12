@@ -74,7 +74,7 @@ public class TableTest
         table.Pack();
 
         // table.debug();
-        table.AddListener( new ClickListener( ( ev, x, y ) => { Logger.Debug( "Clicked!" ); } ) );
+        table.AddListener( new ClickListener( ( ev, x, y ) => { TraceLog.Debug( "Clicked!" ); } ) );
         // root.addActor(table);
 
         var button = new TextButton( "Text Button", _skin );

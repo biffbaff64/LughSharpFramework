@@ -42,11 +42,14 @@ public class DefaultPool< T > : Pool< T > where T : class
     }
 
     /// <summary>
-    /// 
+    /// Creates a new Default Pool implementation that creates a new instance
+    /// of a type based on a supplier. The Initial capacity of the pool will be set
+    /// to the specified value, which has a default value of <c>16</c>. The maximum capacity
+    /// will be set to the specified value, which has a default value of <c>int.MaxValue</c>.
     /// </summary>
-    /// <param name="supplier"></param>
-    /// <param name="initialCapacity"></param>
-    /// <param name="max"></param>
+    /// <param name="supplier"> The supplier of the type. </param>
+    /// <param name="initialCapacity"> The initial capacity of the pool. </param>
+    /// <param name="max"> The maximum capacity of the pool. </param>
     public DefaultPool( IPoolSupplier< T > supplier, int initialCapacity = 16, int max = int.MaxValue )
         : base( initialCapacity, max )
     {

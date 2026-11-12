@@ -43,7 +43,7 @@ public class SpriteBatchTests
     [SetUp]
     public void Setup()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         _spriteBatch = new SpriteBatch();
 
@@ -68,13 +68,13 @@ public class SpriteBatchTests
 
         pixmap.Dispose(); // Clean up the pixmap after creating texture
 
-        Logger.Debug( "Done." );
+        TraceLog.Debug( "Done." );
     }
 
     [Test]
     public void Begin_WhenCalled_SetsCorrectDefaultState()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         Assert.Multiple( () =>
         {
@@ -88,13 +88,13 @@ public class SpriteBatchTests
             _spriteBatch.End();
         }
 
-        Logger.Debug( "Done." );
+        TraceLog.Debug( "Done." );
     }
 
     [Test]
     public void Draw_WhenCalledBetweenBeginAndEnd_SuccessfullyDrawsTexture()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         Assert.Multiple( () =>
         {
@@ -113,13 +113,13 @@ public class SpriteBatchTests
             _spriteBatch?.End();
         } );
 
-        Logger.Debug( "Done." );
+        TraceLog.Debug( "Done." );
     }
 
     [Test]
     public void Draw_WhenCalledOutsideBeginEnd_ThrowsException()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         Assert.Multiple( () =>
         {
@@ -129,13 +129,13 @@ public class SpriteBatchTests
             Assert.Throws< LughRuntimeException >( () => _spriteBatch?.Draw( _testTexture!, 0, 0 ) );
         } );
 
-        Logger.Debug( "Done." );
+        TraceLog.Debug( "Done." );
     }
 
     [Test]
     public void SetProjectionMatrix_UpdatesMatrixCorrectly()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         var projection = new Matrix4();
         projection.SetToOrtho2D( 0, 0, 800, 600 );
@@ -146,13 +146,13 @@ public class SpriteBatchTests
             Assert.DoesNotThrow( () => _spriteBatch!.SetProjectionMatrix( projection ) );
         } );
 
-        Logger.Debug( "Done." );
+        TraceLog.Debug( "Done." );
     }
 
     [Test]
     public void Blending_CanBeToggledCorrectly()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         Assert.Multiple( () =>
         {
@@ -175,13 +175,13 @@ public class SpriteBatchTests
             _spriteBatch.End();
         } );
 
-        Logger.Debug( "Done." );
+        TraceLog.Debug( "Done." );
     }
 
     [Test]
     public void Color_CanBeSetAndRetrieved()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         Assert.Multiple( () =>
         {
@@ -196,13 +196,13 @@ public class SpriteBatchTests
             Assert.That( _spriteBatch?.Color.A, Is.EqualTo( testColor.A ) );
         } );
 
-        Logger.Debug( "Done." );
+        TraceLog.Debug( "Done." );
     }
 
     [TearDown]
     public void Teardown()
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
 //        _spriteBatch?.Dispose();
         _testTexture?.Dispose();

@@ -54,7 +54,7 @@ public class SceneActions
     /// </summary>
     public static T ObtainAction< T >() where T : SceneAction, new()
     {
-        Logger.Debug( $"Obtaining new action of type {typeof( T ).Name}" );
+        TraceLog.Debug( $"Obtaining new action of type {typeof( T ).Name}" );
 
         IScenePool pool   = GetPool< T >();
         var        action = pool.Obtain() as T;
@@ -583,11 +583,11 @@ public class SceneActions
             action.AddAction( actions[ i ] );
         }
 
-        Logger.Debug( $"Created SequenceAction with {actions.Length} actions." );
+        TraceLog.Debug( $"Created SequenceAction with {actions.Length} actions." );
 
         foreach ( SceneAction act in actions )
         {
-            Logger.Debug( $" - {act}" );
+            TraceLog.Debug( $" - {act}" );
         }
 
         return action;

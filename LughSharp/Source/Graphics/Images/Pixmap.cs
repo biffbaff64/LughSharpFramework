@@ -71,7 +71,7 @@ public class Pixmap : IDisposable
     /// <param name="format">The <see cref="PixFormat"/> </param>
     public Pixmap( int width, int height, int format )
     {
-        Logger.Debug( $"Creating pixmap with width: {width}, height: {height}, format: {format}" );
+        TraceLog.Debug( $"Creating pixmap with width: {width}, height: {height}, format: {format}" );
 
         try
         {
@@ -568,11 +568,11 @@ public class Pixmap : IDisposable
                 File.OpenWrite( file.FullName );
             }
 
-            Logger.Debug( $"Saving pixmap to file: {file}" );
+            TraceLog.Debug( $"Saving pixmap to file: {file}" );
 
             PixmapIO.WritePNG( file, pixmap );
 
-            Logger.Debug( "Pixmap saved successfully." );
+            TraceLog.Debug( "Pixmap saved successfully." );
         }
         catch ( Exception ex )
         {
@@ -585,40 +585,40 @@ public class Pixmap : IDisposable
     /// </summary>
     public void DebugPrint()
     {
-        Logger.Debug( $"Format: {GetColorFormat()}, size : {Width * Height} "
+        TraceLog.Debug( $"Format: {GetColorFormat()}, size : {Width * Height} "
                     + $"( {Width} x {Height} ) : {Gdx2DPixmap.ColorFormat}: "
                     + $"{PixFormat.LughFormatAsString( Gdx2DPixmap.ColorFormat )}" );
-        Logger.Debug( $"Color : {Color.R}, {Color.G}, {Color.B}, {Color.A}" );
+        TraceLog.Debug( $"Color : {Color.R}, {Color.G}, {Color.B}, {Color.A}" );
 
         byte[] a = Gdx2DPixmap.PixmapBuffer.BackingArray();
 
-        Logger.Debug( $"Buffer Length : {a.Length}" );
+        TraceLog.Debug( $"Buffer Length : {a.Length}" );
 
         IEnumerable< string > strings      = PNGDecoder.StandardPNGSignature.Select( b => b.ToString( "X2" ) );
         string                finalStrings = string.Join( ", ", strings );
 
-        Logger.Debug( $"({finalStrings})" );
+        TraceLog.Debug( $"({finalStrings})" );
 
         for ( var i = 0; i < ( 2 * 8 ); i += 8 )
         {
-            Logger.Debug( $"{a[ i + 0 ]:X2},{a[ i + 1 ]:X2},{a[ i + 2 ]:X2},{a[ i + 3 ]:X2}," +
+            TraceLog.Debug( $"{a[ i + 0 ]:X2},{a[ i + 1 ]:X2},{a[ i + 2 ]:X2},{a[ i + 3 ]:X2}," +
                           $"{a[ i + 4 ]:X2},{a[ i + 5 ]:X2},{a[ i + 6 ]:X2},{a[ i + 7 ]:X2}," );
         }
 
-        Logger.Divider();
+        TraceLog.Divider();
 
         a = Gdx2DPixmap.Pixels;
 
         if ( a.Length == 0 )
         {
-            Logger.Debug( "Gdx2DPixmap.Pixels[] is empty." );
+            TraceLog.Debug( "Gdx2DPixmap.Pixels[] is empty." );
 
             return;
         }
 
         for ( var i = 0; i < ( 2 * 8 ); i += 8 )
         {
-            Logger.Debug( $"{a[ i + 0 ]:X2},{a[ i + 1 ]:X2},{a[ i + 2 ]:X2},{a[ i + 3 ]:X2}," +
+            TraceLog.Debug( $"{a[ i + 0 ]:X2},{a[ i + 1 ]:X2},{a[ i + 2 ]:X2},{a[ i + 3 ]:X2}," +
                           $"{a[ i + 4 ]:X2},{a[ i + 5 ]:X2},{a[ i + 6 ]:X2},{a[ i + 7 ]:X2}," );
         }
     }

@@ -87,6 +87,62 @@ public class ApplicationAdapter : IApplicationListener
     // ========================================================================
 
     /// <summary>
+    /// Property to read the current state publicly
+    /// </summary>
+    public LughGameState CurrentGameState { get; private set; }
+
+    /// <inheritdoc />
+    public virtual void SetGameState( LughGameState newState )
+    {
+        // Clean up or exit the current state
+        ExitGameState( CurrentGameState );
+
+        TraceLog.Debug( $"--- Transitioned to: {newState} from {CurrentGameState}---" );
+
+        CurrentGameState = newState;
+
+        // Initialize or enter the new state
+        EnterGameState( CurrentGameState );
+    }
+
+    /// <inheritdoc />
+    public virtual void EnterGameState( LughGameState state )
+    {
+    }
+
+    /// <inheritdoc />
+    public virtual void ExitGameState( LughGameState state )
+    {
+    }
+
+    /// <inheritdoc />
+    public int CompareToCurrent( LughGameState suppliedState )
+    {
+        // Enums implement IComparable natively
+        return suppliedState.CompareTo( CurrentGameState );
+    }
+
+    /// <inheritdoc />
+    public bool IsSuppliedStateGreater( LughGameState suppliedState )
+    {
+        return ( int )suppliedState > ( int )CurrentGameState;
+    }
+
+    /// <inheritdoc />
+    public bool IsSuppliedStateLess( LughGameState suppliedState )
+    {
+        return ( int )suppliedState < ( int )CurrentGameState;
+    }
+
+    /// <inheritdoc />
+    public bool IsSuppliedStateEqual( LughGameState suppliedState )
+    {
+        return CurrentGameState == suppliedState;
+    }
+
+    // ========================================================================
+
+    /// <summary>
     /// Called when the <see cref="IApplication"/> is destroyed. Preceded by a call to
     /// <see cref="IApplicationListener.Pause"/>.
     /// </summary>

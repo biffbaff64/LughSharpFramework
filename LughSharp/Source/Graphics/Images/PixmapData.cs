@@ -45,13 +45,13 @@ public struct PixmapData()
 
     public void DebugPrint()
     {
-        Logger.Debug( $"Width        : {Width}" );
-        Logger.Debug( $"Height       : {Height}" );
-        Logger.Debug( $"ColorType    : {ColorFormat}" );
-        Logger.Debug( $"Blend        : {Blend}" );
-        Logger.Debug( $"Scale        : {Scale}" );
-        Logger.Debug( $"BitDepth     : {BitDepth}" );
-        Logger.Debug( $"BytesPerPixel: {BytesPerPixel}" );
+        TraceLog.Debug( $"Width        : {Width}" );
+        TraceLog.Debug( $"Height       : {Height}" );
+        TraceLog.Debug( $"ColorType    : {ColorFormat}" );
+        TraceLog.Debug( $"Blend        : {Blend}" );
+        TraceLog.Debug( $"Scale        : {Scale}" );
+        TraceLog.Debug( $"BitDepth     : {BitDepth}" );
+        TraceLog.Debug( $"BytesPerPixel: {BytesPerPixel}" );
     }
 }
 

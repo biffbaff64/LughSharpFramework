@@ -122,7 +122,7 @@ public class Touchpad : Widget, IStyleable< TouchpadStyle >
 
         if ( AddListener( new TouchpadInputListener( this ) ) )
         {
-            Logger.Debug( $"Touchpad Input listener added" );
+            TraceLog.Debug( $"Touchpad Input listener added" );
         }
     }
 

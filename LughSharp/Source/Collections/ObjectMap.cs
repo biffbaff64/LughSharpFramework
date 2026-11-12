@@ -143,7 +143,7 @@ public class ObjectMap< TK, TV > : IEnumerable< KeyValuePair< TK, TV > > where T
     {
         if ( debug )
         {
-            Logger.Checkpoint();
+            TraceLog.Checkpoint();
         }
 
         if ( loadFactor is <= 0f or >= 1f )
@@ -163,10 +163,10 @@ public class ObjectMap< TK, TV > : IEnumerable< KeyValuePair< TK, TV > > where T
 
         if ( debug )
         {
-            Logger.Debug( $"initialCapacity: {initialCapacity}" );
-            Logger.Debug( $"initialCapacity * loadFactor: {initialCapacity * loadFactor}" );
-            Logger.Debug( $"KeyTable.Size: {KeyTable.Length}" );
-            Logger.Debug( $"ValueTable.Size: {ValueTable.Length}" );
+            TraceLog.Debug( $"initialCapacity: {initialCapacity}" );
+            TraceLog.Debug( $"initialCapacity * loadFactor: {initialCapacity * loadFactor}" );
+            TraceLog.Debug( $"KeyTable.Size: {KeyTable.Length}" );
+            TraceLog.Debug( $"ValueTable.Size: {ValueTable.Length}" );
         }
     }
 

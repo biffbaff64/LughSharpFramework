@@ -223,15 +223,15 @@ public class TexturePackerRect : IComparable< TexturePackerRect >
 
     public void DebugPrint()
     {
-        Logger.Block();
-        Logger.Debug( $"Name: {Name}" );
-        Logger.Debug( $"X: {X}" );
-        Logger.Debug( $"Y: {Y}" );
-        Logger.Debug( $"Width: {Width}: " );
-        Logger.Debug( $"Height: {Height}: " );
-        Logger.Debug( $"Rotated: {Rotated}" );
-        Logger.Debug( $"IsPadded: {IsPadded}: " );
-        Logger.Block();
+        TraceLog.Block();
+        TraceLog.Debug( $"Name: {Name}" );
+        TraceLog.Debug( $"X: {X}" );
+        TraceLog.Debug( $"Y: {Y}" );
+        TraceLog.Debug( $"Width: {Width}: " );
+        TraceLog.Debug( $"Height: {Height}: " );
+        TraceLog.Debug( $"Rotated: {Rotated}" );
+        TraceLog.Debug( $"IsPadded: {IsPadded}: " );
+        TraceLog.Block();
     }
 
     /// <inheritdoc/>

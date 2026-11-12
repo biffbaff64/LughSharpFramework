@@ -388,11 +388,11 @@ public class StyleRegistry
     {
         foreach ( KeyValuePair< string, Dictionary< string, object > > entry in _registryData )
         {
-            Logger.Debug( $"Registered Key: {entry.Key} | Count: {entry.Value.Count}" );
+            TraceLog.Debug( $"Registered Key: {entry.Key} | Count: {entry.Value.Count}" );
 
             foreach ( KeyValuePair< string, object > style in entry.Value )
             {
-                Logger.Debug( $"    - {style.Key}" );
+                TraceLog.Debug( $"    - {style.Key}" );
             }
         }
     }

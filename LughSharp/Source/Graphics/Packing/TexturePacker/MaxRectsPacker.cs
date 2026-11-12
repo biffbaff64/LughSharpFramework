@@ -898,7 +898,7 @@ public class MaxRectsPacker : IPacker
             {
                 if ( SplitFreeNode( _freeRectangles[ i ], newNode ) )
                 {
-                    _freeRectangles.RemoveIndex( i );
+                    _freeRectangles.RemoveAt( i );
                     --i;
                     --numRectanglesToProcess;
                 }
@@ -975,7 +975,7 @@ public class MaxRectsPacker : IPacker
 
                 // Place the best-fitting rectangle and update the free list.
                 PlaceRect( bestNode );
-                rects.RemoveIndex( bestRectIndex );
+                rects.RemoveAt( bestRectIndex );
             }
 
             TexturePackerPage result = GetResult();
@@ -1024,7 +1024,7 @@ public class MaxRectsPacker : IPacker
             {
                 if ( SplitFreeNode( _freeRectangles[ i ], node ) )
                 {
-                    _freeRectangles.RemoveIndex( i );
+                    _freeRectangles.RemoveAt( i );
                     --i;
                     --numRectanglesToProcess;
                 }
@@ -1624,7 +1624,7 @@ public class MaxRectsPacker : IPacker
 
                     if ( IsContainedIn( rect1, rect2 ) )
                     {
-                        _freeRectangles.RemoveIndex( i );
+                        _freeRectangles.RemoveAt( i );
                         --i;
                         --n;
 
@@ -1633,7 +1633,7 @@ public class MaxRectsPacker : IPacker
 
                     if ( IsContainedIn( rect2, rect1 ) )
                     {
-                        _freeRectangles.RemoveIndex( j );
+                        _freeRectangles.RemoveAt( j );
                         --j;
                         --n;
                     }

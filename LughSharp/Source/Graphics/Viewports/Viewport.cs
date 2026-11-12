@@ -303,19 +303,19 @@ public abstract class Viewport
 
     public void Debug()
     {
-        Logger.Checkpoint();
-        Logger.Debug( $"ScreenX:            {ScreenX}" );
-        Logger.Debug( $"ScreenY:            {ScreenY}" );
-        Logger.Debug( $"ScreenWidth:        {ScreenWidth}" );
-        Logger.Debug( $"ScreenHeight:       {ScreenHeight}" );
-        Logger.Debug( $"WorldWidth:         {WorldWidth}" );
-        Logger.Debug( $"WorldHeight:        {WorldHeight}" );
-        Logger.Debug( $"LeftGutterWidth:    {LeftGutterWidth}" );
-        Logger.Debug( $"RightGutterWidth:   {RightGutterWidth}" );
-        Logger.Debug( $"TopGutterHeight:    {TopGutterHeight}" );
-        Logger.Debug( $"BottomGutterHeight: {BottomGutterHeight}" );
-        Logger.Debug( $"RightGutterX:       {RightGutterX}" );
-        Logger.Debug( $"TopGutterY:         {TopGutterY}" );
+        TraceLog.Checkpoint();
+        TraceLog.Debug( $"ScreenX:            {ScreenX}" );
+        TraceLog.Debug( $"ScreenY:            {ScreenY}" );
+        TraceLog.Debug( $"ScreenWidth:        {ScreenWidth}" );
+        TraceLog.Debug( $"ScreenHeight:       {ScreenHeight}" );
+        TraceLog.Debug( $"WorldWidth:         {WorldWidth}" );
+        TraceLog.Debug( $"WorldHeight:        {WorldHeight}" );
+        TraceLog.Debug( $"LeftGutterWidth:    {LeftGutterWidth}" );
+        TraceLog.Debug( $"RightGutterWidth:   {RightGutterWidth}" );
+        TraceLog.Debug( $"TopGutterHeight:    {TopGutterHeight}" );
+        TraceLog.Debug( $"BottomGutterHeight: {BottomGutterHeight}" );
+        TraceLog.Debug( $"RightGutterX:       {RightGutterX}" );
+        TraceLog.Debug( $"TopGutterY:         {TopGutterY}" );
     }
 }
 

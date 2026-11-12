@@ -439,17 +439,17 @@ public class Texture2D : GLTexture, IManaged
 
         Pixmap? pixmap = TextureData.ConsumePixmap();
 
-        Logger.Debug( $"Dimensions        : {Width} x {Height} = {Width * Height}" );
-        Logger.Debug( $"Format            : {TextureData.GetPixelFormat()}" );
-        Logger.Debug( $"IsManaged         : {IsManaged}" );
-        Logger.Debug( $"NumManagedTextures: {NumManagedTextures}" );
-        Logger.Debug( $"Depth             : {Depth}" );
-        Logger.Debug( $"GLTarget          : {PixFormat.GetGLTargetName( GLTarget )}" );
-        Logger.Debug( $"GLTextureHandle   : {GLTextureHandle:X}" );
-        Logger.Debug( $"BytesPerPixel     : {TextureData.BytesPerPixel}" );
-        Logger.Debug( $"BitDepth          : {TextureData.BitDepth}" );
+        TraceLog.Debug( $"Dimensions        : {Width} x {Height} = {Width * Height}" );
+        TraceLog.Debug( $"Format            : {TextureData.GetPixelFormat()}" );
+        TraceLog.Debug( $"IsManaged         : {IsManaged}" );
+        TraceLog.Debug( $"NumManagedTextures: {NumManagedTextures}" );
+        TraceLog.Debug( $"Depth             : {Depth}" );
+        TraceLog.Debug( $"GLTarget          : {PixFormat.GetGLTargetName( GLTarget )}" );
+        TraceLog.Debug( $"GLTextureHandle   : {GLTextureHandle:X}" );
+        TraceLog.Debug( $"BytesPerPixel     : {TextureData.BytesPerPixel}" );
+        TraceLog.Debug( $"BitDepth          : {TextureData.BitDepth}" );
 
-        Logger.Debug( $"TextureData Length: {pixmap!.PixelData.Length}" +
+        TraceLog.Debug( $"TextureData Length: {pixmap!.PixelData.Length}" +
                       $" (should be {Width} x {Height} x {pixmap.Gdx2DPixmap.BytesPerPixel}: " +
                       $"{Width * Height * pixmap.Gdx2DPixmap.BytesPerPixel})" );
     }

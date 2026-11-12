@@ -385,14 +385,14 @@ public abstract class BaseTmxMapLoader< TP > : AsynchronousAssetLoader
             case "editorsettings":
                 //@formatter:off
                 #if DEBUG
-                Logger.Divider();
-                Logger.Divider();
-                Logger.Error( "This TiledMap contains an <editorsettings/> element. "
+                TraceLog.Divider();
+                TraceLog.Divider();
+                TraceLog.Error( "This TiledMap contains an <editorsettings/> element. "
                             + "This is not currently supported. This support is "
                             + "planned for a future release. The element will be ignored." );
 
-                Logger.Divider();
-                Logger.Divider();
+                TraceLog.Divider();
+                TraceLog.Divider();
                 break;
                 #else
                         throw new NotSupportedException( "TiledMap editorsettings element is not "
@@ -938,7 +938,7 @@ public abstract class BaseTmxMapLoader< TP > : AsynchronousAssetLoader
     {
         if ( value is null )
         {
-            Logger.Error( "Property value is null!" );
+            TraceLog.Error( "Property value is null!" );
 
             return null;
         }

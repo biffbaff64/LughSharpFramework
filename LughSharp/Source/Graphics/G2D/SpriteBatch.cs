@@ -835,7 +835,7 @@ public class SpriteBatch : IBatch
 
         if ( !textureList.Contains( texture.GetType() ) )
         {
-            Logger.Debug( $"Invalid Texture: {texture.GetType().Name}" );
+            TraceLog.Debug( $"Invalid Texture: {texture.GetType().Name}" );
 
             throw new LughRuntimeException( "Invalid image type" );
         }
@@ -856,9 +856,9 @@ public class SpriteBatch : IBatch
 
         if ( maxTextureUnits[ 0 ] < 32 )
         {
-            Logger.Divider( '#', 100 );
-            Logger.Error( $"Warning: Low MaxTextureUnits detected ({maxTextureUnits[ 0 ]}." );
-            Logger.Divider( '#', 100 );
+            TraceLog.Divider( '#', 100 );
+            TraceLog.Error( $"Warning: Low MaxTextureUnits detected ({maxTextureUnits[ 0 ]}." );
+            TraceLog.Divider( '#', 100 );
         }
 
         return maxTextureUnits[ 0 ];
@@ -904,7 +904,7 @@ public class SpriteBatch : IBatch
         {
             if ( !_shader.IsCompiled )
             {
-                Logger.Error( $"Shader is not compiled: {Shader}" );
+                TraceLog.Error( $"Shader is not compiled: {Shader}" );
 
                 return;
             }
@@ -2043,19 +2043,19 @@ public class SpriteBatch : IBatch
     {
         for ( var i = 0; i < ( VerticesPerSprite * VertexConstants.VertexSize ); i++ )
         {
-            Logger.Debug( i is 2 or 7 or 12 or 17
+            TraceLog.Debug( i is 2 or 7 or 12 or 17
                               ? $"Vertices[{i}]: {( uint )Vertices[ i ]:X}"
                               : $"Vertices[{i}]: {Vertices[ i ]}" );
         }
 
-        Logger.Debug( $"Idx: {Idx}" );
+        TraceLog.Debug( $"Idx: {Idx}" );
 
         // Verify texture coordinates in vertex data
-        Logger.Debug( "Texture coordinates:" );
-        Logger.Debug( $"UV1: ({Vertices[ IBatch.U1 ]}, {Vertices[ IBatch.V1 ]})" );
-        Logger.Debug( $"UV2: ({Vertices[ IBatch.U2 ]}, {Vertices[ IBatch.V2 ]})" );
-        Logger.Debug( $"UV3: ({Vertices[ IBatch.U3 ]}, {Vertices[ IBatch.V3 ]})" );
-        Logger.Debug( $"UV4: ({Vertices[ IBatch.U4 ]}, {Vertices[ IBatch.V4 ]})" );
+        TraceLog.Debug( "Texture coordinates:" );
+        TraceLog.Debug( $"UV1: ({Vertices[ IBatch.U1 ]}, {Vertices[ IBatch.V1 ]})" );
+        TraceLog.Debug( $"UV2: ({Vertices[ IBatch.U2 ]}, {Vertices[ IBatch.V2 ]})" );
+        TraceLog.Debug( $"UV3: ({Vertices[ IBatch.U3 ]}, {Vertices[ IBatch.V3 ]})" );
+        TraceLog.Debug( $"UV4: ({Vertices[ IBatch.U4 ]}, {Vertices[ IBatch.V4 ]})" );
     }
 
     /// <summary>

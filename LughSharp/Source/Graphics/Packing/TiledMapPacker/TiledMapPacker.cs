@@ -279,7 +279,7 @@ public class TiledMapPacker
 
         if ( usedIds == null )
         {
-            Logger.Debug( "NULL UsedIDsBucket returned!" );
+            TraceLog.Debug( "NULL UsedIDsBucket returned!" );
 
             return;
         }

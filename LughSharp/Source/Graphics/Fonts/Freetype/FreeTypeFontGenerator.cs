@@ -150,24 +150,24 @@ public class FreeTypeFontGenerator : IDisposable
     /// <exception cref="LughRuntimeException"> Thrown if loading failed. </exception>
     public FreeTypeFontGenerator( FileInfo fontFile, int faceIndex = 0 )
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
         _name = Path.GetFileNameWithoutExtension( fontFile.Name );
-        Logger.Debug( $"fontFile Name: {fontFile.FullName}" );
+        TraceLog.Debug( $"fontFile Name: {fontFile.FullName}" );
         _library = FreeType.InitFreeType();
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
         _face = _library.NewFace( fontFile, faceIndex );
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         if ( CheckForBitmapFont() )
         {
             return;
         }
 
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         SetPixelSizes( 0, 15 );
 
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
     }
 
     /// <summary>
@@ -700,7 +700,7 @@ public class FreeTypeFontGenerator : IDisposable
         catch ( Exception )
         {
             mainGlyph.Dispose();
-            Logger.Debug( "Couldn't render char: c" );
+            TraceLog.Debug( "Couldn't render char: c" );
 
             return null;
         }

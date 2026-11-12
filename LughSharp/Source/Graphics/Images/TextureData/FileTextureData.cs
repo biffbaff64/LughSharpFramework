@@ -198,12 +198,12 @@ public class FileTextureData : TextureDataBase
     /// </summary>
     public override void DebugPrint()
     {
-        Logger.Debug( $"FileTextureData: {File.Name}" );
-        Logger.Debug( $"Size           : {Width} x {Height}" );
-        Logger.Debug( $"IsPrepared     : {IsPrepared}" );
-        Logger.Debug( $"IsOwned        : {IsOwned}" );
-        Logger.Debug( $"UseMipMaps     : {UseMipMaps}" );
-        Logger.Debug( $"PixelFormat    : {_pixelFormat}" );
+        TraceLog.Debug( $"FileTextureData: {File.Name}" );
+        TraceLog.Debug( $"Size           : {Width} x {Height}" );
+        TraceLog.Debug( $"IsPrepared     : {IsPrepared}" );
+        TraceLog.Debug( $"IsOwned        : {IsOwned}" );
+        TraceLog.Debug( $"UseMipMaps     : {UseMipMaps}" );
+        TraceLog.Debug( $"PixelFormat    : {_pixelFormat}" );
     }
 }
 

@@ -988,21 +988,21 @@ public class Matrix4
     {
         if ( ( right - left ) == 0 )
         {
-            Logger.Debug( $"left: {left}, right: {right}, bottom: {bottom}, top: {top}, near: {near}, far: {far}" );
+            TraceLog.Debug( $"left: {left}, right: {right}, bottom: {bottom}, top: {top}, near: {near}, far: {far}" );
 
             throw new ArgumentException( "Right and left cannot be equal." );
         }
 
         if ( ( top - bottom ) == 0 )
         {
-            Logger.Debug( $"left: {left}, right: {right}, bottom: {bottom}, top: {top}, near: {near}, far: {far}" );
+            TraceLog.Debug( $"left: {left}, right: {right}, bottom: {bottom}, top: {top}, near: {near}, far: {far}" );
 
             throw new ArgumentException( "Top and bottom cannot be equal." );
         }
 
         if ( ( far - near ) == 0 )
         {
-            Logger.Debug( $"left: {left}, right: {right}, bottom: {bottom}, top: {top}, near: {near}, far: {far}" );
+            TraceLog.Debug( $"left: {left}, right: {right}, bottom: {bottom}, top: {top}, near: {near}, far: {far}" );
 
             throw new ArgumentException( "Far and near cannot be equal." );
         }
@@ -2678,7 +2678,7 @@ public class Matrix4
     /// </summary>
     public void DebugPrint( string name = "Matrix" )
     {
-        Logger.Debug( $"\n{name}:" );
+        TraceLog.Debug( $"\n{name}:" );
 
         var sb = new StringBuilder();
 

@@ -274,7 +274,7 @@ public class TexturePackerFileProcessor : FileProcessor
                 }
                 catch ( Exception e )
                 {
-                    Logger.Error( $"Exception ignored: {e.Message}" );
+                    TraceLog.Error( $"Exception ignored: {e.Message}" );
                 }
             }
 
@@ -289,7 +289,7 @@ public class TexturePackerFileProcessor : FileProcessor
                 }
                 catch ( Exception e )
                 {
-                    Logger.Error( $"Exception ignored: {e.Message}" );
+                    TraceLog.Error( $"Exception ignored: {e.Message}" );
                 }
             }
 
@@ -311,12 +311,12 @@ public class TexturePackerFileProcessor : FileProcessor
         {
             try
             {
-                Logger.Debug( $"Reading: {sourceString}" );
+                TraceLog.Debug( $"Reading: {sourceString}" );
             }
             catch ( IOException ioe )
             {
-                Logger.Debug( $"Reading: {sourceString} ( IOException )" );
-                Logger.Error( $"IOException while reading: {ioe.Message}" );
+                TraceLog.Debug( $"Reading: {sourceString} ( IOException )" );
+                TraceLog.Error( $"IOException while reading: {ioe.Message}" );
             }
         }
 
@@ -343,7 +343,7 @@ public class TexturePackerFileProcessor : FileProcessor
             }
             catch ( IOException ioe )
             {
-                Logger.Error( ioe.Message );
+                TraceLog.Error( ioe.Message );
             }
 
             if ( ( inputPath == null ) || ( inputPath.Length == 0 ) )
@@ -570,15 +570,15 @@ public class TexturePackerFileProcessor : FileProcessor
         }
         catch ( DirectoryNotFoundException )
         {
-            Logger.Debug( $"Error: Directory not found at {targetDirectoryPath}" );
+            TraceLog.Debug( $"Error: Directory not found at {targetDirectoryPath}" );
         }
         catch ( UnauthorizedAccessException )
         {
-            Logger.Debug( "Error: Access denied. Check file permissions." );
+            TraceLog.Debug( "Error: Access denied. Check file permissions." );
         }
         catch ( Exception ex )
         {
-            Logger.Debug( $"An unexpected error occurred: {ex.Message}" );
+            TraceLog.Debug( $"An unexpected error occurred: {ex.Message}" );
         }
     }
 

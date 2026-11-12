@@ -410,13 +410,13 @@ public class VertexAttribute
 
     public void Debug()
     {
-        Logger.Divider();
-        Logger.Debug( $"Usage: {Usage}" );
-        Logger.Debug( $"NumComponents: {NumComponents}" );
-        Logger.Debug( $"ComponentType: {ComponentType}" );
-        Logger.Debug( $"Normalized: {Normalized}" );
-        Logger.Debug( $"Alias: {Alias}" );
-        Logger.Debug( $"Unit: {Unit}" );
+        TraceLog.Divider();
+        TraceLog.Debug( $"Usage: {Usage}" );
+        TraceLog.Debug( $"NumComponents: {NumComponents}" );
+        TraceLog.Debug( $"ComponentType: {ComponentType}" );
+        TraceLog.Debug( $"Normalized: {Normalized}" );
+        TraceLog.Debug( $"Alias: {Alias}" );
+        TraceLog.Debug( $"Unit: {Unit}" );
     }
 }
 

@@ -1028,11 +1028,11 @@ public class Color : ICloneable, IEquatable< Color >
 
         if ( showDebug )
         {
-            Logger.Debug( $"R: {R}, G: {G}, B: {B}, A: {A}" );
-            Logger.Debug( $"RGBAPackedColor: {RGBAPackedColor}, {RGBAPackedColor:X8}" );
-            Logger.Debug( $"ABGRPackedColor: {ABGRPackedColor}, {ABGRPackedColor:X8}" );
-            Logger.Debug( $"RGBAFloatPack  : {RGBAFloatPack}" );
-            Logger.Debug( $"ABGRFloatPack  : {ABGRFloatPack}" );
+            TraceLog.Debug( $"R: {R}, G: {G}, B: {B}, A: {A}" );
+            TraceLog.Debug( $"RGBAPackedColor: {RGBAPackedColor}, {RGBAPackedColor:X8}" );
+            TraceLog.Debug( $"ABGRPackedColor: {ABGRPackedColor}, {ABGRPackedColor:X8}" );
+            TraceLog.Debug( $"RGBAFloatPack  : {RGBAFloatPack}" );
+            TraceLog.Debug( $"ABGRFloatPack  : {ABGRFloatPack}" );
         }
 
         return this;
@@ -1146,7 +1146,7 @@ public class Color : ICloneable, IEquatable< Color >
             }
         }
 
-        Logger.Error( $"Could not parse color: {value}. Defaulting to White." );
+        TraceLog.Error( $"Could not parse color: {value}. Defaulting to White." );
 
         return White;
     }
@@ -1391,19 +1391,19 @@ public class Color : ICloneable, IEquatable< Color >
     /// </summary>
     public void DebugPrint()
     {
-        Logger.Divider();
-        Logger.Debug( $"Name                    : {Name}" );
-        Logger.Debug( $"RGBA                    : {R}.{G}.{B}.{A}" );
-        Logger.Debug( $"PackedColorABGR         : {ABGRPackedColor} :: {ABGRPackedColor:X}" );
-        Logger.Debug( $"PackedColorRGBA         : {RGBAPackedColor} :: {RGBAPackedColor:X}" );
-        Logger.Debug( $"ABGRFloatPack           : {ABGRFloatPack}" );
-        Logger.Debug( $"RGBAFloatPack           : {RGBAFloatPack}" );
-        Logger.Debug( $"RGBA8888ToUInt(R,G,B,A) : {Rgba8888ToUInt( R, G, B, A ):X}" );
-        Logger.Debug( $"ToFloatBitsABGR()       : {ToFloatBitsAbgr()}" );
-        Logger.Debug( $"ToFloatBitsRGBA()       : {ToFloatBitsRgba()}" );
-        Logger.Debug( $"ToFloatBitsABGR(F,F,F,F): {ToFloatBitsAbgr( A, B, G, R )}" );
-        Logger.Debug( $"ToFloatBitsRGBA(F,F,F,F): {ToFloatBitsRgba( R, G, B, A )}" );
-        Logger.Divider();
+        TraceLog.Divider();
+        TraceLog.Debug( $"Name                    : {Name}" );
+        TraceLog.Debug( $"RGBA                    : {R}.{G}.{B}.{A}" );
+        TraceLog.Debug( $"PackedColorABGR         : {ABGRPackedColor} :: {ABGRPackedColor:X}" );
+        TraceLog.Debug( $"PackedColorRGBA         : {RGBAPackedColor} :: {RGBAPackedColor:X}" );
+        TraceLog.Debug( $"ABGRFloatPack           : {ABGRFloatPack}" );
+        TraceLog.Debug( $"RGBAFloatPack           : {RGBAFloatPack}" );
+        TraceLog.Debug( $"RGBA8888ToUInt(R,G,B,A) : {Rgba8888ToUInt( R, G, B, A ):X}" );
+        TraceLog.Debug( $"ToFloatBitsABGR()       : {ToFloatBitsAbgr()}" );
+        TraceLog.Debug( $"ToFloatBitsRGBA()       : {ToFloatBitsRgba()}" );
+        TraceLog.Debug( $"ToFloatBitsABGR(F,F,F,F): {ToFloatBitsAbgr( A, B, G, R )}" );
+        TraceLog.Debug( $"ToFloatBitsRGBA(F,F,F,F): {ToFloatBitsRgba( R, G, B, A )}" );
+        TraceLog.Divider();
     }
 }
 

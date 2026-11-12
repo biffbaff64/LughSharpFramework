@@ -62,7 +62,7 @@ public static class FontUtils
         }
         catch ( Exception e )
         {
-            Logger.Error( e.Message );
+            TraceLog.Error( e.Message );
 
             font = new BitmapFont();
         }
@@ -97,7 +97,7 @@ public static class FontUtils
         }
         catch ( Exception e )
         {
-            Logger.Debug( e.Message );
+            TraceLog.Debug( e.Message );
 
             font = new BitmapFont();
         }

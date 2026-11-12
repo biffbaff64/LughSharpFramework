@@ -715,7 +715,7 @@ public class SnapshotEnumerator< T > : IEnumerator< T >
             }
             catch ( NullReferenceException )
             {
-                Logger.Error( "NullReference encountered!" );
+                TraceLog.Error( "NullReference encountered!" );
 
                 throw;
             }

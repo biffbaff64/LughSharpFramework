@@ -179,7 +179,7 @@ public class Actor : IComparable< Actor >
     /// </param>
     public virtual void Draw( IBatch batch, float parentAlpha )
     {
-        Logger.Debug( "This base method should be overridden by child classes." );
+        TraceLog.Debug( "This base method should be overridden by child classes." );
     }
 
     /// <summary>
@@ -211,7 +211,7 @@ public class Actor : IComparable< Actor >
 
                     if ( actionIndex != -1 )
                     {
-                        Actions.RemoveIndex( actionIndex );
+                        Actions.RemoveAt( actionIndex );
                         action.Actor = null;
 
                         i--;

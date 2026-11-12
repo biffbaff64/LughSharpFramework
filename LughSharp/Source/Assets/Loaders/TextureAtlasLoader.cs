@@ -68,7 +68,7 @@ public class TextureAtlasLoader : SynchronousAssetLoader< TextureAtlas >, IDispo
             }
             else
             {
-                Logger.Debug( "page texture file is null!" );
+                TraceLog.Debug( "page texture file is null!" );
             }
         }
 

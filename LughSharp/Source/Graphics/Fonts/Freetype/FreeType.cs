@@ -136,7 +136,7 @@ public class FreeType
                                       + GetLastErrorCode() );
         }
 
-        Logger.Debug( $"Freetype initialized successfully. Address: {address}" );
+        TraceLog.Debug( $"Freetype initialized successfully. Address: {address}" );
 
         return new Library( address );
 

@@ -135,7 +135,7 @@ public class DesktopGLApplication : IApplication
         // if it has no value at this point.
         AppConfig       =   DesktopGLApplicationConfiguration.Copy( config );
         AppConfig.Title ??= listener.GetType().Name;
-        
+
         // ====================================================================
 
         // Initialise the global environment shortcuts. 'Engine.Audio', 'Engine.Files',
@@ -164,11 +164,11 @@ public class DesktopGLApplication : IApplication
     // ========================================================================
 
     /// <summary>
-    /// The entry point for running code using this framework. At this point at least one
-    /// window will have been created, Glfw will have been set up, and the framework properly
-    /// initialised. This passes control to <see cref="Loop()"/> and stays there until the
-    /// app is finished. At this point <see cref="CleanupWindows"/> is called, followed by
-    /// <see cref="Cleanup"/>.
+    /// The entry point for running code using this framework. At this point at least
+    /// one window will have been created, Glfw will have been set up, and the framework
+    /// properly initialised. This passes control to <see cref="Loop()"/> and stays there
+    /// until the app is finished. At this point <see cref="CleanupWindows"/> is called,
+    /// followed by <see cref="Cleanup"/>.
     /// </summary>
     public void Run()
     {
@@ -188,9 +188,9 @@ public class DesktopGLApplication : IApplication
     /// </summary>
     protected void Loop()
     {
-        Logger.Divider();
-        Logger.Debug( "Entering Framework Loop", true );
-        Logger.Divider();
+        TraceLog.Divider();
+        TraceLog.Debug( "Entering Framework Loop", true );
+        TraceLog.Divider();
 
         // ====================================================================
 
@@ -309,7 +309,7 @@ public class DesktopGLApplication : IApplication
             DotGLFW.Glfw.PollEvents();
         }
 
-        Logger.Debug( "Ending framework loop" );
+        TraceLog.Debug( "Ending framework loop" );
     }
 
     // ========================================================================
@@ -329,11 +329,11 @@ public class DesktopGLApplication : IApplication
             {
                 _errorCallback = ( error, description ) =>
                                  {
-                                     Logger.Error( $"ErrorCode: {error}, {description}" );
+                                     TraceLog.Error( $"ErrorCode: {error}, {description}" );
 
                                      if ( error == DotGLFW.ErrorCode.InvalidEnum )
                                      {
-                                         Logger.Error( "Invalid Error!!" );
+                                         TraceLog.Error( "Invalid Error!!" );
                                      }
                                  };
 
@@ -344,7 +344,7 @@ public class DesktopGLApplication : IApplication
                 {
                     DotGLFW.Glfw.GetError( out string? error );
 
-                    Logger.Error( $"Failed to initialise Glfw: {error}" );
+                    TraceLog.Error( $"Failed to initialise Glfw: {error}" );
 
                     DotGLFW.Glfw.Terminate();
 
@@ -407,7 +407,6 @@ public class DesktopGLApplication : IApplication
         DotGLFW.Glfw.WindowHint( DotGLFW.WindowHint.OpenGLForwardCompat, LughGL.DefaultOpenglForwardcompat );
         DotGLFW.Glfw.WindowHint( DotGLFW.WindowHint.OpenGLProfile, OglProfile );
         DotGLFW.Glfw.WindowHint( DotGLFW.WindowHint.ClientAPI, LughGL.DefaultClientApi );
-
         DotGLFW.Glfw.WindowHint( DotGLFW.WindowHint.DoubleBuffer, true );
 
         if ( config.TransparentFramebuffer )
@@ -777,7 +776,8 @@ public class DesktopGLApplication : IApplication
     /// </param>
     /// <returns></returns>
     /// <exception cref="LughRuntimeException"></exception>
-    private DotGLFW.Window CreateGlfwWindow( DesktopGLApplicationConfiguration config, DotGLFW.Window? sharedContextWindow )
+    private DotGLFW.Window CreateGlfwWindow( DesktopGLApplicationConfiguration config,
+                                             DotGLFW.Window? sharedContextWindow )
     {
         SetWindowHints( config );
 

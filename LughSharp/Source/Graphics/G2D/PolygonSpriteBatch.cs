@@ -331,7 +331,7 @@ public class PolygonSpriteBatch : IPolygonBatch
 
         if ( region.Region.Texture == null )
         {
-            Logger.Error( "Cannot draw a null texture!" );
+            TraceLog.Error( "Cannot draw a null texture!" );
 
             return;
         }
@@ -382,7 +382,7 @@ public class PolygonSpriteBatch : IPolygonBatch
 
         if ( region.Region.Texture == null )
         {
-            Logger.Error( "Cannot draw a null texture!" );
+            TraceLog.Error( "Cannot draw a null texture!" );
 
             return;
         }
@@ -452,7 +452,7 @@ public class PolygonSpriteBatch : IPolygonBatch
 
         if ( region.Region.Texture == null )
         {
-            Logger.Error( "Cannot draw a null texture!" );
+            TraceLog.Error( "Cannot draw a null texture!" );
 
             return;
         }
@@ -1242,7 +1242,7 @@ public class PolygonSpriteBatch : IPolygonBatch
 
         if ( region.Texture == null )
         {
-            Logger.Error( "Cannot draw a null texture!" );
+            TraceLog.Error( "Cannot draw a null texture!" );
 
             return;
         }
@@ -1341,7 +1341,7 @@ public class PolygonSpriteBatch : IPolygonBatch
 
         if ( textureRegion.Texture == null )
         {
-            Logger.Error( "Cannot draw a null texture!" );
+            TraceLog.Error( "Cannot draw a null texture!" );
 
             return;
         }
@@ -1537,7 +1537,7 @@ public class PolygonSpriteBatch : IPolygonBatch
 
         if ( textureRegion.Texture == null )
         {
-            Logger.Error( "Cannot draw a null texture!" );
+            TraceLog.Error( "Cannot draw a null texture!" );
 
             return;
         }
@@ -1705,7 +1705,7 @@ public class PolygonSpriteBatch : IPolygonBatch
 
         if ( region.Texture == null )
         {
-            Logger.Error( "Cannot draw a null texture!" );
+            TraceLog.Error( "Cannot draw a null texture!" );
 
             return;
         }

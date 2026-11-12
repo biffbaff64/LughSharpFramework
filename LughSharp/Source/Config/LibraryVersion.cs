@@ -74,7 +74,7 @@ public sealed class LibraryVersion
             LibMinorVersion    = v.Length < 2 ? 0 : int.Parse( v[ 1.. ] );
             LibRevisionVersion = v.Length < 3 ? 0 : int.Parse( v[ 2.. ] );
 
-            Logger.Debug( $"Current Library Version : {LibMajorVersion}.{LibMinorVersion}.{LibRevisionVersion}" );
+            TraceLog.Debug( $"Current Library Version : {LibMajorVersion}.{LibMinorVersion}.{LibRevisionVersion}" );
         }
         catch ( Exception e )
         {

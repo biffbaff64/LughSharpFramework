@@ -118,7 +118,7 @@ public class Tooltip< T > : InputListener where T : Actor
 
         if ( actorStage == null )
         {
-            Logger.Error( "Tooltip actor stage is null" );
+            TraceLog.Error( "Tooltip actor stage is null" );
         }
         else
         {

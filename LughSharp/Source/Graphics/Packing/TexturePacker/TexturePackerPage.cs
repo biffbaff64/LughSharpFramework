@@ -43,18 +43,18 @@ public class TexturePackerPage
 
     public void Debug()
     {
-        Logger.Block();
-        Logger.Debug( $"ImageName: {ImageName}" );
-        Logger.Debug( $"OutputRects: {OutputRects.Count}" );
-        Logger.Debug( $"RemainingRects: {RemainingRects.Count}" );
-        Logger.Debug( $"Occupancy: {Occupancy}" );
-        Logger.Debug( $"X: {X}" );
-        Logger.Debug( $"Y: {Y}" );
-        Logger.Debug( $"Width: {Width}" );
-        Logger.Debug( $"Height: {Height}" );
-        Logger.Debug( $"ImageWidth: {ImageWidth}" );
-        Logger.Debug( $"ImageHeight: {ImageHeight}" );
-        Logger.Block();
+        TraceLog.Block();
+        TraceLog.Debug( $"ImageName: {ImageName}" );
+        TraceLog.Debug( $"OutputRects: {OutputRects.Count}" );
+        TraceLog.Debug( $"RemainingRects: {RemainingRects.Count}" );
+        TraceLog.Debug( $"Occupancy: {Occupancy}" );
+        TraceLog.Debug( $"X: {X}" );
+        TraceLog.Debug( $"Y: {Y}" );
+        TraceLog.Debug( $"Width: {Width}" );
+        TraceLog.Debug( $"Height: {Height}" );
+        TraceLog.Debug( $"ImageWidth: {ImageWidth}" );
+        TraceLog.Debug( $"ImageHeight: {ImageHeight}" );
+        TraceLog.Block();
     }
 }
 

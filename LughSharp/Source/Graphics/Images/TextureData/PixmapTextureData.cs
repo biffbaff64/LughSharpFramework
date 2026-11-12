@@ -102,7 +102,7 @@ public class PixmapTextureData : ITextureData
 
     public void Prepare()
     {
-        Logger.Error( "prepare() must not be called on a PixmapTextureData" +
+        TraceLog.Error( "prepare() must not be called on a PixmapTextureData" +
                       " instance as it is already prepared." );
     }
 }

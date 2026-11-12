@@ -156,7 +156,7 @@ public class ShaderProgram : IDisposable
 
         if ( !IsCompiled )
         {
-            Logger.Debug( $"Shader program {vertexShaderSource} has not been compiled." );
+            TraceLog.Debug( $"Shader program {vertexShaderSource} has not been compiled." );
         }
 
         // Store the program handle and shader sources.
@@ -230,7 +230,7 @@ public class ShaderProgram : IDisposable
         }
         else
         {
-            Logger.Debug( $"***** Cannot perform action, Location is INVALID ( -1 ) *****" );
+            TraceLog.Debug( $"***** Cannot perform action, Location is INVALID ( -1 ) *****" );
         }
     }
 
@@ -635,29 +635,29 @@ public class ShaderProgram : IDisposable
     {
         if ( !IsMatrixValid( matrix ) )
         {
-            Logger.Debug( "Invalid Matrix Detected:" );
+            TraceLog.Debug( "Invalid Matrix Detected:" );
 
             if ( matrix == null )
             {
-                Logger.Debug( "Matrix is null." );
+                TraceLog.Debug( "Matrix is null." );
             }
 
             if ( matrix?.Length != 16 )
             {
-                Logger.Debug( $"Matrix length is {matrix?.Length}, expected 16." );
+                TraceLog.Debug( $"Matrix length is {matrix?.Length}, expected 16." );
             }
 
             for ( var i = 0; i < matrix?.Length; i++ )
             {
-                Logger.Debug( $"{i}: [{matrix[ i ]}]" );
+                TraceLog.Debug( $"{i}: [{matrix[ i ]}]" );
 
                 if ( float.IsNaN( matrix[ i ] ) )
                 {
-                    Logger.Debug( $"Element [{i}] is NaN." );
+                    TraceLog.Debug( $"Element [{i}] is NaN." );
                 }
                 else if ( float.IsInfinity( matrix[ i ] ) )
                 {
-                    Logger.Debug( $"Element [{i}] is Infinity." );
+                    TraceLog.Debug( $"Element [{i}] is Infinity." );
                 }
             }
 
@@ -672,8 +672,8 @@ public class ShaderProgram : IDisposable
     #if DEBUG
     internal void DebugShaderSources()
     {
-        Logger.Debug( $"vertex shader: {ShaderData.VertexShaderSrc}" );
-        Logger.Debug( $"fragment shader: {ShaderData.FragmentShaderSrc}" );
+        TraceLog.Debug( $"vertex shader: {ShaderData.VertexShaderSrc}" );
+        TraceLog.Debug( $"fragment shader: {ShaderData.FragmentShaderSrc}" );
     }
     #endif
 

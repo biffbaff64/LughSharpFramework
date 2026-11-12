@@ -66,7 +66,7 @@ public class TextureUnpacker
 
             if ( !Quiet )
             {
-                Logger.Debug( $"Creating directory: {outputDirInfo.FullName}" );
+                TraceLog.Debug( $"Creating directory: {outputDirInfo.FullName}" );
             }
         }
 
@@ -187,7 +187,7 @@ public class TextureUnpacker
         // is a problem with the command line arguments
         if ( unpacker.ParseArguments( args ) == 0 )
         {
-            Logger.Debug( Help );
+            TraceLog.Debug( Help );
 
             return;
         }
@@ -424,7 +424,7 @@ public class TextureUnpacker
     /// <param name="e">The exception to be logged before exiting the application.</param>
     private static void PrintExceptionAndExit( Exception e )
     {
-        Logger.Error( e.StackTrace ?? "No Stacktrace available" );
+        TraceLog.Error( e.StackTrace ?? "No Stacktrace available" );
 
         Environment.Exit( 1 );
     }

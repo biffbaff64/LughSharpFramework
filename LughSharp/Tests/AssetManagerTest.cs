@@ -41,9 +41,9 @@ public class AssetManagerTest( AssetManager? assetManager )
     [Test]
     public void Run()
     {
-        Logger.Divider();
-        Logger.Debug( "Loading assets...", true );
-        Logger.Divider();
+        TraceLog.Divider();
+        TraceLog.Debug( "Loading assets...", true );
+        TraceLog.Divider();
 
         if ( assetManager == null )
         {
@@ -62,7 +62,7 @@ public class AssetManagerTest( AssetManager? assetManager )
         assetManager.Load< Texture2D >( files );
         assetManager.FinishLoading();
 
-        Logger.Debug( "Checking loaded assets...", true );
+        TraceLog.Debug( "Checking loaded assets...", true );
 
         foreach ( FileInfo file in files )
         {
@@ -71,26 +71,26 @@ public class AssetManagerTest( AssetManager? assetManager )
 
         // ====================================================================
 
-        Logger.Debug( "Checking TextureAtlas assets...", true );
+        TraceLog.Debug( "Checking TextureAtlas assets...", true );
 
         const string ObjectsAtlas = @"Assets\PackedImages\output\objects.atlas";
 
-        Logger.Debug( $"Loading atlas: {Engine.Files.Internal( ObjectsAtlas )}" );
+        TraceLog.Debug( $"Loading atlas: {Engine.Files.Internal( ObjectsAtlas )}" );
 
         var objectsAtlas = new TextureAtlas( Engine.Files.Internal( ObjectsAtlas ) );
 
-        Logger.Debug( "Fetching atlas region..." );
+        TraceLog.Debug( "Fetching atlas region..." );
 
         AtlasRegion? region = objectsAtlas.FindRegion( "bar9" );
 
         if ( region == null )
         {
-            Logger.Error( "Unable to find requested region in objects.atlas" );
+            TraceLog.Error( "Unable to find requested region in objects.atlas" );
         }
 
-        Logger.Debug( $"region size: {region?.GetRegionWidth()}, {region?.GetRegionHeight()}" );
+        TraceLog.Debug( $"region size: {region?.GetRegionWidth()}, {region?.GetRegionHeight()}" );
 
-        Logger.Debug( "Finished!", true );
+        TraceLog.Debug( "Finished!", true );
     }
 
     [TearDown]
@@ -105,30 +105,30 @@ public class AssetManagerTest( AssetManager? assetManager )
             return;
         }
 
-        Logger.Divider();
-        Logger.Divider();
-        Logger.Divider();
-        Logger.Debug( $"########## Checking asset {asset.Name}... ##########" );
+        TraceLog.Divider();
+        TraceLog.Divider();
+        TraceLog.Divider();
+        TraceLog.Debug( $"########## Checking asset {asset.Name}... ##########" );
 
         if ( assetManager.Contains( asset.FullName ) )
         {
-            Logger.Debug( $"AssetManager contains {asset.Name}" );
+            TraceLog.Debug( $"AssetManager contains {asset.Name}" );
 
             var texture = assetManager.Get< Texture2D >( asset.FullName );
 
-            Logger.Debug( texture != null
+            TraceLog.Debug( texture != null
                               ? $"Texture loaded and retrieved: {asset.Name}"
                               : $"Unable to retrieve {asset.Name} from AssetManager" );
         }
         else
         {
-            Logger.Debug( $"AssetManager does not contain {asset.Name}" );
+            TraceLog.Debug( $"AssetManager does not contain {asset.Name}" );
         }
 
-        Logger.Debug( $"########## Completed {asset.Name}... ##########" );
-        Logger.Divider();
-        Logger.Divider();
-        Logger.Divider();
+        TraceLog.Debug( $"########## Completed {asset.Name}... ##########" );
+        TraceLog.Divider();
+        TraceLog.Divider();
+        TraceLog.Divider();
     }
 }
 

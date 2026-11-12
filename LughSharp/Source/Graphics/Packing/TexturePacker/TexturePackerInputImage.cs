@@ -38,9 +38,9 @@ public class TexturePackerInputImage
 
     public void DebugPrint()
     {
-        Logger.Debug( $"FileInfo: {FileInfo?.FullName}" );
-        Logger.Debug( $"RootPath: {RootPath}" );
-        Logger.Debug( $"Name: {Name}" );
+        TraceLog.Debug( $"FileInfo: {FileInfo?.FullName}" );
+        TraceLog.Debug( $"RootPath: {RootPath}" );
+        TraceLog.Debug( $"Name: {Name}" );
     }
 }
 

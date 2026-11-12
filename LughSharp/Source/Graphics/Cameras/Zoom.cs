@@ -58,14 +58,7 @@ public class Zoom
             }
             else
             {
-                if ( _bounce )
-                {
-                    _direction = Movement.DirectionDown;
-                }
-                else
-                {
-                    _direction = Movement.DirectionStill;
-                }
+                _direction = _bounce ? Movement.DirectionDown : Movement.DirectionStill;
 
                 done = true;
             }
@@ -78,14 +71,7 @@ public class Zoom
             }
             else
             {
-                if ( _bounce )
-                {
-                    _direction = Movement.DirectionUp;
-                }
-                else
-                {
-                    _direction = Movement.DirectionStill;
-                }
+                _direction = _bounce ? Movement.DirectionUp : Movement.DirectionStill;
 
                 done = true;
             }

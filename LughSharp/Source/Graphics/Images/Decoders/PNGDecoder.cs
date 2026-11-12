@@ -217,9 +217,9 @@ public class PNGDecoder
         _idatChunkTypeOffset = _idatStartPosition + 4;
         _idatDataOffset      = _idatStartPosition + 8;
 
-        Logger.Debug( $"_idatStartPosition: {_idatStartPosition}" );
-        Logger.Debug( $"_idatChunkTypeOffset: {_idatChunkTypeOffset}" );
-        Logger.Debug( $"_idatDataOffset: {_idatDataOffset}" );
+        TraceLog.Debug( $"_idatStartPosition: {_idatStartPosition}" );
+        TraceLog.Debug( $"_idatChunkTypeOffset: {_idatChunkTypeOffset}" );
+        TraceLog.Debug( $"_idatDataOffset: {_idatDataOffset}" );
 
         IDATchunk     = ExtractIDAT( pngData );
         TotalIDATSize = CalculateTotalIDATSize( pngData );
@@ -270,7 +270,7 @@ public class PNGDecoder
 
             if ( ( idatIndex + fullChunkSize ) > pngData.Length )
             {
-                Logger.Error
+                TraceLog.Error
                     (
                      $"Error: Invalid Chunk Size or truncated file. " +
                      $"Index: {idatIndex}, " +
@@ -304,7 +304,7 @@ public class PNGDecoder
     {
         if ( data.Length != IHDRDataSize )
         {
-            Logger.Error( "IHDR chunk is an unexpected size" );
+            TraceLog.Error( "IHDR chunk is an unexpected size" );
 
             return;
         }
@@ -315,21 +315,21 @@ public class PNGDecoder
             byte   colorType   = data[ ColortypeOffset ];
             string colorFormat = DetermineColorFormat( ColorType, bitDepth );
 
-            Logger.Debug( "IHDR Data Breakdown:" );
-            Logger.Debug
+            TraceLog.Debug( "IHDR Data Breakdown:" );
+            TraceLog.Debug
                 (
                  $"Width: {ReadBigEndianUInt32( new BinaryReader( new MemoryStream( data.Take( 4 ).ToArray() ) ) )} pixels"
                 );
-            Logger.Debug
+            TraceLog.Debug
                 (
                  $"Height: {ReadBigEndianUInt32( new BinaryReader( new MemoryStream( data.Skip( 4 ).Take( 4 ).ToArray() ) ) )} pixels"
                 );
-            Logger.Debug( $"Bit Depth: {data[ BitdepthOffset ]}" );
-            Logger.Debug( $"Color Type: {colorType}, {ColorTypeName( colorType )}" );
-            Logger.Debug( $"Color Format: {colorFormat}" );
-            Logger.Debug( $"Compression Method: {data[ CompressionOffset ]}" );
-            Logger.Debug( $"Filter Method: {data[ FilterOffset ]}" );
-            Logger.Debug( $"Interlace Method: {data[ InterlaceOffset ]}" );
+            TraceLog.Debug( $"Bit Depth: {data[ BitdepthOffset ]}" );
+            TraceLog.Debug( $"Color Type: {colorType}, {ColorTypeName( colorType )}" );
+            TraceLog.Debug( $"Color Format: {colorFormat}" );
+            TraceLog.Debug( $"Compression Method: {data[ CompressionOffset ]}" );
+            TraceLog.Debug( $"Filter Method: {data[ FilterOffset ]}" );
+            TraceLog.Debug( $"Interlace Method: {data[ InterlaceOffset ]}" );
         }
     }
 
@@ -407,7 +407,7 @@ public class PNGDecoder
                 // Found the start of the image data!
                 // The data field starts 8 bytes after the current chunk's offset
                 // (4 for Length, 4 for Type).
-                Logger.Debug( "Found IDAT Chunk" );
+                TraceLog.Debug( "Found IDAT Chunk" );
 
                 return currentOffset + 8;
             }
@@ -451,7 +451,7 @@ public class PNGDecoder
     {
         if ( ( startIndex < 0 ) || ( ( startIndex + 3 ) >= bytes.Length ) )
         {
-            Logger.Error( $"Error: ReadIntFromBytes out of bounds: {startIndex}" );
+            TraceLog.Error( $"Error: ReadIntFromBytes out of bounds: {startIndex}" );
 
             return 0; // Or throw an exception
         }
@@ -480,7 +480,7 @@ public class PNGDecoder
     {
         if ( ( startIndex < 0 ) || ( ( startIndex + 3 ) >= bytes.Length ) )
         {
-            Logger.Error( $"Error: ReadStringFromBytes out of bounds: {startIndex}" );
+            TraceLog.Error( $"Error: ReadStringFromBytes out of bounds: {startIndex}" );
 
             return string.Empty; // Or throw an exception
         }
@@ -587,8 +587,8 @@ public class PNGDecoder
     /// </returns>
     public static int GetBytesPerPixel( int colorType, int bitDepth )
     {
-        Logger.Debug( $"colorType: {colorType}" );
-        Logger.Debug( $"bitDepth : {bitDepth}" );
+        TraceLog.Debug( $"colorType: {colorType}" );
+        TraceLog.Debug( $"bitDepth : {bitDepth}" );
 
         return colorType switch
                {
@@ -738,7 +738,7 @@ public class PNGDecoder
     /// <returns> The resulting PNG data as a byte array. </returns>
     public static byte[] CreatePNGFromTexture( Texture2D texture )
     {
-        Logger.Checkpoint();
+        TraceLog.Checkpoint();
 
         Guard.Against.Null( texture );
         Guard.Against.Null( texture.GetImageData() );
@@ -778,15 +778,15 @@ public class PNGDecoder
 
         if ( rawRgba.Length != ( width * height * bytesPerPixel ) )
         {
-            Logger.Debug( $"Input data size does not match width x height x {bytesPerPixel}" );
-            Logger.Debug( $"Expected: {width * height * bytesPerPixel}, Actual: {rawRgba.Length}" );
-            Logger.Debug( $"Width: {width}, Height: {height}" );
-            Logger.Debug( $"Format: {format}" );
+            TraceLog.Debug( $"Input data size does not match width x height x {bytesPerPixel}" );
+            TraceLog.Debug( $"Expected: {width * height * bytesPerPixel}, Actual: {rawRgba.Length}" );
+            TraceLog.Debug( $"Width: {width}, Height: {height}" );
+            TraceLog.Debug( $"Format: {format}" );
 
             throw new ArgumentException( $"Input data size does not match width x height x {bytesPerPixel}" );
         }
 
-        Logger.Debug( $"Input data size, {rawRgba.Length}, matches {width} x {height} x {bytesPerPixel}" );
+        TraceLog.Debug( $"Input data size, {rawRgba.Length}, matches {width} x {height} x {bytesPerPixel}" );
 
         using var ms = new MemoryStream();
 
@@ -889,7 +889,7 @@ public class PNGDecoder
             throw new ArgumentException( "Filename is null or empty." );
         }
 
-        Logger.Debug( $"Writing PNG data to file: {filename}" );
+        TraceLog.Debug( $"Writing PNG data to file: {filename}" );
 
         File.WriteAllBytes( filename, pngData );
     }
@@ -920,7 +920,7 @@ public class PNGDecoder
 
         if ( !IsPNG( pngData ) )
         {
-            Logger.Error( "Invalid PNG Signature" );
+            TraceLog.Error( "Invalid PNG Signature" );
 
             if ( Engine.DevMode )
             {
@@ -936,8 +936,8 @@ public class PNGDecoder
                 sb.Append( " - Image signature" );
                 sb2.Append( " - Correct PNG signature" );
 
-                Logger.Debug( sb.ToString() );
-                Logger.Debug( sb2.ToString() );
+                TraceLog.Debug( sb.ToString() );
+                TraceLog.Debug( sb2.ToString() );
             }
 
             signatureStruct.Signature = [ ];
@@ -1026,44 +1026,44 @@ public class PNGDecoder
 
         Array.Copy( pngData, IHDRDataOffset, idatData, 0, IHDRDataSize );
 
-        Logger.Debug( $"PNG Signature   : {BitConverter.ToString( PngSignature.Signature ).Replace( "-", " " )}" );
-        Logger.Debug( "-----------------------------" );
-        Logger.Debug( $"IHDR            : {BitConverter.ToString( IHDRchunk.Ihdr ).Replace( "-", " " )}" );
-        Logger.Debug( $"IHDR TYPE       : {BitConverter.ToString( IHDRchunk.IhdrType ).Replace( "-", " " )}" );
-        Logger.Debug( $"IHDR DATA       : {BitConverter.ToString( idatData ).Replace( "-", " " )}" );
-        Logger.Debug( "-----------------------------" );
-        Logger.Debug( $"- Width         : {IHDRchunk.Width}" );
-        Logger.Debug( $"- Height        : {IHDRchunk.Height}" );
-        Logger.Debug( $"- BitDepth      : {IHDRchunk.BitDepth}" );
-        Logger.Debug( $"- ColorType     : {IHDRchunk.ColorType} :: ( {ColorTypeName( IHDRchunk.ColorType )} )" );
-        Logger.Debug( $"- PixelFormat   : {PixFormat.LughFormatAsString( PNGPixelFormat )} :: ( {PNGPixelFormat} )" );
-        Logger.Debug( $"- BytesPerPixel : {BytesPerPixel}" );
-        Logger.Debug( $"- Compression   : {IHDRchunk.Compression}" );
-        Logger.Debug( $"- Filter        : {IHDRchunk.Filter}" );
-        Logger.Debug( $"- Interlace     : {IHDRchunk.Interlace}" );
-        Logger.Debug( $"- Checksum      : 0x{ReadBigEndianUInt32( IHDRchunk.Crc, 4 ):X}" );
-        Logger.Debug( "-----------------------------" );
+        TraceLog.Debug( $"PNG Signature   : {BitConverter.ToString( PngSignature.Signature ).Replace( "-", " " )}" );
+        TraceLog.Debug( "-----------------------------" );
+        TraceLog.Debug( $"IHDR            : {BitConverter.ToString( IHDRchunk.Ihdr ).Replace( "-", " " )}" );
+        TraceLog.Debug( $"IHDR TYPE       : {BitConverter.ToString( IHDRchunk.IhdrType ).Replace( "-", " " )}" );
+        TraceLog.Debug( $"IHDR DATA       : {BitConverter.ToString( idatData ).Replace( "-", " " )}" );
+        TraceLog.Debug( "-----------------------------" );
+        TraceLog.Debug( $"- Width         : {IHDRchunk.Width}" );
+        TraceLog.Debug( $"- Height        : {IHDRchunk.Height}" );
+        TraceLog.Debug( $"- BitDepth      : {IHDRchunk.BitDepth}" );
+        TraceLog.Debug( $"- ColorType     : {IHDRchunk.ColorType} :: ( {ColorTypeName( IHDRchunk.ColorType )} )" );
+        TraceLog.Debug( $"- PixelFormat   : {PixFormat.LughFormatAsString( PNGPixelFormat )} :: ( {PNGPixelFormat} )" );
+        TraceLog.Debug( $"- BytesPerPixel : {BytesPerPixel}" );
+        TraceLog.Debug( $"- Compression   : {IHDRchunk.Compression}" );
+        TraceLog.Debug( $"- Filter        : {IHDRchunk.Filter}" );
+        TraceLog.Debug( $"- Interlace     : {IHDRchunk.Interlace}" );
+        TraceLog.Debug( $"- Checksum      : 0x{ReadBigEndianUInt32( IHDRchunk.Crc, 4 ):X}" );
+        TraceLog.Debug( "-----------------------------" );
 
 //            Logger.Debug( $"- IHDR/IDAT Data: {BitConverter.ToString( pngData ).Replace( "-", " " )}" );
-        Logger.Debug( $"- TotalIDATSize : 0x{TotalIDATSize:X} ({TotalIDATSize})" );
-        Logger.Debug( "-----------------------------" );
+        TraceLog.Debug( $"- TotalIDATSize : 0x{TotalIDATSize:X} ({TotalIDATSize})" );
+        TraceLog.Debug( "-----------------------------" );
 
-        Logger.Debug( "-----------------------------" );
-        Logger.Debug( "-----------------------------" );
-        Logger.Debug( $"CHUNK_LENGTH_FIELD_SIZE: {ChunkLengthFieldSize}" );
-        Logger.Debug( $"SIGNATURE_LENGTH       : {SignatureLength}" );
-        Logger.Debug( $"IHDR_START             : {IHDRStart}" );
-        Logger.Debug( $"IHDR_CHUNK_TYPE_OFFSET : {IHDRChunkTypeOffset}" );
-        Logger.Debug( $"IHDR_CHUNK_TYPE_SIZE   : {IHDRChunkTypeSize}" );
-        Logger.Debug( $"IHDR_DATA_OFFSET       : {IHDRDataOffset}" );
-        Logger.Debug( $"IHDR_DATA_SIZE         : {IHDRDataSize}" );
-        Logger.Debug( $"IHDR_CRC_START         : {IHDRCrcStart}" );
-        Logger.Debug( $"IHDR_CRC_SIZE          : {IHDRCrcSize}" );
-        Logger.Debug( $"IDAT_START             : {_idatStartPosition}" );
-        Logger.Debug( $"IDAT_CHUNK_TYPE_OFFSET : {_idatChunkTypeOffset}" );
-        Logger.Debug( $"IDAT_DATA_OFFSET       : {_idatDataOffset}" );
-        Logger.Debug( "-----------------------------" );
-        Logger.Debug( "-----------------------------" );
+        TraceLog.Debug( "-----------------------------" );
+        TraceLog.Debug( "-----------------------------" );
+        TraceLog.Debug( $"CHUNK_LENGTH_FIELD_SIZE: {ChunkLengthFieldSize}" );
+        TraceLog.Debug( $"SIGNATURE_LENGTH       : {SignatureLength}" );
+        TraceLog.Debug( $"IHDR_START             : {IHDRStart}" );
+        TraceLog.Debug( $"IHDR_CHUNK_TYPE_OFFSET : {IHDRChunkTypeOffset}" );
+        TraceLog.Debug( $"IHDR_CHUNK_TYPE_SIZE   : {IHDRChunkTypeSize}" );
+        TraceLog.Debug( $"IHDR_DATA_OFFSET       : {IHDRDataOffset}" );
+        TraceLog.Debug( $"IHDR_DATA_SIZE         : {IHDRDataSize}" );
+        TraceLog.Debug( $"IHDR_CRC_START         : {IHDRCrcStart}" );
+        TraceLog.Debug( $"IHDR_CRC_SIZE          : {IHDRCrcSize}" );
+        TraceLog.Debug( $"IDAT_START             : {_idatStartPosition}" );
+        TraceLog.Debug( $"IDAT_CHUNK_TYPE_OFFSET : {_idatChunkTypeOffset}" );
+        TraceLog.Debug( $"IDAT_DATA_OFFSET       : {_idatDataOffset}" );
+        TraceLog.Debug( "-----------------------------" );
+        TraceLog.Debug( "-----------------------------" );
     }
 
     /// <summary>
@@ -1090,7 +1090,7 @@ public class PNGDecoder
                 sb.Append( $"[{pngData[ offset + index + i ]:X2}]" );
             }
 
-            Logger.Debug( sb.ToString() );
+            TraceLog.Debug( sb.ToString() );
 
             index     += Math.Min( 8, remaining );
             remaining -= count;

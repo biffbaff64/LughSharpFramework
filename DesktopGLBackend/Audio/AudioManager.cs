@@ -50,14 +50,14 @@ public static class AudioManager
             }
             catch ( Exception e )
             {
-                Logger.Debug( $"Couldn't initialize audio, disabling audio: {e}" );
+                TraceLog.Debug( $"Couldn't initialize audio, disabling audio: {e}" );
 
                 audio = new MockAudio();
             }
         }
         else
         {
-            Logger.Debug( "Audio is disabled in Config, using MockAudio instead." );
+            TraceLog.Debug( "Audio is disabled in Config, using MockAudio instead." );
 
             audio = new MockAudio();
         }

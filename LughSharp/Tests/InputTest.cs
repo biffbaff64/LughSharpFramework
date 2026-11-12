@@ -24,8 +24,6 @@
 
 using LughSharp.Source;
 
-using Logger = LughSharp.Source.Utils.Logging.Logger;
-
 namespace LughSharp.Tests;
 
 [TestFixture]
@@ -54,7 +52,7 @@ public class InputTest : InputAdapter, ILughTest
     {
         if ( Engine.Input.JustTouched() )
         {
-            Logger.Debug( "JustTouched: button: "
+            TraceLog.Debug( "JustTouched: button: "
                         + ( Engine.Input.IsButtonPressed( IInput.Buttons.Left ) ? "left " : string.Empty )
                         + ( Engine.Input.IsButtonPressed( IInput.Buttons.Middle ) ? "middle " : string.Empty )
                         + ( Engine.Input.IsButtonPressed( IInput.Buttons.Right ) ? "right" : string.Empty )
@@ -66,7 +64,7 @@ public class InputTest : InputAdapter, ILughTest
         {
             if ( Engine.Input.GetDeltaX( i ) != 0 || Engine.Input.GetDeltaY( i ) != 0 )
             {
-                Logger.Debug( $"delta[{i}]: {Engine.Input.GetDeltaX( i )}, {Engine.Input.GetDeltaY( i )}" );
+                TraceLog.Debug( $"delta[{i}]: {Engine.Input.GetDeltaX( i )}, {Engine.Input.GetDeltaY( i )}" );
             }
         }
     }
@@ -83,7 +81,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnKeyDown( int keycode )
     {
-        Logger.Debug( $"key down: {IInput.Keys.NameOf( keycode, true )}" );
+        TraceLog.Debug( $"key down: {IInput.Keys.NameOf( keycode, true )}" );
 
         if ( keycode == IInput.Keys.G )
         {
@@ -96,7 +94,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnKeyUp( int keycode )
     {
-        Logger.Debug( $"key up: {IInput.Keys.NameOf( keycode, true )}" );
+        TraceLog.Debug( $"key up: {IInput.Keys.NameOf( keycode, true )}" );
 
         return false;
     }
@@ -104,7 +102,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnKeyTyped( char ch )
     {
-        Logger.Debug( $"key typed: '{ch}'" );
+        TraceLog.Debug( $"key typed: '{ch}'" );
 
         return false;
     }
@@ -112,7 +110,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnTouchDown( int screenX, int screenY, int ptr, int button )
     {
-        Logger.Debug( $"touch down: {screenX}, {screenY}, button: {IInput.Keys.NameOf( button, true )}" );
+        TraceLog.Debug( $"touch down: {screenX}, {screenY}, button: {IInput.Keys.NameOf( button, true )}" );
 
         return false;
     }
@@ -120,7 +118,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnTouchUp( int screenX, int screenY, int pointer, int button )
     {
-        Logger.Debug( $"touch up: {screenX}, {screenY}, button: {IInput.Keys.NameOf( button, true )}" );
+        TraceLog.Debug( $"touch up: {screenX}, {screenY}, button: {IInput.Keys.NameOf( button, true )}" );
 
         return false;
     }
@@ -128,7 +126,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnTouchDragged( int screenX, int screenY, int pointer )
     {
-        Logger.Debug( $"touch dragged: {screenX}, {screenY}, pointer: {pointer}" );
+        TraceLog.Debug( $"touch dragged: {screenX}, {screenY}, pointer: {pointer}" );
 
         return false;
     }
@@ -136,7 +134,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnMouseMoved( int screenX, int screenY )
     {
-        Logger.Debug( $"touch moved: {screenX}, {screenY}" );
+        TraceLog.Debug( $"touch moved: {screenX}, {screenY}" );
 
         return false;
     }
@@ -144,7 +142,7 @@ public class InputTest : InputAdapter, ILughTest
     /// <inheritdoc/>
     public override bool OnScrolled( float amountX, float amountY )
     {
-        Logger.Debug( $"scrolled: {amountY}" );
+        TraceLog.Debug( $"scrolled: {amountY}" );
 
         return false;
     }

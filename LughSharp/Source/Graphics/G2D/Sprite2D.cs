@@ -1163,32 +1163,32 @@ public class Sprite2D : TextureRegion
 
     public void DebugVertices()
     {
-        Logger.Divider();
-        Logger.Debug( "Sprite Vertices:" );
+        TraceLog.Divider();
+        TraceLog.Debug( "Sprite Vertices:" );
 
-        Logger.Debug( $"Vertices[  0 ]: {Vertices[ IBatch.X1 ]} : X1" );
-        Logger.Debug( $"Vertices[  1 ]: {Vertices[ IBatch.Y1 ]} : Y1" );
-        Logger.Debug( $"Vertices[  2 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C1 ] ):X} : C1" );
-        Logger.Debug( $"Vertices[  3 ]: {Vertices[ IBatch.U1 ]} : U1" );
-        Logger.Debug( $"Vertices[  4 ]: {Vertices[ IBatch.V1 ]} : V1" );
+        TraceLog.Debug( $"Vertices[  0 ]: {Vertices[ IBatch.X1 ]} : X1" );
+        TraceLog.Debug( $"Vertices[  1 ]: {Vertices[ IBatch.Y1 ]} : Y1" );
+        TraceLog.Debug( $"Vertices[  2 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C1 ] ):X} : C1" );
+        TraceLog.Debug( $"Vertices[  3 ]: {Vertices[ IBatch.U1 ]} : U1" );
+        TraceLog.Debug( $"Vertices[  4 ]: {Vertices[ IBatch.V1 ]} : V1" );
 
-        Logger.Debug( $"Vertices[  5 ]: {Vertices[ IBatch.X2 ]} : X2" );
-        Logger.Debug( $"Vertices[  6 ]: {Vertices[ IBatch.Y2 ]} : Y2" );
-        Logger.Debug( $"Vertices[  7 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C2 ] ):X} : C2" );
-        Logger.Debug( $"Vertices[  8 ]: {Vertices[ IBatch.U2 ]} : U2" );
-        Logger.Debug( $"Vertices[  9 ]: {Vertices[ IBatch.V2 ]} : V2" );
+        TraceLog.Debug( $"Vertices[  5 ]: {Vertices[ IBatch.X2 ]} : X2" );
+        TraceLog.Debug( $"Vertices[  6 ]: {Vertices[ IBatch.Y2 ]} : Y2" );
+        TraceLog.Debug( $"Vertices[  7 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C2 ] ):X} : C2" );
+        TraceLog.Debug( $"Vertices[  8 ]: {Vertices[ IBatch.U2 ]} : U2" );
+        TraceLog.Debug( $"Vertices[  9 ]: {Vertices[ IBatch.V2 ]} : V2" );
 
-        Logger.Debug( $"Vertices[ 10 ]: {Vertices[ IBatch.X3 ]} : X3" );
-        Logger.Debug( $"Vertices[ 11 ]: {Vertices[ IBatch.Y3 ]} : Y3" );
-        Logger.Debug( $"Vertices[ 12 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C3 ] ):X} : C3" );
-        Logger.Debug( $"Vertices[ 13 ]: {Vertices[ IBatch.U3 ]} : U3" );
-        Logger.Debug( $"Vertices[ 14 ]: {Vertices[ IBatch.V3 ]} : V3" );
+        TraceLog.Debug( $"Vertices[ 10 ]: {Vertices[ IBatch.X3 ]} : X3" );
+        TraceLog.Debug( $"Vertices[ 11 ]: {Vertices[ IBatch.Y3 ]} : Y3" );
+        TraceLog.Debug( $"Vertices[ 12 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C3 ] ):X} : C3" );
+        TraceLog.Debug( $"Vertices[ 13 ]: {Vertices[ IBatch.U3 ]} : U3" );
+        TraceLog.Debug( $"Vertices[ 14 ]: {Vertices[ IBatch.V3 ]} : V3" );
 
-        Logger.Debug( $"Vertices[ 15 ]: {Vertices[ IBatch.X4 ]} : X4" );
-        Logger.Debug( $"Vertices[ 16 ]: {Vertices[ IBatch.Y4 ]} : Y4" );
-        Logger.Debug( $"Vertices[ 17 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C4 ] ):X} : C4" );
-        Logger.Debug( $"Vertices[ 18 ]: {Vertices[ IBatch.U4 ]} : U4" );
-        Logger.Debug( $"Vertices[ 19 ]: {Vertices[ IBatch.V4 ]} : V4" );
+        TraceLog.Debug( $"Vertices[ 15 ]: {Vertices[ IBatch.X4 ]} : X4" );
+        TraceLog.Debug( $"Vertices[ 16 ]: {Vertices[ IBatch.Y4 ]} : Y4" );
+        TraceLog.Debug( $"Vertices[ 17 ]: {NumberUtils.FloatToUintBits( Vertices[ IBatch.C4 ] ):X} : C4" );
+        TraceLog.Debug( $"Vertices[ 18 ]: {Vertices[ IBatch.U4 ]} : U4" );
+        TraceLog.Debug( $"Vertices[ 19 ]: {Vertices[ IBatch.V4 ]} : V4" );
     }
 }
 

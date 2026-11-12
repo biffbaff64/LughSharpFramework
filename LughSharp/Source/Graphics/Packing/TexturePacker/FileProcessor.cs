@@ -300,7 +300,7 @@ public class FileProcessor
             if ( dir == null )
             {
                 // Log a warning if a file has no parent directory
-                Logger.Error( $"File '{file.FullName}' has no parent directory." );
+                TraceLog.Error( $"File '{file.FullName}' has no parent directory." );
             }
             else
             {
@@ -517,24 +517,24 @@ public class FileProcessor
                     switch ( t )
                     {
                         case (string name, string value):
-                            Logger.Debug( $"{name}: {value}" );
+                            TraceLog.Debug( $"{name}: {value}" );
 
                             break;
 
                         case (string infoName, FileInfo info):
-                            Logger.Debug( $"{infoName}: {info.Name}" );
+                            TraceLog.Debug( $"{infoName}: {info.Name}" );
 
                             break;
 
                         case (string dirName, DirectoryInfo directoryInfo):
-                            Logger.Debug( $"{dirName}: {directoryInfo.Name}" );
+                            TraceLog.Debug( $"{dirName}: {directoryInfo.Name}" );
 
                             break;
 
                         default:
                             if ( t != null )
                             {
-                                Logger.Debug( t.ToString()! );
+                                TraceLog.Debug( t.ToString()! );
                             }
 
                             break;
@@ -542,10 +542,10 @@ public class FileProcessor
                 }
             }
 
-            Logger.Debug( $"InputFile      : {InputFile?.FullName ?? "null"}" );
-            Logger.Debug( $"OutputFileName : {OutputFileName ?? "null"}" );
-            Logger.Debug( $"OutputDirectory: {OutputDirectory?.FullName ?? "null"}" );
-            Logger.Debug( $"Depth          : {Depth}" );
+            TraceLog.Debug( $"InputFile      : {InputFile?.FullName ?? "null"}" );
+            TraceLog.Debug( $"OutputFileName : {OutputFileName ?? "null"}" );
+            TraceLog.Debug( $"OutputDirectory: {OutputDirectory?.FullName ?? "null"}" );
+            TraceLog.Debug( $"Depth          : {Depth}" );
         }
     }
 }

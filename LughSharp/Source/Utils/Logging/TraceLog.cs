@@ -34,12 +34,12 @@ namespace LughSharp.Source.Utils.Logging;
 /// <li>Debug messages will not work if (TraceLevel &amp; LOG_DEBUG) is false.</li>
 /// <li>Error Debug messages will not work if (TraceLevel &amp; LOG_ERROR) is false.</li>
 /// <para>
-/// To enable writing to file, <see cref="EnableWriteToFile" /> must be TRUE
-/// and <see cref="OpenDebugFile" /> must be called.
+/// By default, TraceLog creates a file in the <see cref="Files.AssemblyDirectory"/>
+/// called "logs/trace.txt". This filename can be overridden by calling <see cref="OverrideDebugFile"/>.
 /// </para>
 /// </summary>
 [PublicAPI]
-public static class Logger
+public static class TraceLog
 {
     // Enable / Disable flags.
     public const int LogNone  = 0;
@@ -58,9 +58,8 @@ public static class Logger
 
     // ========================================================================
 
-    public static bool EnableWriteToFile { get; set; }
-    public static int  TraceLevel        { get; set; } = LogNone;
-    public static bool IsMinimal         { get; set; }
+    public static int  TraceLevel { get; set; } = LogNone;
+    public static bool IsMinimal  { get; set; }
 
     // ========================================================================
 
@@ -77,21 +76,13 @@ public static class Logger
     /// Initialises the Logger.
     /// </summary>
     /// <param name="logLevel"> The initially enabled log level(s). </param>
-    /// <param name="enableWriteToFile"> TRUE to enable outputting messages to a file. </param>
-    /// <param name="filename"> The name of the file to write to. Default is trace.txt. </param>
     [Conditional( "DEBUG" )]
-    public static void Initialise( int logLevel = LogDebug | LogError,
-                                   bool enableWriteToFile = true,
-                                   string filename = DefaultTraceFilename )
+    public static void Initialise( int logLevel = LogDebug | LogError )
     {
-        TraceLevel        = logLevel;
-        EnableWriteToFile = enableWriteToFile;
-        IsMinimal         = false;
+        TraceLevel = logLevel;
+        IsMinimal  = false;
 
-        if ( EnableWriteToFile )
-        {
-            OpenDebugFile( filename, true );
-        }
+        OpenDebugFile( DefaultTraceFilename, true );
     }
 
     /// <summary>
@@ -128,7 +119,7 @@ public static class Logger
             Divider();
         }
     }
-    
+
     /// <summary>
     /// Send a DEBUG message to output window/console/File.
     /// </summary>
@@ -206,15 +197,15 @@ public static class Logger
         }
 
         CallerID? callerID = IsMinimal
-            ? null
-            : MakeCallerID( callerFilePath, callerMethod, callerLine );
+                                 ? null
+                                 : MakeCallerID( callerFilePath, callerMethod, callerLine );
 
         string str = CreateMessage( tag, callerID, message );
 
         Console.WriteLine( str );
         WriteToFile( str );
     }
-    
+
     /// <summary>
     /// Adds a dividing line to text output.
     /// </summary>
@@ -273,6 +264,21 @@ public static class Logger
     }
 
     /// <summary>
+    /// Override the current debug file.
+    /// Closes the current debug file and opens a new one.
+    /// </summary>
+    /// <param name="fileName">
+    /// The filename. This should be filename only, without path, and the file will be
+    /// created in a 'logs' folder in the working directory.
+    /// </param>
+    [Conditional( "DEBUG" )]
+    public static void OverrideDebugFile( string fileName )
+    {
+        CloseDebugFile();
+        OpenDebugFile( fileName, true );
+    }
+
+    /// <summary>
     /// Opens a physical file for writing copies of debug messages to.
     /// </summary>
     /// <param name="fileName">
@@ -296,7 +302,7 @@ public static class Logger
             string baseDirectory = Files.LughSharpUser;
 
             Directory.CreateDirectory( baseDirectory );
-            
+
             // Construct the log directory path
             _debugFilePath = $"{baseDirectory}{Path.DirectorySeparatorChar}";
             _debugFileName = fileName;
@@ -318,20 +324,17 @@ public static class Logger
         }
         catch ( DirectoryNotFoundException dnf )
         {
-            Console.WriteLine( $"Logs directory not found!: {dnf.Message}");
-            
-            _debugFilePath    = null!;
-            _debugFileName    = null!;
-            EnableWriteToFile = false;
-            
+            Console.WriteLine( $"Logs directory not found!: {dnf.Message}" );
+
+            _debugFilePath     = null!;
+            _debugFileName     = null!;
         }
         catch ( Exception )
         {
             Console.WriteLine( $"Unable to open log file: {_debugFilePath + _debugFileName}" );
 
-            _debugFilePath    = null!;
-            _debugFileName    = null!;
-            EnableWriteToFile = false;
+            _debugFilePath     = null!;
+            _debugFileName     = null!;
         }
     }
 
@@ -348,10 +351,6 @@ public static class Logger
         if ( !File.Exists( filePath ) )
         {
             throw new FileNotFoundException( $"Output file does not exist!: {filePath}" );
-
-//            Error( $"Output file does not exist!: {filePath}" );
-            
-//            OpenDebugFile( filePath, true );
         }
 
         try
@@ -529,7 +528,7 @@ public static class Logger
         return traceLevel switch
                {
                    LogDebug
-                       or LogError => ( TraceLevel & traceLevel ) != 0,
+                    or LogError => ( TraceLevel & traceLevel ) != 0,
                    var _ => false
                };
     }

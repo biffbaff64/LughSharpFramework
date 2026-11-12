@@ -88,7 +88,7 @@ public class IsometricTiledMapRenderer : BatchTileMapRenderer
 
         if ( _invIsotransform == null )
         {
-            Logger.Debug( "_invIsotransform is null!" );
+            TraceLog.Debug( "_invIsotransform is null!" );
         }
         else
         {

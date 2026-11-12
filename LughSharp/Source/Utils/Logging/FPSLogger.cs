@@ -69,7 +69,7 @@ public class FPSLogger
         {
             if ( _fps <= _bound )
             {
-                Logger.Debug( $"FPS: {_fps}" );
+                TraceLog.Debug( $"FPS: {_fps}" );
             }
 
             _lastLogTime = currentTime;

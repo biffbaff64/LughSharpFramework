@@ -129,7 +129,7 @@ public class AssetManager : IDisposable
     {
         if ( defaultLoaders )
         {
-            Logger.Debug( "Setting Default Asset Loaders..." );
+            TraceLog.Debug( "Setting Default Asset Loaders..." );
 
             //@formatter:off
             SetLoader( typeof( BitmapFont ),        new BitmapFontLoader( resolver ) );
@@ -155,7 +155,7 @@ public class AssetManager : IDisposable
 //            SetLoader( typeof( Json ), ",json", new JsonLoader( resolver ) );
             //@formatter:on
 
-            Logger.Debug( "Done." );
+            TraceLog.Debug( "Done." );
         }
 
         _executor          = new AsyncExecutor( 1, "AssetManager" );
@@ -670,7 +670,7 @@ public class AssetManager : IDisposable
     /// <param name="parameters"></param>
     public void Load< T >( string? filename, AssetLoaderParameters? parameters = null )
     {
-        Logger.Debug(  $"Loading {filename}" );
+        TraceLog.Debug(  $"Loading {filename}" );
         Load( filename, typeof( T ), parameters );
     }
 
@@ -1580,33 +1580,33 @@ public class AssetManager : IDisposable
     {
         lock ( this )
         {
-            Logger.Divider();
-            Logger.Debug( $"_assetTypes[].Count: {_assetTypes.Count}" );
+            TraceLog.Divider();
+            TraceLog.Debug( $"_assetTypes[].Count: {_assetTypes.Count}" );
 
             foreach ( string key in _assetTypes.Keys )
             {
-                Logger.Debug( $"Key: {key}: " );
+                TraceLog.Debug( $"Key: {key}: " );
 
                 foreach ( Type value in _assetTypes.Values )
                 {
-                    Logger.Debug( $"Value: {value}" );
+                    TraceLog.Debug( $"Value: {value}" );
                 }
             }
 
-            Logger.Debug( $"_assets Type Count  : {_assets.Count}" );
-            Logger.Debug( $"_assets Count       : {_assetTypes.Count}" );
-            Logger.Debug( $"_loaders Count      : {_loaders.Count}" );
-            Logger.Debug( $"_loaded             : {_loaded}" );
-            Logger.Debug( $"_toLoad             : {_toLoad}" );
-            Logger.Debug( $"_loadQueue Count    : {_loadQueue.Count}" );
-            Logger.Debug( $"_tasks Count        : {_tasks.Count}" );
-            Logger.Divider();
+            TraceLog.Debug( $"_assets Type Count  : {_assets.Count}" );
+            TraceLog.Debug( $"_assets Count       : {_assetTypes.Count}" );
+            TraceLog.Debug( $"_loaders Count      : {_loaders.Count}" );
+            TraceLog.Debug( $"_loaded             : {_loaded}" );
+            TraceLog.Debug( $"_toLoad             : {_toLoad}" );
+            TraceLog.Debug( $"_loadQueue Count    : {_loadQueue.Count}" );
+            TraceLog.Debug( $"_tasks Count        : {_tasks.Count}" );
+            TraceLog.Divider();
 
             List< string? > names = GetAssetNames();
 
             if ( names.Count == 0 )
             {
-                Logger.Debug( "No assets loaded." );
+                TraceLog.Debug( "No assets loaded." );
 
                 return;
             }
@@ -1618,7 +1618,7 @@ public class AssetManager : IDisposable
                     Type    type  = GetAssetType( name );
                     object? asset = Get( name );
 
-                    Logger.Debug( $"Asset: {name}, Type: {type.Name}, " +
+                    TraceLog.Debug( $"Asset: {name}, Type: {type.Name}, " +
                                   $"Asset: {( asset != null ? "Loaded" : "NULL" )}" );
                 }
             }
@@ -1633,10 +1633,10 @@ public class AssetManager : IDisposable
             Guard.Against.Null( _loaders );
             Guard.Against.Null( _assetTypes );
 
-            Logger.Debug( $"Number of Types : {_assets.Count}" );
-            Logger.Debug( $"Number of Assets: {_assetTypes.Count}" );
+            TraceLog.Debug( $"Number of Types : {_assets.Count}" );
+            TraceLog.Debug( $"Number of Assets: {_assetTypes.Count}" );
 
-            Logger.Debug( $"\n--- Asset Loader Debug Dump ({_loaders.Count} Asset Types Registered) ---" );
+            TraceLog.Debug( $"\n--- Asset Loader Debug Dump ({_loaders.Count} Asset Types Registered) ---" );
 
             // Iterate over the outer Dictionary (Key: Asset Type)
             foreach ( KeyValuePair< Type, Dictionary< string, AssetLoader > > outerEntry in _loaders )
@@ -1644,8 +1644,8 @@ public class AssetManager : IDisposable
                 Type                              assetType    = outerEntry.Key;
                 Dictionary< string, AssetLoader > innerLoaders = outerEntry.Value;
 
-                Logger.Debug( $"\n[ASSET TYPE]: {assetType.Name} (Total Loaders: {innerLoaders.Count})" );
-                Logger.Debug( "--------------------------------------------------" );
+                TraceLog.Debug( $"\n[ASSET TYPE]: {assetType.Name} (Total Loaders: {innerLoaders.Count})" );
+                TraceLog.Debug( "--------------------------------------------------" );
 
                 // Iterate over the inner Dictionary (Key: Asset Name, Value: Concrete Loader)
                 foreach ( KeyValuePair< string, AssetLoader > innerEntry in innerLoaders )
@@ -1661,14 +1661,14 @@ public class AssetManager : IDisposable
                     // Get the actual derived class name (e.g., "TextureLoader" or "SoundLoader")
                     Type concreteType = loader.GetType();
 
-                    Logger.Debug( $"  - Suffix        : '{assetName}'" );
-                    Logger.Debug( $"    [Loader Class]: {concreteType.Name}" );
+                    TraceLog.Debug( $"  - Suffix        : '{assetName}'" );
+                    TraceLog.Debug( $"    [Loader Class]: {concreteType.Name}" );
                 }
             }
 
             DisplayMetrics();
 
-            Logger.Debug( "\n--- End of Debug Dump ---" );
+            TraceLog.Debug( "\n--- End of Debug Dump ---" );
         }
     }
 

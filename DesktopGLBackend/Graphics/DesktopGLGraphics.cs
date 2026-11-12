@@ -489,7 +489,7 @@ public class DesktopGLGraphics : GraphicsDevice
         if ( ( viewport[ 0 ] != x ) || ( viewport[ 1 ] != y ) ||
              ( viewport[ 2 ] != width ) || ( viewport[ 3 ] != height ) )
         {
-            Logger.Error( "Viewport dimensions mismatch!"
+            TraceLog.Error( "Viewport dimensions mismatch!"
                         + $"\nRequested: [{x}, {y}, {width}, {height}]"
                         + $"\nActual: [{viewport[ 0 ]}, {viewport[ 1 ]}, "
                         + $"{viewport[ 2 ]}, {viewport[ 3 ]}]" );

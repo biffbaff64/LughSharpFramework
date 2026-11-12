@@ -185,9 +185,9 @@ public class ColorWIP
         
         if ( showDebug )
         {
-            Logger.Debug( $"R: {R}, G: {G}, B: {B}, A: {A}" );
-            Logger.Debug( $"RGBAPackedColor: {RGBAPackedColor}, {RGBAPackedColor:X8}" );
-            Logger.Debug( $"ABGRPackedColor: {ABGRPackedColor}, {ABGRPackedColor:X8}" );
+            TraceLog.Debug( $"R: {R}, G: {G}, B: {B}, A: {A}" );
+            TraceLog.Debug( $"RGBAPackedColor: {RGBAPackedColor}, {RGBAPackedColor:X8}" );
+            TraceLog.Debug( $"ABGRPackedColor: {ABGRPackedColor}, {ABGRPackedColor:X8}" );
         }
 
         return this;

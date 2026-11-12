@@ -229,7 +229,7 @@ public class BitmapFontData
     {
         if ( ImagePaths != null )
         {
-            Logger.Error( "BitmapFont Already loaded." );
+            TraceLog.Error( "BitmapFont Already loaded." );
 
             return;
         }
@@ -302,7 +302,7 @@ public class BitmapFontData
                 }
                 catch ( Exception e )
                 {
-                    Logger.Error( $"IGNORED NumberFormatException: {e.Message}" );
+                    TraceLog.Error( $"IGNORED NumberFormatException: {e.Message}" );
                 }
             }
 
@@ -396,14 +396,14 @@ public class BitmapFontData
                 if ( ( parts.Length < 3 ) || ( parts[ 0 ] != "char" ) || ( parts[ 1 ] != "id" ) )
                 {
                     // Handle unexpected format, maybe throw an exception
-                    Logger.Error( $"Unexpected 'char' line format: {line}" );
+                    TraceLog.Error( $"Unexpected 'char' line format: {line}" );
 
                     continue;
                 }
 
                 if ( !int.TryParse( parts[ 2 ], out int ch ) )
                 {
-                    Logger.Error( $"Skipping malformed 'char' line (invalid ID): {line}" );
+                    TraceLog.Error( $"Skipping malformed 'char' line (invalid ID): {line}" );
 
                     continue;
                 }
@@ -463,7 +463,7 @@ public class BitmapFontData
                             {
                                 if ( !int.TryParse( parts[ currentPartIndex ], out int parsedPage ) )
                                 {
-                                    Logger.Error( $"IGNORED NumberFormatException: Invalid page ID: " +
+                                    TraceLog.Error( $"IGNORED NumberFormatException: Invalid page ID: " +
                                                   $"{parts[ currentPartIndex ]} on line: {line}" );
                                 }
 
@@ -471,7 +471,7 @@ public class BitmapFontData
                             }
                             catch ( Exception ignored )
                             {
-                                Logger.Error( $"IGNORED Exception parsing page ID: {ignored.Message}" );
+                                TraceLog.Error( $"IGNORED Exception parsing page ID: {ignored.Message}" );
                             }
 
                             currentPartIndex++; // Move past the page value

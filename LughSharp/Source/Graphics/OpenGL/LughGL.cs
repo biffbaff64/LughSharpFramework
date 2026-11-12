@@ -126,7 +126,7 @@ public class LughGL
 
         if ( currentBuffer[ 0 ] != expectedBuffer )
         {
-            Logger.Error( $"Buffer not bound correctly! Expected {expectedBuffer}, got {currentBuffer[ 0 ]}" );
+            TraceLog.Error( $"Buffer not bound correctly! Expected {expectedBuffer}, got {currentBuffer[ 0 ]}" );
         }
     }
 
@@ -145,7 +145,7 @@ public class LughGL
 
         if ( dataPtr == IntPtr.Zero )
         {
-            Logger.Debug( "Error: Failed to map VBO." );
+            TraceLog.Debug( "Error: Failed to map VBO." );
 
             return null;
         }
@@ -178,17 +178,17 @@ public class LughGL
             return;
         }
 
-        Logger.Debug( $"sizeInBytes: {sizeInBytes}" );
-        Logger.Debug( $"vertexSizeInFloats: {vertexSizeInFloats}" );
-        Logger.Debug( $"data.Length: {data.Length}" );
+        TraceLog.Debug( $"sizeInBytes: {sizeInBytes}" );
+        TraceLog.Debug( $"vertexSizeInFloats: {vertexSizeInFloats}" );
+        TraceLog.Debug( $"data.Length: {data.Length}" );
 
         for ( var i = 0; i < data.Length; i += vertexSizeInFloats )
         {
-            Logger.Debug( $"Vertex {i / vertexSizeInFloats}: " );
+            TraceLog.Debug( $"Vertex {i / vertexSizeInFloats}: " );
 
             for ( var j = 0; j < vertexSizeInFloats; j++ )
             {
-                Logger.Debug( $"{data[ i + j ]} " );
+                TraceLog.Debug( $"{data[ i + j ]} " );
             }
         }
     }

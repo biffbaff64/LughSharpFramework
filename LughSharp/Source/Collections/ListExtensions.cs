@@ -122,16 +122,16 @@ public static class ListExtensions
         /// </summary>
         public void DebugPrint()
         {
-            Logger.Debug( $"{target.Count} items in list {nameof( target )}" );
+            TraceLog.Debug( $"{target.Count} items in list {nameof( target )}" );
 
-            Logger.IsMinimal = true;
+            TraceLog.IsMinimal = true;
 
             foreach ( T entry in target )
             {
-                Logger.Debug( $"{entry}" );
+                TraceLog.Debug( $"{entry}" );
             }
 
-            Logger.IsMinimal = false;
+            TraceLog.IsMinimal = false;
         }
     }
 

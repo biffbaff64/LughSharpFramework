@@ -429,17 +429,17 @@ public abstract class Camera
 
     public void Debug()
     {
-        Logger.Divider();
-        Logger.Debug( $"Name: {Name}" );
-        Logger.Debug( $"Position: X:{Position.X}, Y:{Position.Y}, Z:{Position.Z}" );
-        Logger.Debug( $"Viewport: {ViewportWidth}x{ViewportHeight}" );
-        Logger.Debug( $"Direction: X:{Direction.X}, Y:{Direction.Y}, Z:{Direction.Z}" );
-        Logger.Debug( $"Up: X:{Up.X}, Y:{Up.Y}, Z:{Up.Z}" );
-        Logger.Debug( $"Near: {Near}" );
-        Logger.Debug( $"Far: {Far}" );
-        Logger.Debug( $"Projection Matrix:\n {ProjectionMatrix}" );
-        Logger.Debug( $"View Matrix:\n {ViewMatrix}" );
-        Logger.Debug( $"Combined Matrix:\n {Combined}" );
+        TraceLog.Divider();
+        TraceLog.Debug( $"Name: {Name}" );
+        TraceLog.Debug( $"Position: X:{Position.X}, Y:{Position.Y}, Z:{Position.Z}" );
+        TraceLog.Debug( $"Viewport: {ViewportWidth}x{ViewportHeight}" );
+        TraceLog.Debug( $"Direction: X:{Direction.X}, Y:{Direction.Y}, Z:{Direction.Z}" );
+        TraceLog.Debug( $"Up: X:{Up.X}, Y:{Up.Y}, Z:{Up.Z}" );
+        TraceLog.Debug( $"Near: {Near}" );
+        TraceLog.Debug( $"Far: {Far}" );
+        TraceLog.Debug( $"Projection Matrix:\n {ProjectionMatrix}" );
+        TraceLog.Debug( $"View Matrix:\n {ViewMatrix}" );
+        TraceLog.Debug( $"Combined Matrix:\n {Combined}" );
     }
 }
 
