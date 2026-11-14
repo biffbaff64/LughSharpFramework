@@ -398,9 +398,7 @@ public class VertexBufferObjectWithVAO : IVertexData
     // ========================================================================
     // ========================================================================
 
-    /// <summary>
-    /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
-    /// </summary>
+    /// <inheritdoc />
     public void Dispose()
     {
         Dispose( true );
@@ -425,3 +423,7 @@ public class VertexBufferObjectWithVAO : IVertexData
         }
     }
 }
+
+// ============================================================================
+// ============================================================================
+

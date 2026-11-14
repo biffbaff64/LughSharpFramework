@@ -74,7 +74,7 @@ public static class Engine
     /// Note: Only the flag is provided by this library. It is intended for use in
     /// local game code.
     /// </para>
-    /// Defaults to FALSE and, on non-debug builds this will be enforced.
+    /// Defaults to FALSE. On non-debug builds this will be enforced.
     /// </summary>
     public static bool DevMode
     {
@@ -102,21 +102,13 @@ public static class Engine
     /// </para>
     /// <para>
     /// Note: Only the flag is provided by this library. It is intended for use in
-    /// local game code. Paragraph 2 above is not governed by this flag. Only paragraph
-    /// 1 applies.
+    /// local game code.
     /// </para>
-    /// Defaults to FALSE and, on non-debug builds this will be enforced.
+    /// Defaults to FALSE.
     /// </summary>
     public static bool GodMode
     {
-        get
-        {
-            #if DEBUG
-            return field;
-            #else
-            return false;
-            #endif
-        }
+        get;
         set;
     }
 
@@ -192,6 +184,7 @@ public static class Engine
     /// </summary>
     public static void Initialise( IApplication app,
                                    ApplicationType appType,
+                                   PlatformFamily platformFamily,
                                    string assetsRoot = "Assets" )
     {
         App = app;
@@ -204,15 +197,21 @@ public static class Engine
         CheckEnableGodMode();
         CheckEnableMobileEmu();
 
+        // Set the OpenGL bindings to use.
         Bindings = new GLBindings();
 
-        // Generate the shader constants header. This is required for any shaders
-        // defined in .glsl files to be parsed correctly.
-        //TODO: Is this still needed?
+        // Generate the shader constants header. This is required for any
+        // shaders defined in .glsl files to be parsed correctly.
         ShaderConstants.ParseGlslHeader();
 
-        // Set the target platform for the users application.
-        LughPlatform.TargetPlatform = appType;
+        // Set the target platform and application type for the users application.
+        LughPlatform.TargetApplicationType = appType;
+        LughPlatform.PlatformFamilyGroup   = platformFamily;
+        LughPlatform.ValidateApplicationAndPlatform();
+        
+        #if DEBUG
+        TraceLog.Debug( APrayerToTheGoddess );
+        #endif
     }
 
     /// <summary>
@@ -307,9 +306,6 @@ public static class Engine
         }
     }
 
-    // ========================================================================
-    // ========================================================================
-
     /// <summary>
     /// Checks if the specified environment variable a) exists, and b) is set to
     /// the specified value.
@@ -332,9 +328,6 @@ public static class Engine
         return false;
     }
 
-    // ========================================================================
-    // ========================================================================
-
     /// <summary>
     /// Performs Engine Shutdown operations.
     /// </summary>
@@ -351,14 +344,16 @@ public static class Engine
     // ========================================================================
     // ========================================================================
 
-    public const string APrayerToTheGoddess =
-        "Oh Blessed Goddess, "
-      + "Enlighten what is dark in me, "
-      + "Strengthen what is weak in me, "
-      + "Mend what is broken in me, "
-      + "Bind what is bruised in me, "
-      + "Heal what is sick in me, "
-      + "Revive whatever peace & love has died in me.";
+    private const string APrayerToTheGoddess =
+        "\n---------------------------------------------\n"
+      + "Oh Blessed Goddess, \n"
+      + "Enlighten what is dark in me, \n"
+      + "Strengthen what is weak in me, \n"
+      + "Mend what is broken in me, \n"
+      + "Bind what is bruised in me, \n"
+      + "Heal what is sick in me, \n"
+      + "Revive whatever peace & love has died in me.\n"
+      + "---------------------------------------------\n";
 }
 
 // ============================================================================

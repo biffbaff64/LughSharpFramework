@@ -43,21 +43,54 @@ public static class LughPlatform
 
     // ========================================================================
 
-    public static bool IsIos     { get; private set; } = false; //TODO: For the future, concentrating on desktop for now. 
-    public static bool IsAndroid { get; private set; } = false; //TODO: For the future, concentrating on desktop for now.
-    public static bool IsXBox    { get; private set; } = false; //TODO: For the future, concentrating on desktop for now.
+    public static bool IsIos { get; private set; } = false; //TODO: For the future, concentrating on desktop for now. 
+
+    public static bool IsAndroid { get; private set; } =
+        false; //TODO: For the future, concentrating on desktop for now.
+
+    public static bool IsXBox { get; private set; } = false; //TODO: For the future, concentrating on desktop for now.
 
     // ========================================================================
 
+    public static bool ValidateApplicationAndPlatform()
+    {
+        bool valid = PlatformFamilyGroup switch
+                     {
+                         // TODO: Console support is not currently implemented. 14.11.26
+                         PlatformFamily.Console => false,
+                         PlatformFamily.Desktop => TargetApplicationType switch
+                                                   {
+                                                       ApplicationType.Desktop or ApplicationType.WebGL => true,
+                                                       var _                                            => false
+                                                   },
+                         PlatformFamily.Mobile => TargetApplicationType switch
+                                                  {
+                                                      ApplicationType.Android or ApplicationType.IOS => true,
+                                                      var _                                          => false
+                                                  },
+
+                         // ----------------------------------
+         
+                         PlatformFamily.Unknown => false,
+                         _                      => false
+                     };
+
+        if ( !valid )
+        {
+            throw new LughRuntimeException( $"Platform/Application Type mismatch: "
+                                          + $"{PlatformFamilyGroup}::{TargetApplicationType}" );
+        }
+
+        return valid;
+    }
+
     /// <summary>
-    /// The target platform for the app.
-    /// Must be a member of the enum <see cref="ApplicationType"/>
+    /// The target platform. Must be a member of the enum <see cref="ApplicationType"/>
     /// </summary>
     /// <exception cref="LughRuntimeException">
-    /// Thrown if the target platform is undefined ( get operation ), or
-    /// if an invalid target is provided ( set operation ).
+    /// Thrown if the target platform is either undefined or unsupported. 
     /// </exception>
-    public static ApplicationType TargetPlatform
+    public static ApplicationType TargetApplicationType
     {
         get
         {
@@ -66,7 +99,7 @@ public static class LughPlatform
                 return field;
             }
 
-            throw new LughRuntimeException( $"Undefined Target Platform: {field.ToString()}" );
+            throw new LughRuntimeException( $"Undefined/Unsupported Target Platform: {field.ToString()}" );
         }
         set
         {
@@ -76,7 +109,7 @@ public static class LughPlatform
             }
             else
             {
-                throw new LughRuntimeException( $"Unsupported Target Platform: {value.ToString()}" );
+                throw new LughRuntimeException( $"Undefined/Unsupported Target Platform: {field.ToString()}" );
             }
         }
     }
@@ -127,19 +160,11 @@ public static class LughPlatform
                    var _ => false
                };
     }
-    
+
     /// <summary>
     /// Returns TRUE if the platform is mobile ( either iOS or Android ).
     /// </summary>
     public static bool IsMobile => IsIos || IsAndroid;
-
-    /// <summary>
-    /// Returns a string representation of a new GUID structure.
-    /// </summary>
-    public static string RandomUUID()
-    {
-        return Guid.NewGuid().ToString();
-    }
 }
 
 // ============================================================================

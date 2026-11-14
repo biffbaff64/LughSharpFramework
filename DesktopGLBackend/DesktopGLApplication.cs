@@ -121,7 +121,7 @@ public class DesktopGLApplication : IApplication
         //
         // This MUST be the first call, so that the Logger and Engine.App
         // global are initialised correctly.
-        Engine.Initialise( this, ApplicationType.Desktop );
+        Engine.Initialise( this, ApplicationType.Desktop, PlatformFamily.Desktop );
 
         // ====================================================================
         // ====================================================================
@@ -158,7 +158,7 @@ public class DesktopGLApplication : IApplication
         // immediately (see CreateWindow) and tracked here.
         Windows.Add( CreateWindow( AppConfig, listener, null ) );
 
-        Engine.Graphics.SetBackend( LughPlatform.TargetPlatform, OglProfile );
+        Engine.Graphics.SetBackend( LughPlatform.TargetApplicationType, OglProfile );
     }
 
     // ========================================================================

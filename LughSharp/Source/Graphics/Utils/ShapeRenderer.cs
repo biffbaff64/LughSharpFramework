@@ -30,6 +30,7 @@ namespace LughSharp.Source.Graphics.Utils;
 [PublicAPI]
 public class ShapeRenderer : IDisposable
 {
+    [PublicAPI]
     public enum ShapeRenderType
     {
         Points = IGL.GLPoints,
@@ -45,62 +46,71 @@ public class ShapeRenderer : IDisposable
 
     // ========================================================================
 
-    private readonly Color   _color                = new( 1, 1, 1, 1 );
     private readonly Matrix4 _combinedMatrix       = new();
     private readonly float   _defaultRectLineWidth = 0.75f;
     private readonly Vector2 _tmp                  = new();
 
-    private bool    _matrixDirty;
-    private Matrix4 _projectionMatrix = new();
-    private Matrix4 _transformMatrix  = new();
+    private bool _matrixDirty;
 
     // ========================================================================
 
+    /// <summary>
+    /// Creates a new ShapeRenderer.
+    /// </summary>
+    /// <param name="maxVertices"> The maximum allowed vertices, defaults to 5000. </param>
+    /// <param name="defaultShader">
+    /// The <see cref="ShaderProgram"/> to use, defaults to null.
+    /// </param>
     public ShapeRenderer( int maxVertices = 5000, ShaderProgram? defaultShader = null )
     {
         Renderer = defaultShader == null
-            ? new ImmediateModeRenderer20( maxVertices, false, true, 0 )
-            : new ImmediateModeRenderer20( maxVertices, false, true, 0, defaultShader );
+                       ? new ImmediateModeRenderer20( maxVertices, false, true, 0 )
+                       : new ImmediateModeRenderer20( maxVertices, false, true, 0, defaultShader );
 
-        _projectionMatrix.SetToOrtho2D( 0, 0, Engine.Graphics.WindowWidth, Engine.Graphics.WindowHeight );
+        ProjectionMatrix.SetToOrtho2D( 0, 0, Engine.Graphics.WindowWidth, Engine.Graphics.WindowHeight );
         _matrixDirty = true;
     }
 
+    /// <summary>
+    /// The <see cref="Color"/> to use.
+    /// </summary>
     public Color Color
     {
-        get => _color;
-        set => _color.Set( value );
-    }
+        get;
+        set => field.Set( value );
+    } = new( 1, 1, 1, 1 );
 
+    /// <summary>
+    /// The ProjetionMatrix.
+    /// </summary>
     public Matrix4 ProjectionMatrix
     {
-        get => _projectionMatrix;
+        get;
         set
         {
-            _projectionMatrix = value;
-            _matrixDirty      = true;
+            field        = value;
+            _matrixDirty = true;
         }
-    }
+    } = new();
 
+    /// <summary>
+    /// The TransformMatrix.
+    /// </summary>
     public Matrix4 TransformMatrix
     {
-        get => _transformMatrix;
+        get;
         set
         {
-            _transformMatrix = value;
-            _matrixDirty     = true;
+            field        = value;
+            _matrixDirty = true;
         }
-    }
-
-    public void Dispose()
-    {
-    }
+    } = new();
 
     // ========================================================================
 
     public void SetColor( float r, float g, float b, float a )
     {
-        _color.Set( r, g, b, a );
+        Color.Set( r, g, b, a );
     }
 
     public void UpdateMatrices()
@@ -163,8 +173,8 @@ public class ShapeRenderer : IDisposable
 
         if ( _matrixDirty )
         {
-            _combinedMatrix.Set( _projectionMatrix );
-            Matrix4.Mul( _combinedMatrix.Val, _transformMatrix.Val );
+            _combinedMatrix.Set( ProjectionMatrix );
+            Matrix4.Mul( _combinedMatrix.Val, TransformMatrix.Val );
             _matrixDirty = false;
         }
 
@@ -232,28 +242,28 @@ public class ShapeRenderer : IDisposable
         }
 
         Check( ShapeRenderType.Points, null, 1 );
-        Renderer.SetColor( _color );
+        Renderer.SetColor( Color );
         Renderer.Vertex( x, y, z );
     }
 
     public void Line( float x, float y, float z, float x2, float y2, float z2 )
     {
-        Line( x, y, z, x2, y2, z2, _color, _color );
+        Line( x, y, z, x2, y2, z2, Color, Color );
     }
 
     public void Line( Vector3 v0, Vector3 v1 )
     {
-        Line( v0.X, v0.Y, v0.Z, v1.X, v1.Y, v1.Z, _color, _color );
+        Line( v0.X, v0.Y, v0.Z, v1.X, v1.Y, v1.Z, Color, Color );
     }
 
     public void Line( float x, float y, float x2, float y2 )
     {
-        Line( x, y, 0.0f, x2, y2, 0.0f, _color, _color );
+        Line( x, y, 0.0f, x2, y2, 0.0f, Color, Color );
     }
 
     public void Line( Vector2 v0, Vector2 v1 )
     {
-        Line( v0.X, v0.Y, 0.0f, v1.X, v1.Y, 0.0f, _color, _color );
+        Line( v0.X, v0.Y, 0.0f, v1.X, v1.Y, 0.0f, Color, Color );
     }
 
     public void Line( float x, float y, float x2, float y2, Color c1, Color c2 )
@@ -283,7 +293,7 @@ public class ShapeRenderer : IDisposable
     {
         Check( ShapeRenderType.Lines, null, ( segments * 2 ) + 2 );
 
-        float colorBits   = _color.ToFloatBitsAbgr();
+        float colorBits   = Color.ToFloatBitsAbgr();
         float subdivStep  = 1f / segments;
         float subdivStep2 = subdivStep * subdivStep;
         float subdivStep3 = subdivStep * subdivStep * subdivStep;
@@ -330,7 +340,7 @@ public class ShapeRenderer : IDisposable
     {
         Check( ShapeRenderType.Lines, ShapeRenderType.Filled, 6 );
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
 
         if ( ShapeType == ShapeRenderType.Lines )
         {
@@ -392,7 +402,7 @@ public class ShapeRenderer : IDisposable
     public void Rectangle( float x, float y, float width, float height )
     {
         Check( ShapeRenderType.Lines, ShapeRenderType.Filled, 8 );
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
 
         if ( ShapeType == ShapeRenderType.Lines )
         {
@@ -465,14 +475,14 @@ public class ShapeRenderer : IDisposable
     }
 
     public void Rectangle( float x, float y, float originX, float originY, float width, float height, float scaleX,
-                      float scaleY, float degrees )
+                           float scaleY, float degrees )
     {
-        Rectangle( x, y, originX, originY, width, height, scaleX, scaleY, degrees, _color, _color, _color, _color );
+        Rectangle( x, y, originX, originY, width, height, scaleX, scaleY, degrees, Color, Color, Color, Color );
     }
 
     public void Rectangle( float x, float y, float originX, float originY,
-                      float width, float height, float scaleX, float scaleY, float degrees,
-                      Color col1, Color col2, Color col3, Color col4 )
+                           float width, float height, float scaleX, float scaleY, float degrees,
+                           Color col1, Color col2, Color col3, Color col4 )
     {
         Check( ShapeRenderType.Lines, ShapeRenderType.Filled, 8 );
 
@@ -539,7 +549,7 @@ public class ShapeRenderer : IDisposable
     {
         Check( ShapeRenderType.Lines, ShapeRenderType.Filled, 8 );
 
-        float   colorBits = _color.ToFloatBitsAbgr();
+        float   colorBits = Color.ToFloatBitsAbgr();
         Vector2 t         = _tmp.Set( y2 - y1, x1 - x2 ).Nor();
 
         width *= 0.5f;
@@ -638,7 +648,7 @@ public class ShapeRenderer : IDisposable
     public void Box( float x, float y, float z, float width, float height, float depth )
     {
         depth = -depth;
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
 
         if ( ShapeType == ShapeRenderType.Lines )
         {
@@ -810,7 +820,7 @@ public class ShapeRenderer : IDisposable
             throw new ArgumentException( "segments must be > 0." );
         }
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
         float theta     = 2 * MathUtils.Pi * ( degrees / 360.0f ) / segments;
         float cos       = MathUtils.Cos( theta );
         float sin       = MathUtils.Sin( theta );
@@ -886,7 +896,7 @@ public class ShapeRenderer : IDisposable
             throw new ArgumentException( "segments must be > 0." );
         }
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
         float angle     = 2 * MathUtils.Pi / segments;
         float cos       = MathUtils.Cos( angle );
         float sin       = MathUtils.Sin( angle );
@@ -964,7 +974,7 @@ public class ShapeRenderer : IDisposable
 
         Check( ShapeRenderType.Lines, ShapeRenderType.Filled, segments * 3 );
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
         float angle     = 2 * MathUtils.Pi / segments;
 
         float cx = x + ( width / 2 ), cy = y + ( height / 2 );
@@ -1022,7 +1032,7 @@ public class ShapeRenderer : IDisposable
 
         Check( ShapeRenderType.Lines, ShapeRenderType.Filled, segments * 3 );
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
         float angle     = 2 * MathUtils.Pi / segments;
 
         rotation = MathUtils.Pi * rotation / 180f;
@@ -1080,7 +1090,7 @@ public class ShapeRenderer : IDisposable
 
         Check( ShapeRenderType.Lines, ShapeRenderType.Filled, ( segments * 4 ) + 2 );
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
         float angle     = 2 * MathUtils.Pi / segments;
         float cos       = MathUtils.Cos( angle );
         float sin       = MathUtils.Sin( angle );
@@ -1174,7 +1184,7 @@ public class ShapeRenderer : IDisposable
 
         Check( ShapeRenderType.Lines, null, count );
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
         float firstX    = vertices[ 0 ];
         float firstY    = vertices[ 1 ];
 
@@ -1217,7 +1227,7 @@ public class ShapeRenderer : IDisposable
 
         Check( ShapeRenderType.Lines, null, count );
 
-        float colorBits = _color.ToFloatBitsAbgr();
+        float colorBits = Color.ToFloatBitsAbgr();
 
         for ( int i = offset, n = offset + count - 2; i < n; i += 2 )
         {
@@ -1259,7 +1269,8 @@ public class ShapeRenderer : IDisposable
                     throw new LughRuntimeException( $"Must call Begin(ShapeType.{preferred})." );
                 }
 
-                throw new LughRuntimeException( $"Must call Begin(ShapeType.{preferred}) or Begin(ShapeType.{other})." );
+                throw
+                    new LughRuntimeException( $"Must call Begin(ShapeType.{preferred}) or Begin(ShapeType.{other})." );
             }
 
             Flush( preferred );
@@ -1270,4 +1281,13 @@ public class ShapeRenderer : IDisposable
             Flush( ShapeType );
         }
     }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        GC.SuppressFinalize( this );
+    }
 }
+
+// ============================================================================
+// ============================================================================

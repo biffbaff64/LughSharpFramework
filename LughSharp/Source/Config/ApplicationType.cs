@@ -30,8 +30,6 @@ namespace LughSharp.Source.Config;
 [PublicAPI]
 public enum ApplicationType
 {
-//	Android, Desktop, HeadlessDesktop, Applet, WebGL, iOS
-
     /// <summary>
     /// Android Platform
     /// </summary>

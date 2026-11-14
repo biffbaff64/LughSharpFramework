@@ -25,18 +25,29 @@
 namespace LughSharp.Source.Config;
 
 /// <summary>
-/// Application type family groups
+/// Supported Application type family groups
 /// </summary>
 [PublicAPI]
 public enum PlatformFamily
 {
-    Unknown,
+    /// <summary>
+    /// XBox, Playstation, Nintendo, etc.
+    /// </summary>
+    Console,
+    
+    /// <summary>
+    /// WindowsGL, UWP, WebGL, Linux, MacOS, etc.
+    /// </summary>
+    Desktop,
+    
+    /// <summary>
+    /// Android, IOS, etc.
+    /// </summary>
+    Mobile,
 
     // --------------------------------------
 
-    Mobile,  // Android, IOS, etc.
-    Desktop, // WindowsGL, UWP, WebGL, Linux, MacOS, etc.
-    Console, // XBox, Playstation, Nintendo, etc.
+    Unknown,
 }
 
 // ============================================================================

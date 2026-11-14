@@ -62,3 +62,7 @@ public class VertexConstants
     public const int ColorOffset    = PositionOffset + PositionComponents;
     public const int TexcoordOffset = ColorOffset + ColorComponents;
 }
+
+// ============================================================================
+// ============================================================================
+

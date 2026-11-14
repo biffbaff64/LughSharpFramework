@@ -67,34 +67,53 @@ public class ShaderConstants
                 string.Empty
             };
 
-            filename = Path.Combine( Files.AssetsRoot, $"Shaders/{filename}" );
+            string baseDir = Path.Combine( Files.AssetsRoot, "Shaders" );
+            Directory.CreateDirectory( baseDir );
 
-            Directory.CreateDirectory( filename );
-            
             IEnumerable< FieldInfo > fields = typeof( ShaderConstants )
-                                              .GetFields
-                                                  (
-                                                   BindingFlags.Public
-                                                 | BindingFlags.Static
-                                                 | BindingFlags.FlattenHierarchy
-                                                  )
-                                              .Where
-                                                  ( fi => fi is
-                                                          {
-                                                              IsLiteral : true,
-                                                              IsInitOnly: false
-                                                          } && ( fi.FieldType
-                                                              == typeof( string ) )
-                                                  );
+                                             .GetFields( BindingFlags.Public
+                                                       | BindingFlags.Static
+                                                       | BindingFlags.FlattenHierarchy )
+                                             .Where( fi => fi is { IsLiteral: true, IsInitOnly: false }
+                                                        && fi.FieldType == typeof( string ) );
 
             foreach ( FieldInfo field in fields )
             {
                 string name  = field.Name;
-                var    value = ( string )field.GetRawConstantValue()!;
+                string value = ( string )field.GetRawConstantValue()!;
                 lines.Add( $"#define {name} \"{value}\"" );
             }
 
-            File.WriteAllLines( filename, lines );
+            string fullpath = Path.Combine( baseDir, filename );
+
+            // Ensure target path is not occupied by a directory
+            if ( Directory.Exists( fullpath ) )
+            {
+                Directory.Delete( fullpath, recursive: true );
+            }
+
+            // Clear restrictive attributes if the file already exists
+            if ( File.Exists( fullpath ) )
+            {
+                File.SetAttributes( fullpath, FileAttributes.Normal );
+                File.Delete( fullpath );
+            }
+
+            // Write directly with explicit FileMode and FileAccess
+            using var stream = new FileStream( fullpath, FileMode.Create, FileAccess.Write, FileShare.Read );
+            using var writer = new StreamWriter( stream );
+
+            foreach ( string line in lines )
+            {
+                writer.WriteLine( line );
+            }
+        }
+        catch ( UnauthorizedAccessException ex )
+        {
+            TraceLog.Error( $"Access denied writing to '{filename}'. Verify folder permissions "
+                          + $"and that no other process is locking the file: {ex.Message}" );
+
+            throw;
         }
         catch ( Exception e )
         {

@@ -23,9 +23,8 @@
 // ///////////////////////////////////////////////////////////////////////////////
 
 using LughSharp.Source.Graphics.Images;
-using LughSharp.Source.Scene2D.Utils;
 
-namespace LughSharp.Source.Graphics.Utils;
+namespace LughSharp.Source.Scene2D.Utils;
 
 [PublicAPI]
 public class DrawableUtils
