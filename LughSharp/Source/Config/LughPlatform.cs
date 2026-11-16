@@ -32,6 +32,7 @@ namespace LughSharp.Source.Config;
 /// <seealso cref="GraphicsDevice"/>
 /// <seealso cref="LibraryVersion"/>
 /// <seealso cref="ApplicationConfiguration"/>
+/// <seealso cref="PlatformFamily"/>
 [PublicAPI]
 public static class LughPlatform
 {
@@ -42,13 +43,30 @@ public static class LughPlatform
     public static bool IsArm     { get; private set; } = IsArmArchitecture();
 
     // ========================================================================
+    //TODO: For the future, concentrating on desktop for now.
 
-    public static bool IsIos { get; private set; } = false; //TODO: For the future, concentrating on desktop for now. 
+    public static bool IsIos            { get; private set; } = false;
+    public static bool IsAndroid        { get; private set; } = false;
+    public static bool IsXBox           { get; private set; } = false;
+    public static bool IsPlayStation    { get; private set; } = false;
+    public static bool IsNintendoSwitch { get; private set; } = false;
 
-    public static bool IsAndroid { get; private set; } =
-        false; //TODO: For the future, concentrating on desktop for now.
+    // ========================================================================
 
-    public static bool IsXBox { get; private set; } = false; //TODO: For the future, concentrating on desktop for now.
+    /// <summary>
+    /// Returns TRUE if the platform is mobile ( either iOS or Android ).
+    /// </summary>
+    public static bool IsMobile => IsIos || IsAndroid;
+
+    /// <summary>
+    /// Returns TRUE if the platform is a console ( Xbox, PlayStation, Nintendo Switch ).
+    /// </summary>
+    public static bool IsConsole => IsXBox || IsPlayStation || IsNintendoSwitch;
+
+    /// <summary>
+    /// Returns TRUE if the platform is a desktop ( Windows, Linux, MacOS ).
+    /// </summary>
+    public static bool IsDesktop => !IsMobile && !IsConsole;
 
     // ========================================================================
 
@@ -70,7 +88,7 @@ public static class LughPlatform
                                                   },
 
                          // ----------------------------------
-         
+
                          PlatformFamily.Unknown => false,
                          _                      => false
                      };
@@ -160,11 +178,6 @@ public static class LughPlatform
                    var _ => false
                };
     }
-
-    /// <summary>
-    /// Returns TRUE if the platform is mobile ( either iOS or Android ).
-    /// </summary>
-    public static bool IsMobile => IsIos || IsAndroid;
 }
 
 // ============================================================================

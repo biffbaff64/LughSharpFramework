@@ -193,6 +193,10 @@ public static class Engine
         TraceLog.EnableDebugLogging();
         TraceLog.EnableErrorLogging();
 
+        #if DEBUG
+        TraceLog.Debug( APrayerToTheGoddess );
+        #endif
+
         CheckEnableDevMode();
         CheckEnableGodMode();
         CheckEnableMobileEmu();
@@ -208,10 +212,6 @@ public static class Engine
         LughPlatform.TargetApplicationType = appType;
         LughPlatform.PlatformFamilyGroup   = platformFamily;
         LughPlatform.ValidateApplicationAndPlatform();
-        
-        #if DEBUG
-        TraceLog.Debug( APrayerToTheGoddess );
-        #endif
     }
 
     /// <summary>

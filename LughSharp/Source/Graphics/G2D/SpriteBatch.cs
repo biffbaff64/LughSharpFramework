@@ -1142,7 +1142,7 @@ public class SpriteBatch : IBatch
     /// <param name="flipY"> Whether the texture portion should be flipped vertically. </param>
     public void Draw( Texture2D texture, int destinationX, int destinationY, int destinationWidth,
                       int destinationHeight, int originX, int originY,
-                      int scaleX, int scaleY, float rotation, int srcX, int srcY, int srcWidth, int srcHeight,
+                      float scaleX, float scaleY, float rotation, int srcX, int srcY, int srcWidth, int srcHeight,
                       bool flipX,
                       bool flipY )
     {
@@ -1160,15 +1160,15 @@ public class SpriteBatch : IBatch
             }
 
             // bottom left and top right corner points relative to origin
-            int worldOriginX = destinationX + originX;
-            int worldOriginY = destinationY + originY;
-            int fx           = -originX;
-            int fy           = -originY;
-            int fx2          = destinationWidth - originX;
-            int fy2          = destinationHeight - originY;
+            int   worldOriginX = destinationX + originX;
+            int   worldOriginY = destinationY + originY;
+            float fx           = -originX;
+            float fy           = -originY;
+            float fx2          = destinationWidth - originX;
+            float fy2          = destinationHeight - originY;
 
             // scale
-            if ( ( scaleX != 1 ) || ( scaleY != 1 ) )
+            if ( ( Math.Abs( scaleX - 1f ) > 0.0001f ) || ( Math.Abs( scaleY - 1f ) > 0.0001f ) )
             {
                 fx  *= scaleX;
                 fy  *= scaleY;
@@ -1177,14 +1177,14 @@ public class SpriteBatch : IBatch
             }
 
             // construct corner points, start from top left and go counter clockwise
-            int p1X = fx;
-            int p1Y = fy;
-            int p2X = fx;
-            int p2Y = fy2;
-            int p3X = fx2;
-            int p3Y = fy2;
-            int p4X = fx2;
-            int p4Y = fy;
+            float p1X = fx;
+            float p1Y = fy;
+            float p2X = fx;
+            float p2Y = fy2;
+            float p3X = fx2;
+            float p3Y = fy2;
+            float p4X = fx2;
+            float p4Y = fy;
 
             float x1, y1, x2, y2, x3, y3, x4, y4;
 
@@ -1598,7 +1598,7 @@ public class SpriteBatch : IBatch
     public void Draw( TextureRegion textureRegion,
                       int regionX, int regionY, int regionWidth, int regionHeight,
                       int originX, int originY,
-                      int scaleX, int scaleY,
+                      float scaleX, float scaleY,
                       float rotation )
     {
         lock ( _lockObject )
@@ -1619,13 +1619,13 @@ public class SpriteBatch : IBatch
             // bottom left and top right corner points relative to origin
             int worldOriginX = regionX + originX;
             int worldOriginY = regionY + originY;
-            int fx           = -originX;
-            int fy           = -originY;
-            int fx2          = regionWidth - originX;
-            int fy2          = regionHeight - originY;
+            float fx           = -originX;
+            float fy           = -originY;
+            float fx2          = regionWidth - originX;
+            float fy2          = regionHeight - originY;
 
             // scale
-            if ( ( scaleX != 1 ) || ( scaleY != 1 ) )
+            if ( ( Math.Abs( scaleX - 1 ) > 0.0001f ) || ( Math.Abs( scaleY - 1 ) > 0.0001f ) )
             {
                 fx  *= scaleX;
                 fy  *= scaleY;
@@ -1634,14 +1634,14 @@ public class SpriteBatch : IBatch
             }
 
             // construct corner points, start from top left and go counter clockwise
-            int p1X = fx;
-            int p1Y = fy;
-            int p2X = fx;
-            int p2Y = fy2;
-            int p3X = fx2;
-            int p3Y = fy2;
-            int p4X = fx2;
-            int p4Y = fy;
+            float p1X = fx;
+            float p1Y = fy;
+            float p2X = fx;
+            float p2Y = fy2;
+            float p3X = fx2;
+            float p3Y = fy2;
+            float p4X = fx2;
+            float p4Y = fy;
 
             float x1, y1, x2, y2, x3, y3, x4, y4;
 
@@ -1749,7 +1749,7 @@ public class SpriteBatch : IBatch
     /// <param name="clockwise"> Whether the rotation should be clockwise or counter clockwise. </param>
     public void Draw( TextureRegion textureRegion, int regionX, int regionY, int regionWidth, int regionHeight,
                       int originX,
-                      int originY, int scaleX, int scaleY, float rotation, bool clockwise )
+                      int originY, float scaleX, float scaleY, float rotation, bool clockwise )
     {
         lock ( _lockObject )
         {
@@ -1769,13 +1769,13 @@ public class SpriteBatch : IBatch
             // bottom left and top right corner points relative to origin
             int worldOriginX = regionX + originX;
             int worldOriginY = regionY + originY;
-            int fx           = -originX;
-            int fy           = -originY;
-            int fx2          = regionWidth - originX;
-            int fy2          = regionHeight - originY;
+            float fx           = -originX;
+            float fy           = -originY;
+            float fx2          = regionWidth - originX;
+            float fy2          = regionHeight - originY;
 
             // scale
-            if ( ( scaleX != 1 ) || ( scaleY != 1 ) )
+            if ( ( Math.Abs( scaleX - 1 ) > 0.0001f ) || ( Math.Abs( scaleY - 1 ) > 0.0001f ) )
             {
                 fx  *= scaleX;
                 fy  *= scaleY;
@@ -1787,20 +1787,20 @@ public class SpriteBatch : IBatch
             // start from top left and go counter clockwise
 
             // -- Top left --
-            int p1X = fx;
-            int p1Y = fy;
+            float p1X = fx;
+            float p1Y = fy;
 
             // -- Bottom left --
-            int p2X = fx;
-            int p2Y = fy2;
+            float p2X = fx;
+            float p2Y = fy2;
 
             // -- Bottom right --
-            int p3X = fx2;
-            int p3Y = fy2;
+            float p3X = fx2;
+            float p3Y = fy2;
 
             // -- Top right --
-            int p4X = fx2;
-            int p4Y = fy;
+            float p4X = fx2;
+            float p4Y = fy;
 
             float x1, y1, x2, y2, x3, y3, x4, y4;
 
@@ -2044,8 +2044,8 @@ public class SpriteBatch : IBatch
         for ( var i = 0; i < ( VerticesPerSprite * VertexConstants.VertexSize ); i++ )
         {
             TraceLog.Debug( i is 2 or 7 or 12 or 17
-                              ? $"Vertices[{i}]: {( uint )Vertices[ i ]:X}"
-                              : $"Vertices[{i}]: {Vertices[ i ]}" );
+                                ? $"Vertices[{i}]: {( uint )Vertices[ i ]:X}"
+                                : $"Vertices[{i}]: {Vertices[ i ]}" );
         }
 
         TraceLog.Debug( $"Idx: {Idx}" );

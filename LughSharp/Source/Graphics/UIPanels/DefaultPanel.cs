@@ -42,10 +42,8 @@ public class DefaultPanel : IDefaultUIPanel, IDisposable
     public TextureRegion? TextureRegion   { get; set; }
     public LughGameState  PanelState      { get; set; }
     public string         NameID          { get; set; } = "unnamed";
-
-    private LughGameState  _stateManager = LughGameState.Inactive;
-    private Vec2< float >? _position     = new();
-
+    public Vec2< float >? Position        { get; set; } = new();
+    
     // ========================================================================
 
     /// <inheritdoc />
@@ -95,14 +93,14 @@ public class DefaultPanel : IDefaultUIPanel, IDisposable
     /// <inheritdoc />
     public virtual Vec2< float > GetPosition()
     {
-        return _position ?? new Vec2< float >();
+        return Position ?? new Vec2< float >();
     }
 
     /// <inheritdoc />
     public virtual void SetPosition( float x, float y )
     {
-        _position?.X = x;
-        _position?.Y = y;
+        Position?.X = x;
+        Position?.Y = y;
     }
 
     /// <inheritdoc />
@@ -121,7 +119,7 @@ public class DefaultPanel : IDefaultUIPanel, IDisposable
     /// <inheritdoc />
     public virtual void Dispose()
     {
-        _position     = null;
+        Position     = null;
         TextureRegion = null;
         Skin          = null;
 
@@ -138,6 +136,8 @@ public class DefaultPanel : IDefaultUIPanel, IDisposable
             ScrollPane.AddAction( SceneActions.RemoveActor() );
             ScrollPane = null;
         }
+        
+        GC.SuppressFinalize( this );
     }
 }
 

@@ -27,6 +27,7 @@ using LughSharp.Source.Scene2D.UI;
 
 namespace LughSharp.Source.Graphics.UIPanels;
 
+[PublicAPI]
 public interface IDefaultUIPanel
 {
     bool           IsActive        { get; set; }

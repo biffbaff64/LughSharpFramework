@@ -621,8 +621,8 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// <param name="flipX"> Whether the texture portion should be flipped horizontally. </param>
     /// <param name="flipY"> Whether the texture portion should be flipped vertically. </param>
     public void Draw( Texture2D texture, int regionX, int regionY, int regionWidth, int regionHeight, int originX,
-                      int originY, int scaleX,
-                      int scaleY, float rotation, int srcX, int srcY, int srcWidth, int srcHeight, bool flipX,
+                      int originY, float scaleX,
+                      float scaleY, float rotation, int srcX, int srcY, int srcWidth, int srcHeight, bool flipX,
                       bool flipY )
     {
         if ( !IsDrawing )
@@ -650,12 +650,12 @@ public class PolygonSpriteBatch : IPolygonBatch
         _triangles[ _triangleIndex++ ] = ( short )startVertex;
 
         // bottom left and top right corner points relative to origin
-        int worldOriginX = regionX + originX;
-        int worldOriginY = regionY + originY;
-        int fx           = -originX;
-        int fy           = -originY;
-        int fx2          = regionWidth - originX;
-        int fy2          = regionHeight - originY;
+        int   worldOriginX = regionX + originX;
+        int   worldOriginY = regionY + originY;
+        float fx           = -originX;
+        float fy           = -originY;
+        float fx2          = regionWidth - originX;
+        float fy2          = regionHeight - originY;
 
         // scale
         if ( !scaleX.Equals( 1 ) || !scaleY.Equals( 1 ) )
@@ -667,14 +667,14 @@ public class PolygonSpriteBatch : IPolygonBatch
         }
 
         // construct corner points, start from top left and go counter clockwise
-        int p1X = fx;
-        int p1Y = fy;
-        int p2X = fx;
-        int p2Y = fy2;
-        int p3X = fx2;
-        int p3Y = fy2;
-        int p4X = fx2;
-        int p4Y = fy;
+        float p1X = fx;
+        float p1Y = fy;
+        float p2X = fx;
+        float p2Y = fy2;
+        float p3X = fx2;
+        float p3Y = fy2;
+        float p4X = fx2;
+        float p4Y = fy;
 
         float x1;
         float y1;
@@ -1332,7 +1332,7 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// </summary>
     public void Draw( TextureRegion textureRegion, int regionX, int regionY, int regionWidth, int regionHeight,
                       int originX, int originY,
-                      int scaleX, int scaleY, float rotation )
+                      float scaleX, float scaleY, float rotation )
     {
         if ( !IsDrawing )
         {
@@ -1366,12 +1366,12 @@ public class PolygonSpriteBatch : IPolygonBatch
         _triangles[ _triangleIndex++ ] = ( short )startVertex;
 
         // bottom left and top right corner points relative to origin
-        int worldOriginX = regionX + originX;
-        int worldOriginY = regionY + originY;
-        int fx           = -originX;
-        int fy           = -originY;
-        int fx2          = regionWidth - originX;
-        int fy2          = regionHeight - originY;
+        int   worldOriginX = regionX + originX;
+        int   worldOriginY = regionY + originY;
+        float fx           = -originX;
+        float fy           = -originY;
+        float fx2          = regionWidth - originX;
+        float fy2          = regionHeight - originY;
 
         // scale
         if ( !scaleX.Equals( 1 ) || !scaleY.Equals( 1 ) )
@@ -1383,14 +1383,14 @@ public class PolygonSpriteBatch : IPolygonBatch
         }
 
         // construct corner points, start from top left and go counter clockwise
-        int p1X = fx;
-        int p1Y = fy;
-        int p2X = fx;
-        int p2Y = fy2;
-        int p3X = fx2;
-        int p3Y = fy2;
-        int p4X = fx2;
-        int p4Y = fy;
+        float p1X = fx;
+        float p1Y = fy;
+        float p2X = fx;
+        float p2Y = fy2;
+        float p3X = fx2;
+        float p3Y = fy2;
+        float p4X = fx2;
+        float p4Y = fy;
 
         float x1;
         float y1;
@@ -1528,7 +1528,7 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// <param name="clockwise"> Whether the rotation should be clockwise or counter clockwise. </param>
     public void Draw( TextureRegion textureRegion, int regionX, int regionY, int regionWidth, int regionHeight,
                       int originX, int originY,
-                      int scaleX, int scaleY, float rotation, bool clockwise )
+                      float scaleX, float scaleY, float rotation, bool clockwise )
     {
         if ( !IsDrawing )
         {
@@ -1562,12 +1562,12 @@ public class PolygonSpriteBatch : IPolygonBatch
         _triangles[ _triangleIndex++ ] = ( short )startVertex;
 
         // bottom left and top right corner points relative to origin
-        int worldOriginX = regionX + originX;
-        int worldOriginY = regionY + originY;
-        int fx           = -originX;
-        int fy           = -originY;
-        int fx2          = regionWidth - originX;
-        int fy2          = regionHeight - originY;
+        int   worldOriginX = regionX + originX;
+        int   worldOriginY = regionY + originY;
+        float fx           = -originX;
+        float fy           = -originY;
+        float fx2          = regionWidth - originX;
+        float fy2          = regionHeight - originY;
 
         // scale
         if ( !scaleX.Equals( 1 ) || !scaleY.Equals( 1 ) )
@@ -1579,14 +1579,14 @@ public class PolygonSpriteBatch : IPolygonBatch
         }
 
         // construct corner points, start from top left and go counter clockwise
-        int p1X = fx;
-        int p1Y = fy;
-        int p2X = fx;
-        int p2Y = fy2;
-        int p3X = fx2;
-        int p3Y = fy2;
-        int p4X = fx2;
-        int p4Y = fy;
+        float p1X = fx;
+        float p1Y = fy;
+        float p2X = fx;
+        float p2Y = fy2;
+        float p3X = fx2;
+        float p3Y = fy2;
+        float p4X = fx2;
+        float p4Y = fy;
 
         float x1;
         float y1;

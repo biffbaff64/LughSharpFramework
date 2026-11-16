@@ -181,7 +181,9 @@ public class Guard
         {
             if ( ( value < minimum ) || ( value > maximum ) )
             {
-                throw new ArgumentException( argumentName );
+                argumentName += $": {value}";
+                
+                throw new ArgumentOutOfRangeException( argumentName );
             }
         }
 

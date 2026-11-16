@@ -71,7 +71,7 @@ public class DesktopGLApplication : IApplication
     /// <summary>
     /// Application Configuration Settings
     /// </summary>
-    public DesktopGLApplicationConfiguration? AppConfig { get; set; }
+    public DesktopGLApplicationConfiguration? ApplicationConfig { get; set; }
 
     public List< Action >        Runnables         { get; set; } = [ ];
     public List< Action >        ExecutedRunnables { get; set; } = [ ];
@@ -133,8 +133,9 @@ public class DesktopGLApplication : IApplication
 
         // Config.Title becomes the name of the ApplicationListener
         // if it has no value at this point.
-        AppConfig       =   DesktopGLApplicationConfiguration.Copy( config );
-        AppConfig.Title ??= listener.GetType().Name;
+        ApplicationConfig = new DesktopGLApplicationConfiguration();
+        ApplicationConfig.Set( config );
+        ApplicationConfig.Title ??= listener.GetType().Name;
 
         // ====================================================================
 
@@ -145,10 +146,10 @@ public class DesktopGLApplication : IApplication
         // and are used in backend code only.
         // Note: Engine.Graphics and Engine.Input are set later, during window creation as
         // each window that is created will have its own instances.
-        Engine.Audio = AudioManager.CreateAudio( AppConfig );
+        Engine.Audio = AudioManager.CreateAudio( ApplicationConfig );
         Engine.Files = new Files();
-        Engine.Net   = new DesktopGLNet( AppConfig );
-
+        Engine.Net   = new DesktopGLNet( ApplicationConfig );
+        
         Clipboard = new DesktopGLClipboard();
         _sync     = new Sync();
 
@@ -156,7 +157,7 @@ public class DesktopGLApplication : IApplication
 
         // The primary window has no context to share with, so it is created
         // immediately (see CreateWindow) and tracked here.
-        Windows.Add( CreateWindow( AppConfig, listener, null ) );
+        Windows.Add( CreateWindow( ApplicationConfig, listener, null ) );
 
         Engine.Graphics.SetBackend( LughPlatform.TargetApplicationType, OglProfile );
     }
@@ -290,7 +291,7 @@ public class DesktopGLApplication : IApplication
                 // with continuous rendering disabled.
                 try
                 {
-                    Thread.Sleep( 1000 / AppConfig!.IdleFPS );
+                    Thread.Sleep( 1000 / ApplicationConfig!.IdleFPS );
                 }
                 catch ( ThreadInterruptedException )
                 {
@@ -327,15 +328,20 @@ public class DesktopGLApplication : IApplication
         {
             if ( !_glfwInitialised )
             {
+                //@formatter:off
                 _errorCallback = ( error, description ) =>
-                                 {
-                                     TraceLog.Error( $"ErrorCode: {error}, {description}" );
+                {
+                    // Skip frame 0 (this lambda); 'true' includes file/line info if PDBs are available.
+                    var trace = new System.Diagnostics.StackTrace( 1, true );
 
-                                     if ( error == DotGLFW.ErrorCode.InvalidEnum )
-                                     {
-                                         TraceLog.Error( "Invalid Error!!" );
-                                     }
-                                 };
+                    TraceLog.Error( $"GLFW ErrorCode: {error}, {description}\n{trace}" );
+
+                    if ( error == DotGLFW.ErrorCode.InvalidEnum )
+                    {
+                        TraceLog.Error( "Invalid Error!!" );
+                    }
+                };
+                //@formatter:on
 
                 DotGLFW.Glfw.SetErrorCallback( _errorCallback );
                 DotGLFW.Glfw.InitHint( DotGLFW.InitHint.JoystickHatButtons, false );
@@ -649,19 +655,19 @@ public class DesktopGLApplication : IApplication
     public DesktopGLWindow NewWindow( IApplicationListener listener,
                                       DesktopGLApplicationConfiguration windowConfig )
     {
-        Guard.Against.Null( AppConfig );
+        Guard.Against.Null( ApplicationConfig );
 
         if ( Windows.Count == 0 )
         {
             throw new LughRuntimeException( "Cannot create a new window before the primary window exists." );
         }
 
-        AppConfig.SetWindowConfiguration( windowConfig );
+        ApplicationConfig.SetWindowConfiguration( windowConfig );
 
         // Additional windows share the primary window's OpenGL context and are created
         // via the deferred path (a non-null shared context routes CreateWindow to defer
         // creation to the main loop and register the window in Windows itself).
-        return CreateWindow( AppConfig, listener, Windows[ 0 ].GlfwWindow );
+        return CreateWindow( ApplicationConfig, listener, Windows[ 0 ].GlfwWindow );
     }
 
     /// <summary>
@@ -802,6 +808,8 @@ public class DesktopGLApplication : IApplication
         }
         else
         {
+            TraceLog.Debug( $"config.WindowWidth: {config.WindowWidth}, config.WindowHeight: {config.WindowHeight}" );
+
             // Create a 'windowed' window
             windowHandle = DotGLFW.Glfw.CreateWindow
                 (

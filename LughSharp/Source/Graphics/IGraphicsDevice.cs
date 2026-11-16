@@ -60,6 +60,18 @@ public interface IGraphicsDevice : IDisposable
     float DeltaTime { get; set; }
 
     /// <summary>
+    /// Gets or sets the current frames per second (FPS). This value is usually calculated
+    /// as a moving average over a short period to provide a smooth FPS reading.
+    /// </summary>
+    int FramesPerSecond { get; set; }
+
+    /// <summary>
+    /// Gets or sets the current frame ID. The frame ID is typically incremented with each
+    /// rendered frame.
+    /// </summary>
+    long FrameID { get; set; }
+
+    /// <summary>
     /// Gets the current width of the application window in pixels.
     /// </summary>
     int WindowWidth { get; }
@@ -183,18 +195,11 @@ public interface IGraphicsDevice : IDisposable
     /// <returns>The right safe area inset in pixels.</returns>
     int GetSafeInsetRight();
 
-    /// <summary>
-    /// Returns the current frame ID. The frame ID is typically incremented with each rendered frame.
-    /// </summary>
-    /// <returns>The current frame ID.</returns>
-    long GetFrameID();
-
-    /// <summary>
-    /// Returns the current frames per second (FPS). This value is usually calculated as a moving
-    /// average over a short period to provide a smooth FPS reading.
-    /// </summary>
-    /// <returns>The current frames per second.</returns>
-    int GetFramesPerSecond();
+//    /// <summary>
+//    /// Returns the current frame ID. The frame ID is typically incremented with each rendered frame.
+//    /// </summary>
+//    /// <returns>The current frame ID.</returns>
+//    long GetFrameID();
 
     /// <summary>
     /// Gets the pixels per centimeter (PPC) in the X and Y directions for the display.

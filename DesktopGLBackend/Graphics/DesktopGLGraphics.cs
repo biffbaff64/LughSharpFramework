@@ -59,8 +59,6 @@ public class DesktopGLGraphics : GraphicsDevice
 
     private IGraphicsDevice.DisplayMode? _displayModeBeforeFullscreen;
 
-    private int  _fps;
-    private long _frameId;
     private int  _frames;
     private long _frameCounterStart;
     private long _lastFrameTime = -1;
@@ -94,15 +92,15 @@ public class DesktopGLGraphics : GraphicsDevice
     /// Gets the current width of the application window in pixels.
     /// </summary>
     public override int WindowWidth => GLWindow?.AppConfig.HdpiMode == HdpiMode.Pixels
-        ? BackBufferWidth
-        : LogicalWidth;
+                                           ? BackBufferWidth
+                                           : LogicalWidth;
 
     /// <summary>
     /// Gets the current height of the application window in pixels.
     /// </summary>
     public override int WindowHeight => GLWindow?.AppConfig.HdpiMode == HdpiMode.Pixels
-        ? BackBufferHeight
-        : LogicalHeight;
+                                            ? BackBufferHeight
+                                            : LogicalHeight;
 
     // ========================================================================
 
@@ -124,10 +122,12 @@ public class DesktopGLGraphics : GraphicsDevice
     /// Display mode changing refers to the ability to switch between different
     /// screen resolutions, refresh rates, and fullscreen/windowed modes.
     /// </summary>
+    /// <remarks>
+    /// Display mode change is enabled by default on Windows Desktop.
+    /// </remarks>
     /// <returns><c>true</c> if display mode changing is supported, <c>false</c> otherwise.</returns>
     public override bool SupportsDisplayModeChange()
     {
-        // Display mode change is enabled by default on Windows Desktop.
         return true;
     }
 
@@ -165,7 +165,7 @@ public class DesktopGLGraphics : GraphicsDevice
         LogicalHeight = tmpHeight;
 
         DesktopGLApplicationConfiguration config = GLWindow.AppConfig;
-        
+
         BufferFormat = new FramebufferFormat
         {
             R                = config.Red,
@@ -200,13 +200,13 @@ public class DesktopGLGraphics : GraphicsDevice
 
         if ( ( time - _frameCounterStart ) >= ( float )1_000_000_000 )
         {
-            _fps               = _frames;
+            FramesPerSecond    = _frames;
             _frames            = 0;
             _frameCounterStart = time;
         }
 
         _frames++;
-        _frameId++;
+        FrameID++;
     }
 
     /// <summary>
@@ -233,6 +233,9 @@ public class DesktopGLGraphics : GraphicsDevice
     /// <inheritdoc/>
     public override bool SetWindowedMode( int width, int height )
     {
+        Guard.Against.OutOfRange( width, 1, int.MaxValue );
+        Guard.Against.OutOfRange( height, 1, int.MaxValue );
+
         GLWindow?.Input.ResetPollingStates();
 
         Monitor? monitor = DotGLFW.Glfw.GetPrimaryMonitor();
@@ -490,9 +493,9 @@ public class DesktopGLGraphics : GraphicsDevice
              ( viewport[ 2 ] != width ) || ( viewport[ 3 ] != height ) )
         {
             TraceLog.Error( "Viewport dimensions mismatch!"
-                        + $"\nRequested: [{x}, {y}, {width}, {height}]"
-                        + $"\nActual: [{viewport[ 0 ]}, {viewport[ 1 ]}, "
-                        + $"{viewport[ 2 ]}, {viewport[ 3 ]}]" );
+                          + $"\nRequested: [{x}, {y}, {width}, {height}]"
+                          + $"\nActual: [{viewport[ 0 ]}, {viewport[ 1 ]}, "
+                          + $"{viewport[ 2 ]}, {viewport[ 3 ]}]" );
         }
 
         // --------------------------------------------------------------------
@@ -510,7 +513,7 @@ public class DesktopGLGraphics : GraphicsDevice
         DotGLFW.Glfw.GetMonitorPhysicalSize( DotGLFW.Glfw.GetPrimaryMonitor(), out int sizeX, out int sizeY );
 
         return ( GetDisplayMode().Width / ( float )sizeX * 10,
-            GetDisplayMode().Height / ( float )sizeY * 10 );
+                 GetDisplayMode().Height / ( float )sizeY * 10 );
     }
 
     // ========================================================================
@@ -615,25 +618,6 @@ public class DesktopGLGraphics : GraphicsDevice
     public override int GetSafeInsetRight()
     {
         return 0;
-    }
-
-    /// <summary>
-    /// Returns the current frame ID. The frame ID is typically incremented with each rendered frame.
-    /// </summary>
-    /// <returns>The current frame ID.</returns>
-    public override long GetFrameID()
-    {
-        return _frameId;
-    }
-
-    /// <summary>
-    /// Returns the current frames per second (FPS). This value is usually calculated as a moving
-    /// average over a short period to provide a smooth FPS reading.
-    /// </summary>
-    /// <returns>The current frames per second.</returns>
-    public override int GetFramesPerSecond()
-    {
-        return _fps;
     }
 
     // ========================================================================

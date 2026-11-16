@@ -229,7 +229,7 @@ public interface IBatch : IDisposable
     void Draw( Texture2D texture,
                int regionX, int regionY, int regionWidth, int regionHeight,
                int originX, int originY,
-               int scaleX, int scaleY,
+               float scaleX, float scaleY,
                float rotation,
                int srcX, int srcY, int srcWidth, int srcHeight,
                bool flipX,
@@ -403,7 +403,7 @@ public interface IBatch : IDisposable
     void Draw( TextureRegion textureRegion,
                int regionX, int regionY, int regionWidth, int regionHeight,
                int originX, int originY,
-               int scaleX, int scaleY,
+               float scaleX, float scaleY,
                float rotation );
 
     /// <summary>
@@ -454,7 +454,7 @@ public interface IBatch : IDisposable
     void Draw( TextureRegion textureRegion,
                int regionX, int regionY, int regionWidth, int regionHeight,
                int originX, int originY,
-               int scaleX, int scaleY,
+               float scaleX, float scaleY,
                float rotation,
                bool clockwise );
 

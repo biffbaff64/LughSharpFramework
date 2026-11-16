@@ -84,12 +84,26 @@ public abstract class GraphicsDevice : IGraphicsDevice
 
     // ========================================================================
 
-    public virtual int  WindowWidth  { get; }
-    public virtual int  WindowHeight { get; }
+    /// <inheritdoc />
+    public virtual int WindowWidth { get; }
+
+    /// <inheritdoc />
+    public virtual int WindowHeight { get; }
+
+    /// <inheritdoc />
     public virtual bool IsFullscreen { get; }
 
-    public float DeltaTime           { get; set; }
-    public bool  ContinuousRendering { get; set; } = true;
+    /// <inheritdoc />
+    public float DeltaTime { get; set; }
+
+    /// <inheritdoc />
+    public int FramesPerSecond { get; set; }
+
+    /// <inheritdoc />
+    public long FrameID { get; set; }
+
+    /// <inheritdoc />
+    public bool ContinuousRendering { get; set; } = true;
 
     /// <summary>
     /// The current OpenGL context.
@@ -130,10 +144,10 @@ public abstract class GraphicsDevice : IGraphicsDevice
     {
         return appType switch
                {
-                   ApplicationType.Android     => BackendType.AndroidGLES,
-                   ApplicationType.Desktop     => BackendType.OpenGLES,
-                   ApplicationType.WebGL       => BackendType.WebGL,
-                   ApplicationType.IOS         => BackendType.IOSGLES,
+                   ApplicationType.Android => BackendType.AndroidGLES,
+                   ApplicationType.Desktop => BackendType.OpenGLES,
+                   ApplicationType.WebGL   => BackendType.WebGL,
+                   ApplicationType.IOS     => BackendType.IOSGLES,
 
                    // ---------------------------
 
@@ -360,19 +374,6 @@ public abstract class GraphicsDevice : IGraphicsDevice
     /// </summary>
     /// <returns>The right safe area inset in pixels.</returns>
     public abstract int GetSafeInsetRight();
-
-    /// <summary>
-    /// Returns the current frame ID. The frame ID is typically incremented with each rendered frame.
-    /// </summary>
-    /// <returns>The current frame ID.</returns>
-    public abstract long GetFrameID();
-
-    /// <summary>
-    /// Returns the current frames per second (FPS). This value is usually calculated as a moving
-    /// average over a short period to provide a smooth FPS reading.
-    /// </summary>
-    /// <returns>The current frames per second.</returns>
-    public abstract int GetFramesPerSecond();
 
     /// <summary>
     /// Gets the pixels per centimeter (PPC) in the X and Y directions for the display.

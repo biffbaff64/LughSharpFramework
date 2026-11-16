@@ -31,6 +31,7 @@ using JetBrains.Annotations;
 
 using LughSharp.Source.Config;
 using LughSharp.Source.Graphics;
+using LughSharp.Source.Utils.Logging;
 
 namespace DesktopGLBackend;
 
@@ -144,6 +145,70 @@ public class DesktopGLApplicationConfiguration : ApplicationConfiguration
         MaximizedMonitor = config.MaximizedMonitor;
         WindowListener   = config.WindowListener;
         FullscreenMode   = config.FullscreenMode;
+    }
+
+    public void DebugPrint()
+    {
+        // --------------------------------------
+        TraceLog.Divider();
+        // --------------------------------------
+        TraceLog.Debug( $"DisableAudio                  : {DisableAudio}");
+        TraceLog.Debug( $"AudioDeviceSimultaneousSources: {AudioDeviceSimultaneousSources}");
+        TraceLog.Debug( $"AudioDeviceBufferSize         : {AudioDeviceBufferSize}");
+        TraceLog.Debug( $"AudioDeviceBufferCount        : {AudioDeviceBufferCount}");
+        // --------------------------------------
+        TraceLog.Divider();
+        // --------------------------------------
+        TraceLog.Debug( $"GLDebug              : {GLDebug}");
+        TraceLog.Debug( $"GLEmulation          : {GLEmulation}");
+        TraceLog.Debug( $"GLContextMajorVersion: {GLContextMajorVersion}");
+        TraceLog.Debug( $"GLContextMinorVersion: {GLContextMinorVersion}");
+        TraceLog.Debug( $"GLContextRevision    : {GLContextRevision}");
+        TraceLog.Debug( $"GLProfilingEnabled   : {GLProfilingEnabled}");
+        // --------------------------------------
+        TraceLog.Divider();
+        // --------------------------------------
+        TraceLog.Debug( $"InitialBackgroundColor: {InitialBackgroundColor}");
+        TraceLog.Debug( $"Red                   : {Red}");
+        TraceLog.Debug( $"Green                 : {Green}");
+        TraceLog.Debug( $"Blue                  : {Blue}");
+        TraceLog.Debug( $"Alpha                 : {Alpha}");
+        // --------------------------------------
+        TraceLog.Divider();
+        // --------------------------------------
+        TraceLog.Debug(  $"PreferencesDirectory: {PreferencesDirectory}");
+        TraceLog.Debug(  $"PreferencesFileType : {PreferencesFileType}");
+        // --------------------------------------
+        TraceLog.Divider();
+        // --------------------------------------
+        TraceLog.Debug( $"Title             : {Title}");
+        TraceLog.Debug( $"WindowX           : {WindowX}");
+        TraceLog.Debug( $"WindowY           : {WindowY}");
+        TraceLog.Debug( $"WindowWidth       : {WindowWidth}");
+        TraceLog.Debug( $"WindowHeight      : {WindowHeight}");
+        TraceLog.Debug( $"WindowMinWidth    : {WindowMinWidth}");
+        TraceLog.Debug( $"WindowMinHeight   : {WindowMinHeight}");
+        TraceLog.Debug( $"WindowMaxWidth    : {WindowMaxWidth}");
+        TraceLog.Debug( $"WindowMaxHeight   : {WindowMaxHeight}");
+        TraceLog.Debug( $"WindowIconPathType: {WindowIconPathType}");
+        TraceLog.Debug( $"WindowIconPaths   : {WindowIconPaths}");
+        TraceLog.Debug( $"WindowResizable   : {WindowResizable}");
+        TraceLog.Debug( $"WindowDecorated   : {WindowDecorated}");
+        TraceLog.Debug( $"WindowMaximized   : {WindowMaximized}");
+        TraceLog.Debug( $"InitialVisibility : {InitialVisibility}");
+        TraceLog.Debug( $"VSyncEnabled      : {VSyncEnabled}");
+        TraceLog.Debug( $"AutoIconify       : {AutoIconify}");
+        // --------------------------------------
+        TraceLog.Divider();
+        // --------------------------------------
+        TraceLog.Debug( $"TransparentFramebuffer: {TransparentFramebuffer}");
+        TraceLog.Debug( $"HdpiMode              : {HdpiMode}");
+        TraceLog.Debug( $"Depth                 : {Depth}");
+        TraceLog.Debug( $"Stencil               : {Stencil}");
+        TraceLog.Debug( $"Samples               : {Samples}");
+        TraceLog.Debug( $"IdleFPS               : {IdleFPS}");
+        TraceLog.Debug( $"ForegroundFPS         : {ForegroundFPS}");
+        TraceLog.Debug( $"MaxNetThreads         : {MaxNetThreads}");
     }
 }
 
