@@ -24,8 +24,6 @@
 
 using System.Runtime.Versioning;
 
-using LughSharp.Source.Collections;
-
 namespace LughSharp.Source.Graphics.Packing.TexturePacker;
 
 [PublicAPI]

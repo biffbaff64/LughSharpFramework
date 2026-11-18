@@ -176,13 +176,13 @@ public class TexturePacker
             if ( settings.MaxWidth != MathUtils.NextPowerOfTwo( settings.MaxWidth ) )
             {
                 throw new LughRuntimeException( $"If pot is true, maxWidth must be a power "
-                                          + $"of two: {settings.MaxWidth}" );
+                                              + $"of two: {settings.MaxWidth}" );
             }
 
             if ( settings.MaxHeight != MathUtils.NextPowerOfTwo( settings.MaxHeight ) )
             {
                 throw new LughRuntimeException( $"If pot is true, maxHeight must be a power "
-                                          + $"of two: {settings.MaxHeight}" );
+                                              + $"of two: {settings.MaxHeight}" );
             }
         }
 
@@ -191,17 +191,18 @@ public class TexturePacker
             if ( ( settings.MaxWidth % 4 ) != 0 )
             {
                 throw new LughRuntimeException( $"If MultipleOfFour is true, maxWidth must be evenly "
-                                          + $"divisible by 4: {settings.MaxWidth}" );
+                                              + $"divisible by 4: {settings.MaxWidth}" );
             }
 
             if ( ( settings.MaxHeight % 4 ) != 0 )
             {
                 throw new LughRuntimeException( $"If MultipleOfFour is true, maxHeight must be evenly "
-                                          + $"divisible by 4: {settings.MaxHeight}" );
+                                              + $"divisible by 4: {settings.MaxHeight}" );
             }
         }
 
-        Packer = settings.Grid ? new GridPacker( settings ) : new MaxRectsPacker( settings );
+        settings.Silent = false;
+        Packer          = settings.Grid ? new GridPacker( settings ) : new MaxRectsPacker( settings );
 
         _imageProcessor = new ImageProcessor( settings );
         _writer         = new TexturePackerWriter( _settings, null, _imageProcessor );

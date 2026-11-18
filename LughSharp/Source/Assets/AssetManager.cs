@@ -166,27 +166,6 @@ public class AssetManager : IDisposable
     // ========================================================================
 
     /// <summary>
-    /// Retrieves an asset of the specified type by its name.
-    /// </summary>
-    /// <param name="name">The name of the asset to retrieve.</param>
-    /// <returns>The asset of the specified type.</returns>
-    /// <exception cref="LughRuntimeException">Thrown if the asset is not loaded.</exception>
-    public object? Get( string name )
-    {
-        lock ( this )
-        {
-            Type type = GetAssetType( name );
-
-            _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetsByType );
-            assetsByType!.TryGetValue( name, out IRefCountedContainer? assetContainer );
-
-            return assetContainer != null
-                ? assetContainer.Asset
-                : throw new LughRuntimeException( $"Asset not loaded: {name}" );
-        }
-    }
-
-    /// <summary>
     /// Returns true if an asset with the specified name is loading,
     /// queued to be loaded, or has been loaded.
     /// </summary>
@@ -408,6 +387,27 @@ public class AssetManager : IDisposable
             }
 
             Thread.Yield();
+        }
+    }
+
+    /// <summary>
+    /// Retrieves an asset of the specified type by its name.
+    /// </summary>
+    /// <param name="name">The name of the asset to retrieve.</param>
+    /// <returns>The asset of the specified type.</returns>
+    /// <exception cref="LughRuntimeException">Thrown if the asset is not loaded.</exception>
+    public object? Get( string name )
+    {
+        lock ( this )
+        {
+            Type type = GetAssetType( name );
+
+            _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetsByType );
+            assetsByType!.TryGetValue( name, out IRefCountedContainer? assetContainer );
+
+            return assetContainer != null
+                       ? assetContainer.Asset
+                       : throw new LughRuntimeException( $"Asset not loaded: {name}" );
         }
     }
 

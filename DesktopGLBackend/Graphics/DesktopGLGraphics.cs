@@ -231,65 +231,6 @@ public class DesktopGLGraphics : GraphicsDevice
     }
 
     /// <inheritdoc/>
-    public override bool SetWindowedMode( int width, int height )
-    {
-        Guard.Against.OutOfRange( width, 1, int.MaxValue );
-        Guard.Against.OutOfRange( height, 1, int.MaxValue );
-
-        GLWindow?.Input.ResetPollingStates();
-
-        Monitor? monitor = DotGLFW.Glfw.GetPrimaryMonitor();
-
-        if ( !IsFullscreen )
-        {
-            if ( ( width != LogicalWidth ) || ( height != LogicalHeight ) )
-            {
-                //Center window
-                DotGLFW.Glfw.GetMonitorWorkarea( monitor, out int x, out int y, out int w, out int h );
-                DotGLFW.Glfw.SetWindowPos( GLWindow!.GlfwWindow, x, y );
-
-                GLWindow?.SetPosition( x + ( ( w - width ) / 2 ), y + ( ( h - height ) / 2 ) );
-            }
-
-            DotGLFW.Glfw.SetWindowSize( GLWindow!.GlfwWindow, width, height );
-        }
-        else
-        {
-            if ( _displayModeBeforeFullscreen == null )
-            {
-                BackupCurrentWindow();
-            }
-
-            if ( ( width != _windowWidthBeforeFullscreen ) || ( height != _windowHeightBeforeFullscreen ) )
-            {
-                DotGLFW.Glfw.GetMonitorWorkarea( monitor, out int x, out int y, out int w, out int h );
-
-                DotGLFW.Glfw.SetWindowMonitor( GLWindow!.GlfwWindow,
-                                               monitor,
-                                               x + ( ( w - width ) / 2 ),
-                                               y + ( ( h - height ) / 2 ),
-                                               width,
-                                               height,
-                                               _displayModeBeforeFullscreen!.RefreshRate );
-            }
-            else
-            {
-                DotGLFW.Glfw.SetWindowMonitor( GLWindow!.GlfwWindow,
-                                               monitor,
-                                               _windowPosXBeforeFullscreen,
-                                               _windowPosYBeforeFullscreen,
-                                               width,
-                                               height,
-                                               _displayModeBeforeFullscreen!.RefreshRate );
-            }
-        }
-
-        UpdateFramebufferInfo();
-
-        return true;
-    }
-
-    /// <inheritdoc/>
     public override void SetUndecorated( bool undecorated )
     {
         Guard.Against.Null( GLWindow );
@@ -461,6 +402,63 @@ public class DesktopGLGraphics : GraphicsDevice
         UpdateFramebufferInfo();
 
         SetVSync( GLWindow!.AppConfig.VSyncEnabled );
+
+        return true;
+    }
+
+    /// <inheritdoc/>
+    /// <inheritdoc/>
+    public override bool SetWindowedMode( int width, int height )
+    {
+        Guard.Against.OutOfRange( width, 1, int.MaxValue );
+        Guard.Against.OutOfRange( height, 1, int.MaxValue );
+        Guard.Against.Null( GLWindow );
+
+        GLWindow.Input.ResetPollingStates();
+        Monitor? monitor = DotGLFW.Glfw.GetPrimaryMonitor();
+
+        if ( !IsFullscreen )
+        {
+            if ( ( width != LogicalWidth ) || ( height != LogicalHeight ) )
+            {
+                // Center window within primary monitor work area
+                DotGLFW.Glfw.GetMonitorWorkarea( monitor, out int x, out int y, out int w, out int h );
+                GLWindow.SetPosition( x + ( ( w - width ) / 2 ), y + ( ( h - height ) / 2 ) );
+            }
+
+            DotGLFW.Glfw.SetWindowSize( GLWindow.GlfwWindow, width, height );
+        }
+        else
+        {
+            if ( _displayModeBeforeFullscreen == null )
+            {
+                BackupCurrentWindow();
+            }
+
+            if ( ( width != _windowWidthBeforeFullscreen ) || ( height != _windowHeightBeforeFullscreen ) )
+            {
+                DotGLFW.Glfw.GetMonitorWorkarea( monitor, out int x, out int y, out int w, out int h );
+                DotGLFW.Glfw.SetWindowMonitor( GLWindow.GlfwWindow,
+                                               null, // null monitor tells GLFW to use windowed mode
+                                               x + ( ( w - width ) / 2 ),
+                                               y + ( ( h - height ) / 2 ),
+                                               width,
+                                               height,
+                                               IGL.GLFWDontCare );
+            }
+            else
+            {
+                DotGLFW.Glfw.SetWindowMonitor( GLWindow.GlfwWindow,
+                                               null, // null monitor tells GLFW to use windowed mode
+                                               _windowPosXBeforeFullscreen,
+                                               _windowPosYBeforeFullscreen,
+                                               width,
+                                               height,
+                                               IGL.GLFWDontCare );
+            }
+        }
+
+        UpdateFramebufferInfo();
 
         return true;
     }

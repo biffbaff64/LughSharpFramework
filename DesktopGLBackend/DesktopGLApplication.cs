@@ -97,13 +97,13 @@ public class DesktopGLApplication : IApplication
     /// Synchronization lock used to manage thread-safe access to the runnable actions
     /// queue, ensuring the proper execution order and avoiding concurrency issues.
     /// </summary>
-    private readonly System.Threading.Lock _runnablesLock = new();
+    private readonly Lock _runnablesLock = new();
 
     /// <summary>
     /// A thread synchronization lock used to ensure safe access to the lifecycle
     /// listeners collection in a multithreaded environment.
     /// </summary>
-    private readonly System.Threading.Lock _lifecycleListenersLock = new();
+    private readonly Lock _lifecycleListenersLock = new();
 
     // ========================================================================
     // ========================================================================

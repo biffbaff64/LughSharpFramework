@@ -46,9 +46,12 @@ namespace LughSharp.Source.Graphics.Atlases;
 [PublicAPI]
 public class AtlasLoader
 {
+    public List< string > RegisteredAtlases { get; set; } = [ ];
+
+    // ========================================================================
+    
     private readonly AssetManager   _assetManager;
     private readonly AssetUtils     _assetUtils;
-    private readonly List< string > _atlases = [ ];
 
     // ========================================================================
 
@@ -70,12 +73,12 @@ public class AtlasLoader
     /// <returns> The requested loader, or null if not found. </returns>
     /// <example>
     /// <code>
-    /// var loader = atlasLoader.GetLoader&lt;TextureAtlas&gt;( "my-atlas" );
+    /// var loader = atlasLoader.GetLoader&lt;TextureAtlas&gt;("my-atlas");
     /// </code>
     /// </example>
     public T? GetLoader< T >( string atlasName ) where T : class
     {
-        return _assetManager.Get<T>( atlasName );
+        return _assetManager.Get< T >( atlasName );
     }
 
     /// <summary>
@@ -83,17 +86,31 @@ public class AtlasLoader
     /// </summary>
     public void Load()
     {
-        if ( _atlases.Count == 0 )
+        TraceLog.Checkpoint();
+
+        if ( RegisteredAtlases.Count == 0 )
         {
+            TraceLog.Debug( "No atlases to load." );
+
             return;
         }
+
+        int atlasCount = 0;
         
-        foreach ( string atlasPath in _atlases )
+        foreach ( string atlasPath in RegisteredAtlases )
         {
             var atlas = _assetUtils.LoadSingleAsset< TextureAtlas >( atlasPath );
+
+            if ( atlas == null )
+            {
+                throw new FileNotFoundException( $"Could not find atlas at path: {atlasPath}" );
+            }
             
-            atlas?.AtlasName = atlasPath;
+            atlasCount++;
+            atlas.AtlasName = atlasPath;
         }
+        
+        TraceLog.Debug( $"Loaded {atlasCount} atlases." );
     }
 
     /// <summary>
@@ -114,26 +131,23 @@ public class AtlasLoader
     public AtlasLoader RegisterAtlas( string path )
     {
         VerifyOutputFolder();
-        
+
         if ( !path.EndsWith( ".atlas" ) )
         {
             throw new ArgumentException( "The atlas path must end with .atlas" );
         }
 
         path = path.StartsWith( '\\' ) ? path[ 1 .. ] : path;
-        
         path = @$"{Files.AssemblyDirectory}{Files.ContentRoot}\{path}";
 
-        TraceLog.Debug( $"Registering atlas: {path}"  );
-        
         if ( !File.Exists( path ) )
         {
-            throw new FileNotFoundException( $"Atlas file not found: {path}" );
+            throw new LughRuntimeException( $"Atlas file not found: {path}" );
         }
-        
-        if ( !_atlases.Contains( path ) )
+
+        if ( !RegisteredAtlases.Contains( path ) )
         {
-            _atlases.Add( path );
+            RegisteredAtlases.Add( path );
         }
 
         return this;

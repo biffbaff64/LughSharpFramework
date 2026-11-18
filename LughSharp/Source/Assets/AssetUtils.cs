@@ -79,7 +79,7 @@ public class AssetUtils
     }
 
     /// <summary>
-    /// Loads a texture atlas from the specified atlas name.
+    /// Loads a texture atlas with the specified atlas name.
     /// </summary>
     /// <param name="atlasName"> The full name of the specified atlas </param>
     public void LoadAtlas( string atlasName )

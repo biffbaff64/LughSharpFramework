@@ -47,6 +47,7 @@ public partial interface IGL
     // ========================================================================
     // ========================================================================
 
+    const int GLFWDontCare                                          = -1;
     const int GLContextCoreProfileBit                               = 0x00000001;
     const int GLContextCompatibilityProfileBit                      = 0x00000002;
     const int GLContextFlagNoErrorBit                               = 0x00000008;

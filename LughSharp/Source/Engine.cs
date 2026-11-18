@@ -193,10 +193,6 @@ public static class Engine
         TraceLog.EnableDebugLogging();
         TraceLog.EnableErrorLogging();
 
-        #if DEBUG
-        TraceLog.Debug( APrayerToTheGoddess );
-        #endif
-
         CheckEnableDevMode();
         CheckEnableGodMode();
         CheckEnableMobileEmu();
