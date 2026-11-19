@@ -150,9 +150,6 @@ public class AssetManager : IDisposable
             // .g3dj loader here...
             // .g3db loader here...
             // .obj loader here...
-            
-            // .json loader here...
-//            SetLoader( typeof( Json ), ",json", new JsonLoader( resolver ) );
             //@formatter:on
 
             TraceLog.Debug( "Done." );
@@ -1625,6 +1622,7 @@ public class AssetManager : IDisposable
         }
     }
 
+    [Conditional( "DEBUG" )]
     public void DebugPrint()
     {
         lock ( this )
@@ -1659,10 +1657,10 @@ public class AssetManager : IDisposable
                     }
 
                     // Get the actual derived class name (e.g., "TextureLoader" or "SoundLoader")
-                    Type concreteType = loader.GetType();
+//                    Type concreteType = loader.GetType();
 
                     TraceLog.Debug( $"  - Suffix        : '{assetName}'" );
-                    TraceLog.Debug( $"    [Loader Class]: {concreteType.Name}" );
+                    TraceLog.Debug( $"    [Loader Class]: {loader.GetType().Name}" );
                 }
             }
 

@@ -163,7 +163,7 @@ public class Guard
         {
             if ( value <= 0 )
             {
-                throw new ArgumentException( argumentName );
+                throw new LughRuntimeException( $"{argumentName} must be greater than zero: {value}" );
             }
         }
 
@@ -210,14 +210,14 @@ public class Guard
         /// <param name="argumentValue"></param>
         /// <param name="argumentName"></param>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
-        public static void EnumOutOfRange( Type enumType, Enum argumentValue,
+        public static void EnumInvalid( Type enumType, Enum argumentValue,
                                            [CallerArgumentExpression( nameof( argumentValue ) )]
                                            string argumentName = "" )
         {
             if ( !Enum.IsDefined( enumType, argumentValue ) )
 
             {
-                throw new ArgumentOutOfRangeException( argumentName, "Enum value is out of range." );
+                throw new ArgumentOutOfRangeException( argumentName, "Enum value is not valid." );
             }
         }
     }
@@ -225,7 +225,9 @@ public class Guard
     // ========================================================================
     // ========================================================================
 
+    //TODO: 19/11/2026 methods need testing
     [PublicAPI]
+    [UnstableApi( "Use with care, this class is still in development." )]
     public static class Ensure
     {
         /// <summary>

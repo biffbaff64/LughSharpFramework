@@ -42,6 +42,9 @@ namespace LughSharp.Source.Graphics.Atlases;
 ///            .Load();
 /// </code>
 /// </para>
+/// Once registered, the atlases can be loaded into the <see cref="AssetManager"/> using
+/// the <see cref="Load"/> method. The full names of each loaded atlas can be found in
+/// the <see cref="RegisteredAtlases"/> List.
 /// </summary>
 [PublicAPI]
 public class AtlasLoader
@@ -153,6 +156,17 @@ public class AtlasLoader
         return this;
     }
 
+    /// <summary>
+    /// Prints a list of all registered atlases to the debug log.
+    /// </summary>
+    public void DebugAtlasList()
+    {
+        foreach ( var atlas in RegisteredAtlases )
+        {
+            TraceLog.Debug( atlas );
+        }
+    }
+    
     /// <summary>
     /// Verifies that the output folder exists. If it doesn't, that means the atlases
     /// have not been built. An exception is thrown if the folder does not exist.

@@ -149,16 +149,25 @@ public class DesktopGLGraphics : GraphicsDevice
     /// </summary>
     private void UpdateFramebufferInfo()
     {
-        if ( ( GLWindow == null ) || ( GLWindow.GlfwWindow == null ) )
-        {
-            throw new LughRuntimeException( "GLWindow ( or GlfwWindow ) is null!" );
-        }
+        Guard.Against.Null( GLWindow );
+        Guard.Against.Null( GLWindow.GlfwWindow );
 
+        // Grab the frame buffer size from the GLFW window.
         DotGLFW.Glfw.GetFramebufferSize( GLWindow.GlfwWindow, out int tmpWidth, out int tmpHeight );
+
+        if ( tmpWidth <= 0 || tmpHeight <= 0 )
+        {
+            // Window is minimized or hidden, skip framebuffer format/guard updates
+            return;
+        }
 
         BackBufferWidth  = tmpWidth;
         BackBufferHeight = tmpHeight;
 
+        Guard.Against.NegativeOrZero( BackBufferWidth );
+        Guard.Against.NegativeOrZero( BackBufferHeight );
+        
+        // Grab the logical window size from the GLFW window.
         DotGLFW.Glfw.GetWindowSize( GLWindow.GlfwWindow, out tmpWidth, out tmpHeight );
 
         LogicalWidth  = tmpWidth;
@@ -406,7 +415,6 @@ public class DesktopGLGraphics : GraphicsDevice
         return true;
     }
 
-    /// <inheritdoc/>
     /// <inheritdoc/>
     public override bool SetWindowedMode( int width, int height )
     {

@@ -29,22 +29,12 @@ namespace LughSharp.Source.Assets;
 
 /// <summary>
 /// Helper class for loading assets.
+/// Creates a new AssetHelper object, using the specified <see cref="AssetManager"/>
 /// </summary>
 [PublicAPI]
-public class AssetUtils
+public class AssetUtils( AssetManager assetManager )
 {
-    private AssetManager _assetManager;
-
     // ========================================================================
-
-    /// <summary>
-    /// Creates a new AssetHelper object, using the specified <see cref="AssetManager"/> 
-    /// </summary>
-    /// <param name="assetManager"> The AssetManager to use. </param>
-    public AssetUtils( AssetManager? assetManager )
-    {
-        _assetManager = assetManager ?? throw new ArgumentNullException( nameof( assetManager ) );
-    }
 
     /// <summary>
     /// Load single asset, and ensures that it is loaded. It then returns an object
@@ -57,13 +47,13 @@ public class AssetUtils
     /// </returns>
     public T? LoadSingleAsset< T >( string asset ) where T : class
     {
-        if ( !_assetManager.IsLoaded( asset ) )
+        if ( !assetManager.IsLoaded( asset ) )
         {
-            _assetManager.Load< T >( asset );
-            _assetManager.FinishLoadingAsset< T >( asset );
+            assetManager.Load< T >( asset );
+            assetManager.FinishLoadingAsset< T >( asset );
         }
 
-        return _assetManager.Get< T >( asset );
+        return assetManager.Get< T >( asset );
     }
 
     /// <summary>
@@ -72,9 +62,9 @@ public class AssetUtils
     /// <param name="asset"> the filename of the object to unload. </param>
     public void UnloadAsset< T >( string asset ) where T : class
     {
-        if ( _assetManager.IsLoaded< T >( asset ) )
+        if ( assetManager.IsLoaded< T >( asset ) )
         {
-            _assetManager.Unload( asset );
+            assetManager.Unload( asset );
         }
     }
 

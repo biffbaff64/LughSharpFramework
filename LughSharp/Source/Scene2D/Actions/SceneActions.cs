@@ -469,7 +469,7 @@ public class SceneActions
     /// <exception cref="ArgumentException"></exception>
     public static TouchableAction Touchable( Touchable touchable )
     {
-        Guard.Against.EnumOutOfRange( typeof( Touchable ), touchable );
+        Guard.Against.EnumInvalid( typeof( Touchable ), touchable );
 
         var action = ObtainAction< TouchableAction >();
 
