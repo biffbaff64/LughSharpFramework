@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.9.34701.34
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DesktopGLBackend", "DesktopGLBackend\DesktopGLBackend.csproj", "{802DE37C-7431-476E-90E5-CE225500406F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LughSharpDesktopGLBackend", "LughSharpDesktopGLBackend\LughSharpDesktopGLBackend.csproj", "{802DE37C-7431-476E-90E5-CE225500406F}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LughSharp", "LughSharp\LughSharp.csproj", "{2FDBE40C-2703-4C72-B383-FA716D4F5459}"
 EndProject

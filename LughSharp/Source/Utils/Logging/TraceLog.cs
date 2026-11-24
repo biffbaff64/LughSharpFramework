@@ -34,7 +34,7 @@ namespace LughSharp.Source.Utils.Logging;
 /// <li>Debug messages will not work if (TraceLevel &amp; LOG_DEBUG) is false.</li>
 /// <li>Error Debug messages will not work if (TraceLevel &amp; LOG_ERROR) is false.</li>
 /// <para>
-/// By default, TraceLog creates a file in the <see cref="Files.AssemblyDirectory"/>
+/// By default, TraceLog creates a file in the <see cref="Files.InternalPath"/>
 /// called "logs/trace.txt". This filename can be overridden by calling <see cref="OverrideDebugFile"/>.
 /// </para>
 /// </summary>

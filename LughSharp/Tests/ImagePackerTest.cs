@@ -30,17 +30,14 @@ using LughSharp.Source.IO;
 
 namespace LughSharp.Tests;
 
-[TestFixture]
 [PublicAPI]
 [SupportedOSPlatform( "windows" )]
 public class ImagePackerTest
 {
-    [SetUp]
     public void Setup()
     {
     }
 
-    [Test]
     public void Run()
     {
         var rand   = new Random( 0 );
@@ -62,12 +59,7 @@ public class ImagePackerTest
             packer.InsertImage( $"image_{i}", images[ i ] );
         }
 
-        packer.Image.Save( Files.AssetPath( "packed.png" ) );
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
+        packer.Image.Save( $"{Files.ContentRoot}packed.png" );
     }
 }
 

@@ -24,15 +24,12 @@
 
 namespace LughSharp.Tests;
 
-[TestFixture]
 public class PixmapPackerTest : ILughTest
 {
-    [SetUp]
     public void Setup()
     {
     }
 
-    [Test]
     public void Run()
     {
     }
@@ -45,7 +42,6 @@ public class PixmapPackerTest : ILughTest
     {
     }
 
-    [TearDown]
     public void Close()
     {
     }

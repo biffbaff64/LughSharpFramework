@@ -44,7 +44,7 @@ public interface IGameCamera
     /// A vector used to define the target position for linear interpolation (lerp) of
     /// the camera's position and zoom.
     /// </summary>
-    Vector3? LerpVector { get; set; }
+    Vector3 LerpVector { get; set; }
 
     /// <summary>
     /// Pixels-per-meter (PPM) value used for scaling the camera's view.
@@ -90,7 +90,7 @@ public interface IGameCamera
     /// The zoom adjustment to apply to the camera. Positive values increase zoom, and
     /// negative values decrease zoom.
     /// </param>
-    void SetPosition( Vector3 position, float? zoom );
+    void SetPosition( Vector3 position, float zoom );
 
     /// <summary>
     /// Sets the position and configuration of the camera in the scene.
@@ -106,7 +106,7 @@ public interface IGameCamera
     /// <param name="shake">
     /// A bool indicating whether to apply a shake effect to the camera.
     /// </param>
-    void SetPosition( Vector3 position, float? zoom, bool shake );
+    void SetPosition( Vector3 position, float zoom, bool shake );
 
     /// <summary>
     /// Updates the position of the camera based on the current state.

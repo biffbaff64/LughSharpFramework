@@ -33,7 +33,7 @@ using LughSharp.Source.Scene2D.Utils;
 namespace LughSharp.Source.Input;
 
 [PublicAPI]
-public class VirtualController()
+public class VirtualController
 {
     public Touchpad Touchpad                   { get; set; } = null!;
     public Dir      CurrentRegisteredDirection { get; set; }
@@ -65,9 +65,9 @@ public class VirtualController()
     {
         Guard.Against.Null( stage );
 
-        var touchpadSkin = new Skin( new FileInfo( @$"{Files.AssetsRoot}Skins\uiskin.json" ) );
-        touchpadSkin.Add( "background", new Texture2D( @$"{Files.AssetsRoot}\touch_background.png" ) );
-        touchpadSkin.Add( "ball", new Texture2D( @$"{Files.AssetsRoot}\joystick_ball.png" ) );
+        var touchpadSkin = new Skin( new FileInfo( @$"{Files.ContentRoot}\Skins\uiskin.json" ) );
+        touchpadSkin.Add( "background", new Texture2D( @$"{Files.ContentRoot}\touch_background.png" ) );
+        touchpadSkin.Add( "ball", new Texture2D( @$"{Files.ContentRoot}\joystick_ball.png" ) );
 
         ISceneDrawable touchBackground = touchpadSkin.GetDrawable( "background" );
         ISceneDrawable touchKnob       = touchpadSkin.GetDrawable( "ball" );

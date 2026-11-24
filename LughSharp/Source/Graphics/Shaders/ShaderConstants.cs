@@ -67,7 +67,7 @@ public class ShaderConstants
                 string.Empty
             };
 
-            string baseDir = Path.Combine( Files.AssetsRoot, "Shaders" );
+            string baseDir = Path.Combine( Files.ContentRoot, "Shaders" );
             Directory.CreateDirectory( baseDir );
 
             IEnumerable< FieldInfo > fields = typeof( ShaderConstants )

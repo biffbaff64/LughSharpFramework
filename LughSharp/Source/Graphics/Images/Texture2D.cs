@@ -74,7 +74,7 @@ public class Texture2D : GLTexture, IManaged
     /// <see cref="PathType.Internal"/>.
     /// </param>
     public Texture2D( string internalPath )
-        : this( Engine.Files.Internal( internalPath ), false )
+        : this( Engine.Files.Content( internalPath ), false )
     {
     }
 

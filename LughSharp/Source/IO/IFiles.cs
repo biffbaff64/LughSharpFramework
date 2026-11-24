@@ -70,6 +70,10 @@ public interface IFiles : IDisposable
 
     // ========================================================================
 
+    FileInfo Content( string path );
+
+    // ========================================================================
+
     /// <inheritdoc cref="PathType.Internal"/>
     FileInfo Internal( string path );
 
@@ -102,17 +106,6 @@ public interface IFiles : IDisposable
     /// For desktops builds, this would default to true if the folder exists.
     /// </summary>
     bool IsExternalStorageAvailable();
-
-    // ========================================================================
-
-    /// <inheritdoc cref="PathType.Assets"/>
-    FileInfo Assets( string path );
-
-    /// <summary>
-    /// Returns the assets storage path directory. This is the app asset directory
-    /// on Android and the Applications root directory on the desktop.
-    /// </summary>
-    string GetAssetsStoragePath();
 
     // ========================================================================
 

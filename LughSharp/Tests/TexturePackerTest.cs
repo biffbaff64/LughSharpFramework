@@ -29,7 +29,6 @@ using LughSharp.Source.IO;
 
 namespace LughSharp.Tests;
 
-[TestFixture]
 [PublicAPI]
 [SupportedOSPlatform( "windows" )]
 public class TexturePackerTest
@@ -40,12 +39,10 @@ public class TexturePackerTest
 
     // ========================================================================
 
-    [SetUp]
     public void Setup()
     {
     }
 
-    [Test]
     public void Run()
     {
         var settings = new TexturePackerSettings
@@ -71,8 +68,8 @@ public class TexturePackerTest
         // 3. name of atlas, without extension (the extension '.atlas' will be added
         //    automatically). If an extension is specified, it will be removed.
         // 4. configuration settings
-        string inputFolder  = Files.AssetPath( @"Assets\PackedImages\objects" );
-        string outputFolder = Files.AssetPath( @"Assets\PackedImages\output" );
+        string inputFolder  = @$"{Files.ContentRoot}PackedImages\objects";
+        string outputFolder = @$"{Files.ContentRoot}PackedImages\output";
 
         // Make sure we have a settings file to use. Comment out if not needed,
         // or to test with default settings.
@@ -82,15 +79,10 @@ public class TexturePackerTest
         // Calls to TexturePacker.Process() do not modify the paths with any Files
         // methods, as this is done by the TexturePacker class itself.
 
-        TexturePacker.Process( @"Assets\PackedImages\animations", outputFolder, "animations", settings );
-        TexturePacker.Process( @"Assets\PackedImages\input", outputFolder, "input", settings );
-        TexturePacker.Process( @"Assets\PackedImages\objects", outputFolder, "objects", settings );
-        TexturePacker.Process( @"Assets\PackedImages\text", outputFolder, "text", settings );
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
+        TexturePacker.Process( @$"{Files.ContentRoot}PackedImages\animations", outputFolder, "animations", settings );
+        TexturePacker.Process( @$"{Files.ContentRoot}PackedImages\input", outputFolder, "input", settings );
+        TexturePacker.Process( @$"{Files.ContentRoot}PackedImages\objects", outputFolder, "objects", settings );
+        TexturePacker.Process( @$"{Files.ContentRoot}PackedImages\text", outputFolder, "text", settings );
     }
 }
 

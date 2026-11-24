@@ -24,20 +24,20 @@
 
 namespace LughSharp.Source.Graphics.Cameras;
 
+/// <summary>
+/// A helper class for keeping track of the camera zoom value.
+/// </summary>
 [PublicAPI]
 public class Zoom
 {
-    public const float DefaultZoom = 1.0f;
-    public const float InitialZoom = 0.0f;
-
-    public  float ZoomValue { get; set; } = InitialZoom;
+    public  float ZoomValue { get; set; } = CameraData.InitialZoom;
 
     // ========================================================================
     
     private bool  _bounce     = false;
     private int   _direction  = Movement.DirectionStill;
-    private float _resetValue = InitialZoom;
-    private float _target     = DefaultZoom;
+    private float _resetValue = CameraData.InitialZoom;
+    private float _target     = CameraData.DefaultZoom;
     
     // ========================================================================
 

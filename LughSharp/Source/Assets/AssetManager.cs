@@ -29,6 +29,7 @@ using LughSharp.Source.Graphics.Atlases;
 using LughSharp.Source.Graphics.Fonts;
 using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.Graphics.Shaders;
+using LughSharp.Source.IO;
 using LughSharp.Source.Scene2D.UI;
 
 using BitmapFontLoader = LughSharp.Source.Assets.Loaders.BitmapFontLoader;
@@ -159,69 +160,6 @@ public class AssetManager : IDisposable
         FileHandleResolver = resolver;
     }
 
-    // ========================================================================
-    // ========================================================================
-
-    /// <summary>
-    /// Returns true if an asset with the specified name is loading,
-    /// queued to be loaded, or has been loaded.
-    /// </summary>
-    public bool Contains( string? filename )
-    {
-        lock ( this )
-        {
-            if ( filename == null )
-            {
-                return false;
-            }
-
-            if ( ( _tasks.Count > 0 )
-              && _tasks.First().AssetDesc is { } assetDescriptor
-              && assetDescriptor.AssetName.Equals( filename ) )
-            {
-                return true;
-            }
-
-            foreach ( AssetDescriptor lq in _loadQueue )
-            {
-                if ( lq.AssetName.Equals( filename ) )
-                {
-                    return true;
-                }
-            }
-
-            return IsLoaded( filename );
-        }
-    }
-
-    /// <summary>
-    /// Returns TRUE if the asset identified by filename is loaded.
-    /// </summary>
-    public bool IsLoaded( string? filename )
-    {
-        lock ( this )
-        {
-            return ( filename != null ) && _assetTypes.ContainsKey( filename );
-        }
-    }
-
-    /// <summary>
-    /// Returns TRUE if the asset identified by filename and Type is loaded.
-    /// </summary>
-    public bool IsLoaded( string filename, Type? type )
-    {
-        lock ( this )
-        {
-            Guard.Against.Null( type );
-            Guard.Against.Null( _assets );
-
-            // Retrieve all assets of the required type
-            _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetsByType );
-
-            return assetsByType?[ filename ] != null;
-        }
-    }
-
     /// <summary>
     /// Adds the given asset to the loading queue of the AssetManager.
     /// </summary>
@@ -277,6 +215,45 @@ public class AssetManager : IDisposable
     }
 
     /// <summary>
+    /// Adds the given asset to the loading queue of the AssetManager.
+    /// </summary>
+    /// <param name="filename">
+    /// the file name (interpretation depends on <see cref="AssetLoader"/>)
+    /// </param>
+    /// <typeparam name="T">the type of the asset.</typeparam>
+    /// <param name="parameters"></param>
+    public void Load< T >( string? filename, AssetLoaderParameters? parameters = null )
+    {
+        Load( filename, typeof( T ), parameters );
+    }
+
+    /// <summary>
+    /// Loads the given assets into the loading queue of the AssetManager.
+    /// </summary>
+    /// <param name="files"> A List&lt; FileInfo &gt; holding the assets to load. </param>
+    /// <typeparam name="T"> The type of the assets to load. </typeparam>
+    public void Load< T >( List< FileInfo > files )
+    {
+        foreach ( FileInfo asset in files )
+        {
+            Load< T >( asset.FullName );
+        }
+    }
+
+    /// <summary>
+    /// Loads the specified assets into the AssetManager.
+    /// </summary>
+    /// <param name="files"> A List{} holding the filenames of assets to load. </param>
+    /// <typeparam name="T"> The Type of the assets to load. </typeparam>
+    public void Load< T >( List< string > files )
+    {
+        foreach ( string asset in files )
+        {
+            Load< T >( asset );
+        }
+    }
+
+    /// <summary>
     /// Asynchronously unloads an asset from the AssetManager.
     /// </summary>
     /// <param name="filename">The name of the asset to be unloaded.</param>
@@ -305,6 +282,46 @@ public class AssetManager : IDisposable
 
         // Handle unloading the asset and its dependencies
         UnloadAsset( filename, type );
+    }
+
+    /// <summary>
+    /// Asynchronously unloads the specified asset to free up resources.
+    /// </summary>
+    /// <param name="filename">The name of the asset to unload.</param>
+    /// <param name="type">The type of the asset to unload.</param>
+    /// <returns>A task representing the asynchronous unload operation.</returns>
+    private void UnloadAsset( string filename, Type? type )
+    {
+        if ( type == null )
+        {
+            throw new LughRuntimeException( $"Asset not loaded: {filename}: Type not specified." );
+        }
+
+        Guard.Against.Null( _assets );
+
+        IRefCountedContainer? container = null;
+
+        if ( !_assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetRef )
+          && ( assetRef != null ) && !assetRef.TryGetValue( filename, out container ) )
+        {
+            throw new LughRuntimeException( $"Asset not loaded: {filename}" );
+        }
+
+        if ( container != null )
+        {
+            container.RefCount--;
+
+            if ( container.RefCount <= 0 )
+            {
+                DisposeAsset( container );
+
+                _assetTypes.Remove( filename );
+                assetRef?.Remove( filename );
+
+                // Remove dependencies if the asset is completely unloaded
+                RemoveDependencies( filename );
+            }
+        }
     }
 
     /// <summary>
@@ -388,6 +405,50 @@ public class AssetManager : IDisposable
     }
 
     /// <summary>
+    /// Returns TRUE if the asset identified by filename is loaded.
+    /// </summary>
+    public bool IsLoaded( string? filename )
+    {
+        lock ( this )
+        {
+            return ( filename != null ) && _assetTypes.ContainsKey( filename );
+        }
+    }
+
+    /// <summary>
+    /// Returns TRUE if the asset identified by filename and Type is loaded.
+    /// </summary>
+    public bool IsLoaded( string filename, Type? type )
+    {
+        lock ( this )
+        {
+            Guard.Against.Null( type );
+            Guard.Against.Null( _assets );
+
+            // Retrieve all assets of the required type
+            _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetsByType );
+
+            return assetsByType?[ filename ] != null;
+        }
+    }
+
+    /// <summary>
+    /// Returns TRUE if the asset identified by filename and Type is loaded.
+    /// </summary>
+    public bool IsLoaded< T >( string? filename )
+    {
+        lock ( this )
+        {
+            Guard.Against.Null( _assets );
+            Guard.Against.Null( filename );
+
+            _assets.TryGetValue( typeof( T ), out Dictionary< string, IRefCountedContainer >? assetsByType );
+
+            return assetsByType?[ filename ] != null;
+        }
+    }
+
+    /// <summary>
     /// Retrieves an asset of the specified type by its name.
     /// </summary>
     /// <param name="name">The name of the asset to retrieve.</param>
@@ -397,6 +458,8 @@ public class AssetManager : IDisposable
     {
         lock ( this )
         {
+            EnsureValidContentPath( ref name );
+
             Type type = GetAssetType( name );
 
             _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetsByType );
@@ -423,7 +486,7 @@ public class AssetManager : IDisposable
     }
 
     /// <summary>
-    /// Retrieves an asset by name, throwing an exception if the asset is not found and required.
+    /// Retrieves an asset by name, throwing an exception if the asset is required and not found.
     /// </summary>
     /// <param name="name">The name of the asset to retrieve.</param>
     /// <param name="required">
@@ -434,6 +497,8 @@ public class AssetManager : IDisposable
     {
         lock ( this )
         {
+            EnsureValidContentPath( ref name );
+
             Type type = GetAssetType( name );
 
             _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetsByType );
@@ -445,8 +510,8 @@ public class AssetManager : IDisposable
             }
 
             return required
-                ? throw new LughRuntimeException( $"Asset not loaded: {name}" )
-                : null;
+                       ? throw new LughRuntimeException( $"Asset not loaded: {name}" )
+                       : null;
         }
     }
 
@@ -481,6 +546,8 @@ public class AssetManager : IDisposable
 
         lock ( this )
         {
+            EnsureValidContentPath( ref name );
+
             _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetsByType );
 
             if ( assetsByType != null )
@@ -506,7 +573,7 @@ public class AssetManager : IDisposable
         lock ( this )
         {
             var outArray = new List< T >();
-            
+
             if ( !_assets.TryGetValue( typeof( T ), out Dictionary< string, IRefCountedContainer >? assetsByType )
               || ( assetsByType == null ) )
             {
@@ -522,6 +589,88 @@ public class AssetManager : IDisposable
             }
 
             return outArray;
+        }
+    }
+
+    /// <summary>
+    /// Gets the filename for the specified asset type.
+    /// Will return Null if the asset is not contained in this manager.
+    /// </summary>
+    /// <param name="asset"> The asset to check. </param>
+    /// <typeparam name="T"> The asset type ( Texture, Cubemap etc. ) </typeparam>
+    public string? GetAssetFileName< T >( T asset )
+    {
+        lock ( this )
+        {
+            Guard.Against.Null( _assets );
+
+            if ( asset == null )
+            {
+                return null;
+            }
+
+            foreach ( Type assetType in _assets.Keys )
+            {
+                _assets.TryGetValue( assetType, out Dictionary< string, IRefCountedContainer >? assetsByType );
+
+                if ( assetsByType == null )
+                {
+                    throw new LughRuntimeException( $"Failed to get assets by type: {assetType}" );
+                }
+
+                foreach ( KeyValuePair< string, IRefCountedContainer > entry in assetsByType )
+                {
+                    object? otherAsset = entry.Value.Asset;
+
+                    if ( ( otherAsset?.GetType() == asset.GetType() )
+                      || asset.Equals( otherAsset ) )
+                    {
+                        return entry.Key;
+                    }
+                }
+            }
+
+            return null;
+        }
+    }
+
+    private void EnsureValidContentPath( ref string filename )
+    {
+        if ( !filename.StartsWith( Files.ContentRoot ) )
+        {
+            filename = $"{Files.ContentRoot}{filename}";
+        }
+    }
+
+    /// <summary>
+    /// Returns true if an asset with the specified name is loading,
+    /// queued to be loaded, or has been loaded.
+    /// </summary>
+    public bool Contains( string? filename )
+    {
+        lock ( this )
+        {
+            if ( filename == null )
+            {
+                return false;
+            }
+
+            if ( ( _tasks.Count > 0 )
+              && _tasks.First().AssetDesc is { } assetDescriptor
+              && assetDescriptor.AssetName.Equals( filename ) )
+            {
+                return true;
+            }
+
+            foreach ( AssetDescriptor lq in _loadQueue )
+            {
+                if ( lq.AssetName.Equals( filename ) )
+                {
+                    return true;
+                }
+            }
+
+            return IsLoaded( filename );
         }
     }
 
@@ -596,104 +745,6 @@ public class AssetManager : IDisposable
             }
 
             return false;
-        }
-    }
-
-    /// <summary>
-    /// Gets the filename for the specified asset type.
-    /// Will return Null if the asset is not contained in this manager.
-    /// </summary>
-    /// <param name="asset"> The asset to check. </param>
-    /// <typeparam name="T"> The asset type ( Texture, Cubemap etc. ) </typeparam>
-    public string? GetAssetFileName< T >( T asset )
-    {
-        lock ( this )
-        {
-            Guard.Against.Null( _assets );
-
-            if ( asset == null )
-            {
-                return null;
-            }
-
-            foreach ( Type assetType in _assets.Keys )
-            {
-                _assets.TryGetValue( assetType, out Dictionary< string, IRefCountedContainer >? assetsByType );
-
-                if ( assetsByType == null )
-                {
-                    throw new LughRuntimeException( $"Failed to get assets by type: {assetType}" );
-                }
-
-                foreach ( KeyValuePair< string, IRefCountedContainer > entry in assetsByType )
-                {
-                    object? otherAsset = entry.Value.Asset;
-
-                    if ( ( otherAsset?.GetType() == asset.GetType() )
-                      || asset.Equals( otherAsset ) )
-                    {
-                        return entry.Key;
-                    }
-                }
-            }
-
-            return null;
-        }
-    }
-
-    /// <summary>
-    /// Returns TRUE if the asset identified by filename and Type is loaded.
-    /// </summary>
-    public bool IsLoaded< T >( string? filename )
-    {
-        lock ( this )
-        {
-            Guard.Against.Null( _assets );
-            Guard.Against.Null( filename );
-
-            _assets.TryGetValue( typeof( T ), out Dictionary< string, IRefCountedContainer >? assetsByType );
-
-            return assetsByType?[ filename ] != null;
-        }
-    }
-
-    /// <summary>
-    /// Adds the given asset to the loading queue of the AssetManager.
-    /// </summary>
-    /// <param name="filename">
-    /// the file name (interpretation depends on <see cref="AssetLoader"/>)
-    /// </param>
-    /// <typeparam name="T">the type of the asset.</typeparam>
-    /// <param name="parameters"></param>
-    public void Load< T >( string? filename, AssetLoaderParameters? parameters = null )
-    {
-        TraceLog.Debug(  $"Loading {filename}" );
-        Load( filename, typeof( T ), parameters );
-    }
-
-    /// <summary>
-    /// Loads the given assets into the loading queue of the AssetManager.
-    /// </summary>
-    /// <param name="files"> A List&lt; FileInfo &gt; holding the assets to load. </param>
-    /// <typeparam name="T"> The type of the assets to load. </typeparam>
-    public void Load< T >( List< FileInfo > files )
-    {
-        foreach ( FileInfo asset in files )
-        {
-            Load< T >( asset.FullName );
-        }
-    }
-
-    /// <summary>
-    /// Loads the specified assets into the AssetManager.
-    /// </summary>
-    /// <param name="files"> A List{} holding the filenames of assets to load. </param>
-    /// <typeparam name="T"> The Type of the assets to load. </typeparam>
-    public void Load< T >( List< string > files )
-    {
-        foreach ( string asset in files )
-        {
-            Load< T >( asset );
         }
     }
 
@@ -951,126 +1002,6 @@ public class AssetManager : IDisposable
             HandleTaskError( t );
 
             return _loadQueue.Count == 0;
-        }
-    }
-
-    /// <summary>
-    /// Injects dependencies for a given parent asset by adding the specified
-    /// dependent asset descriptors.
-    /// </summary>
-    /// <param name="parentAssetFilename">The file name of the parent asset.</param>
-    /// <param name="dependendAssetDescs">The list of dependent asset descriptors to inject.</param>
-    /// <exception cref="ArgumentNullException">Thrown if <paramref name="parentAssetFilename"/> is null.</exception>
-    public void InjectDependencies( string parentAssetFilename, List< AssetDescriptor > dependendAssetDescs )
-    {
-        Guard.Against.Null( parentAssetFilename );
-
-        lock ( this )
-        {
-            foreach ( AssetDescriptor desc in dependendAssetDescs )
-            {
-                Guard.Against.Null( desc.AssetName );
-
-                if ( _injected.Contains( desc.AssetName ) )
-                {
-                    // Ignore subsequent dependencies if there are duplicates.
-                    continue;
-                }
-
-                _injected.Add( desc.AssetName );
-
-                InjectDependency( parentAssetFilename, desc );
-            }
-
-            _injected.Clear();
-            _injected.EnsureCapacity( 32 );
-        }
-    }
-
-    /// <summary>
-    /// Injects a single dependency for a given parent asset.
-    /// </summary>
-    /// <param name="parentAssetFilename">The file name of the parent asset.</param>
-    /// <param name="dependendAssetDesc">The descriptor of the dependent asset to inject.</param>
-    /// <exception cref="LughRuntimeException">Thrown if the type of the dependent asset is null.</exception>
-    public void InjectDependency( string parentAssetFilename, AssetDescriptor dependendAssetDesc )
-    {
-        lock ( this )
-        {
-            // Ensure the parent asset has a dependency list initialized.
-            if ( !_assetDependencies.TryGetValue( parentAssetFilename, out List< string >? dependencies ) )
-            {
-                dependencies = [ ];
-                _assetDependencies.Add( parentAssetFilename, dependencies );
-            }
-
-            // Now safe to add to the retrieved list.
-            dependencies.Add( dependendAssetDesc.AssetName );
-
-            // If the asset is already loaded, increase its reference count.
-            if ( IsLoaded( dependendAssetDesc.AssetName ) )
-            {
-                _assetTypes.TryGetValue( dependendAssetDesc.AssetName, out Type? type );
-
-                Guard.Against.Null( type );
-
-                _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? asset );
-
-                if ( asset != null )
-                {
-                    asset[ dependendAssetDesc.AssetName ].RefCount++;
-                }
-
-                IncrementRefCountedDependencies( dependendAssetDesc.AssetName );
-            }
-            else
-            {
-                // else add a new task for the asset.
-                AddTask( dependendAssetDesc );
-            }
-        }
-    }
-
-    /// <summary>
-    /// Increments the reference count of the dependencies for a given parent asset.
-    /// If the parent asset has dependencies, their reference counts will be incremented recursively.
-    /// </summary>
-    /// <param name="parent">
-    /// The file name of the parent asset whose dependencies' reference counts are to be incremented.
-    /// </param>
-    /// <exception cref="LughRuntimeException">Thrown if the type of a dependency is null.</exception>
-    public void IncrementRefCountedDependencies( string parent )
-    {
-        var stack = new Stack< string >();
-        stack.Push( parent );
-
-        while ( stack.Count > 0 )
-        {
-            string current = stack.Pop();
-
-            if ( _assetDependencies.TryGetValue( current, out List< string >? assetDependency ) )
-            {
-                foreach ( string dependency in assetDependency )
-                {
-                    _assetTypes.TryGetValue( dependency, out Type? type );
-
-                    if ( type == null )
-                    {
-                        throw new LughRuntimeException( "type cannot be null!" );
-                    }
-
-                    _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? asset );
-
-                    if ( asset == null )
-                    {
-                        throw new LughRuntimeException( "asset cannot be null!" );
-                    }
-
-                    asset[ dependency ].RefCount++;
-
-                    stack.Push( dependency );
-                }
-            }
         }
     }
 
@@ -1376,8 +1307,8 @@ public class AssetManager : IDisposable
             _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? asset );
 
             return asset == null
-                ? throw new LughRuntimeException( $"Asset not loaded: {filename}" )
-                : asset[ filename ].RefCount;
+                       ? throw new LughRuntimeException( $"Asset not loaded: {filename}" )
+                       : asset[ filename ].RefCount;
         }
     }
 
@@ -1491,46 +1422,6 @@ public class AssetManager : IDisposable
     }
 
     /// <summary>
-    /// Asynchronously unloads the specified asset to free up resources.
-    /// </summary>
-    /// <param name="filename">The name of the asset to unload.</param>
-    /// <param name="type">The type of the asset to unload.</param>
-    /// <returns>A task representing the asynchronous unload operation.</returns>
-    private void UnloadAsset( string filename, Type? type )
-    {
-        if ( type == null )
-        {
-            throw new LughRuntimeException( $"Asset not loaded: {filename}: Type not specified." );
-        }
-
-        Guard.Against.Null( _assets );
-
-        IRefCountedContainer? container = null;
-
-        if ( !_assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? assetRef )
-          && ( assetRef != null ) && !assetRef.TryGetValue( filename, out container ) )
-        {
-            throw new LughRuntimeException( $"Asset not loaded: {filename}" );
-        }
-
-        if ( container != null )
-        {
-            container.RefCount--;
-
-            if ( container.RefCount <= 0 )
-            {
-                DisposeAsset( container );
-
-                _assetTypes.Remove( filename );
-                assetRef?.Remove( filename );
-
-                // Remove dependencies if the asset is completely unloaded
-                RemoveDependencies( filename );
-            }
-        }
-    }
-
-    /// <summary>
     /// Disposes of the assets contained within the provided IRefCountedContainer.
     /// </summary>
     /// <param name="container">The container that holds the asset to be disposed.</param>
@@ -1539,6 +1430,126 @@ public class AssetManager : IDisposable
         if ( container.Asset is IDisposable disposable )
         {
             disposable.Dispose();
+        }
+    }
+
+    /// <summary>
+    /// Injects dependencies for a given parent asset by adding the specified
+    /// dependent asset descriptors.
+    /// </summary>
+    /// <param name="parentAssetFilename">The file name of the parent asset.</param>
+    /// <param name="dependendAssetDescs">The list of dependent asset descriptors to inject.</param>
+    /// <exception cref="ArgumentNullException">Thrown if <paramref name="parentAssetFilename"/> is null.</exception>
+    public void InjectDependencies( string parentAssetFilename, List< AssetDescriptor > dependendAssetDescs )
+    {
+        Guard.Against.Null( parentAssetFilename );
+
+        lock ( this )
+        {
+            foreach ( AssetDescriptor desc in dependendAssetDescs )
+            {
+                Guard.Against.Null( desc.AssetName );
+
+                if ( _injected.Contains( desc.AssetName ) )
+                {
+                    // Ignore subsequent dependencies if there are duplicates.
+                    continue;
+                }
+
+                _injected.Add( desc.AssetName );
+
+                InjectDependency( parentAssetFilename, desc );
+            }
+
+            _injected.Clear();
+            _injected.EnsureCapacity( 32 );
+        }
+    }
+
+    /// <summary>
+    /// Injects a single dependency for a given parent asset.
+    /// </summary>
+    /// <param name="parentAssetFilename">The file name of the parent asset.</param>
+    /// <param name="dependendAssetDesc">The descriptor of the dependent asset to inject.</param>
+    /// <exception cref="LughRuntimeException">Thrown if the type of the dependent asset is null.</exception>
+    public void InjectDependency( string parentAssetFilename, AssetDescriptor dependendAssetDesc )
+    {
+        lock ( this )
+        {
+            // Ensure the parent asset has a dependency list initialized.
+            if ( !_assetDependencies.TryGetValue( parentAssetFilename, out List< string >? dependencies ) )
+            {
+                dependencies = [ ];
+                _assetDependencies.Add( parentAssetFilename, dependencies );
+            }
+
+            // Now safe to add to the retrieved list.
+            dependencies.Add( dependendAssetDesc.AssetName );
+
+            // If the asset is already loaded, increase its reference count.
+            if ( IsLoaded( dependendAssetDesc.AssetName ) )
+            {
+                _assetTypes.TryGetValue( dependendAssetDesc.AssetName, out Type? type );
+
+                Guard.Against.Null( type );
+
+                _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? asset );
+
+                if ( asset != null )
+                {
+                    asset[ dependendAssetDesc.AssetName ].RefCount++;
+                }
+
+                IncrementRefCountedDependencies( dependendAssetDesc.AssetName );
+            }
+            else
+            {
+                // else add a new task for the asset.
+                AddTask( dependendAssetDesc );
+            }
+        }
+    }
+
+    /// <summary>
+    /// Increments the reference count of the dependencies for a given parent asset.
+    /// If the parent asset has dependencies, their reference counts will be incremented recursively.
+    /// </summary>
+    /// <param name="parent">
+    /// The file name of the parent asset whose dependencies' reference counts are to be incremented.
+    /// </param>
+    /// <exception cref="LughRuntimeException">Thrown if the type of a dependency is null.</exception>
+    public void IncrementRefCountedDependencies( string parent )
+    {
+        var stack = new Stack< string >();
+        stack.Push( parent );
+
+        while ( stack.Count > 0 )
+        {
+            string current = stack.Pop();
+
+            if ( _assetDependencies.TryGetValue( current, out List< string >? assetDependency ) )
+            {
+                foreach ( string dependency in assetDependency )
+                {
+                    _assetTypes.TryGetValue( dependency, out Type? type );
+
+                    if ( type == null )
+                    {
+                        throw new LughRuntimeException( "type cannot be null!" );
+                    }
+
+                    _assets.TryGetValue( type, out Dictionary< string, IRefCountedContainer >? asset );
+
+                    if ( asset == null )
+                    {
+                        throw new LughRuntimeException( "asset cannot be null!" );
+                    }
+
+                    asset[ dependency ].RefCount++;
+
+                    stack.Push( dependency );
+                }
+            }
         }
     }
 
@@ -1616,7 +1627,7 @@ public class AssetManager : IDisposable
                     object? asset = Get( name );
 
                     TraceLog.Debug( $"Asset: {name}, Type: {type.Name}, " +
-                                  $"Asset: {( asset != null ? "Loaded" : "NULL" )}" );
+                                    $"Asset: {( asset != null ? "Loaded" : "NULL" )}" );
                 }
             }
         }
@@ -1657,10 +1668,10 @@ public class AssetManager : IDisposable
                     }
 
                     // Get the actual derived class name (e.g., "TextureLoader" or "SoundLoader")
-//                    Type concreteType = loader.GetType();
+                    Type concreteType = loader.GetType();
 
                     TraceLog.Debug( $"  - Suffix        : '{assetName}'" );
-                    TraceLog.Debug( $"    [Loader Class]: {loader.GetType().Name}" );
+                    TraceLog.Debug( $"    [Loader Class]: {concreteType.Name}" );
                 }
             }
 

@@ -42,7 +42,6 @@ namespace LughSharp.Source.Graphics.Cameras;
 /// <code>
 ///     var camera = new OrthographicGameCamera( 480, 270 )
 ///     {
-///         Name     = "BackgroundCamera",
 ///         IsInUse  = true,
 ///         Position = new Vector3( 0, 0, CameraData.DefaultZ )
 ///     };
@@ -54,6 +53,23 @@ namespace LughSharp.Source.Graphics.Cameras;
 [PublicAPI]
 public class OrthographicGameCamera : IGameCamera, IDisposable
 {
+    /// <summary>
+    /// Pixels-per-meter (PPM) value used for scaling the camera's view.
+    /// </summary>
+    public required float PPM { get; set; }
+
+    /// <summary>
+    /// The type of viewport to use for rendering. This determines the size and aspect
+    /// ratio of the camera's view.
+    /// <para>
+    /// Default is <see cref="Viewports.ViewportType.Stretch"/>. Other valid options include:
+    /// <see cref="Viewports.ViewportType.Fit"/>, <see cref="Viewports.ViewportType.Extended"/>,
+    /// <see cref="Viewports.ViewportType.Fill"/>, <see cref="Viewports.ViewportType.Screen"/>,
+    /// and <see cref="Viewports.ViewportType.Scaling"/>.
+    /// </para>
+    /// </summary>
+    public required ViewportType ViewportType { get; set; } = ViewportType.Stretch;
+
     /// <summary>
     /// The current viewport associated with the GameCamera.
     /// </summary>
@@ -68,33 +84,16 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// A vector used to define the target position for linear interpolation (lerp) of
     /// the camera's position and zoom.
     /// </summary>
-    public Vector3? LerpVector { get; set; }
-
-    /// <summary>
-    /// Pixels-per-meter (PPM) value used for scaling the camera's view.
-    /// </summary>
-    public float PPM { get; set; }
-
-    /// <summary>
-    /// The type of viewport to use for rendering. This determines the size and aspect
-    /// ratio of the camera's view.
-    /// <para>
-    /// Default is <see cref="Viewports.ViewportType.Stretch"/>. Other valid options include:
-    /// <see cref="Viewports.ViewportType.Fit"/>, <see cref="Viewports.ViewportType.Extended"/>,
-    /// <see cref="Viewports.ViewportType.Fill"/>, <see cref="Viewports.ViewportType.Screen"/>,
-    /// and <see cref="Viewports.ViewportType.Scaling"/>.
-    /// </para>
-    /// </summary>
-    public ViewportType ViewportType { get; set; } = ViewportType.Stretch;
+    public Vector3 LerpVector { get; set; }
 
     public bool    IsInUse          { get; set; }
     public bool    IsLerpingEnabled { get; set; }
     public Vector3 Position         { get; set; }
+    public float   DefaultZoom      { get; set; }
 
     // ========================================================================
 
-    private float _defaultZoom;
-    private bool  _disposed;
+    private bool _disposed;
 
     // ========================================================================
 
@@ -182,7 +181,7 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
                 break;
 
             case ViewportType.Scaling:
-                SetScalingViewport( Scaling.None ); //TODO: Add Scaling
+                SetScalingViewport( Scaling.None );
 
                 break;
 
@@ -201,7 +200,7 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// </param>
     public void SetPosition( Vector3 position )
     {
-        SetPosition( position, null, false );
+        SetPosition( position, 0.0f, false );
     }
 
     /// <summary>
@@ -216,7 +215,7 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// The zoom adjustment to apply to the camera. Positive values increase zoom, and
     /// negative values decrease zoom.
     /// </param>
-    public void SetPosition( Vector3 position, float? zoom )
+    public void SetPosition( Vector3 position, float zoom )
     {
         SetPosition( position, zoom, false );
     }
@@ -230,23 +229,18 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// </summary>
     /// <param name="position">The new position of the camera in 3D space.</param>
     /// <param name="zoom">
-    /// The zoom level to apply to the camera. A positive value increases zoom.
+    /// The zoom level to apply to the camera. A positive value increases zoom. A
+    /// negative value decreases zoom. A zero value leaves the zoom unchanged.
     /// </param>
-    /// <param name="shake">
-    /// A bool indicating whether to apply a shake effect to the camera.
-    /// </param>
-    public void SetPosition( Vector3 position, float? zoom, bool shake )
+    /// <param name="shake"> Indicates whether to apply a shake effect to the camera. </param>
+    public void SetPosition( Vector3 position, float zoom, bool shake )
     {
         if ( IsInUse )
         {
-            Camera.Position.X = position.X;
-            Camera.Position.Y = position.Y;
-            Camera.Position.Z = position.Z;
-
-            if ( zoom != null )
-            {
-                Camera.Zoom += ( float )zoom;
-            }
+            Camera.Position.X =  position.X;
+            Camera.Position.Y =  position.Y;
+            Camera.Position.Z =  position.Z;
+            Camera.Zoom       += zoom;
 
             if ( shake )
             {
@@ -281,6 +275,10 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
         {
             Vector3 temp = Camera.Position;
 
+            // a = current camera position
+            // b = target
+            // a = (b - a) * lerp
+
             temp.X = Camera.Position.X + ( ( x - Camera.Position.X ) * 0.1f );
             temp.Y = Camera.Position.Y + ( ( y - Camera.Position.Y ) * 0.1f );
             temp.Z = Camera.Position.Z;
@@ -297,18 +295,18 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// <param name="speed"> The speed at which the zoom level should approach the target. </param>
     public void UpdateZoom( float targetZoom, float speed )
     {
-        if ( CameraZoom < targetZoom )
+        if ( Camera.Zoom < targetZoom )
         {
-            if ( ( CameraZoom += speed ) > targetZoom )
+            if ( ( Camera.Zoom += speed ) > targetZoom )
             {
-                CameraZoom = targetZoom;
+                Camera.Zoom = targetZoom;
             }
         }
-        else if ( CameraZoom > targetZoom )
+        else if ( Camera.Zoom > targetZoom )
         {
-            if ( ( CameraZoom -= speed ) < targetZoom )
+            if ( ( Camera.Zoom -= speed ) < targetZoom )
             {
-                CameraZoom = targetZoom;
+                Camera.Zoom = targetZoom;
             }
         }
     }
@@ -331,9 +329,9 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     {
         if ( IsInUse && IsLerpingEnabled )
         {
-            LerpVector?.Set( position.X, position.Y, position.Z );
+            LerpVector.Set( position.X, position.Y, position.Z );
 
-            Camera.Position.Lerp( LerpVector!, speed );
+            Camera.Position.Lerp( LerpVector, speed );
             Camera.Update();
         }
     }
@@ -359,9 +357,9 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     {
         if ( IsInUse && IsLerpingEnabled )
         {
-            LerpVector?.Set( position.X, position.Y, position.Z );
+            LerpVector.Set( position.X, position.Y, position.Z );
 
-            Camera.Position.Lerp( LerpVector!, speed );
+            Camera.Position.Lerp( LerpVector, speed );
             Camera.Zoom += zoom;
 
             if ( shake )
@@ -431,7 +429,9 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// </summary>
     public void SetFitViewport()
     {
-        Viewport = new FitViewport( Camera.ViewportWidth * PPM, Camera.ViewportHeight * PPM, Camera );
+        Viewport = new FitViewport( Camera.ViewportWidth * PPM,
+                                    Camera.ViewportHeight * PPM,
+                                    Camera );
 
         Viewport.SetScreenBounds( 0,
                                   0,
@@ -451,7 +451,9 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// </summary>
     public void SetExtendedViewport()
     {
-        Viewport = new ExtendViewport( Camera.ViewportWidth * PPM, Camera.ViewportHeight * PPM, Camera );
+        Viewport = new ExtendViewport( Camera.ViewportWidth * PPM,
+                                       Camera.ViewportHeight * PPM,
+                                       Camera );
 
         Viewport.SetScreenBounds( 0,
                                   0,
@@ -473,7 +475,9 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// </summary>
     public void SetFillViewport()
     {
-        Viewport = new FillViewport( Camera.ViewportWidth * PPM, Camera.ViewportHeight * PPM, Camera );
+        Viewport = new FillViewport( Camera.ViewportWidth * PPM,
+                                     Camera.ViewportHeight * PPM,
+                                     Camera );
 
         Viewport.SetScreenBounds( 0,
                                   0,
@@ -513,7 +517,10 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// </param>
     public void SetScalingViewport( Scaling scaling )
     {
-        Viewport = new ScalingViewport( scaling, Camera.ViewportWidth * PPM, Camera.ViewportHeight * PPM, Camera );
+        Viewport = new ScalingViewport( scaling,
+                                        Camera.ViewportWidth * PPM,
+                                        Camera.ViewportHeight * PPM,
+                                        Camera );
 
         Viewport.SetScreenBounds( 0,
                                   0,
@@ -532,8 +539,7 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// </summary>
     public void Reset()
     {
-        CameraZoom = CameraData.DefaultZoom;
-
+        Camera.Zoom = CameraData.DefaultZoom;
         Camera.Position.SetZero();
         Camera.Update();
     }
@@ -541,20 +547,22 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     // ========================================================================
 
     /// <summary>
-    /// Gets or sets the zoom level of the orthographic camera.
+    /// Gets the zoom level of the orthographic camera.
+    /// </summary>
+    public float GetCameraZoom()
+    {
+        return Camera.Zoom;
+    }
+
+    /// <summary>
+    /// Sets the zoom level of the orthographic camera.
     /// The zoom level directly affects the scale of the view, where higher values
     /// zoom in closer and lower values zoom out. Updating this property recalculates
     /// the camera's view.
-    /// If the internal camera instance is not initialized, the getter returns 0.0f.
     /// </summary>
-    public float CameraZoom
+    public void SetCameraZoom( float zoom )
     {
-        get => Camera.Zoom;
-        set
-        {
-            Camera.Zoom = value;
-            Camera.Update();
-        }
+        Camera.Zoom = zoom;
     }
 
     /// <summary>
@@ -563,11 +571,28 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// <param name="zoom">The zoom level to set as default and apply to the camera.</param>
     public void SetZoomDefault( float zoom )
     {
-        CameraZoom   = zoom;
-        _defaultZoom = zoom;
+        Camera.Zoom = zoom;
+        DefaultZoom = zoom;
     }
 
+    /// <summary>
+    /// Gets the name of the orthographic camera.
+    /// </summary>
     public string Name => Camera.Name;
+
+    /// <summary>
+    /// Prints debug information about the orthographic camera.
+    /// </summary>
+    public void DebugPrint()
+    {
+        TraceLog.Debug( $"Name        : {Name}" );
+        TraceLog.Debug( $"PPM         : {PPM}" );
+        TraceLog.Debug( $"ViewportType: {ViewportType}" );
+        TraceLog.Debug( $"IsInUse     : {IsInUse}" );
+        TraceLog.Debug( $"Position    : {Position.ToString()}" );
+        TraceLog.Debug( $"Camera.Zoom : {Camera.Zoom}" );
+        TraceLog.Debug( $"DefaultZoom : {DefaultZoom}" );
+    }
 
     // ========================================================================
 

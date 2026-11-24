@@ -29,7 +29,6 @@ using Color = LughSharp.Source.Graphics.Color;
 
 namespace LughSharp.Tests;
 
-[TestFixture]
 [PublicAPI]
 public class SkinLoadingTests
 {

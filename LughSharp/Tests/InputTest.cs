@@ -26,7 +26,6 @@ using LughSharp.Source;
 
 namespace LughSharp.Tests;
 
-[TestFixture]
 [PublicAPI]
 public class InputTest : InputAdapter, ILughTest
 {
@@ -39,7 +38,6 @@ public class InputTest : InputAdapter, ILughTest
         inputMultiplexer.AddProcessor( this );
     }
 
-    [SetUp]
     public void Setup()
     {
     }
@@ -73,7 +71,6 @@ public class InputTest : InputAdapter, ILughTest
     {
     }
 
-    [TearDown]
     public void Close()
     {
     }

@@ -266,12 +266,6 @@ public class TexturePacker
                                 TexturePackerSettings settings,
                                 TexturePackerProgressListener? progressListener = null )
     {
-        // All other Process() methods call this one, so this is the best place to do the
-        // conversion of the input and output paths ao that they are guaranteed to be
-        // pointing to the correct assets folder.
-        inputFolder  = Files.AssetPath( inputFolder );
-        outputFolder = Files.AssetPath( outputFolder );
-
         try
         {
             var processor = new TexturePackerFileProcessor( settings, packFileName, progressListener );

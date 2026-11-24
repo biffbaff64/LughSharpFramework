@@ -35,21 +35,29 @@ namespace LughSharp.Source.Graphics.Cameras;
 [PublicAPI]
 public abstract class Camera
 {
-    public Vector3 Position  { get; set; } = new();           // the position of the camera
-    public Vector3 Direction { get; set; } = new( 0, 0, -1 ); // the unit length direction vector of the camera
-    public Vector3 Up        { get; set; } = new( 0, 1, 0 );  // the unit length up vector of the camera
+    /// <summary>
+    /// The position of the camera.
+    /// </summary>
+    public Vector3 Position { get; set; } = new();
 
-    public Matrix4 ProjectionMatrix  { get; set; }
-    public Matrix4 ViewMatrix        { get; set; }
-    public Matrix4 Combined          { get; set; }
-    public Matrix4 InvProjectionView { get; set; }
+    /// <summary>
+    /// The unit length direction vector of the camera.
+    /// </summary>
+    public Vector3 Direction { get; set; } = new( 0, 0, -1 );
 
-    public float ViewportWidth  { get; set; }
-    public float ViewportHeight { get; set; }
+    /// <summary>
+    /// The unit length UP vector of the camera.
+    /// </summary>
+    public Vector3 Up { get; set; } = new( 0, 1, 0 );
 
-    public Frustrum Frustrum { get; init; } = new();
-
-    public string Name { get; set; } = "Camera";
+    public Matrix4  ProjectionMatrix  { get; set; }
+    public Matrix4  ViewMatrix        { get; set; }
+    public Matrix4  Combined          { get; set; }
+    public Matrix4  InvProjectionView { get; set; }
+    public float    ViewportWidth     { get; set; }
+    public float    ViewportHeight    { get; set; }
+    public Frustrum Frustrum          { get; init; } = new();
+    public string   Name              { get; set; }  = "Camera";
 
     // ========================================================================
 
@@ -153,8 +161,8 @@ public abstract class Camera
 
     /// <summary>
     /// Normalizes the up vector by first calculating the right vector via a cross product
-    /// between direction and up, and then recalculating the up vector via a cross product
-    /// between right and direction.
+    /// between <see cref="Direction"/> and <see cref="Up"/>, and then recalculating the up
+    /// vector via a cross product between right and <see cref="Direction"/>.
     /// </summary>
     protected void NormalizeUp()
     {
@@ -163,8 +171,9 @@ public abstract class Camera
     }
 
     /// <summary>
-    /// Rotates the direction and up vector of this camera by the given angle around the
-    /// given axis. The direction and up vector will not be orthogonalized.
+    /// Rotates the <see cref="Direction"/> and <see cref="Up"/> vectors of this camera by
+    /// the given angle around the given axis. The <see cref="Direction"/> and <see cref="Up"/>
+    /// vectors will not be orthogonalized.
     /// </summary>
     /// <param name="angle">the angle.</param>
     /// <param name="axisX">the x-component of the axis.</param>
@@ -177,8 +186,8 @@ public abstract class Camera
     }
 
     /// <summary>
-    /// Rotates the direction and up vector of this camera by the given
-    /// angle around the given axis. The direction and up vector will
+    /// Rotates the <see cref="Direction"/> and <see cref="Up"/> vector of this camera by the given
+    /// angle around the given axis. The <see cref="Direction"/> and <see cref="Up"/> vector will
     /// not be orthogonalized.
     /// </summary>
     /// <param name="axis">the axis to rotate around</param>
@@ -190,8 +199,9 @@ public abstract class Camera
     }
 
     /// <summary>
-    /// Rotates the direction and up vector of this camera by the given rotation
-    /// matrix. The direction and up vector will not be orthogonalized.
+    /// Rotates the <see cref="Direction"/> and <see cref="Up"/> vector of this camera by the
+    /// given rotation matrix. The <see cref="Direction"/> and <see cref="Up"/> vector will
+    /// not be orthogonalized.
     /// </summary>
     /// <param name="transform"> The rotation matrix  </param>
     protected void Rotate( Matrix4 transform )

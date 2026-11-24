@@ -57,7 +57,7 @@ public interface IImageResolver
         /// <param name="images">A dictionary mapping image names to Texture objects.</param>
         public DirectImageResolver( Dictionary< string, Texture2D > images )
         {
-            _images = images ?? throw new ArgumentNullException( nameof( images ), "Images dictionary cannot be null" );
+            _images = images;
         }
 
         /// <summary>
@@ -104,8 +104,7 @@ public interface IImageResolver
         /// <param name="assetManager">The AssetManager used to manage and retrieve assets.</param>
         public AssetManagerImageResolver( AssetManager assetManager )
         {
-            _assetManager = assetManager
-                         ?? throw new ArgumentNullException( nameof( assetManager ), "AssetManager cannot be null" );
+            _assetManager = assetManager;
         }
 
         /// <summary>
@@ -135,7 +134,7 @@ public interface IImageResolver
 
             var texture = _assetManager.Get< Texture2D >( name );
 
-            return new TextureRegion( texture! );
+            return new TextureRegion( texture );
         }
     }
 

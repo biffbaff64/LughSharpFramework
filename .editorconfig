@@ -2,3 +2,7 @@
 
 # IDE0047: Remove unnecessary parentheses
 dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity
+
+
+# CS0612: Type or member is obsolete
+dotnet_diagnostic.CS0612.severity = warning

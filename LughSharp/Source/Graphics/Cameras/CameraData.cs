@@ -40,7 +40,8 @@ public static class CameraData
     public const float DefaultSceneWidth  = 640.0f;
     public const float DefaultSceneHeight = 480.0f;
     public const float DefaultZ           = 1.0f;
-    public const float NoZoom             = 0f;
+    public const float InitialZoom        = 0.0f;
+    public const float NoZoom             = 0.0f;
 }
 
 // ========================================================================

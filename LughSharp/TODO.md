@@ -1184,6 +1184,19 @@ LUGHSHARP/SOURCE/UTILS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
+    - DONE - DONE - DONE - StarField
+    - DONE - DONE - DONE - StarFieldMode
+    - DONE - DONE - DONE - StarObject
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+LUGHSHARP/SOURCE/UTILS
+----------------------
+
+      CODE   DOCU   FOOTER
+      ----   ----   ------
     - DONE - DONE - DONE - Align
     - DONE - DONE - DONE - AlignUtils
     - DONE - DONE - DONE - AsyncExecutor

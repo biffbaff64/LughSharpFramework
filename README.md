@@ -34,6 +34,7 @@ IN PROGRESS:
 - Audio needs testing and/or finishing.
 - TiledMapPacker support.
 - Box2D Physics support.
+- Wiki
 - Scene2D UI is not yet complete.
       1. I'm currently testing the UI Actors and their functionality.
       2. I'm working on adding StyleRegistry and StyleFactory classes to enable
@@ -61,7 +62,6 @@ TODO:
 - 3D Graphics needs testing and/or finishing.
 - 2D Particle System needs testing and/or finishing.
 - Distance Field Font generation.
-- Wiki
 
 TESTS NEEDED:
 -------------

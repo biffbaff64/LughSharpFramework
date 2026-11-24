@@ -26,62 +26,21 @@ using LughSharp.Source.Scene2D.UI;
 
 namespace LughSharp.Source.IO;
 
+//TODO: Remove ClassPath
+
 /// <summary>
-/// Implementation of <see cref="IFiles"/> providing convenience methods for resolving file paths.
+/// Implementation of <see cref="IFiles"/> providing convenience methods for
+/// resolving file paths.
 /// </summary>
 [PublicAPI]
 public class Files : IFiles
 {
     /// <summary>
     /// The root directory for all assets.
-    /// Defaults to "Assets", but can be changed to suit your project's needs.
-    /// All Asset Management classes will use this path as the root for all assets.
+    /// Defaults to [InternalPath+Assets], but can be changed to suit your project's
+    /// needs.All Asset Management classes will use this path as the root for all assets.
     /// </summary>
-    /// <remarks>
-    /// The ContentRoot property does not include a trailing slash. If one is included
-    /// when setting the property, it will be removed.
-    /// <para>
-    /// This property is used together with <see cref="AssemblyDirectory"/> to point correctly
-    /// at the assets folder, creating the property <see cref="AssetsRoot"/>. i.e.
-    /// <code>
-    /// AssemblyDirectory = "C:\Development\Projects\CSharp\MyGame\bin\Debug\net10.0\"
-    /// ContentRoot = "Assets"
-    /// AssetsRoot = $"{AssembltDirectory}{ContentRoot}";
-    /// <br/>
-    /// Console.WriteLine( Files.AssetsRoot );
-    /// <br/>
-    /// will output:-
-    /// <br/>
-    ///     C:\Development\Projects\CSharp\MyGame\bin\Debug\net10.0\Assets
-    /// <br/>
-    /// </code> 
-    /// </para>
-    /// </remarks>
-    public static string ContentRoot
-    {
-        get;
-        set
-        {
-            if ( value.EndsWith( Path.DirectorySeparatorChar.ToString(), StringComparison.OrdinalIgnoreCase ) )
-            {
-                value = value.TrimEnd( Path.DirectorySeparatorChar );
-            }
-
-            field = value;
-        }
-    } = "Assets";
-
-    /// <summary>
-    /// Path relative to the root of the app external storage on Android and
-    /// to the home directory of the current user on the desktop.
-    /// <para>
-    /// An example External path would be:-
-    /// <code>
-    /// C:\Users\joe_blogs\
-    /// </code>
-    /// </para>
-    /// </summary>
-    public static string ExternalPath => $@"{Environment.GetFolderPath( Environment.SpecialFolder.UserProfile )}\";
+    public static string ContentRoot { get; set; } = @$"{InternalPath}Assets\";
 
     /// <summary>
     /// Path relative to the asset directory on Android and to the application's root
@@ -98,13 +57,26 @@ public class Files : IFiles
     /// <b>Internal files are always readonly.</b>
     /// </para>
     /// </summary>
-    public static string InternalPath => $"{Directory.GetCurrentDirectory()}\\";
+    public static string InternalPath => @$"{Directory.GetCurrentDirectory()}\";
+
+    /// <summary>
+    /// Path relative to the root of the app external storage on Android and
+    /// to the home directory of the current user on the desktop.
+    /// <para>
+    /// This property includes a trailing backslash.
+    /// </para>
+    /// An example External path would be:-
+    /// <code>
+    /// C:\Users\joe_blogs\
+    /// </code>
+    /// </summary>
+    public static string ExternalPath => @$"{Environment.GetFolderPath( Environment.SpecialFolder.UserProfile )}\";
 
     /// <summary>
     /// Path relative to the private files directory on Android and to the
     /// application's root directory on the desktop.
     /// </summary>
-    public static string LocalPath => Path.DirectorySeparatorChar.ToString();
+    public static string LocalPath => @"\";
 
     /// <summary>
     /// Gets the full path of the currently executing assembly. This value is derived
@@ -112,22 +84,6 @@ public class Files : IFiles
     /// with consistent separators.
     /// </summary>
     public static string AssemblyPath => System.Reflection.Assembly.GetExecutingAssembly().Location;
-
-    /// <summary>
-    /// Gets the directory path of the executing assembly, normalized to include a
-    /// trailing directory separator. This value is derived from the location of the
-    /// assembly currently executing.
-    /// </summary>
-    public static string AssemblyDirectory => Path.GetDirectoryName( AssemblyPath ) + "\\";
-
-    /// <summary>
-    /// The full path to the applications base assets folder.
-    /// a valid example path is:-
-    /// <code>
-    /// C:\Development\Projects\CSharp\TestProject\bin\Debug\net9.0\Assets\
-    /// </code>
-    /// </summary>
-    public static string AssetsRoot => $@"{AssemblyDirectory}{ContentRoot}\";
 
     /// <summary>
     /// The full path to a framework specific folder in the user profile folder.
@@ -143,125 +99,7 @@ public class Files : IFiles
     // ========================================================================
     // ========================================================================
 
-    private const string DefaultSkinPath = "Assets/Skins/uiskin.json";
-
-    // ========================================================================
-    // ========================================================================
-
-    #region Class path
-
-    /// <summary>
-    /// Convenience method that returns a <see cref="PathType.Classpath"/> file handle.
-    /// </summary>
-    public virtual FileInfo ClassPath( string path )
-    {
-        if ( string.IsNullOrEmpty( path ) )
-        {
-            throw new ArgumentNullException
-                (
-                 nameof( path ),
-                 "Classpath path cannot be null or empty.\n" +
-                 "Example: 'Resources/Textures/sprite.png'"
-                );
-        }
-
-        // Prevent path traversal attacks
-        if ( path.Contains( ".." ) )
-        {
-            throw new LughRuntimeException
-                (
-                 $"Path traversal is not allowed in classpath resources: {path}\n" +
-                 "Example valid path: 'Resources/Textures/sprite.png'\n" +
-                 "Note: '../' is not allowed for security reasons. Use absolute " +
-                 "paths or paths relative to the classpath root."
-                );
-        }
-
-        try
-        {
-            // First try to find the resource in the executing assembly
-            var assembly = System.Reflection.Assembly.GetExecutingAssembly();
-
-            // Convert path separators to dots for resource name format
-            string resourcePath = path.TrimStart( '/' ).Replace( '/', '.' ).Replace( '\\', '.' );
-
-            // Try to find the resource in the assembly's manifest
-            string[] manifestResourceNames = assembly.GetManifestResourceNames();
-
-            string? matchingResource = manifestResourceNames
-                .FirstOrDefault( r => r.EndsWith( resourcePath, StringComparison.OrdinalIgnoreCase ) );
-
-            if ( matchingResource != null )
-            {
-                // If found in assembly resources, create a FileInfo pointing to the assembly location
-                string assemblyLocation = Path.GetDirectoryName( assembly.Location )
-                                       ?? throw new LughRuntimeException( "Unable to determine assembly location" );
-
-                return new FileInfo( Path.Combine( assemblyLocation, path ) );
-            }
-
-            // If not found in assembly resources, try to find it in the application's classpath
-            var classpathFile = new FileInfo( Path.Combine( AppDomain.CurrentDomain.BaseDirectory, path ) );
-
-            if ( classpathFile.Exists )
-            {
-                return classpathFile;
-            }
-
-            throw new LughRuntimeException
-                (
-                 $"Classpath resource not found: {path}\n" +
-                 "Example valid path: 'Resources/Textures/sprite.png'\n" +
-                 "Note: Make sure the file exists and is included " +
-                 "as an embedded resource."
-                );
-        }
-        catch ( Exception ex ) when ( ex is not LughRuntimeException )
-        {
-            throw new LughRuntimeException
-                (
-                 $"Error accessing classpath resource: {path}\n" +
-                 "Example valid path: 'Resources/Textures/sprite.png'",
-                 ex
-                );
-        }
-    }
-
-    /// <summary>
-    /// Returns a <see cref="Stream"/> for the embedded resource at the given path,
-    /// searching the <b>framework assembly</b> (i.e. the assembly that contains
-    /// <see cref="Files"/>). Returns <c>null</c> if no matching resource is found.
-    /// </summary>
-    /// <param name="path">
-    /// Path relative to the embedded resource root, using forward or back slashes.
-    /// Example: <c>"Assets/Skins/uiskin.json"</c>
-    /// </param>
-    public virtual Stream? GetClassPathStream( string path )
-    {
-        if ( string.IsNullOrEmpty( path ) )
-        {
-            throw new ArgumentNullException( nameof( path ) );
-        }
-
-        // Use typeof(Files).Assembly so we always search the framework assembly,
-        // regardless of which assembly is currently executing.
-        Assembly assembly = typeof( Files ).Assembly;
-
-        string resourcePath = path.TrimStart( '/' ).Replace( '/', '.' ).Replace( '\\', '.' );
-
-        string? match = assembly.GetManifestResourceNames()
-                                .FirstOrDefault
-                                    ( r => r.EndsWith
-                                          (
-                                           resourcePath,
-                                           StringComparison.OrdinalIgnoreCase
-                                          )
-                                    );
-
-        return match != null ? assembly.GetManifestResourceStream( match ) : null;
-    }
-
-    #endregion Class path
+    private static string _defaultSkinPath = @$"{ContentRoot}Skins\uiskin.json";
 
     // ========================================================================
     // ========================================================================
@@ -275,39 +113,28 @@ public class Files : IFiles
     {
         if ( string.IsNullOrEmpty( path ) )
         {
-            throw new ArgumentNullException
-                (
-                 nameof( path ),
-                 "Internal path cannot be null or empty.\n" +
-                 "Example: 'Assets/Config/settings.json'"
-                );
+            throw new ArgumentNullException( nameof( path ),
+                                             "Internal path cannot be null or empty.\n" +
+                                             "Example: 'Assets/Config/settings.json'" );
         }
 
         if ( !IsInternalStorageAvailable() )
         {
-            throw new LughRuntimeException
-                (
-                 $"Internal storage is not available for path: {path}\n" +
-                 "Example valid path: 'Assets/Config/settings.json'\n" +
-                 "Note: Check if the application has proper permissions " +
-                 "and storage is mounted."
-                );
+            throw new LughRuntimeException( $"Internal storage is not available for path: {path}\n" +
+                                            "Example valid path: 'Assets/Config/settings.json'\n" +
+                                            "Note: Check if the application has proper permissions " +
+                                            "and storage is mounted." );
         }
 
         if ( path.Contains( ".." ) )
         {
-            throw new LughRuntimeException
-                (
-                 $"Path traversal is not allowed in internal storage: {path}\n" +
-                 "Example valid path: 'Assets/Config/settings.json'\n" +
-                 "Note: '../' is not allowed for security reasons. " +
-                 "Use paths relative to internal storage root."
-                );
+            throw new LughRuntimeException( $"Path traversal is not allowed in internal storage: {path}\n" +
+                                            "Example valid path: 'Assets/Config/settings.json'\n" +
+                                            "Note: '../' is not allowed for security reasons. " +
+                                            "Use paths relative to internal storage root." );
         }
 
-        string internalPath = GetInternalStoragePath();
-
-        return new FileInfo( Path.Combine( internalPath, path ) );
+        return new FileInfo( @$"{InternalPath}\{path}" );
     }
 
     /// <summary>
@@ -347,6 +174,143 @@ public class Files : IFiles
     // ========================================================================
     // ========================================================================
 
+    #region Content storage
+
+    /// <summary>
+    /// Convenience method that returns a <see cref="FileInfo"/> pointing at
+    /// <see cref="ContentRoot"/> + path.
+    /// </summary>
+    public virtual FileInfo Content( string path )
+    {
+        string contentRoot = GetContentStoragePath();
+        
+        return new FileInfo( $"{contentRoot}{path}" );
+    }
+
+    /// <summary>
+    /// Returns the internal storage path directory. This is the app asset directory
+    /// on Android and the Applications root directory on the desktop.
+    /// </summary>
+    public virtual string GetContentStoragePath()
+    {
+        string path = ContentRoot;
+
+        return string.IsNullOrEmpty( path )
+                   ? throw new LughRuntimeException( "Could not determine content storage path" )
+                   : path;
+    }
+
+    #endregion Content storage
+
+    // ========================================================================
+    // ========================================================================
+
+    #region Class path
+
+    /// <summary>
+    /// Convenience method that returns a <see cref="PathType.Classpath"/> file handle.
+    /// </summary>
+    public virtual FileInfo ClassPath( string path )
+    {
+        if ( string.IsNullOrEmpty( path ) )
+        {
+            throw new ArgumentNullException( nameof( path ),
+                                             "Classpath path cannot be null or empty.\n" +
+                                             "Example: 'Resources/Textures/sprite.png'" );
+        }
+
+        // Prevent path traversal attacks
+        if ( path.Contains( ".." ) )
+        {
+            throw new LughRuntimeException( $"Path traversal is not allowed in classpath resources: {path}\n" +
+                                            "Example valid path: 'Resources/Textures/sprite.png'\n" +
+                                            "Note: '../' is not allowed for security reasons. Use absolute " +
+                                            "paths or paths relative to the classpath root." );
+        }
+
+        try
+        {
+            // First try to find the resource in the executing assembly
+            var assembly = System.Reflection.Assembly.GetExecutingAssembly();
+
+            // Convert path separators to dots for resource name format
+            string resourcePath = path.TrimStart( '/' ).Replace( '/', '.' ).Replace( '\\', '.' );
+
+            // Try to find the resource in the assembly's manifest
+            string[] manifestResourceNames = assembly.GetManifestResourceNames();
+
+            string? matchingResource = manifestResourceNames
+               .FirstOrDefault( r => r.EndsWith( resourcePath, StringComparison.OrdinalIgnoreCase ) );
+
+            if ( matchingResource != null )
+            {
+                // If found in assembly resources, create a FileInfo pointing to the assembly location
+                string assemblyLocation = Path.GetDirectoryName( assembly.Location )
+                                       ?? throw new LughRuntimeException( "Unable to determine assembly location" );
+
+                return new FileInfo( Path.Combine( assemblyLocation, path ) );
+            }
+
+            // If not found in assembly resources, try to find it in the application's classpath
+            var classpathFile = new FileInfo( Path.Combine( AppDomain.CurrentDomain.BaseDirectory, path ) );
+
+            if ( classpathFile.Exists )
+            {
+                return classpathFile;
+            }
+
+            throw new LughRuntimeException( $"Classpath resource not found: {path}\n" +
+                                            "Example valid path: 'Resources/Textures/sprite.png'\n" +
+                                            "Note: Make sure the file exists and is included " +
+                                            "as an embedded resource." );
+        }
+        catch ( Exception ex ) when ( ex is not LughRuntimeException )
+        {
+            throw new LughRuntimeException( $"Error accessing classpath resource: {path}\n" +
+                                            "Example valid path: 'Resources/Textures/sprite.png'",
+                                            ex );
+        }
+    }
+
+    /// <summary>
+    /// Returns a <see cref="Stream"/> for the embedded resource at the given path,
+    /// searching the <b>framework assembly</b> (i.e. the assembly that contains
+    /// <see cref="Files"/>). Returns <c>null</c> if no matching resource is found.
+    /// </summary>
+    /// <param name="path">
+    /// Path relative to the embedded resource root, using forward or back slashes.
+    /// Example: <c>"Assets/Skins/uiskin.json"</c>
+    /// </param>
+    public virtual Stream? GetClassPathStream( string path )
+    {
+        if ( string.IsNullOrEmpty( path ) )
+        {
+            throw new ArgumentNullException( nameof( path ) );
+        }
+
+        // Use typeof(Files).Assembly so we always search the framework assembly,
+        // regardless of which assembly is currently executing.
+        Assembly assembly = typeof( Files ).Assembly;
+
+        string resourcePath = path.TrimStart( '/' ).Replace( '/', '.' ).Replace( '\\', '.' );
+
+        string? match = assembly.GetManifestResourceNames()
+                                .FirstOrDefault
+                                     ( r => r.EndsWith
+                                           (
+                                            resourcePath,
+                                            StringComparison.OrdinalIgnoreCase
+                                           )
+                                     );
+
+        return match != null ? assembly.GetManifestResourceStream( match ) : null;
+    }
+
+    #endregion Class path
+
+    // ========================================================================
+    // ========================================================================
+
     #region Absolute path
 
     /// <summary>
@@ -356,24 +320,18 @@ public class Files : IFiles
     {
         if ( string.IsNullOrEmpty( path ) )
         {
-            throw new ArgumentNullException
-                (
-                 nameof( path ),
-                 "Absolute path cannot be null or empty.\n" +
-                 "Example Windows: 'C:/Games/MyGame/config.json'\n" +
-                 "Example Unix: '/usr/local/share/game/config.json'"
-                );
+            throw new ArgumentNullException( nameof( path ),
+                                             "Absolute path cannot be null or empty.\n" +
+                                             "Example Windows: 'C:/Games/MyGame/config.json'\n" +
+                                             "Example Unix: '/usr/local/share/game/config.json'" );
         }
 
         if ( !Path.IsPathRooted( path ) )
         {
-            throw new LughRuntimeException
-                (
-                 $"Invalid absolute path: {path}\n" +
-                 "Example Windows: 'C:/Games/MyGame/config.json'\n" +
-                 "Example Unix: '/usr/local/share/game/config.json'\n" +
-                 "Note: Absolute paths must be fully qualified from the root directory."
-                );
+            throw new LughRuntimeException( $"Invalid absolute path: {path}\n" +
+                                            "Example Windows: 'C:/Games/MyGame/config.json'\n" +
+                                            "Example Unix: '/usr/local/share/game/config.json'\n" +
+                                            "Note: Absolute paths must be fully qualified from the root directory." );
         }
 
         return new FileInfo( path );
@@ -393,33 +351,24 @@ public class Files : IFiles
     {
         if ( string.IsNullOrEmpty( path ) )
         {
-            throw new ArgumentNullException
-                (
-                 nameof( path ),
-                 "External path cannot be null or empty.\n" +
-                 "Example: 'Documents/GameData/saves/save1.dat'"
-                );
+            throw new ArgumentNullException( nameof( path ),
+                                             "External path cannot be null or empty.\n" +
+                                             "Example: 'Documents/GameData/saves/save1.dat'" );
         }
 
         if ( !IsExternalStorageAvailable() )
         {
-            throw new LughRuntimeException
-                (
-                 $"External storage is not available for path: {path}\n" +
-                 "Example valid path: 'Documents/GameData/saves/save1.dat'\n" +
-                 "Note: Check if external storage is mounted and accessible."
-                );
+            throw new LughRuntimeException( $"External storage is not available for path: {path}\n" +
+                                            "Example valid path: 'Documents/GameData/saves/save1.dat'\n" +
+                                            "Note: Check if external storage is mounted and accessible." );
         }
 
         if ( path.Contains( ".." ) )
         {
-            throw new LughRuntimeException
-                (
-                 $"Path traversal is not allowed in external storage: {path}\n" +
-                 "Example valid path: 'Documents/GameData/saves/save1.dat'\n" +
-                 "Note: '../' is not allowed for security reasons. " +
-                 "Use paths relative to external storage root."
-                );
+            throw new LughRuntimeException( $"Path traversal is not allowed in external storage: {path}\n" +
+                                            "Example valid path: 'Documents/GameData/saves/save1.dat'\n" +
+                                            "Note: '../' is not allowed for security reasons. " +
+                                            "Use paths relative to external storage root." );
         }
 
         string externalPath = GetExternalStoragePath();
@@ -459,67 +408,6 @@ public class Files : IFiles
         }
     }
 
-    // ========================================================================
-    // ========================================================================
-    // Default Assets path
-
-    /// <summary>
-    /// Convenience method that returns a <see cref="PathType.Assets"/> file handle.
-    /// Example:-
-    /// <code>
-    ///      Assets( "Textures/sprite.png" );
-    /// </code>
-    /// will return a <see cref="FileInfo"/> pointing to the file "Textures/sprite.png"
-    /// at:-
-    /// <code>
-    ///      {AssemblyDirectory}{ContentRoot}Textures/sprite.png
-    /// </code>
-    /// </summary>
-    /// <param name="path">The path to the file relative to the Assets directory.</param>
-    /// <returns>A <see cref="FileInfo"/> pointing to the specified file.</returns>
-    /// <exception cref="ArgumentNullException">If <paramref name="path"/> is null or empty.</exception>
-    /// <seealso cref="AssemblyDirectory"/>
-    /// <seealso cref="ContentRoot"/>
-    public virtual FileInfo Assets( string path )
-    {
-        if ( string.IsNullOrEmpty( path ) )
-        {
-            throw new ArgumentNullException
-                (
-                 nameof( path ),
-                 "Assets path cannot be null or empty.\n" +
-                 "Example: 'Textures/sprite.png'"
-                );
-        }
-
-        if ( path.Contains( ".." ) )
-        {
-            throw new LughRuntimeException
-                (
-                 $"Path traversal is not allowed in assets storage: {path}\n" +
-                 "Example valid path: 'Textures/sprite.png'\n" +
-                 "Note: '../' is not allowed for security reasons. " +
-                 "Use paths relative to internal storage root."
-                );
-        }
-
-        string assetsPath = GetAssetsStoragePath();
-
-        return new FileInfo( Path.Combine( assetsPath, path ) );
-    }
-
-    /// <summary>
-    /// Returns the default Assets storage path directory.
-    /// </summary>
-    public virtual string GetAssetsStoragePath()
-    {
-        string path = AssetsRoot;
-
-        return string.IsNullOrEmpty( path )
-                   ? throw new LughRuntimeException( "Could not determine default assets storage path" )
-                   : path;
-    }
-
     #endregion External storage
 
     // ========================================================================
@@ -534,23 +422,17 @@ public class Files : IFiles
     {
         if ( string.IsNullOrEmpty( path ) )
         {
-            throw new ArgumentNullException
-                (
-                 nameof( path ),
-                 "Assembly path cannot be null or empty.\n" +
-                 "Example: 'Resources/Shaders/default.glsl'"
-                );
+            throw new ArgumentNullException( nameof( path ),
+                                             "Assembly path cannot be null or empty.\n" +
+                                             "Example: 'Resources/Shaders/default.glsl'" );
         }
 
         if ( path.Contains( ".." ) )
         {
-            throw new LughRuntimeException
-                (
-                 $"Path traversal is not allowed in assembly resources: {path}\n" +
-                 "Example valid path: 'Resources/Shaders/default.glsl'\n" +
-                 "Note: '../' is not allowed for security reasons. " +
-                 "Use paths relative to assembly location."
-                );
+            throw new LughRuntimeException( $"Path traversal is not allowed in assembly resources: {path}\n" +
+                                            "Example valid path: 'Resources/Shaders/default.glsl'\n" +
+                                            "Note: '../' is not allowed for security reasons. " +
+                                            "Use paths relative to assembly location." );
         }
 
         string assemblyPath = GetAssemblyStoragePath();
@@ -564,7 +446,7 @@ public class Files : IFiles
     /// </summary>
     public virtual string GetAssemblyStoragePath()
     {
-        string path = AssemblyDirectory;
+        string path = Path.GetDirectoryName( AssemblyPath ) + @"\";
 
         return string.IsNullOrEmpty( path )
                    ? throw new LughRuntimeException( "Could not determine assembly storage path" )
@@ -614,23 +496,17 @@ public class Files : IFiles
 
         if ( !IsLocalStorageAvailable() )
         {
-            throw new LughRuntimeException
-                (
-                 $"Local storage is not available for path: {path}\n" +
-                 "Example valid path: 'UserData/preferences.xml'\n" +
-                 "Note: Check if local storage directory exists and is accessible."
-                );
+            throw new LughRuntimeException( $"Local storage is not available for path: {path}\n" +
+                                            "Example valid path: 'UserData/preferences.xml'\n" +
+                                            "Note: Check if local storage directory exists and is accessible." );
         }
 
         if ( path.Contains( ".." ) )
         {
-            throw new LughRuntimeException
-                (
-                 $"Path traversal is not allowed in local storage: {path}\n" +
-                 "Example valid path: 'UserData/preferences.xml'\n" +
-                 "Note: '../' is not allowed for security reasons. " +
-                 "Use paths relative to local storage root."
-                );
+            throw new LughRuntimeException( $"Path traversal is not allowed in local storage: {path}\n" +
+                                            "Example valid path: 'UserData/preferences.xml'\n" +
+                                            "Note: '../' is not allowed for security reasons. " +
+                                            "Use paths relative to local storage root." );
         }
 
         string localPath = GetLocalStoragePath();
@@ -692,12 +568,9 @@ public class Files : IFiles
     {
         if ( string.IsNullOrEmpty( path ) )
         {
-            throw new ArgumentNullException
-                (
-                 nameof( path ),
-                 "Path cannot be null or empty.\n" +
-                 "Example: 'Assets/Textures/sprite.png'"
-                );
+            throw new ArgumentNullException( nameof( path ),
+                                             "Path cannot be null or empty.\n" +
+                                             "Example: 'Assets/Textures/sprite.png'" );
         }
 
         return type switch
@@ -708,16 +581,12 @@ public class Files : IFiles
                    PathType.Assembly  => Assembly( path ),
                    PathType.External  => External( path ),
                    PathType.Local     => Local( path ),
-                   PathType.Assets    => Assets( path ),
 
                    // ----------------------------------
 
-                   var _ => throw new LughRuntimeException
-                                (
-                                 $"Invalid path type: {type}\nValid types are: " +
-                                 $"Classpath, Internal, Absolute, " +
-                                 $"Assembly, External, Local"
-                                )
+                   var _ => throw new LughRuntimeException( $"Invalid path type: {type}\nValid types are: " +
+                                                            $"Classpath, Internal, Absolute, " +
+                                                            $"Assembly, External, Local" )
                };
     }
 
@@ -767,7 +636,6 @@ public class Files : IFiles
                  StringComparison.OrdinalIgnoreCase
                 ) )
         {
-//            filename = filename.Substring( 0, filename.Length - extension.Length );
             filename = filename[ ..^extension.Length ];
         }
 
@@ -792,6 +660,16 @@ public class Files : IFiles
         int length   = path.Length - position;
 
         return path.Substring( position, length );
+    }
+
+    /// <summary>
+    /// Strips the leading file separator character from the provided path.
+    /// </summary>
+    /// <param name="path">The path from which to remove the leading file separator.</param>
+    /// <returns>The path with the leading file separator removed.</returns>
+    public static string StripLeadingFileSeparator( string path )
+    {
+        return path.StartsWith( '\\' ) ? path[ 1 .. ] : path;
     }
 
     /// <summary>
@@ -833,22 +711,6 @@ public class Files : IFiles
 
             return PathType.Invalid;
         }
-    }
-
-    /// <summary>
-    /// Validates the provided asset path by ensuring it is relative to the assets
-    /// directory and normalizing it to use consistent directory separators.
-    /// </summary>
-    /// <param name="path">The asset path to validate and normalize.</param>
-    /// <returns>The validated asset path.</returns>
-    public static string AssetPath( string path )
-    {
-        if ( !path.Contains( AssemblyDirectory ) )
-        {
-            return AssemblyDirectory + path;
-        }
-
-        return path;
     }
 
     /// <summary>
@@ -894,23 +756,14 @@ public class Files : IFiles
     }
 
     /// <summary>
-    /// Returns the default Lugh skin, which is stored in the assets directory of this framework.
+    /// Returns the default Lugh skin, which is stored in <see cref="ContentRoot"/>\Skins
     /// </summary>
     public Skin GetDefaultLughSkin()
     {
-        Skin skin = new Skin( new FileInfo( Internal( DefaultSkinPath ).FullName ) )
-            ?? throw new LughRuntimeException( "Could not find default skin" );
-        
+        Skin skin = new Skin( new FileInfo( Internal( _defaultSkinPath ).FullName ) )
+                 ?? throw new LughRuntimeException( "Could not find default skin" );
+
         return skin;
-    }
-
-    // ========================================================================
-    // ========================================================================
-
-    /// <inheritdoc/>
-    public virtual void Dispose()
-    {
-        GC.SuppressFinalize( this );
     }
 
     // ========================================================================
@@ -934,16 +787,36 @@ public class Files : IFiles
     /// </summary>
     public static void DebugPaths()
     {
-        TraceLog.Debug( $"ExternalPath        : {ExternalPath}" );
-        TraceLog.Debug( $"InternalPath        : {InternalPath}" );
-        TraceLog.Debug( $"LocalPath           : {LocalPath}" );
-        // --------------------------------------------------------------------
-        TraceLog.Debug( $"AssemblyPath        : {AssemblyPath}" );
-        TraceLog.Debug( $"AssemblyDirectory   : {AssemblyDirectory}" );
-        TraceLog.Debug( $"ContentRoot         : {ContentRoot}" );
-        TraceLog.Debug( $"AssetsPath          : {AssetsRoot}" );
-        // --------------------------------------------------------------------
-        TraceLog.Debug( $"LughSharpUser       : {LughSharpUser}" );
+        try
+        {
+            const string Path = @"\packedimages\output\text.atlas";
+
+            TraceLog.Debug( $"ClassPath           : {Engine.Files.ClassPath( Path )}" );
+            TraceLog.Debug( $"Internal            : {Engine.Files.Internal( Path )}" );
+            TraceLog.Debug( $"Absolute            : {Engine.Files.Absolute( Path )}" );
+            TraceLog.Debug( $"External            : {Engine.Files.External( Path )}" );
+            // --------------------------------------------------------------------
+            TraceLog.Debug( $"ExternalPath        : {ExternalPath}" );
+            TraceLog.Debug( $"InternalPath        : {InternalPath}" );
+            TraceLog.Debug( $"LocalPath           : {LocalPath}" );
+            TraceLog.Debug( $"AssemblyPath        : {AssemblyPath}" );
+            TraceLog.Debug( $"ContentRoot         : {ContentRoot}" );
+            // --------------------------------------------------------------------
+            TraceLog.Debug( $"LughSharpUser       : {LughSharpUser}" );
+        }
+        catch ( Exception )
+        {
+            // ignore
+        }
+    }
+
+    // ========================================================================
+    // ========================================================================
+
+    /// <inheritdoc/>
+    public virtual void Dispose()
+    {
+        GC.SuppressFinalize( this );
     }
 }
 

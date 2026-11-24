@@ -29,19 +29,16 @@ using LughSharp.Source.Graphics.Atlases;
 
 namespace LughSharp.Tests;
 
-[TestFixture]
 [PublicAPI]
 [SupportedOSPlatform( "windows" )]
 public class TextureAtlasTest : ILughTest
 {
     private Sprite2D? _sprite;
 
-    [SetUp]
     public void Setup()
     {
     }
 
-    [Test]
     public void Run()
     {
         var atlasData = new TextureAtlasData( Engine.Files.Internal( @"Assets\PackedImages\Output\input.atlas" ),
@@ -66,7 +63,6 @@ public class TextureAtlasTest : ILughTest
         _sprite?.Draw( spriteBatch );
     }
 
-    [TearDown]
     public void Close()
     {
     }

@@ -42,7 +42,6 @@ public class OrthographicCamera : Camera
     {
         Near = CameraData.DefaultNearPlane;
         Far  = CameraData.DefaultFarPlane;
-        Zoom = CameraData.DefaultZoom;
     }
 
     /// <summary>
@@ -62,7 +61,6 @@ public class OrthographicCamera : Camera
         ViewportHeight = viewportHeight;
         Near           = CameraData.DefaultNearPlane;
         Far            = CameraData.DefaultFarPlane;
-        Zoom           = CameraData.DefaultZoom;
     }
 
     // ========================================================================
@@ -174,14 +172,9 @@ public class OrthographicCamera : Camera
     /// </remarks>
     public float Zoom
     {
-        get
-        {
-            field = Math.Max( 0.0001f, field );
-
-            return field;
-        }
-        set;
-    }
+        get;
+        set => field = Math.Max( 0.0001f, value );
+    } = 1.0f;
 }
 
 // ============================================================================

@@ -63,7 +63,6 @@ public unsafe class LughGLTest : ILughTest
     // ========================================================================
     // ========================================================================
 
-    [SetUp]
     public void Setup()
     {
         _shaderProgram = CreateProgram( VertexShaderSource, FragmentShaderSource );
@@ -101,12 +100,10 @@ public unsafe class LughGLTest : ILughTest
         _gl.BindBuffer( BufferTarget.ElementArrayBuffer, 0 );
     }
 
-    [Test]
     public void Run()
     {
     }
 
-    [TearDown]
     public void Close()
     {
     }

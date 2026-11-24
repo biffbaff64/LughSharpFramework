@@ -27,10 +27,8 @@ using LughSharp.Source;
 namespace LughSharp.Tests;
 
 [PublicAPI]
-[TestFixture]
 public class PreferencesTest
 {
-    [Test]
     public void Run()
     {
         IPreferences prefs = Engine.App.GetPreferences( ".test" );

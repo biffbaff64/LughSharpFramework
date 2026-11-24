@@ -52,9 +52,9 @@ public class AtlasLoader
     public List< string > RegisteredAtlases { get; set; } = [ ];
 
     // ========================================================================
-    
-    private readonly AssetManager   _assetManager;
-    private readonly AssetUtils     _assetUtils;
+
+    private readonly AssetManager _assetManager;
+    private readonly AssetUtils   _assetUtils;
 
     // ========================================================================
 
@@ -85,38 +85,6 @@ public class AtlasLoader
     }
 
     /// <summary>
-    /// Loads all registered atlases into the AssetManager.
-    /// </summary>
-    public void Load()
-    {
-        TraceLog.Checkpoint();
-
-        if ( RegisteredAtlases.Count == 0 )
-        {
-            TraceLog.Debug( "No atlases to load." );
-
-            return;
-        }
-
-        int atlasCount = 0;
-        
-        foreach ( string atlasPath in RegisteredAtlases )
-        {
-            var atlas = _assetUtils.LoadSingleAsset< TextureAtlas >( atlasPath );
-
-            if ( atlas == null )
-            {
-                throw new FileNotFoundException( $"Could not find atlas at path: {atlasPath}" );
-            }
-            
-            atlasCount++;
-            atlas.AtlasName = atlasPath;
-        }
-        
-        TraceLog.Debug( $"Loaded {atlasCount} atlases." );
-    }
-
-    /// <summary>
     /// Registers an atlas to be loaded when <see cref="Load"/> is called. The atlas
     /// will not be registered if it has already been registered.
     /// </summary>
@@ -129,11 +97,12 @@ public class AtlasLoader
     ///     @"PackedImages\output\animations.atlas"
     /// </code>
     /// </param>
+    /// <returns> This atlas loader for chaining. </returns>
     /// <exception cref="FileNotFoundException"> Thrown if the atlas cannot be found. </exception>
     /// <exception cref="ArgumentException"> Thrown if if the path does not end with .atlas. </exception>
     public AtlasLoader RegisterAtlas( string path )
     {
-        VerifyOutputFolder();
+        VerifyOutputFolder( path );
 
         if ( !path.EndsWith( ".atlas" ) )
         {
@@ -141,7 +110,7 @@ public class AtlasLoader
         }
 
         path = path.StartsWith( '\\' ) ? path[ 1 .. ] : path;
-        path = @$"{Files.AssemblyDirectory}{Files.ContentRoot}\{path}";
+        path = $"{Files.ContentRoot}{path}";
 
         if ( !File.Exists( path ) )
         {
@@ -157,6 +126,48 @@ public class AtlasLoader
     }
 
     /// <summary>
+    /// Registers multiple atlases at once.
+    /// </summary>
+    /// <param name="paths"> The paths to the atlases to register. </param>
+    /// <returns> This atlas loader for chaining. </returns>
+    public AtlasLoader RegisterAtlases( params string[] paths )
+    {
+        foreach ( string path in paths )
+        {
+            RegisterAtlas( path );
+        }
+
+        return this;
+    }
+
+    /// <summary>
+    /// Loads all registered atlases into the AssetManager.
+    /// </summary>
+    public void Load()
+    {
+        TraceLog.Checkpoint();
+
+        if ( RegisteredAtlases.Count == 0 )
+        {
+            TraceLog.Debug( "No atlases to load." );
+
+            return;
+        }
+
+        foreach ( string atlasPath in RegisteredAtlases )
+        {
+            var atlas = _assetUtils.LoadSingleAsset< TextureAtlas >( atlasPath );
+
+            if ( atlas == null )
+            {
+                throw new AssetNotLoadedException( $"Could not find atlas at path: {atlasPath}" );
+            }
+            
+            atlas.AtlasName = atlasPath;
+        }
+    }
+
+    /// <summary>
     /// Prints a list of all registered atlases to the debug log.
     /// </summary>
     public void DebugAtlasList()
@@ -166,7 +177,7 @@ public class AtlasLoader
             TraceLog.Debug( atlas );
         }
     }
-    
+
     /// <summary>
     /// Verifies that the output folder exists. If it doesn't, that means the atlases
     /// have not been built. An exception is thrown if the folder does not exist.
@@ -174,9 +185,11 @@ public class AtlasLoader
     /// <exception cref="DirectoryNotFoundException">
     /// Thrown if the output folder does not exist.
     /// </exception>
-    private static void VerifyOutputFolder()
+    private static void VerifyOutputFolder( string path )
     {
-        if ( !Directory.Exists( @$"{Files.AssemblyDirectory}{Files.ContentRoot}\PackedImages\output" ) )
+        path = Path.GetDirectoryName( path ) ?? throw new DirectoryNotFoundException( "The path is null." );
+        
+        if ( !Directory.Exists( @$"{Files.ContentRoot}{path}" ) )
         {
             throw new DirectoryNotFoundException( "The PackedImages\\output folder does not exist. "
                                                 + "Please rebuild the atlases." );

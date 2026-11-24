@@ -23,6 +23,7 @@
 // ///////////////////////////////////////////////////////////////////////////////
 
 using LughSharp.Source;
+using LughSharp.Source.IO;
 using LughSharp.Source.Scene2D;
 using LughSharp.Source.Scene2D.Listeners;
 using LughSharp.Source.Scene2D.UI;
@@ -30,7 +31,6 @@ using LughSharp.Source.Scene2D.UI.Styles;
 
 namespace LughSharp.Tests;
 
-[TestFixture]
 [PublicAPI]
 public class TableTest
 {
@@ -41,7 +41,7 @@ public class TableTest
     public TableTest( ref Stage stage )
     {
         _stage = stage;
-        _skin  = new Skin( Engine.Files.Assets( "Skins/uiskin.json" ) );
+        _skin  = new Skin( new FileInfo( @$"{Files.ContentRoot}Skins\uiskin.json" ) );
         
         _root = new Table( _skin )
         {
@@ -49,7 +49,6 @@ public class TableTest
         };
     }
 
-    [SetUp]
     public void Setup()
     {
         Engine.Input.InputProcessor = _stage;
@@ -99,11 +98,6 @@ public class TableTest
         _root.AddCell( new TextButton( "Text Button", _skin ) );
         _root.AddCell( new TextButton( "Toggle Button", _skin.Get< TextButtonStyle >( "toggle" ) ) );
         _root.AddCell( new CheckBox( "meow meow meow meow meow meow meow meow", _skin ) );
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
     }
 }
 
