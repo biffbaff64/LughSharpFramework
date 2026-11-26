@@ -708,7 +708,7 @@ public unsafe partial class GLBindings
     // ========================================================================
     // ========================================================================
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     public unsafe delegate void GLDEBUGPROC( GLenum source,
                                              GLenum type,
                                              GLuint id,
@@ -717,7 +717,7 @@ public unsafe partial class GLBindings
                                              GLchar* message,
                                              IntPtr userParam );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     public delegate void GLDEBUGPROCSAFE( GLenum source,
                                           GLenum type,
                                           GLuint id,
@@ -725,40 +725,40 @@ public unsafe partial class GLBindings
                                           string message,
                                           IntPtr userParam );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCULLFACEPROC( GLenum mode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRONTFACEPROC( GLenum mode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLHINTPROC( GLenum target, GLenum mode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLLINEWIDTHPROC( GLfloat width );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPOINTSIZEPROC( GLfloat size );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPOLYGONMODEPROC( GLenum face, GLenum mode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSCISSORPROC( GLint x, GLint y, GLsizei width, GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXPARAMETERFPROC( GLenum target, GLenum pname, GLfloat param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXPARAMETERFVPROC( GLenum target, GLenum pname, GLfloat* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXPARAMETERIPROC( GLenum target, GLenum pname, GLint param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXPARAMETERIVPROC( GLenum target, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXIMAGE1DPROC( GLenum target,
                                                GLint level,
                                                GLenum internalFormat,
@@ -768,7 +768,7 @@ public unsafe partial class GLBindings
                                                GLenum type,
                                                IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXIMAGE2DPROC( GLenum target,
                                                GLint level,
                                                GLenum internalFormat,
@@ -779,129 +779,129 @@ public unsafe partial class GLBindings
                                                GLenum type,
                                                IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWBUFFERPROC( GLenum buf );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARPROC( GLbitfield mask );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARCOLORPROC( GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARSTENCILPROC( GLint s );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARDEPTHPROC( GLdouble depth );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSTENCILMASKPROC( GLuint mask );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOLORMASKPROC( GLbool red, GLbool green, GLbool blue, GLbool alpha );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDEPTHMASKPROC( GLbool flag );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDISABLEPROC( GLenum cap );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENABLEPROC( GLenum cap );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFINISHPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFLUSHPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDFUNCPROC( GLenum sfactor, GLenum dfactor );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLLOGICOPPROC( GLenum opcode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSTENCILFUNCPROC( GLenum func, GLint @ref, GLuint mask );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSTENCILOPPROC( GLenum fail, GLenum zfail, GLenum zpass );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDEPTHFUNCPROC( GLenum func );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPIXELSTOREFPROC( GLenum pname, GLfloat param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPIXELSTOREIPROC( GLenum pname, GLint param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLREADBUFFERPROC( GLenum src );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLREADPIXELSPROC( GLint x, GLint y, GLsizei width, GLsizei height, GLenum format,
                                                GLenum type, IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETBOOLEANVPROC( GLenum pname, GLbool* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETDOUBLEVPROC( GLenum pname, GLdouble* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLenum PFNGLGETERRORPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETFLOATVPROC( GLenum pname, GLfloat* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETINTEGERVPROC( GLenum pname, GLint* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.StdCall )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLubyte* PFNGLGETSTRINGPROC( GLenum name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETTEXIMAGEPROC( GLenum target, GLint level, GLenum format, GLenum type, IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXPARAMETERFVPROC( GLenum target, GLenum pname, GLfloat* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXPARAMETERIVPROC( GLenum target, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXLEVELPARAMETERFVPROC( GLenum target, GLint level, GLenum pname,
                                                                   GLfloat* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXLEVELPARAMETERIVPROC( GLenum target, GLint level, GLenum pname,
                                                                   GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISENABLEDPROC( GLenum cap );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDEPTHRANGEPROC( GLdouble near, GLdouble far );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVIEWPORTPROC( GLint x, GLint y, GLsizei width, GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWARRAYSPROC( GLenum mode, GLint first, GLsizei count );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWELEMENTSPROC( GLenum mode, GLsizei count, GLenum type, IntPtr indices );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPOLYGONOFFSETPROC( GLfloat factor, GLfloat units );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXIMAGE1DPROC( GLenum target, GLint level, GLenum internalFormat, GLint x, GLint y,
                                                    GLsizei width,
                                                    GLint border );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXIMAGE2DPROC( GLenum target,
                                                    GLint level,
                                                    GLenum internalFormat,
@@ -911,11 +911,11 @@ public unsafe partial class GLBindings
                                                    GLsizei height,
                                                    GLint border );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXSUBIMAGE1DPROC( GLenum target, GLint level, GLint xoffset, GLint x, GLint y,
                                                       GLsizei width );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXSUBIMAGE2DPROC( GLenum target,
                                                       GLint level,
                                                       GLint xoffset,
@@ -925,12 +925,12 @@ public unsafe partial class GLBindings
                                                       GLsizei width,
                                                       GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSUBIMAGE1DPROC( GLenum target, GLint level, GLint xoffset, GLsizei width,
                                                   GLenum format, GLenum type,
                                                   IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSUBIMAGE2DPROC( GLenum target,
                                                   GLint level,
                                                   GLint xoffset,
@@ -941,23 +941,23 @@ public unsafe partial class GLBindings
                                                   GLenum type,
                                                   IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDTEXTUREPROC( GLenum target, GLuint texture );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETETEXTURESPROC( GLsizei n, GLuint* textures );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENTEXTURESPROC( GLsizei n, GLuint* textures );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISTEXTUREPROC( GLuint texture );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWRANGEELEMENTSPROC( GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type,
                                                       IntPtr indices );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXIMAGE3DPROC( GLenum target,
                                                GLint level,
                                                GLint internalFormat,
@@ -969,7 +969,7 @@ public unsafe partial class GLBindings
                                                GLenum type,
                                                IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSUBIMAGE3DPROC( GLenum target,
                                                   GLint level,
                                                   GLint xoffset,
@@ -982,7 +982,7 @@ public unsafe partial class GLBindings
                                                   GLenum type,
                                                   IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXSUBIMAGE3DPROC( GLenum target,
                                                       GLint level,
                                                       GLint xoffset,
@@ -995,13 +995,13 @@ public unsafe partial class GLBindings
 
     // ========================================================================
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLACTIVETEXTUREPROC( GLenum texture );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSAMPLECOVERAGEPROC( GLfloat value, GLbool invert );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXIMAGE3DPROC( GLenum target,
                                                          GLint level,
                                                          GLenum internalFormat,
@@ -1012,7 +1012,7 @@ public unsafe partial class GLBindings
                                                          GLsizei imageSize,
                                                          IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXIMAGE2DPROC( GLenum target,
                                                          GLint level,
                                                          GLenum internalFormat,
@@ -1022,7 +1022,7 @@ public unsafe partial class GLBindings
                                                          GLsizei imageSize,
                                                          IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXIMAGE1DPROC( GLenum target,
                                                          GLint level,
                                                          GLenum internalFormat,
@@ -1031,7 +1031,7 @@ public unsafe partial class GLBindings
                                                          GLsizei imageSize,
                                                          IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXSUBIMAGE3DPROC( GLenum target,
                                                             GLint level,
                                                             GLint xoffset,
@@ -1044,7 +1044,7 @@ public unsafe partial class GLBindings
                                                             GLsizei imageSize,
                                                             IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXSUBIMAGE2DPROC( GLenum target,
                                                             GLint level,
                                                             GLint xoffset,
@@ -1055,7 +1055,7 @@ public unsafe partial class GLBindings
                                                             GLsizei imageSize,
                                                             IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXSUBIMAGE1DPROC( GLenum target,
                                                             GLint level,
                                                             GLint xoffset,
@@ -1064,454 +1064,454 @@ public unsafe partial class GLBindings
                                                             GLsizei imageSize,
                                                             IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETCOMPRESSEDTEXIMAGEPROC( GLenum target, GLint level, IntPtr img );
 
     // ========================================================================
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDFUNCSEPARATEPROC( GLenum sfactorRGB, GLenum dfactorRGB, GLenum sfactorAlpha,
                                                       GLenum dfactorAlpha );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLMULTIDRAWARRAYSPROC( GLenum mode, GLint* first, GLsizei* count,
                                                            GLsizei drawcount );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLMULTIDRAWELEMENTSPROC( GLenum mode, GLsizei* count, GLenum type, IntPtr* indices,
                                                              GLsizei drawcount );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPOINTPARAMETERFPROC( GLenum pname, GLfloat param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPOINTPARAMETERFVPROC( GLenum pname, GLfloat* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPOINTPARAMETERIPROC( GLenum pname, GLint param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPOINTPARAMETERIVPROC( GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDCOLORPROC( GLfloat red, GLfloat green, GLfloat blue, GLfloat alpha );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDEQUATIONPROC( GLenum mode );
 
     // ========================================================================
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENQUERIESPROC( GLsizei n, GLuint* ids );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETEQUERIESPROC( GLsizei n, GLuint* ids );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISQUERYPROC( GLuint id );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBEGINQUERYPROC( GLenum target, GLuint id );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENDQUERYPROC( GLenum target );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETQUERYIVPROC( GLenum target, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETQUERYOBJECTIVPROC( GLuint id, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETQUERYOBJECTUIVPROC( GLuint id, GLenum pname, GLuint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDBUFFERPROC( GLenum target, GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETEBUFFERSPROC( GLsizei n, GLuint* buffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENBUFFERSPROC( GLsizei n, GLuint* buffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISBUFFERPROC( GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBUFFERDATAPROC( GLenum target, GLsizeiptr size, IntPtr data, GLenum usage );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBUFFERSUBDATAPROC( GLenum target, GLintptr offset, GLsizeiptr size, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETBUFFERSUBDATAPROC( GLenum target, GLintptr offset, GLsizeiptr size, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate IntPtr PFNGLMAPBUFFERPROC( GLenum target, GLenum access );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLUNMAPBUFFERPROC( GLenum target );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETBUFFERPARAMETERIVPROC( GLenum target, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETBUFFERPOINTERVPROC( GLenum target, GLenum pname, IntPtr* @params );
 
     // ========================================================================
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDEQUATIONSEPARATEPROC( GLenum modeRGB, GLenum modeAlpha );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDRAWBUFFERSPROC( GLsizei n, GLenum* bufs );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSTENCILOPSEPARATEPROC( GLenum face, GLenum sfail, GLenum dpfail, GLenum dppass );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSTENCILFUNCSEPARATEPROC( GLenum face, GLenum func, GLint @ref, GLuint mask );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSTENCILMASKSEPARATEPROC( GLenum face, GLuint mask );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLATTACHSHADERPROC( GLuint program, GLuint shader );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDATTRIBLOCATIONPROC( GLuint program, GLuint index, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPILESHADERPROC( GLuint shader );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLuint PFNGLCREATEPROGRAMPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLuint PFNGLCREATESHADERPROC( GLenum type );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDELETEPROGRAMPROC( GLuint program );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDELETESHADERPROC( GLuint shader );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDETACHSHADERPROC( GLuint program, GLuint shader );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDISABLEVERTEXATTRIBARRAYPROC( GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENABLEVERTEXATTRIBARRAYPROC( GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVEATTRIBPROC( GLuint program, GLuint index, GLsizei bufSize,
                                                            GLsizei* length, GLint* size,
                                                            GLenum* type, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVEUNIFORMPROC( GLuint program, GLuint index, GLsizei bufSize,
                                                             GLsizei* length, GLint* size,
                                                             GLenum* type, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETATTACHEDSHADERSPROC( GLuint program, GLsizei maxCount, GLsizei* count,
                                                               GLuint* shaders );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLint PFNGLGETATTRIBLOCATIONPROC( GLuint program, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMIVPROC( GLuint program, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMINFOLOGPROC( GLuint program, GLsizei bufSize, GLsizei* length,
                                                              GLchar* infoLog );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSHADERIVPROC( GLuint shader, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSHADERINFOLOGPROC( GLuint shader, GLsizei bufSize, GLsizei* length,
                                                             GLchar* infoLog );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSHADERSOURCEPROC( GLuint shader, GLsizei bufSize, GLsizei* length,
                                                            GLchar* source );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLint PFNGLGETUNIFORMLOCATIONPROC( GLuint program, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETUNIFORMFVPROC( GLuint program, GLint location, GLfloat* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETUNIFORMIVPROC( GLuint program, GLint location, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXATTRIBDVPROC( GLuint index, GLenum pname, GLdouble* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXATTRIBFVPROC( GLuint index, GLenum pname, GLfloat* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXATTRIBIVPROC( GLuint index, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXATTRIBPOINTERVPROC( GLuint index, GLenum pname, IntPtr* pointer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISPROGRAMPROC( GLuint program );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISSHADERPROC( GLuint shader );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLLINKPROGRAMPROC( GLuint program );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSHADERSOURCEPROC( GLuint shader, GLsizei count, GLchar** @string, GLint* length );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUSEPROGRAMPROC( GLuint program );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM1FPROC( GLint location, GLfloat v0 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM2FPROC( GLint location, GLfloat v0, GLfloat v1 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM3FPROC( GLint location, GLfloat v0, GLfloat v1, GLfloat v2 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM4FPROC( GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM1IPROC( GLint location, GLint v0 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM2IPROC( GLint location, GLint v0, GLint v1 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM3IPROC( GLint location, GLint v0, GLint v1, GLint v2 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM4IPROC( GLint location, GLint v0, GLint v1, GLint v2, GLint v3 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM1FVPROC( GLint location, GLsizei count, GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM2FVPROC( GLint location, GLsizei count, GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM3FVPROC( GLint location, GLsizei count, GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM4FVPROC( GLint location, GLsizei count, GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM1IVPROC( GLint location, GLsizei count, GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM2IVPROC( GLint location, GLsizei count, GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM3IVPROC( GLint location, GLsizei count, GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM4IVPROC( GLint location, GLsizei count, GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX2FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                             GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX3FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                             GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX4FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                             GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLVALIDATEPROGRAMPROC( GLuint program );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB1DPROC( GLuint index, GLdouble x );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB1DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB1FPROC( GLuint index, GLfloat x );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB1FVPROC( GLuint index, GLfloat* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB1SPROC( GLuint index, GLshort x );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB1SVPROC( GLuint index, GLshort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB2DPROC( GLuint index, GLdouble x, GLdouble y );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB2DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB2FPROC( GLuint index, GLfloat x, GLfloat y );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB2FVPROC( GLuint index, GLfloat* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB2SPROC( GLuint index, GLshort x, GLshort y );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB2SVPROC( GLuint index, GLshort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB3DPROC( GLuint index, GLdouble x, GLdouble y, GLdouble z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB3DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB3FPROC( GLuint index, GLfloat x, GLfloat y, GLfloat z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB3FVPROC( GLuint index, GLfloat* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB3SPROC( GLuint index, GLshort x, GLshort y, GLshort z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB3SVPROC( GLuint index, GLshort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4NBVPROC( GLuint index, GLbyte* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4NIVPROC( GLuint index, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4NSVPROC( GLuint index, GLshort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB4NUBPROC( GLuint index, GLubyte x, GLubyte y, GLubyte z, GLubyte w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4NUBVPROC( GLuint index, GLubyte* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4NUIVPROC( GLuint index, GLuint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4NUSVPROC( GLuint index, GLushort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4BVPROC( GLuint index, GLbyte* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB4DPROC( GLuint index, GLdouble x, GLdouble y, GLdouble z, GLdouble w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB4FPROC( GLuint index, GLfloat x, GLfloat y, GLfloat z, GLfloat w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4FVPROC( GLuint index, GLfloat* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4IVPROC( GLuint index, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIB4SPROC( GLuint index, GLshort x, GLshort y, GLshort z, GLshort w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4SVPROC( GLuint index, GLshort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4UBVPROC( GLuint index, GLubyte* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4UIVPROC( GLuint index, GLuint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIB4USVPROC( GLuint index, GLushort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBPOINTERPROC( GLuint index, GLint size, GLenum type, GLbool normalized,
                                                         GLsizei stride,
                                                         IntPtr pointer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX2X3FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX3X2FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX2X4FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX4X2FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX3X4FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX4X3FVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOLORMASKIPROC( GLuint index, GLbool r, GLbool g, GLbool b, GLbool a );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETBOOLEANI_VPROC( GLenum target, GLuint index, GLbool* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETINTEGERI_VPROC( GLenum target, GLuint index, GLint* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENABLEIPROC( GLenum target, GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDISABLEIPROC( GLenum target, GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISENABLEDIPROC( GLenum target, GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBEGINTRANSFORMFEEDBACKPROC( GLenum primitiveMode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENDTRANSFORMFEEDBACKPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDBUFFERRANGEPROC( GLenum target, GLuint index, GLuint buffer, GLintptr offset,
                                                     GLsizeiptr size );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDBUFFERBASEPROC( GLenum target, GLuint index, GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTRANSFORMFEEDBACKVARYINGSPROC( GLuint program, GLsizei count, GLchar** varyings,
                                                                      GLenum bufferMode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTRANSFORMFEEDBACKVARYINGPROC( GLuint program,
                                                                        GLuint index,
                                                                        GLsizei bufSize,
@@ -1520,205 +1520,205 @@ public unsafe partial class GLBindings
                                                                        GLenum* type,
                                                                        GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLAMPCOLORPROC( GLenum target, GLenum clamp );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBEGINCONDITIONALRENDERPROC( GLuint id, GLenum mode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENDCONDITIONALRENDERPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBIPOINTERPROC( GLuint index, GLint size, GLenum type, GLsizei stride,
                                                          IntPtr pointer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXATTRIBIIVPROC( GLuint index, GLenum pname, GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXATTRIBIUIVPROC( GLuint index, GLenum pname, GLuint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI1IPROC( GLuint index, GLint x );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI2IPROC( GLuint index, GLint x, GLint y );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI3IPROC( GLuint index, GLint x, GLint y, GLint z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI4IPROC( GLuint index, GLint x, GLint y, GLint z, GLint w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI1UIPROC( GLuint index, GLuint x );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI2UIPROC( GLuint index, GLuint x, GLuint y );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI3UIPROC( GLuint index, GLuint x, GLuint y, GLuint z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBI4UIPROC( GLuint index, GLuint x, GLuint y, GLuint z, GLuint w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI1IVPROC( GLuint index, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI2IVPROC( GLuint index, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI3IVPROC( GLuint index, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI4IVPROC( GLuint index, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI1UIVPROC( GLuint index, GLuint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI2UIVPROC( GLuint index, GLuint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI3UIVPROC( GLuint index, GLuint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI4UIVPROC( GLuint index, GLuint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI4BVPROC( GLuint index, GLbyte* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI4SVPROC( GLuint index, GLshort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI4UBVPROC( GLuint index, GLubyte* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBI4USVPROC( GLuint index, GLushort* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETUNIFORMUIVPROC( GLuint program, GLint location, GLuint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDFRAGDATALOCATIONPROC( GLuint program, GLuint color, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLint PFNGLGETFRAGDATALOCATIONPROC( GLuint program, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM1UIPROC( GLint location, GLuint v0 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM2UIPROC( GLint location, GLuint v0, GLuint v1 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM3UIPROC( GLint location, GLuint v0, GLuint v1, GLuint v2 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM4UIPROC( GLint location, GLuint v0, GLuint v1, GLuint v2, GLuint v3 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM1UIVPROC( GLint location, GLsizei count, GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM2UIVPROC( GLint location, GLsizei count, GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM3UIVPROC( GLint location, GLsizei count, GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM4UIVPROC( GLint location, GLsizei count, GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXPARAMETERIIVPROC( GLenum target, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXPARAMETERIUIVPROC( GLenum target, GLenum pname, GLuint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXPARAMETERIIVPROC( GLenum target, GLenum pname, GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXPARAMETERIUIVPROC( GLenum target, GLenum pname, GLuint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCLEARBUFFERIVPROC( GLenum buffer, GLint drawbuffer, GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCLEARBUFFERUIVPROC( GLenum buffer, GLint drawbuffer, GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCLEARBUFFERFVPROC( GLenum buffer, GLint drawbuffer, GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARBUFFERFIPROC( GLenum buffer, GLint drawbuffer, GLfloat depth, GLint stencil );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLubyte* PFNGLGETSTRINGIPROC( GLenum name, GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISRENDERBUFFERPROC( GLuint renderbuffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDRENDERBUFFERPROC( GLenum target, GLuint renderbuffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETERENDERBUFFERSPROC( GLsizei n, GLuint* renderbuffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENRENDERBUFFERSPROC( GLsizei n, GLuint* renderbuffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLRENDERBUFFERSTORAGEPROC( GLenum target, GLenum internalFormat, GLsizei width,
                                                         GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETRENDERBUFFERPARAMETERIVPROC( GLenum target, GLenum pname, GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISFRAMEBUFFERPROC( GLuint framebuffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDFRAMEBUFFERPROC( GLenum target, GLuint framebuffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETEFRAMEBUFFERSPROC( GLsizei n, GLuint* framebuffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENFRAMEBUFFERSPROC( GLsizei n, GLuint* framebuffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLenum PFNGLCHECKFRAMEBUFFERSTATUSPROC( GLenum target );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRAMEBUFFERTEXTURE1DPROC( GLenum target, GLenum attachment, GLenum textarget,
                                                          GLuint texture, GLint level );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRAMEBUFFERTEXTURE2DPROC( GLenum target, GLenum attachment, GLenum textarget,
                                                          GLuint texture, GLint level );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRAMEBUFFERTEXTURE3DPROC( GLenum target, GLenum attachment, GLenum textarget,
                                                          GLuint texture, GLint level,
                                                          GLint zoffset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRAMEBUFFERRENDERBUFFERPROC( GLenum target, GLenum attachment, GLenum renderbuffertarget,
                                                             GLuint renderbuffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETFRAMEBUFFERATTACHMENTPARAMETERIVPROC(
         GLenum target, GLenum attachment, GLenum pname,
         GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGENERATEMIPMAPPROC( GLenum target );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLITFRAMEBUFFERPROC( GLint srcX0,
                                                     GLint srcY0,
                                                     GLint srcX1,
@@ -1730,92 +1730,92 @@ public unsafe partial class GLBindings
                                                     GLbitfield mask,
                                                     GLenum filter );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLRENDERBUFFERSTORAGEMULTISAMPLEPROC( GLenum target, GLsizei samples,
                                                                    GLenum internalFormat, GLsizei width,
                                                                    GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRAMEBUFFERTEXTURELAYERPROC( GLenum target, GLenum attachment, GLuint texture,
                                                             GLint level, GLint layer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate IntPtr PFNGLMAPBUFFERRANGEPROC( GLenum target, GLintptr offset, GLsizeiptr length,
                                                      GLbitfield access );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFLUSHMAPPEDBUFFERRANGEPROC( GLenum target, GLintptr offset, GLsizeiptr length );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDVERTEXARRAYPROC( GLuint array );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETEVERTEXARRAYSPROC( GLsizei n, GLuint* arrays );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENVERTEXARRAYSPROC( GLsizei n, GLuint* arrays );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISVERTEXARRAYPROC( GLuint array );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void
         PFNGLDRAWARRAYSINSTANCEDPROC( GLenum mode, GLint first, GLsizei count, GLsizei instancecount );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWELEMENTSINSTANCEDPROC( GLenum mode, GLsizei count, GLenum type, IntPtr indices,
                                                           GLsizei instancecount );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXBUFFERPROC( GLenum target, GLenum internalFormat, GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPRIMITIVERESTARTINDEXPROC( GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYBUFFERSUBDATAPROC( GLenum readTarget, GLenum writeTarget, GLintptr readOffset,
                                                       GLintptr writeOffset,
                                                       GLsizeiptr size );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETUNIFORMINDICESPROC( GLuint program, GLsizei uniformCount,
                                                              GLchar** uniformNames,
                                                              GLuint* uniformIndices );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVEUNIFORMSIVPROC( GLuint program, GLsizei uniformCount,
                                                                GLuint* uniformIndices, GLenum pname,
                                                                GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVEUNIFORMNAMEPROC( GLuint program, GLuint uniformIndex, GLsizei bufSize,
                                                                 GLsizei* length,
                                                                 GLchar* uniformName );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLuint PFNGLGETUNIFORMBLOCKINDEXPROC( GLuint program, GLchar* uniformBlockName );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVEUNIFORMBLOCKIVPROC( GLuint program, GLuint uniformBlockIndex,
                                                                    GLenum pname,
                                                                    GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVEUNIFORMBLOCKNAMEPROC( GLuint program,
                                                                      GLuint uniformBlockIndex,
                                                                      GLsizei bufSize,
                                                                      GLsizei* length,
                                                                      GLchar* uniformBlockName );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORMBLOCKBINDINGPROC( GLuint program, GLuint uniformBlockIndex,
                                                         GLuint uniformBlockBinding );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWELEMENTSBASEVERTEXPROC( GLenum mode, GLsizei count, GLenum type, IntPtr indices,
                                                            GLint basevertex );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWRANGEELEMENTSBASEVERTEXPROC( GLenum mode,
                                                                 GLuint start,
                                                                 GLuint end,
@@ -1824,7 +1824,7 @@ public unsafe partial class GLBindings
                                                                 IntPtr indices,
                                                                 GLint basevertex );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWELEMENTSINSTANCEDBASEVERTEXPROC( GLenum mode,
                                                                     GLsizei count,
                                                                     GLenum type,
@@ -1832,7 +1832,7 @@ public unsafe partial class GLBindings
                                                                     GLsizei instancecount,
                                                                     GLint basevertex );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLMULTIDRAWELEMENTSBASEVERTEXPROC( GLenum mode,
                                                                        GLsizei* count,
                                                                        GLenum type,
@@ -1840,41 +1840,41 @@ public unsafe partial class GLBindings
                                                                        GLsizei drawcount,
                                                                        GLint* basevertex );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROVOKINGVERTEXPROC( GLenum mode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate IntPtr PFNGLFENCESYNCPROC( GLenum condition, GLbitfield flags );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISSYNCPROC( IntPtr sync );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDELETESYNCPROC( IntPtr sync );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLenum PFNGLCLIENTWAITSYNCPROC( IntPtr sync, GLbitfield flags, GLuint64 timeout );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLWAITSYNCPROC( IntPtr sync, GLbitfield flags, GLuint64 timeout );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETINTEGER64VPROC( GLenum pname, GLint64* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSYNCIVPROC( IntPtr sync, GLenum pname, GLsizei bufSize, GLsizei* length,
                                                      GLint* values );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETINTEGER64I_VPROC( GLenum target, GLuint index, GLint64* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETBUFFERPARAMETERI64VPROC( GLenum target, GLenum pname, GLint64* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRAMEBUFFERTEXTUREPROC( GLenum target, GLenum attachment, GLuint texture, GLint level );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXIMAGE2DMULTISAMPLEPROC( GLenum target,
                                                           GLsizei samples,
                                                           GLenum internalFormat,
@@ -1882,7 +1882,7 @@ public unsafe partial class GLBindings
                                                           GLsizei height,
                                                           GLbool fixedsamplelocations );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXIMAGE3DMULTISAMPLEPROC( GLenum target,
                                                           GLsizei samples,
                                                           GLenum internalFormat,
@@ -1891,1303 +1891,1303 @@ public unsafe partial class GLBindings
                                                           GLsizei depth,
                                                           GLbool fixedsamplelocations );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETMULTISAMPLEFVPROC( GLenum pname, GLuint index, GLfloat* val );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSAMPLEMASKIPROC( GLuint maskNumber, GLbitfield mask );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDFRAGDATALOCATIONINDEXEDPROC( GLuint program, GLuint colorNumber, GLuint index,
                                                                        GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLint PFNGLGETFRAGDATAINDEXPROC( GLuint program, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENSAMPLERSPROC( GLsizei count, GLuint* samplers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETESAMPLERSPROC( GLsizei count, GLuint* samplers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISSAMPLERPROC( GLuint sampler );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDSAMPLERPROC( GLuint unit, GLuint sampler );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSAMPLERPARAMETERIPROC( GLuint sampler, GLenum pname, GLint param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSAMPLERPARAMETERIVPROC( GLuint sampler, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSAMPLERPARAMETERFPROC( GLuint sampler, GLenum pname, GLfloat param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSAMPLERPARAMETERFVPROC( GLuint sampler, GLenum pname, GLfloat* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSAMPLERPARAMETERIIVPROC( GLuint sampler, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSAMPLERPARAMETERIUIVPROC( GLuint sampler, GLenum pname, GLuint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSAMPLERPARAMETERIVPROC( GLuint sampler, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSAMPLERPARAMETERIIVPROC( GLuint sampler, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSAMPLERPARAMETERFVPROC( GLuint sampler, GLenum pname, GLfloat* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSAMPLERPARAMETERIUIVPROC( GLuint sampler, GLenum pname, GLuint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLQUERYCOUNTERPROC( GLuint id, GLenum target );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETQUERYOBJECTI64VPROC( GLuint id, GLenum pname, GLint64* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETQUERYOBJECTUI64VPROC( GLuint id, GLenum pname, GLuint64* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBDIVISORPROC( GLuint index, GLuint divisor );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBP1UIPROC( GLuint index, GLenum type, GLbool normalized, GLuint value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBP1UIVPROC( GLuint index, GLenum type, GLbool normalized,
                                                              GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBP2UIPROC( GLuint index, GLenum type, GLbool normalized, GLuint value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBP2UIVPROC( GLuint index, GLenum type, GLbool normalized,
                                                              GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBP3UIPROC( GLuint index, GLenum type, GLbool normalized, GLuint value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBP3UIVPROC( GLuint index, GLenum type, GLbool normalized,
                                                              GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBP4UIPROC( GLuint index, GLenum type, GLbool normalized, GLuint value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBP4UIVPROC( GLuint index, GLenum type, GLbool normalized,
                                                              GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLMINSAMPLESHADINGPROC( GLfloat value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDEQUATIONIPROC( GLuint buf, GLenum mode );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDEQUATIONSEPARATEIPROC( GLuint buf, GLenum modeRGB, GLenum modeAlpha );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDFUNCIPROC( GLuint buf, GLenum src, GLenum dst );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLENDFUNCSEPARATEIPROC( GLuint buf, GLenum srcRGB, GLenum dstRGB, GLenum srcAlpha,
                                                        GLenum dstAlpha );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWARRAYSINDIRECTPROC( GLenum mode, IntPtr indirect );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWELEMENTSINDIRECTPROC( GLenum mode, GLenum type, IntPtr indirect );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM1DPROC( GLint location, GLdouble x );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM2DPROC( GLint location, GLdouble x, GLdouble y );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM3DPROC( GLint location, GLdouble x, GLdouble y, GLdouble z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUNIFORM4DPROC( GLint location, GLdouble x, GLdouble y, GLdouble z, GLdouble w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM1DVPROC( GLint location, GLsizei count, GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM2DVPROC( GLint location, GLsizei count, GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM3DVPROC( GLint location, GLsizei count, GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORM4DVPROC( GLint location, GLsizei count, GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX2DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                             GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX3DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                             GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX4DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                             GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX2X3DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX2X4DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX3X2DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX3X4DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX4X2DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMMATRIX4X3DVPROC( GLint location, GLsizei count, GLbool transpose,
                                                               GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETUNIFORMDVPROC( GLuint program, GLint location, GLdouble* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLint PFNGLGETSUBROUTINEUNIFORMLOCATIONPROC(
         GLuint program, GLenum shadertype, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLuint PFNGLGETSUBROUTINEINDEXPROC( GLuint program, GLenum shadertype, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVESUBROUTINEUNIFORMIVPROC( GLuint program, GLenum shadertype, GLuint index,
                                                                         GLenum pname,
                                                                         GLint* values );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVESUBROUTINEUNIFORMNAMEPROC(
         GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize,
         GLsizei* length, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETACTIVESUBROUTINENAMEPROC( GLuint program, GLenum shadertype, GLuint index,
                                                                    GLsizei bufsize,
                                                                    GLsizei* length, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLUNIFORMSUBROUTINESUIVPROC( GLenum shadertype, GLsizei count, GLuint* indices );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETUNIFORMSUBROUTINEUIVPROC( GLenum shadertype, GLint location, GLuint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMSTAGEIVPROC( GLuint program, GLenum shadertype, GLenum pname,
                                                              GLint* values );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPATCHPARAMETERIPROC( GLenum pname, GLint value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPATCHPARAMETERFVPROC( GLenum pname, GLfloat* values );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDTRANSFORMFEEDBACKPROC( GLenum target, GLuint id );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETETRANSFORMFEEDBACKSPROC( GLsizei n, GLuint* ids );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENTRANSFORMFEEDBACKSPROC( GLsizei n, GLuint* ids );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISTRANSFORMFEEDBACKPROC( GLuint id );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPAUSETRANSFORMFEEDBACKPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLRESUMETRANSFORMFEEDBACKPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWTRANSFORMFEEDBACKPROC( GLenum mode, GLuint id );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWTRANSFORMFEEDBACKSTREAMPROC( GLenum mode, GLuint id, GLuint stream );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBEGINQUERYINDEXEDPROC( GLenum target, GLuint index, GLuint id );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENDQUERYINDEXEDPROC( GLenum target, GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETQUERYINDEXEDIVPROC( GLenum target, GLuint index, GLenum pname,
                                                              GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLRELEASESHADERCOMPILERPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void
         PFNGLSHADERBINARYPROC( GLsizei count, GLuint* shaders, GLenum binaryformat, IntPtr binary, GLsizei length );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETSHADERPRECISIONFORMATPROC( GLenum shadertype, GLenum precisiontype,
                                                                     GLint* range,
                                                                     GLint* precision );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDEPTHRANGEFPROC( GLfloat n, GLfloat f );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARDEPTHFPROC( GLfloat d );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMBINARYPROC( GLuint program, GLsizei bufSize, GLsizei* length,
                                                             GLenum* binaryFormat,
                                                             IntPtr binary );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMBINARYPROC( GLuint program, GLenum binaryFormat, IntPtr binary, GLsizei length );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMPARAMETERIPROC( GLuint program, GLenum pname, GLint value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLUSEPROGRAMSTAGESPROC( GLuint pipeline, GLbitfield stages, GLuint program );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLACTIVESHADERPROGRAMPROC( GLuint pipeline, GLuint program );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLuint PFNGLCREATESHADERPROGRAMVPROC( GLenum type, GLsizei count, GLchar** strings );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDPROGRAMPIPELINEPROC( GLuint pipeline );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDELETEPROGRAMPIPELINESPROC( GLsizei n, GLuint* pipelines );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGENPROGRAMPIPELINESPROC( GLsizei n, GLuint* pipelines );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLISPROGRAMPIPELINEPROC( GLuint pipeline );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMPIPELINEIVPROC( GLuint pipeline, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM1IPROC( GLuint program, GLint location, GLint v0 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM1IVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM1FPROC( GLuint program, GLint location, GLfloat v0 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM1FVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM1DPROC( GLuint program, GLint location, GLdouble v0 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM1DVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM1UIPROC( GLuint program, GLint location, GLuint v0 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM1UIVPROC( GLuint program, GLint location, GLsizei count,
                                                               GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM2IPROC( GLuint program, GLint location, GLint v0, GLint v1 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM2IVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM2FPROC( GLuint program, GLint location, GLfloat v0, GLfloat v1 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM2FVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM2DPROC( GLuint program, GLint location, GLdouble v0, GLdouble v1 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM2DVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM2UIPROC( GLuint program, GLint location, GLuint v0, GLuint v1 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM2UIVPROC( GLuint program, GLint location, GLsizei count,
                                                               GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM3IPROC( GLuint program, GLint location, GLint v0, GLint v1, GLint v2 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM3IVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM3FPROC( GLuint program, GLint location, GLfloat v0, GLfloat v1,
                                                      GLfloat v2 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM3FVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM3DPROC( GLuint program, GLint location, GLdouble v0, GLdouble v1,
                                                      GLdouble v2 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM3DVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM3UIPROC( GLuint program, GLint location, GLuint v0, GLuint v1, GLuint v2 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM3UIVPROC( GLuint program, GLint location, GLsizei count,
                                                               GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM4IPROC( GLuint program, GLint location, GLint v0, GLint v1, GLint v2,
                                                      GLint v3 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM4IVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM4FPROC( GLuint program, GLint location, GLfloat v0, GLfloat v1, GLfloat v2,
                                                      GLfloat v3 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM4FVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM4DPROC( GLuint program, GLint location, GLdouble v0, GLdouble v1,
                                                      GLdouble v2, GLdouble v3 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM4DVPROC( GLuint program, GLint location, GLsizei count,
                                                              GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPROGRAMUNIFORM4UIPROC( GLuint program, GLint location, GLuint v0, GLuint v1, GLuint v2,
                                                       GLuint v3 );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORM4UIVPROC( GLuint program, GLint location, GLsizei count,
                                                               GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX2FVPROC( GLuint program, GLint location, GLsizei count,
                                                                    GLbool transpose,
                                                                    GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX3FVPROC( GLuint program, GLint location, GLsizei count,
                                                                    GLbool transpose,
                                                                    GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX4FVPROC( GLuint program, GLint location, GLsizei count,
                                                                    GLbool transpose,
                                                                    GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX2DVPROC( GLuint program, GLint location, GLsizei count,
                                                                    GLbool transpose,
                                                                    GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX3DVPROC( GLuint program, GLint location, GLsizei count,
                                                                    GLbool transpose,
                                                                    GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX4DVPROC( GLuint program, GLint location, GLsizei count,
                                                                    GLbool transpose,
                                                                    GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX2X3FVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX3X2FVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX2X4FVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX4X2FVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX3X4FVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX4X3FVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX2X3DVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX3X2DVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX2X4DVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX4X2DVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX3X4DVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPROGRAMUNIFORMMATRIX4X3DVPROC( GLuint program, GLint location, GLsizei count,
                                                                      GLbool transpose,
                                                                      GLdouble* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVALIDATEPROGRAMPIPELINEPROC( GLuint pipeline );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMPIPELINEINFOLOGPROC( GLuint pipeline, GLsizei bufSize, GLsizei* length,
                                                                      GLchar* infoLog );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBL1DPROC( GLuint index, GLdouble x );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBL2DPROC( GLuint index, GLdouble x, GLdouble y );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBL3DPROC( GLuint index, GLdouble x, GLdouble y, GLdouble z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBL4DPROC( GLuint index, GLdouble x, GLdouble y, GLdouble z, GLdouble w );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBL1DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBL2DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBL3DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXATTRIBL4DVPROC( GLuint index, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBLPOINTERPROC( GLuint index, GLint size, GLenum type, GLsizei stride,
                                                          IntPtr pointer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXATTRIBLDVPROC( GLuint index, GLenum pname, GLdouble* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVIEWPORTARRAYVPROC( GLuint first, GLsizei count, GLfloat* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVIEWPORTINDEXEDFPROC( GLuint index, GLfloat x, GLfloat y, GLfloat w, GLfloat h );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVIEWPORTINDEXEDFVPROC( GLuint index, GLfloat* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSCISSORARRAYVPROC( GLuint first, GLsizei count, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSCISSORINDEXEDPROC( GLuint index, GLint left, GLint bottom, GLsizei width,
                                                    GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSCISSORINDEXEDVPROC( GLuint index, GLint* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDEPTHRANGEARRAYVPROC( GLuint first, GLsizei count, GLdouble* v );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDEPTHRANGEINDEXEDPROC( GLuint index, GLdouble n, GLdouble f );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETFLOATI_VPROC( GLenum target, GLuint index, GLfloat* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETDOUBLEI_VPROC( GLenum target, GLuint index, GLdouble* data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWARRAYSINSTANCEDBASEINSTANCEPROC( GLenum mode, GLint first, GLsizei count,
                                                                     GLsizei instancecount,
                                                                     GLuint baseinstance );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWELEMENTSINSTANCEDBASEINSTANCEPROC( GLenum mode, GLsizei count, GLenum type,
                                                                       IntPtr indices,
                                                                       GLsizei instancecount, GLuint baseinstance );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWELEMENTSINSTANCEDBASEVERTEXBASEINSTANCEPROC(
         GLenum mode, GLsizei count, GLenum type, IntPtr indices,
         GLsizei instancecount, GLint basevertex,
         GLuint baseinstance );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETINTERNALFORMATIVPROC( GLenum target, GLenum internalFormat, GLenum pname,
                                                                GLsizei bufSize,
                                                                GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void
         PFNGLGETACTIVEATOMICCOUNTERBUFFERIVPROC( GLuint program, GLuint bufferIndex, GLenum pname, GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDIMAGETEXTUREPROC( GLuint unit, GLuint texture, GLint level, GLbool layered,
                                                      GLint layer,
                                                      GLenum access, GLenum format );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLMEMORYBARRIERPROC( GLbitfield barriers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSTORAGE1DPROC( GLenum target, GLsizei levels, GLenum internalFormat, GLsizei width );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSTORAGE2DPROC( GLenum target, GLsizei levels, GLenum internalFormat, GLsizei width,
                                                  GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSTORAGE3DPROC( GLenum target, GLsizei levels, GLenum internalFormat, GLsizei width,
                                                  GLsizei height,
                                                  GLsizei depth );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWTRANSFORMFEEDBACKINSTANCEDPROC( GLenum mode, GLuint id, GLsizei instancecount );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDRAWTRANSFORMFEEDBACKSTREAMINSTANCEDPROC(
         GLenum mode, GLuint id, GLuint stream, GLsizei instancecount );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPOINTERVPROC( GLenum pname, IntPtr* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARBUFFERDATAPROC( GLenum target, GLenum internalFormat, GLenum format, GLenum type,
                                                     IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARBUFFERSUBDATAPROC( GLenum target, GLenum internalFormat, GLintptr offset,
                                                        GLsizeiptr size,
                                                        GLenum format, GLenum type, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDISPATCHCOMPUTEPROC( GLuint num_groups_x, GLuint num_groups_y, GLuint num_groups_z );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDISPATCHCOMPUTEINDIRECTPROC( IntPtr indirect );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYIMAGESUBDATAPROC( GLuint srcName, GLenum srcTarget, GLint srcLevel, GLint srcX,
                                                      GLint srcY, GLint srcZ,
                                                      GLuint dstName, GLenum dstTarget, GLint dstLevel, GLint dstX,
                                                      GLint dstY, GLint dstZ,
                                                      GLsizei srcWidth, GLsizei srcHeight, GLsizei srcDepth );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFRAMEBUFFERPARAMETERIPROC( GLenum target, GLenum pname, GLint param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETFRAMEBUFFERPARAMETERIVPROC( GLenum target, GLenum pname, GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETINTERNALFORMATI64VPROC( GLenum target, GLenum internalFormat, GLenum pname,
                                                                  GLsizei count,
                                                                  GLint64* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLINVALIDATETEXSUBIMAGEPROC( GLuint texture, GLint level, GLint xoffset, GLint yoffset,
                                                           GLint zoffset,
                                                           GLsizei width, GLsizei height, GLsizei depth );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLINVALIDATETEXIMAGEPROC( GLuint texture, GLint level );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLINVALIDATEBUFFERSUBDATAPROC( GLuint buffer, GLintptr offset, GLsizeiptr length );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLINVALIDATEBUFFERDATAPROC( GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLINVALIDATEFRAMEBUFFERPROC( GLenum target, GLsizei numAttachments,
                                                                  GLenum* attachments );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLINVALIDATESUBFRAMEBUFFERPROC( GLenum target, GLsizei numAttachments,
                                                                     GLenum* attachments, GLint x,
                                                                     GLint y, GLsizei width, GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLMULTIDRAWARRAYSINDIRECTPROC( GLenum mode, IntPtr indirect, GLsizei drawcount,
                                                             GLsizei stride );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void
         PFNGLMULTIDRAWELEMENTSINDIRECTPROC( GLenum mode, GLenum type, IntPtr indirect, GLsizei drawcount,
                                             GLsizei stride );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMINTERFACEIVPROC( GLuint program, GLenum programInterface, GLenum pname,
                                                                  GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLuint PFNGLGETPROGRAMRESOURCEINDEXPROC( GLuint program, GLenum programInterface,
                                                                      GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMRESOURCENAMEPROC( GLuint program, GLenum programInterface, GLuint index,
                                                                   GLsizei bufSize,
                                                                   GLsizei* length, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETPROGRAMRESOURCEIVPROC( GLuint program, GLenum programInterface, GLuint index,
                                                                 GLsizei propCount,
                                                                 GLenum* props, GLsizei bufSize, GLsizei* length,
                                                                 GLint* @params );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLint PFNGLGETPROGRAMRESOURCELOCATIONPROC( GLuint program, GLenum programInterface,
                                                                        GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLint PFNGLGETPROGRAMRESOURCELOCATIONINDEXPROC(
         GLuint program, GLenum programInterface, GLchar* name );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLSHADERSTORAGEBLOCKBINDINGPROC( GLuint program, GLuint storageBlockIndex,
                                                               GLuint storageBlockBinding );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXBUFFERRANGEPROC( GLenum target, GLenum internalFormat, GLuint buffer, GLintptr offset,
                                                    GLsizeiptr size );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSTORAGE2DMULTISAMPLEPROC( GLenum target, GLsizei samples, GLenum internalFormat,
                                                             GLsizei width,
                                                             GLsizei height, GLbool fixedsamplelocations );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXSTORAGE3DMULTISAMPLEPROC( GLenum target, GLsizei samples, GLenum internalFormat,
                                                             GLsizei width,
                                                             GLsizei height, GLsizei depth,
                                                             GLbool fixedsamplelocations );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTUREVIEWPROC( GLuint texture, GLenum target, GLuint origtexture,
                                                 GLenum internalFormat, GLuint minlevel,
                                                 GLuint numlevels, GLuint minlayer, GLuint numlayers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDVERTEXBUFFERPROC( GLuint bindingindex, GLuint buffer, GLintptr offset,
                                                      GLsizei stride );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBFORMATPROC( GLuint attribindex, GLint size, GLenum type,
                                                        GLbool normalized,
                                                        GLuint relativeoffset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBIFORMATPROC( GLuint attribindex, GLint size, GLenum type,
                                                         GLuint relativeoffset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBLFORMATPROC( GLuint attribindex, GLint size, GLenum type,
                                                         GLuint relativeoffset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXATTRIBBINDINGPROC( GLuint attribindex, GLuint bindingindex );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXBINDINGDIVISORPROC( GLuint bindingindex, GLuint divisor );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDEBUGMESSAGECONTROLPROC( GLenum source, GLenum type, GLenum severity,
                                                                GLsizei count, GLuint* ids,
                                                                GLbool enabled );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLDEBUGMESSAGEINSERTPROC( GLenum source, GLenum type, GLuint id, GLenum severity,
                                                               GLsizei length,
                                                               GLchar* buf );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDEBUGMESSAGECALLBACKPROC( GLDEBUGPROC callback, IntPtr userParam );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate GLuint PFNGLGETDEBUGMESSAGELOGPROC( GLuint count, GLsizei bufsize, GLenum* sources,
                                                                 GLenum* types, GLuint* ids,
                                                                 GLenum* severities, GLsizei* lengths,
                                                                 GLchar* messageLog );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLPUSHDEBUGGROUPPROC( GLenum source, GLuint id, GLsizei length, GLchar* message );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPOPDEBUGGROUPPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLOBJECTLABELPROC( GLenum identifier, GLuint name, GLsizei length, GLchar* label );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETOBJECTLABELPROC( GLenum identifier, GLuint name, GLsizei bufSize,
                                                           GLsizei* length, GLchar* label );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLOBJECTPTRLABELPROC( IntPtr ptr, GLsizei length, GLchar* label );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETOBJECTPTRLABELPROC( IntPtr ptr, GLsizei bufSize, GLsizei* length,
                                                              GLchar* label );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBUFFERSTORAGEPROC( GLenum target, GLsizeiptr size, IntPtr data, GLbitfield flags );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void
         PFNGLCLEARTEXIMAGEPROC( GLuint texture, GLint level, GLenum format, GLenum type, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARTEXSUBIMAGEPROC( GLuint texture, GLint level, GLint xOffset, GLint yOffset,
                                                      GLint zOffset,
                                                      GLsizei width, GLsizei height, GLsizei depth, GLenum format,
                                                      GLenum type,
                                                      IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void
         PFNGLBINDBUFFERSBASEPROC( GLenum target, GLuint first, GLsizei count, GLuint* buffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDBUFFERSRANGEPROC( GLenum target, GLuint first, GLsizei count, GLuint* buffers,
                                                             GLintptr* offsets,
                                                             GLsizeiptr* sizes );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDTEXTURESPROC( GLuint first, GLsizei count, GLuint* textures );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDSAMPLERSPROC( GLuint first, GLsizei count, GLuint* samplers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDIMAGETEXTURESPROC( GLuint first, GLsizei count, GLuint* textures );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLBINDVERTEXBUFFERSPROC( GLuint first, GLsizei count, GLuint* buffers,
                                                              GLintptr* offsets,
                                                              GLsizei* strides );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLIPCONTROLPROC( GLenum origin, GLenum depth );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATETRANSFORMFEEDBACKSPROC( GLsizei n, GLuint* ids );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTRANSFORMFEEDBACKBUFFERBASEPROC( GLuint xfb, GLuint index, GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void
         PFNGLTRANSFORMFEEDBACKBUFFERRANGEPROC( GLuint xfb, GLuint index, GLuint buffer, GLintptr offset,
                                                GLsizeiptr size );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTRANSFORMFEEDBACKIVPROC( GLuint xfb, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTRANSFORMFEEDBACKI_VPROC( GLuint xfb, GLenum pname, GLuint index,
                                                                    GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTRANSFORMFEEDBACKI64_VPROC( GLuint xfb, GLenum pname, GLuint index,
                                                                      GLint64* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATEBUFFERSPROC( GLsizei n, GLuint* buffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDBUFFERSTORAGEPROC( GLuint buffer, GLsizeiptr size, IntPtr data, GLbitfield flags );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDBUFFERDATAPROC( GLuint buffer, GLsizeiptr size, IntPtr data, GLenum usage );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDBUFFERSUBDATAPROC( GLuint buffer, GLintptr offset, GLsizeiptr size, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYNAMEDBUFFERSUBDATAPROC( GLuint readBuffer, GLuint writeBuffer, GLintptr readOffset,
                                                            GLintptr writeOffset,
                                                            GLsizeiptr size );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARNAMEDBUFFERDATAPROC( GLuint buffer, GLenum internalFormat, GLenum format,
                                                          GLenum type, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARNAMEDBUFFERSUBDATAPROC( GLuint buffer, GLenum internalFormat, GLintptr offset,
                                                             GLsizeiptr size,
                                                             GLenum format, GLenum type, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate IntPtr PFNGLMAPNAMEDBUFFERPROC( GLuint buffer, GLenum access );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate IntPtr PFNGLMAPNAMEDBUFFERRANGEPROC( GLuint buffer, GLintptr offset, GLsizeiptr length,
                                                           GLbitfield access );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLbool PFNGLUNMAPNAMEDBUFFERPROC( GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLFLUSHMAPPEDNAMEDBUFFERRANGEPROC( GLuint buffer, GLintptr offset, GLsizeiptr length );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNAMEDBUFFERPARAMETERIVPROC( GLuint buffer, GLenum pname, GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNAMEDBUFFERPARAMETERI64VPROC( GLuint buffer, GLenum pname,
                                                                        GLint64* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNAMEDBUFFERPOINTERVPROC( GLuint buffer, GLenum pname, IntPtr* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void
         PFNGLGETNAMEDBUFFERSUBDATAPROC( GLuint buffer, GLintptr offset, GLsizeiptr size, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATEFRAMEBUFFERSPROC( GLsizei n, GLuint* framebuffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDFRAMEBUFFERRENDERBUFFERPROC( GLuint framebuffer, GLenum attachment,
                                                                  GLenum renderbuffertarget,
                                                                  GLuint renderbuffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDFRAMEBUFFERPARAMETERIPROC( GLuint framebuffer, GLenum pname, GLint param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDFRAMEBUFFERTEXTUREPROC( GLuint framebuffer, GLenum attachment, GLuint texture,
                                                             GLint level );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDFRAMEBUFFERTEXTURELAYERPROC( GLuint framebuffer, GLenum attachment, GLuint texture,
                                                                  GLint level,
                                                                  GLint layer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDFRAMEBUFFERDRAWBUFFERPROC( GLuint framebuffer, GLenum buf );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLNAMEDFRAMEBUFFERDRAWBUFFERSPROC( GLuint framebuffer, GLsizei n, GLenum* bufs );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDFRAMEBUFFERREADBUFFERPROC( GLuint framebuffer, GLenum src );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLINVALIDATENAMEDFRAMEBUFFERDATAPROC(
         GLuint framebuffer, GLsizei numAttachments, GLenum* attachments );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLINVALIDATENAMEDFRAMEBUFFERSUBDATAPROC( GLuint framebuffer, GLsizei numAttachments,
                                                                              GLenum* attachments, GLint x, GLint y,
                                                                              GLsizei width,
                                                                              GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCLEARNAMEDFRAMEBUFFERIVPROC( GLuint framebuffer, GLenum buffer, GLint drawbuffer,
                                                                    GLint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCLEARNAMEDFRAMEBUFFERUIVPROC( GLuint framebuffer, GLenum buffer, GLint drawbuffer,
                                                                     GLuint* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCLEARNAMEDFRAMEBUFFERFVPROC( GLuint framebuffer, GLenum buffer, GLint drawbuffer,
                                                                    GLfloat* value );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCLEARNAMEDFRAMEBUFFERFIPROC( GLuint framebuffer, GLenum buffer, GLfloat depth,
                                                             GLint stencil );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBLITNAMEDFRAMEBUFFERPROC( GLuint readFramebuffer, GLuint drawFramebuffer, GLint srcX0,
                                                          GLint srcY0,
                                                          GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0,
                                                          GLint dstX1, GLint dstY1,
                                                          GLbitfield mask, GLenum filter );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLenum PFNGLCHECKNAMEDFRAMEBUFFERSTATUSPROC( GLuint framebuffer, GLenum target );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNAMEDFRAMEBUFFERPARAMETERIVPROC(
         GLuint framebuffer, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNAMEDFRAMEBUFFERATTACHMENTPARAMETERIVPROC(
         GLuint framebuffer, GLenum attachment, GLenum pname,
         GLint* params_ );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATERENDERBUFFERSPROC( GLsizei n, GLuint* renderbuffers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDRENDERBUFFERSTORAGEPROC( GLuint renderbuffer, GLenum internalFormat, GLsizei width,
                                                              GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLNAMEDRENDERBUFFERSTORAGEMULTISAMPLEPROC( GLuint renderbuffer, GLsizei samples,
                                                                         GLenum internalFormat,
                                                                         GLsizei width, GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNAMEDRENDERBUFFERPARAMETERIVPROC(
         GLuint renderbuffer, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATETEXTURESPROC( GLenum target, GLsizei n, GLuint* textures );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTUREBUFFERPROC( GLuint texture, GLenum internalFormat, GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTUREBUFFERRANGEPROC( GLuint texture, GLenum internalFormat, GLuint buffer,
                                                        GLintptr offset,
                                                        GLsizeiptr size );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESTORAGE1DPROC( GLuint texture, GLsizei levels, GLenum internalFormat,
                                                      GLsizei width );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESTORAGE2DPROC( GLuint texture, GLsizei levels, GLenum internalFormat,
                                                      GLsizei width, GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESTORAGE3DPROC( GLuint texture, GLsizei levels, GLenum internalFormat,
                                                      GLsizei width, GLsizei height,
                                                      GLsizei depth );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESTORAGE2DMULTISAMPLEPROC( GLuint texture, GLsizei samples, GLenum internalFormat,
                                                                 GLsizei width,
                                                                 GLsizei height, GLbool fixedsamplelocations );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESTORAGE3DMULTISAMPLEPROC( GLuint texture, GLsizei samples, GLenum internalFormat,
                                                                 GLsizei width,
                                                                 GLsizei height, GLsizei depth,
                                                                 GLbool fixedsamplelocations );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESUBIMAGE1DPROC( GLuint texture, GLint level, GLint xoffset, GLsizei width,
                                                       GLenum format, GLenum type,
                                                       IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESUBIMAGE2DPROC( GLuint texture, GLint level, GLint xoffset, GLint yoffset,
                                                       GLsizei width,
                                                       GLsizei height, GLenum format, GLenum type, IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTURESUBIMAGE3DPROC( GLuint texture, GLint level, GLint xoffset, GLint yoffset,
                                                       GLint zoffset,
                                                       GLsizei width, GLsizei height, GLsizei depth, GLenum format,
                                                       GLenum type,
                                                       IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXTURESUBIMAGE1DPROC( GLuint texture, GLint level, GLint xoffset,
                                                                 GLsizei width, GLenum format,
                                                                 GLsizei imageSize, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXTURESUBIMAGE2DPROC( GLuint texture, GLint level, GLint xoffset,
                                                                 GLint yoffset, GLsizei width,
                                                                 GLsizei height, GLenum format, GLsizei imageSize,
                                                                 IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOMPRESSEDTEXTURESUBIMAGE3DPROC( GLuint texture, GLint level, GLint xoffset,
                                                                 GLint yoffset, GLint zoffset,
                                                                 GLsizei width, GLsizei height, GLsizei depth,
                                                                 GLenum format,
                                                                 GLsizei imageSize, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXTURESUBIMAGE1DPROC( GLuint texture, GLint level, GLint xoffset, GLint x, GLint y,
                                                           GLsizei width );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXTURESUBIMAGE2DPROC( GLuint texture, GLint level, GLint xoffset, GLint yoffset,
                                                           GLint x, GLint y,
                                                           GLsizei width, GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLCOPYTEXTURESUBIMAGE3DPROC( GLuint texture, GLint level, GLint xoffset, GLint yoffset,
                                                           GLint zoffset, GLint x,
                                                           GLint y, GLsizei width, GLsizei height );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTUREPARAMETERFPROC( GLuint texture, GLenum pname, GLfloat param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXTUREPARAMETERFVPROC( GLuint texture, GLenum pname, GLfloat* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTUREPARAMETERIPROC( GLuint texture, GLenum pname, GLint param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXTUREPARAMETERIIVPROC( GLuint texture, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXTUREPARAMETERIUIVPROC( GLuint texture, GLenum pname, GLuint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLTEXTUREPARAMETERIVPROC( GLuint texture, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGENERATETEXTUREMIPMAPPROC( GLuint texture );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLBINDTEXTUREUNITPROC( GLuint unit, GLuint texture );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETTEXTUREIMAGEPROC( GLuint texture, GLint level, GLenum format, GLenum type,
                                                     GLsizei bufSize,
                                                     IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETCOMPRESSEDTEXTUREIMAGEPROC( GLuint texture, GLint level, GLsizei bufSize,
                                                               IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXTURELEVELPARAMETERFVPROC( GLuint texture, GLint level, GLenum pname,
                                                                       GLfloat* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXTURELEVELPARAMETERIVPROC( GLuint texture, GLint level, GLenum pname,
                                                                       GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXTUREPARAMETERFVPROC( GLuint texture, GLenum pname, GLfloat* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXTUREPARAMETERIIVPROC( GLuint texture, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXTUREPARAMETERIUIVPROC( GLuint texture, GLenum pname, GLuint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETTEXTUREPARAMETERIVPROC( GLuint texture, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATEVERTEXARRAYSPROC( GLsizei n, GLuint* arrays );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLDISABLEVERTEXARRAYATTRIBPROC( GLuint vaobj, GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLENABLEVERTEXARRAYATTRIBPROC( GLuint vaobj, GLuint index );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXARRAYELEMENTBUFFERPROC( GLuint vaobj, GLuint buffer );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXARRAYVERTEXBUFFERPROC( GLuint vaobj, GLuint bindingindex, GLuint buffer,
                                                             GLintptr offset,
                                                             GLsizei stride );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLVERTEXARRAYVERTEXBUFFERSPROC( GLuint vaobj, GLuint first, GLsizei count,
                                                                     GLuint* buffers,
                                                                     GLintptr* offsets, GLsizei* strides );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXARRAYATTRIBBINDINGPROC( GLuint vaobj, GLuint attribindex, GLuint bindingindex );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXARRAYATTRIBFORMATPROC( GLuint vaobj, GLuint attribindex, GLint size, GLenum type,
                                                             GLbool normalized,
                                                             GLuint relativeoffset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXARRAYATTRIBIFORMATPROC( GLuint vaobj, GLuint attribindex, GLint size, GLenum type,
                                                              GLuint relativeoffset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXARRAYATTRIBLFORMATPROC( GLuint vaobj, GLuint attribindex, GLint size, GLenum type,
                                                              GLuint relativeoffset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLVERTEXARRAYBINDINGDIVISORPROC( GLuint vaobj, GLuint bindingindex, GLuint divisor );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXARRAYIVPROC( GLuint vaobj, GLenum pname, GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXARRAYINDEXEDIVPROC( GLuint vaobj, GLuint index, GLenum pname,
                                                                    GLint* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETVERTEXARRAYINDEXED64IVPROC( GLuint vaobj, GLuint index, GLenum pname,
                                                                      GLint64* param );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATESAMPLERSPROC( GLsizei n, GLuint* samplers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATEPROGRAMPIPELINESPROC( GLsizei n, GLuint* pipelines );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLCREATEQUERIESPROC( GLenum target, GLsizei n, GLuint* ids );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETQUERYBUFFEROBJECTI64VPROC( GLuint id, GLuint buffer, GLenum pname, GLintptr offset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETQUERYBUFFEROBJECTIVPROC( GLuint id, GLuint buffer, GLenum pname, GLintptr offset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETQUERYBUFFEROBJECTUI64VPROC( GLuint id, GLuint buffer, GLenum pname, GLintptr offset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETQUERYBUFFEROBJECTUIVPROC( GLuint id, GLuint buffer, GLenum pname, GLintptr offset );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLMEMORYBARRIERBYREGIONPROC( GLbitfield barriers );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETTEXTURESUBIMAGEPROC( GLuint texture, GLint level, GLint xoffset, GLint yoffset,
                                                        GLint zoffset,
                                                        GLsizei width, GLsizei height, GLsizei depth, GLenum format,
                                                        GLenum type,
                                                        GLsizei bufSize, IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETCOMPRESSEDTEXTURESUBIMAGEPROC( GLuint texture, GLint level, GLint xoffset,
                                                                  GLint yoffset, GLint zoffset,
                                                                  GLsizei width, GLsizei height, GLsizei depth,
                                                                  GLsizei bufSize,
                                                                  IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate GLenum PFNGLGETGRAPHICSRESETSTATUSPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETNCOMPRESSEDTEXIMAGEPROC( GLenum target, GLint lod, GLsizei bufSize, IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLGETNTEXIMAGEPROC( GLenum target, GLint level, GLenum format, GLenum type,
                                                  GLsizei bufSize, IntPtr pixels );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNUNIFORMDVPROC( GLuint program, GLint location, GLsizei bufSize,
                                                          GLdouble* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNUNIFORMFVPROC( GLuint program, GLint location, GLsizei bufSize,
                                                          GLfloat* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNUNIFORMIVPROC( GLuint program, GLint location, GLsizei bufSize,
                                                          GLint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLGETNUNIFORMUIVPROC( GLuint program, GLint location, GLsizei bufSize,
                                                           GLuint* parameters );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLREADNPIXELSPROC( GLint x, GLint y, GLsizei width, GLsizei height, GLenum format,
                                                 GLenum type,
                                                 GLsizei bufSize, IntPtr data );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLTEXTUREBARRIERPROC();
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private unsafe delegate void PFNGLSPECIALIZESHADERPROC( GLuint shader, GLchar* pEntryPoint,
                                                             GLuint numSpecializationConstants,
                                                             GLuint* pConstantIndex, GLuint* pConstantValue );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLMULTIDRAWARRAYSINDIRECTCOUNTPROC( GLenum mode, IntPtr indirect, GLintptr drawcount,
                                                                  GLsizei maxdrawcount,
                                                                  GLsizei stride );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLMULTIDRAWELEMENTSINDIRECTCOUNTPROC( GLenum mode, GLenum type, IntPtr indirect,
                                                                    GLintptr drawcount,
                                                                    GLsizei maxdrawcount, GLsizei stride );
 
-    [UnmanagedFunctionPointer( CallingConvention.Cdecl )]
+    [UnmanagedFunctionPointer( CallingConvention.Winapi )]
     private delegate void PFNGLPOLYGONOFFSETCLAMPPROC( GLfloat factor, GLfloat units, GLfloat clamp );
 }
 

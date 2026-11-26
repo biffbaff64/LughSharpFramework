@@ -1,37 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-        <LangVersion>latestmajor</LangVersion>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-        <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
-    </PropertyGroup>
+    <!-- Shared settings (target frameworks, language, nullable, package metadata) live in ..\Directory.Build.props. -->
+    <!-- Package versions live in ..\Directory.Packages.props. -->
 
     <ItemGroup>
         <ProjectReference Include="..\LughSharp\LughSharp.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="DotGLFW" Version="1.2.0"/>
-        <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
-        <PackageReference Include="System.Drawing.Common" Version="10.0.15" />
+        <PackageReference Include="DotGLFW" />
+        <PackageReference Include="JetBrains.Annotations" />
+        <PackageReference Include="System.Drawing.Common" />
     </ItemGroup>
-
-    <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|Release|AnyCPU'">
-        <OutputPath>$(SolutionDir)bin\$(Configuration)\$(TargetFramework)\</OutputPath>
-    </PropertyGroup>
-
-    <PropertyGroup>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
-    </PropertyGroup>
-
-    <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
-      <PlatformTarget>AnyCPU</PlatformTarget>
-    </PropertyGroup>
-
-    <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
-      <PlatformTarget>AnyCPU</PlatformTarget>
-    </PropertyGroup>
 
 </Project>

@@ -83,6 +83,7 @@ public class ShaderProgram : IDisposable
 
     private Dictionary< string, int > _attributeLocations = [ ];
     private Dictionary< string, int > _uniformLocations   = [ ];
+    private HashSet< string >         _reportedMissing    = [ ];
 
     /// <summary>
     /// Flag indicating whether attributes & uniforms must be present at all times.
@@ -289,7 +290,11 @@ public class ShaderProgram : IDisposable
     /// <returns>The location of the uniform variable.</returns>
     public virtual int GetAttributeLocation( string name )
     {
-        return Engine.GL.GetAttribLocation( ShaderProgramHandle, name );
+        int location = Engine.GL.GetAttribLocation( ShaderProgramHandle, name );
+
+        ReportIfMissing( "attribute", name, location );
+
+        return location;
     }
 
     /// <summary>
@@ -299,7 +304,11 @@ public class ShaderProgram : IDisposable
     /// <returns>The location of the uniform variable.</returns>
     public virtual int GetUniformLocation( string name )
     {
-        return Engine.GL.GetUniformLocation( ShaderProgramHandle, name );
+        int location = Engine.GL.GetUniformLocation( ShaderProgramHandle, name );
+
+        ReportIfMissing( "uniform", name, location );
+
+        return location;
     }
 
     /// <summary>
@@ -546,7 +555,7 @@ public class ShaderProgram : IDisposable
     /// <returns>True if the uniform variable exists, otherwise false.</returns>
     public bool HasUniform( string name )
     {
-        return _uniformLocations.ContainsKey( name );
+        return _uniformLocations.TryGetValue( name, out int location ) && ( location != Invalid );
     }
 
     /// <summary>
@@ -556,7 +565,7 @@ public class ShaderProgram : IDisposable
     /// <returns>True if the attribute exists, otherwise false.</returns>
     public bool HasAttribute( string name )
     {
-        return _attributeLocations.ContainsKey( name );
+        return _attributeLocations.TryGetValue( name, out int location ) && ( location != Invalid );
     }
 
     /// <summary>
@@ -567,6 +576,8 @@ public class ShaderProgram : IDisposable
     {
         int location = Engine.GL.GetUniformLocation( ShaderProgramHandle, name );
         _uniformLocations[ name ] = location;
+
+        ReportIfMissing( "uniform", name, location );
     }
 
     /// <summary>
@@ -577,6 +588,28 @@ public class ShaderProgram : IDisposable
     {
         int location = Engine.GL.GetAttribLocation( ShaderProgramHandle, name );
         _attributeLocations[ name ] = location;
+
+        ReportIfMissing( "attribute", name, location );
+    }
+
+    /// <summary>
+    /// Logs (Debug builds only) when an attribute or uniform lookup fails, so a name that
+    /// doesn't match the shader source is easy to spot. Each name is reported once per
+    /// program, so per-frame lookups can't flood the log.
+    /// </summary>
+    /// <param name="kind"> "attribute" or "uniform". </param>
+    /// <param name="name"> The name that was looked up. </param>
+    /// <param name="location"> The location GL returned for it. </param>
+    private void ReportIfMissing( string kind, string name, int location )
+    {
+        if ( ( location != Invalid ) || !_reportedMissing.Add( $"{kind}:{name}" ) )
+        {
+            return;
+        }
+
+        TraceLog.Debug( $"Shader program {ShaderProgramHandle}: {kind} '{name}' not found. Check the name "
+                      + $"matches the GLSL source (see ShaderConstants). Note that GLSL compilers also "
+                      + $"remove {kind}s that the shader never uses." );
     }
 
     /// <summary>

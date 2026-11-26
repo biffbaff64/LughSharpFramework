@@ -37,7 +37,7 @@ namespace LughSharp.Source.Config;
 public static class LughPlatform
 {
     public static bool IsWindows { get; private set; } = RuntimeInformation.IsOSPlatform( OSPlatform.Windows );
-    public static bool Is64Bit   { get; private set; } = Environment.Is64BitOperatingSystem;
+    public static bool Is64Bit   { get; private set; } = Environment.Is64BitProcess;
     public static bool IsLinux   { get; private set; } = RuntimeInformation.IsOSPlatform( OSPlatform.Linux );
     public static bool IsMac     { get; private set; } = RuntimeInformation.IsOSPlatform( OSPlatform.OSX );
     public static bool IsArm     { get; private set; } = IsArmArchitecture();

@@ -66,12 +66,12 @@ public class StarField : IDisposable
                       StarFieldMode mode = StarFieldMode.Perspective3D )
     {
         Guard.Against.Null( starTexture );
-        
+
         _mode         = mode;
         _screenWidth  = screenWidth;
         _screenHeight = screenHeight;
-
-        _stars = new List< StarObject >( numStars );
+        _speed        = speed;
+        _stars        = new List< StarObject >( numStars );
 
         for ( int i = 0; i < numStars; i++ )
         {
@@ -89,12 +89,12 @@ public class StarField : IDisposable
         foreach ( StarObject star in _stars )
         {
             star.UpdateAndRender( _mode,
-                               _speed,
-                               deltaTime,
-                               _screenWidth,
-                               _screenHeight,
-                               _maxDepth,
-                               spriteBatch );
+                                  _speed,
+                                  deltaTime,
+                                  _screenWidth,
+                                  _screenHeight,
+                                  _maxDepth,
+                                  spriteBatch );
         }
     }
 
@@ -125,7 +125,7 @@ public class StarField : IDisposable
         }
 
         _stars.Clear();
-        
+
         GC.SuppressFinalize( this );
     }
 }

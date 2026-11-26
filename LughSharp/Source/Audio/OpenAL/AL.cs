@@ -22,7 +22,6 @@
 //  SOFTWARE.
 // /////////////////////////////////////////////////////////////////////////////
 
-using Environment = System.Environment;
 
 namespace LughSharp.Source.Audio.OpenAL;
 
@@ -34,39 +33,6 @@ public static class AL
     #region Dll Import Handling
 
     public const string OpenALDll = "OpenAL";
-
-    static AL()
-    {
-        NativeLibrary.SetDllImportResolver( typeof( AL ).Assembly, ImportResolver );
-    }
-
-    private static IntPtr ImportResolver( string libraryName, Assembly assembly, DllImportSearchPath? searchPath )
-    {
-        IntPtr libHandle = IntPtr.Zero;
-
-        if ( libraryName == OpenALDll )
-        {
-            if ( Environment.OSVersion.Platform == PlatformID.Unix )
-            {
-                const string Osx   = "OpenAL.framework/OpenAL";
-                const string Linux = "libopenal.so.1";
-
-                NativeLibrary.TryLoad( Osx, assembly, DllImportSearchPath.System32, out libHandle );
-
-                if ( libHandle == IntPtr.Zero ) //If OSX path didn't work
-                {
-                    NativeLibrary.TryLoad( Linux, assembly, DllImportSearchPath.System32, out libHandle );
-                }
-            }
-            else
-            {
-                const string Windows = "openal32.dll";
-                NativeLibrary.TryLoad( Windows, assembly, DllImportSearchPath.System32, out libHandle );
-            }
-        }
-
-        return libHandle;
-    }
 
     #endregion Dll Import Handling
 
@@ -147,16 +113,16 @@ public static class AL
 
     #region Functions
 
-    [DllImport( OpenALDll, EntryPoint = "alEnable" )]
+    [DllImport( OpenALDll, EntryPoint = "alEnable", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Enable( int capability );
 
-    [DllImport( OpenALDll, EntryPoint = "alDisable" )]
+    [DllImport( OpenALDll, EntryPoint = "alDisable", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Disable( int capability );
 
-    [DllImport( OpenALDll, EntryPoint = "alIsEnabled" )]
+    [DllImport( OpenALDll, EntryPoint = "alIsEnabled", CallingConvention = CallingConvention.Cdecl )]
     public static extern bool IsEnabled( int capability );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetString" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetString", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _GetString( int param );
 
     public static string GetString( int param )
@@ -164,58 +130,58 @@ public static class AL
         return Marshal.PtrToStringAnsi( _GetString( param ) )!;
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alGetBooleanv" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetBooleanv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetBooleanv( int param, out bool data );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetIntegerv" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetIntegerv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetIntegerv( int param, out int data );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetFloatv" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetFloatv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetFloatv( int param, out float data );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetDoublev" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetDoublev", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetDoublev( int param, out double data );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetBoolean" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetBoolean", CallingConvention = CallingConvention.Cdecl )]
     public static extern bool GetBoolean( int param );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetInteger" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetInteger", CallingConvention = CallingConvention.Cdecl )]
     public static extern int GetInteger( int param );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetFloat" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetFloat", CallingConvention = CallingConvention.Cdecl )]
     public static extern float GetFloat( int param );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetDouble" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetDouble", CallingConvention = CallingConvention.Cdecl )]
     public static extern double GetDouble( int param );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetError" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetError", CallingConvention = CallingConvention.Cdecl )]
     public static extern int GetError();
 
-    [DllImport( OpenALDll, EntryPoint = "alIsExtensionPresent" )]
+    [DllImport( OpenALDll, EntryPoint = "alIsExtensionPresent", CallingConvention = CallingConvention.Cdecl )]
     public static extern bool IsExtensionPresent( string extname );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetProcAddress" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetProcAddress", CallingConvention = CallingConvention.Cdecl )]
     public static extern unsafe void* GetProcAddress( string fname );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetEnumValue" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetEnumValue", CallingConvention = CallingConvention.Cdecl )]
     public static extern int GetEnumValue( string ename );
 
-    [DllImport( OpenALDll, EntryPoint = "alListenerf" )]
+    [DllImport( OpenALDll, EntryPoint = "alListenerf", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Listenerf( int param, float value );
 
-    [DllImport( OpenALDll, EntryPoint = "alListener3f" )]
+    [DllImport( OpenALDll, EntryPoint = "alListener3f", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Listener3F( int param, float value1, float value2, float value3 );
 
-    [DllImport( OpenALDll, EntryPoint = "alListenerfv" )]
+    [DllImport( OpenALDll, EntryPoint = "alListenerfv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Listenerfv( int param, float[] values );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetListenerf" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetListenerf", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetListenerf( int param, out float value );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetListener3f" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetListener3f", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetListener3F( int param, out float value1, out float value2, out float value3 );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetListenerfv" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetListenerfv", CallingConvention = CallingConvention.Cdecl )]
     private static extern unsafe void _GetListenerfv( int param, float* values );
 
     public static void GetListenerfv( int param, out float[] values )
@@ -257,7 +223,7 @@ public static class AL
         }
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alGenSources" )]
+    [DllImport( OpenALDll, EntryPoint = "alGenSources", CallingConvention = CallingConvention.Cdecl )]
     private static extern unsafe void _GenSources( int n, uint* sources );
 
     public static void GenSources( int n, out uint[] sources )
@@ -279,7 +245,7 @@ public static class AL
         source = sources[ 0 ];
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alDeleteSources" )]
+    [DllImport( OpenALDll, EntryPoint = "alDeleteSources", CallingConvention = CallingConvention.Cdecl )]
     public static extern void DeleteSources( int n, uint[] sources );
 
     public static void DeleteSource( uint source )
@@ -287,34 +253,34 @@ public static class AL
         DeleteSources( 1, [ source ] );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alIsSource" )]
+    [DllImport( OpenALDll, EntryPoint = "alIsSource", CallingConvention = CallingConvention.Cdecl )]
     public static extern bool IsSource( uint sid );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourcef" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourcef", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Sourcef( uint sid, int param, float value );
 
-    [DllImport( OpenALDll, EntryPoint = "alSource3f" )]
+    [DllImport( OpenALDll, EntryPoint = "alSource3f", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Source3F( uint sid, int param, float value1, float value2, float value3 );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourcefv" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourcefv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Sourcefv( uint sid, int param, float[] values );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourcei" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourcei", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Sourcei( uint sid, int param, int value );
 
-    [DllImport( OpenALDll, EntryPoint = "alSource3i" )]
+    [DllImport( OpenALDll, EntryPoint = "alSource3i", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Source3I( uint sid, int param, int value1, int value2, int value3 );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourceiv" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourceiv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Sourceiv( uint sid, int param, int[] values );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetSourcef" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetSourcef", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetSourcef( uint sid, int param, out float value );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetSource3f" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetSource3f", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetSource3F( uint sid, int param, out float value1, out float value2, out float value3 );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetSourcefv" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetSourcefv", CallingConvention = CallingConvention.Cdecl )]
     private static extern unsafe void _GetSourcefv( uint sid, int param, float* values );
 
     public static void GetSourcefv( uint sid, int param, out float[] values )
@@ -364,13 +330,13 @@ public static class AL
         }
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alGetSourcei" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetSourcei", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetSourcei( uint sid, int param, out int value );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetSource3i" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetSource3i", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetSource3I( uint sid, int param, out int value1, out int value2, out int value3 );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetSourceiv" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetSourceiv", CallingConvention = CallingConvention.Cdecl )]
     private static extern unsafe void _GetSourceiv( uint sid, int param, int* values );
 
     public static void GetSourceiv( uint sid, int param, out int[] values )
@@ -420,37 +386,37 @@ public static class AL
         }
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alSourcePlayv" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourcePlayv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourcePlayv( int ns, uint[] sids );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourceStopv" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourceStopv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourceStopv( int ns, uint[] sids );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourceRewindv" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourceRewindv", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourceRewindv( int ns, uint[] sids );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourcePausev" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourcePausev", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourcePausev( int ns, uint[] sids );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourcePlay" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourcePlay", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourcePlay( uint sid );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourceStop" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourceStop", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourceStop( uint sid );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourceRewind" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourceRewind", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourceRewind( uint sid );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourcePause" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourcePause", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourcePause( uint sid );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourceQueueBuffers" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourceQueueBuffers", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourceQueueBuffers( uint sid, int numEntries, uint[] bids );
 
-    [DllImport( OpenALDll, EntryPoint = "alSourceUnqueueBuffers" )]
+    [DllImport( OpenALDll, EntryPoint = "alSourceUnqueueBuffers", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SourceUnqueueBuffers( uint sid, int numEntries, uint[] bids );
 
-    [DllImport( OpenALDll, EntryPoint = "alGenBuffers" )]
+    [DllImport( OpenALDll, EntryPoint = "alGenBuffers", CallingConvention = CallingConvention.Cdecl )]
     private static extern unsafe void _GenBuffers( int n, uint* buffers );
 
     public static void GenBuffers( int n, out uint[] buffers )
@@ -472,7 +438,7 @@ public static class AL
         buffer = buffers[ 0 ];
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alDeleteBuffers" )]
+    [DllImport( OpenALDll, EntryPoint = "alDeleteBuffers", CallingConvention = CallingConvention.Cdecl )]
     public static extern void DeleteBuffers( int n, uint[] buffers );
 
     public static void DeleteBuffer( uint buffer )
@@ -480,28 +446,28 @@ public static class AL
         DeleteBuffers( 1, [ buffer ] );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alIsBuffer" )]
+    [DllImport( OpenALDll, EntryPoint = "alIsBuffer", CallingConvention = CallingConvention.Cdecl )]
     public static extern bool IsBuffer( uint bid );
 
-    [DllImport( OpenALDll, EntryPoint = "alBufferData" )]
+    [DllImport( OpenALDll, EntryPoint = "alBufferData", CallingConvention = CallingConvention.Cdecl )]
     public static extern unsafe void BufferData( uint bid, int format, void* data, int size, int freq );
 
-    [DllImport( OpenALDll, EntryPoint = "alBufferi" )]
+    [DllImport( OpenALDll, EntryPoint = "alBufferi", CallingConvention = CallingConvention.Cdecl )]
     public static extern void Bufferi( uint bid, int param, int value );
 
-    [DllImport( OpenALDll, EntryPoint = "alGetBufferi" )]
+    [DllImport( OpenALDll, EntryPoint = "alGetBufferi", CallingConvention = CallingConvention.Cdecl )]
     public static extern void GetBufferi( uint bid, int param, out int value );
 
-    [DllImport( OpenALDll, EntryPoint = "alDopplerFactor" )]
+    [DllImport( OpenALDll, EntryPoint = "alDopplerFactor", CallingConvention = CallingConvention.Cdecl )]
     public static extern void DopplerFactor( float value );
 
-    [DllImport( OpenALDll, EntryPoint = "alDopplerVelocity" )]
+    [DllImport( OpenALDll, EntryPoint = "alDopplerVelocity", CallingConvention = CallingConvention.Cdecl )]
     public static extern void DopplerVelocity( float value );
 
-    [DllImport( OpenALDll, EntryPoint = "alSpeedOfSound" )]
+    [DllImport( OpenALDll, EntryPoint = "alSpeedOfSound", CallingConvention = CallingConvention.Cdecl )]
     public static extern void SpeedOfSound( float value );
 
-    [DllImport( OpenALDll, EntryPoint = "alDistanceModel" )]
+    [DllImport( OpenALDll, EntryPoint = "alDistanceModel", CallingConvention = CallingConvention.Cdecl )]
     public static extern void DistanceModel( int distanceModel );
 
     #endregion

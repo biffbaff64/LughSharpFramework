@@ -24,7 +24,6 @@
 
 using LughSharp.Source.Config;
 using LughSharp.Source.Graphics.OpenGL.Bindings;
-using LughSharp.Source.Graphics.Shaders;
 using LughSharp.Source.IO;
 
 using GLBindings = LughSharp.Source.Graphics.OpenGL.Bindings.GLBindings;
@@ -199,10 +198,6 @@ public static class Engine
 
         // Set the OpenGL bindings to use.
         Bindings = new GLBindings();
-
-        // Generate the shader constants header. This is required for any
-        // shaders defined in .glsl files to be parsed correctly.
-        ShaderConstants.ParseGlslHeader();
 
         // Set the target platform and application type for the users application.
         LughPlatform.TargetApplicationType = appType;

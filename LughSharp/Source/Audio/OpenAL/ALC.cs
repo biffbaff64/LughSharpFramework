@@ -22,7 +22,6 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using Environment = System.Environment;
 
 namespace LughSharp.Source.Audio.OpenAL;
 
@@ -45,39 +44,6 @@ public class ALC
     #region Dll Import Handling
 
     public const string OpenALDll = "OpenAL";
-
-    static ALC()
-    {
-        NativeLibrary.SetDllImportResolver( typeof( AL ).Assembly, ImportResolver );
-    }
-
-    private static IntPtr ImportResolver( string libraryName, Assembly assembly, DllImportSearchPath? searchPath )
-    {
-        IntPtr libHandle = IntPtr.Zero;
-
-        if ( libraryName == OpenALDll )
-        {
-            if ( Environment.OSVersion.Platform == PlatformID.Unix )
-            {
-                const string Osx   = "OpenAL.framework/OpenAL";
-                const string Linux = "libopenal.so.1";
-                
-                NativeLibrary.TryLoad( Osx, assembly, DllImportSearchPath.System32, out libHandle );
-
-                if ( libHandle == IntPtr.Zero ) //If OSX path didn't work
-                {
-                    NativeLibrary.TryLoad( Linux, assembly, DllImportSearchPath.System32, out libHandle );
-                }
-            }
-            else
-            {
-                const string Windows = "openal32.dll";
-                NativeLibrary.TryLoad( Windows, assembly, DllImportSearchPath.System32, out libHandle );
-            }
-        }
-
-        return libHandle;
-    }
 
     #endregion Dll Import Handling
 
@@ -128,7 +94,7 @@ public class ALC
         }
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcCreateContext" )]
+    [DllImport( OpenALDll, EntryPoint = "alcCreateContext", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _createContext( IntPtr device, IntPtr attrlist );
 
     // ========================================================================
@@ -138,7 +104,7 @@ public class ALC
         return _makeContextCurrent( context );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcMakeContextCurrent" )]
+    [DllImport( OpenALDll, EntryPoint = "alcMakeContextCurrent", CallingConvention = CallingConvention.Cdecl )]
     private static extern bool _makeContextCurrent( IntPtr context );
 
     // ========================================================================
@@ -148,7 +114,7 @@ public class ALC
         _processContext( context );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcProcessContext" )]
+    [DllImport( OpenALDll, EntryPoint = "alcProcessContext", CallingConvention = CallingConvention.Cdecl )]
     private static extern void _processContext( IntPtr context );
 
     // ========================================================================
@@ -158,7 +124,7 @@ public class ALC
         _suspendContext( context );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcSuspendContext" )]
+    [DllImport( OpenALDll, EntryPoint = "alcSuspendContext", CallingConvention = CallingConvention.Cdecl )]
     private static extern void _suspendContext( IntPtr context );
 
     // ========================================================================
@@ -168,7 +134,7 @@ public class ALC
         _destroyContext( context );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcDestroyContext" )]
+    [DllImport( OpenALDll, EntryPoint = "alcDestroyContext", CallingConvention = CallingConvention.Cdecl )]
     private static extern void _destroyContext( IntPtr context );
 
     // ========================================================================
@@ -178,7 +144,7 @@ public class ALC
         return _getCurrentContext();
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcGetCurrentContext" )]
+    [DllImport( OpenALDll, EntryPoint = "alcGetCurrentContext", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _getCurrentContext();
 
     // ========================================================================
@@ -188,7 +154,7 @@ public class ALC
         return _getContextsDevice( context );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcGetContextsDevice" )]
+    [DllImport( OpenALDll, EntryPoint = "alcGetContextsDevice", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _getContextsDevice( IntPtr context );
 
     // ========================================================================
@@ -198,7 +164,7 @@ public class ALC
         return _openDevice( deviceName );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcOpenDevice" )]
+    [DllImport( OpenALDll, EntryPoint = "alcOpenDevice", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _openDevice( string deviceName );
 
     // ========================================================================
@@ -208,7 +174,7 @@ public class ALC
         _closeDevice( context );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcCloseDevice" )]
+    [DllImport( OpenALDll, EntryPoint = "alcCloseDevice", CallingConvention = CallingConvention.Cdecl )]
     private static extern bool _closeDevice( IntPtr device );
 
     // ========================================================================
@@ -218,7 +184,7 @@ public class ALC
         return _getError( device );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcGetError" )]
+    [DllImport( OpenALDll, EntryPoint = "alcGetError", CallingConvention = CallingConvention.Cdecl )]
     private static extern int _getError( IntPtr device );
 
     // ========================================================================
@@ -228,7 +194,7 @@ public class ALC
         return _isExtensionPresent( context, extension );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcIsExtensionPresent" )]
+    [DllImport( OpenALDll, EntryPoint = "alcIsExtensionPresent", CallingConvention = CallingConvention.Cdecl )]
     private static extern bool _isExtensionPresent( IntPtr device, string extname );
 
     // ========================================================================
@@ -238,7 +204,7 @@ public class ALC
         return _getProcAddress( context, procname );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcGetProcAddress" )]
+    [DllImport( OpenALDll, EntryPoint = "alcGetProcAddress", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _getProcAddress( IntPtr device, string funcname );
 
     // ========================================================================
@@ -248,7 +214,7 @@ public class ALC
         return _getEnumValue( device, enumname );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcGetEnumValue" )]
+    [DllImport( OpenALDll, EntryPoint = "alcGetEnumValue", CallingConvention = CallingConvention.Cdecl )]
     private static extern int _getEnumValue( IntPtr device, string enumname );
 
     #endregion Context Management Functions
@@ -262,7 +228,7 @@ public class ALC
         return Marshal.PtrToStringAnsi( _getString( device, param ) )!;
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcGetString" )]
+    [DllImport( OpenALDll, EntryPoint = "alcGetString", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _getString( IntPtr device, int param );
 
     // ========================================================================
@@ -272,7 +238,7 @@ public class ALC
         _getIntegerv( device, param, size, data );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcGetIntegerv" )]
+    [DllImport( OpenALDll, EntryPoint = "alcGetIntegerv", CallingConvention = CallingConvention.Cdecl )]
     private static extern void _getIntegerv( IntPtr device, int param, int size, IntPtr data );
 
     #endregion Query Functions
@@ -286,7 +252,7 @@ public class ALC
         return _captureOpenDevice( deviceName, frequency, format, buffersize );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcCaptureOpenDevice" )]
+    [DllImport( OpenALDll, EntryPoint = "alcCaptureOpenDevice", CallingConvention = CallingConvention.Cdecl )]
     private static extern IntPtr _captureOpenDevice( string devicename, uint frequency, int format, int buffersize );
 
     // ========================================================================
@@ -296,7 +262,7 @@ public class ALC
         return _captureCloseDevice( device );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcCaptureCloseDevice" )]
+    [DllImport( OpenALDll, EntryPoint = "alcCaptureCloseDevice", CallingConvention = CallingConvention.Cdecl )]
     private static extern bool _captureCloseDevice( IntPtr device );
 
     // ========================================================================
@@ -306,7 +272,7 @@ public class ALC
         _captureStart( device );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcCaptureStart" )]
+    [DllImport( OpenALDll, EntryPoint = "alcCaptureStart", CallingConvention = CallingConvention.Cdecl )]
     private static extern void _captureStart( IntPtr device );
 
     // ========================================================================
@@ -316,7 +282,7 @@ public class ALC
         _captureStop( device );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcCaptureStop" )]
+    [DllImport( OpenALDll, EntryPoint = "alcCaptureStop", CallingConvention = CallingConvention.Cdecl )]
     private static extern void _captureStop( IntPtr device );
 
     // ========================================================================
@@ -326,7 +292,7 @@ public class ALC
         _captureSamples( device, buffer, samples );
     }
 
-    [DllImport( OpenALDll, EntryPoint = "alcCaptureSamples" )]
+    [DllImport( OpenALDll, EntryPoint = "alcCaptureSamples", CallingConvention = CallingConvention.Cdecl )]
     private static extern unsafe void _captureSamples( IntPtr device, void* buffer, int samples );
 
     #endregion Capture Functions
