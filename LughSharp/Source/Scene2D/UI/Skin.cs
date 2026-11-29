@@ -196,8 +196,6 @@ public class Skin : IDisposable
     /// <param name="atlas"> The atlas to load texture regions from. </param>
     public Skin( FileInfo? skinFile, TextureAtlas? atlas )
     {
-        TraceLog.Debug( $"Loading skin from: {skinFile?.FullName}" );
-        
         Guard.Against.Null( atlas );
         Guard.Against.Null( skinFile );
 
@@ -206,8 +204,6 @@ public class Skin : IDisposable
         _skinHome = skinFile.DirectoryName ?? Files.ContentRoot;
         Atlas     = atlas;
 
-        TraceLog.Debug( $"_skinHome: {_skinHome}" );
-        
         AddRegions( atlas );
         Load( skinFile );
     }
@@ -241,8 +237,6 @@ public class Skin : IDisposable
     {
         try
         {
-            TraceLog.Debug( $"Loading skin file: {skinFile.FullName}" );
-            
             string jsonText = File.ReadAllText( skinFile.FullName );
             var    settings = new JsonSerializerSettings();
 
@@ -465,8 +459,6 @@ public class Skin : IDisposable
     /// <param name="name"> The name of the texture region to retrieve.</param>
     public TextureRegion GetRegion( string name )
     {
-        TraceLog.Debug( $"Retrieving texture region with name {name}" );
-        
         var region = Optional< TextureRegion? >( name );
 
         if ( region != null )
@@ -1650,16 +1642,12 @@ public class Skin : IDisposable
 
             path = Path.Combine( _skin._skinHome, path );
 
-            TraceLog.Debug( $"Font file path: {path}" );
-
             var fontFile = new FileInfo( Path.Combine( file.DirectoryName ?? string.Empty, path ) );
 
             if ( !fontFile.Exists )
             {
                 fontFile = Engine.Files.Internal( path );
             }
-
-            TraceLog.Debug( $"Font file full name: {fontFile.FullName}" );
 
             string regionName = Path.GetFileNameWithoutExtension( fontFile.Name );
 

@@ -53,8 +53,8 @@ public class OrthographicCamera : Camera
     /// after object construction. This is because <c>Update</c> is a <c>virtual</c> method
     /// and thus should not be called in the constructor.
     /// </summary>
-    /// <param name="viewportWidth"> Width of this cameras viewport. </param>
-    /// <param name="viewportHeight"> Height of this cameras viewport. </param>
+    /// <param name="viewportWidth"> Width of this cameras viewport, in PPM units. </param>
+    /// <param name="viewportHeight"> Height of this cameras viewport, in PPM units. </param>
     public OrthographicCamera( float viewportWidth, float viewportHeight )
     {
         ViewportWidth  = viewportWidth;

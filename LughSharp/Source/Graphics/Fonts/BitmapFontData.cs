@@ -153,8 +153,6 @@ public class BitmapFontData
     /// <param name="flip"></param>
     public BitmapFontData( FileInfo fontFile, bool flip = false )
     {
-        TraceLog.Debug( $"fontFile.FullName: {fontFile.FullName}" );
-        
         FontFile = fontFile;
         Flipped  = flip;
 
@@ -229,6 +227,8 @@ public class BitmapFontData
     /// <exception cref="LughRuntimeException"> If an error occurs while loading the font. </exception>
     public void Load( FileInfo file, bool flip )
     {
+        //TODO: This method is horrible. Refactor it.
+        
         if ( ImagePaths != null )
         {
             TraceLog.Error( "BitmapFont Already loaded." );
@@ -236,12 +236,7 @@ public class BitmapFontData
             return;
         }
 
-        TraceLog.Debug( $"file.Name: {file.Name}" );
-        TraceLog.Debug( $"file.FullName: {file.FullName}" );
-        
         Name = Path.GetFileNameWithoutExtension( file.Name );
-
-        TraceLog.Debug( $"Name: {Name}" );
 
         var reader = new StreamReader( file.FullName );
 
@@ -486,7 +481,7 @@ public class BitmapFontData
                     }
 
                     // We might also have "chnl" after "page" or "xadvance"
-                    // If we need "chnl", you'd add similar logic here:
+                    // If we need "chnl", add similar logic here:
                     if ( ( currentPartIndex < parts.Length ) && ( parts[ currentPartIndex ] == "chnl" ) )
                     {
                         // Handle chnl if needed, e.g., currentPartIndex + 1 for its value
@@ -577,13 +572,13 @@ public class BitmapFontData
 
                 string[] parts = line.Split( [ ' ', '=' ], StringSplitOptions.RemoveEmptyEntries );
 
-                overrideAscent        = float.Parse( parts[ 2 ] );
-                overrideDescent       = float.Parse( parts[ 4 ] );
-                overrideDown          = float.Parse( parts[ 6 ] );
-                overrideCapHeight     = float.Parse( parts[ 8 ] );
-                overrideLineHeight    = float.Parse( parts[ 10 ] );
-                overrideSpaceXAdvance = float.Parse( parts[ 12 ] );
-                overrideXHeight       = float.Parse( parts[ 14 ] );
+                overrideAscent        = float.Parse( parts[ 2 ], CultureInfo.InvariantCulture );
+                overrideDescent       = float.Parse( parts[ 4 ], CultureInfo.InvariantCulture );
+                overrideDown          = float.Parse( parts[ 6 ], CultureInfo.InvariantCulture );
+                overrideCapHeight     = float.Parse( parts[ 8 ], CultureInfo.InvariantCulture );
+                overrideLineHeight    = float.Parse( parts[ 10 ], CultureInfo.InvariantCulture );
+                overrideSpaceXAdvance = float.Parse( parts[ 12 ], CultureInfo.InvariantCulture );
+                overrideXHeight       = float.Parse( parts[ 14 ], CultureInfo.InvariantCulture );
             }
 
             Glyph? spaceGlyph = GetGlyph( ' ' );

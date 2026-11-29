@@ -38,20 +38,6 @@ namespace LughSharp.Source.Scene2D.Utils;
 public static class UIElementBuilder
 {
     /// <summary>
-    /// Updates the stage, if it is not null, and isDrawingStage is true.
-    /// </summary>
-    /// <param name="stage"> The stage. </param>
-    /// <param name="isDrawingStage"> Indicates if the stage should be updated. </param>
-    public static void Update( Stage? stage, bool isDrawingStage )
-    {
-        if ( stage != null && isDrawingStage )
-        {
-            stage.Act( Math.Min( Engine.DeltaTime, 1.0f / 60.0f ) );
-            stage.Draw();
-        }
-    }
-
-    /// <summary>
     /// Creates a <see cref="Table"/>, without adding it to the stage.
     /// </summary>
     /// <param name="pos"> X, Y Display coordinates. </param>
@@ -77,8 +63,11 @@ public static class UIElementBuilder
     /// <returns> The Image. </returns>
     public static Scene2DImage CreateScene2DImage( string imageName, TextureAtlas atlasLoader )
     {
-        AtlasRegion? region   = atlasLoader.FindRegion( imageName );
-        var          drawable = new TextureRegionDrawable( region );
+        AtlasRegion? region = atlasLoader.FindRegion( imageName );
+
+        Guard.Against.Null( region );
+
+        var drawable = new TextureRegionDrawable( region );
 
         return new Scene2DImage( drawable );
     }
@@ -92,6 +81,8 @@ public static class UIElementBuilder
     public static ISceneDrawable CreateDrawable( string imageName, TextureAtlas atlasLoader )
     {
         AtlasRegion? region = atlasLoader.FindRegion( imageName );
+
+        Guard.Against.Null( region );
 
         return new TextureRegionDrawable( region );
     }
@@ -166,7 +157,7 @@ public static class UIElementBuilder
     /// <param name="skin"> The <see cref="Skin"/> to use. </param>
     /// <param name="stage"> The <see cref="Stage"/>. </param>
     /// <returns> The label. </returns>
-    public static Label AddLabel( string labelText, Vector2 pos, Color color, Skin skin, Stage stage )
+    public static Label AddLabel( string labelText, Vector2 pos, Color color, Skin skin, ref Stage stage )
     {
         Label label = MakeLabel( labelText, ( int )pos.X, ( int )pos.Y, color, skin );
 
@@ -190,7 +181,7 @@ public static class UIElementBuilder
                                          Scene2DImage checkedButton,
                                          int x,
                                          int y,
-                                         Stage stage )
+                                         ref Stage stage )
     {
         var imageButton = new ImageButton( upButton.Drawable, downButton.Drawable, checkedButton.Drawable );
 
@@ -212,7 +203,7 @@ public static class UIElementBuilder
     /// <param name="skin"> The <see cref="Skin"/> to use. </param>
     /// <param name="stage"> The <see cref="Stage"/>. </param>
     /// <returns> The TextButton. </returns>
-    public static TextButton AddButton( string text, int x, int y, Skin skin, Stage stage )
+    public static TextButton AddButton( string text, int x, int y, Skin skin, ref Stage stage )
     {
         var button = new TextButton( text, skin );
 
@@ -220,6 +211,29 @@ public static class UIElementBuilder
         button.IsVisible = true;
         button.SetZIndex( 1 );
 
+        stage.AddActor( button );
+
+        return button;
+    }
+
+    /// <summary>
+    /// Creates a new selectable <see cref="Button"/> and adds it to the stage.
+    /// </summary>
+    /// <param name="x"> X Display coordinate. </param>
+    /// <param name="y"> Y Display coordinate. </param>
+    /// <param name="skin"> The <see cref="Skin"/> to use. </param>
+    /// <param name="stage"> The <see cref="Stage"/>. </param>
+    /// <returns> The Button. </returns>
+    public static Button AddButton( int x, int y, Skin skin, ref Stage stage )
+    {
+        ButtonStyle style = skin.Get< ButtonStyle >( "default" );
+
+        var button = new Button( style );
+        
+        button.SetPosition( x, y );
+        button.IsVisible = true;
+        button.SetZIndex( 1 );
+        
         stage.AddActor( button );
 
         return button;
@@ -242,7 +256,7 @@ public static class UIElementBuilder
                                         int y,
                                         Color color,
                                         Skin skin,
-                                        Stage stage )
+                                        ref Stage stage )
     {
         CheckBox checkBox = MakeCheckBox( imageOn, imageOff, x, y, color, skin );
 
@@ -313,7 +327,11 @@ public static class UIElementBuilder
     /// <param name="color"> The Tint. </param>
     /// <param name="skin"> The <see cref="Skin"/> to use. </param>
     /// <returns> The Checkbox. </returns>
-    public static CheckBox MakeCheckBox( TextureRegion imageOn, TextureRegion imageOff, int x, int y, Color color,
+    public static CheckBox MakeCheckBox( TextureRegion imageOn,
+                                         TextureRegion imageOff,
+                                         int x,
+                                         int y,
+                                         Color color,
                                          Skin skin )
     {
         var           checkBox = new CheckBox( string.Empty, skin );

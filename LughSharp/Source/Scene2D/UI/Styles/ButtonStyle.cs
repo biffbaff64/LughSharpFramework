@@ -156,32 +156,6 @@ public class ButtonStyle : ISceneStyle
         CheckedOffsetX   = style.CheckedOffsetX;
         CheckedOffsetY   = style.CheckedOffsetY;
     }
-
-//    /// <summary>
-//    /// Sets the properties of this ButtonStyle to the properties from the given
-//    /// style, which must be a ButtonStyle, or a subclass of it.
-//    /// </summary>
-//    /// <param name="style"> The ButtonStyle to copy properties from. </param>
-//    /// <typeparam name="T"> The type of the style to copy properties from. </typeparam>
-//    public void Set< T >( T style ) where T : ButtonStyle
-//    {
-//        Up             = style.Up;
-//        Down           = style.Down;
-//        Over           = style.Over;
-//        Focused        = style.Focused;
-//        Disabled       = style.Disabled;
-//        Checked        = style.Checked;
-//        CheckedOver    = style.CheckedOver;
-//        CheckedDown    = style.CheckedDown;
-//        CheckedFocused = style.CheckedFocused;
-//
-//        PressedOffsetX   = style.PressedOffsetX;
-//        PressedOffsetY   = style.PressedOffsetY;
-//        UnpressedOffsetX = style.UnpressedOffsetX;
-//        UnpressedOffsetY = style.UnpressedOffsetY;
-//        CheckedOffsetX   = style.CheckedOffsetX;
-//        CheckedOffsetY   = style.CheckedOffsetY;
-//    }
 }
 
 // ============================================================================
