@@ -592,6 +592,8 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
         TraceLog.Debug( $"Position    : {Position.ToString()}" );
         TraceLog.Debug( $"Camera.Zoom : {Camera.Zoom}" );
         TraceLog.Debug( $"DefaultZoom : {DefaultZoom}" );
+        
+        Viewport?.Debug();
     }
 
     // ========================================================================

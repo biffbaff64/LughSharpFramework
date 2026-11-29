@@ -145,8 +145,6 @@ public class AtlasLoader
     /// </summary>
     public void Load()
     {
-        TraceLog.Checkpoint();
-
         if ( RegisteredAtlases.Count == 0 )
         {
             TraceLog.Debug( "No atlases to load." );

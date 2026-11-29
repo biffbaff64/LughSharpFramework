@@ -1281,7 +1281,6 @@ LUGHSHARP/SOURCE/UTILS/LOGGING
     - DONE - DONE - DONE - FPSLogger
     - DONE - DONE - DONE - IPreferences
     - DONE - DONE - DONE - LughGameState
-    - IP   - IP   - DONE - MobileAttribute
     - DONE - DONE - DONE - PerformanceCounter
     - DONE - DONE - DONE - PerformanceCounters
     - DONE - DONE - DONE - Preferences
@@ -1296,16 +1295,16 @@ LUGHSHARP/SOURCE/UTILS/POOLING
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      - DONE - ConcurrentPool
+    - DONE - DONE - DONE - ConcurrentPool
     - DONE - DONE - DONE - DefaultPool
     - DONE - DONE - DONE - FlushablePool
     - DONE - DONE - DONE - IClearablePool
-    -      -      - DONE - IPool / IPool<T>
+    - DONE - DONE - DONE - IPool / IPool<T>
     - DONE - DONE - DONE - IPoolable
     - DONE - DONE - DONE - IPoolSupplier
     - DONE - DONE - DONE - Pool
     - DONE - DONE - DONE - PooledLinkedList
-    - IP   - IP   - DONE - PoolManager
+    - DONE - DONE - DONE - PoolManager
     - DONE - DONE - DONE - PoolsMap
 
 LUGHSHARP/SOURCE/UTILS/XML

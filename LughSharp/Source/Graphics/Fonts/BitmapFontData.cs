@@ -153,6 +153,8 @@ public class BitmapFontData
     /// <param name="flip"></param>
     public BitmapFontData( FileInfo fontFile, bool flip = false )
     {
+        TraceLog.Debug( $"fontFile.FullName: {fontFile.FullName}" );
+        
         FontFile = fontFile;
         Flipped  = flip;
 
@@ -221,10 +223,10 @@ public class BitmapFontData
     /// <summary>
     /// Loads the font data from the specified file for processing.
     /// </summary>
-    /// <param name="file"></param>
-    /// <param name="flip"></param>
-    /// <exception cref="InvalidOperationException"></exception>
-    /// <exception cref="LughRuntimeException"></exception>
+    /// <param name="file"> The file to load. </param>
+    /// <param name="flip"> Whether to flip the font.  </param>
+    /// <exception cref="InvalidOperationException"> If the font is already loaded. </exception>
+    /// <exception cref="LughRuntimeException"> If an error occurs while loading the font. </exception>
     public void Load( FileInfo file, bool flip )
     {
         if ( ImagePaths != null )
@@ -234,7 +236,12 @@ public class BitmapFontData
             return;
         }
 
+        TraceLog.Debug( $"file.Name: {file.Name}" );
+        TraceLog.Debug( $"file.FullName: {file.FullName}" );
+        
         Name = Path.GetFileNameWithoutExtension( file.Name );
+
+        TraceLog.Debug( $"Name: {Name}" );
 
         var reader = new StreamReader( file.FullName );
 

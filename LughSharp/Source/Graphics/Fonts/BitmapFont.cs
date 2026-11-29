@@ -52,8 +52,8 @@ public class BitmapFont
     public const int    PageSize     = 1 << Log2PageSize;
     public const int    Pages        = 0x10000 / PageSize;
 
-    public static readonly string DefaultFont      = $"{Files.ContentRoot}/Fonts/arial-15.fnt";
-    public static readonly string DefaultFontImage = $"{Files.ContentRoot}/Fonts/arial-15.png";
+    public static readonly string DefaultFont      = "Fonts/arial-15.fnt";
+    public static readonly string DefaultFontImage = "Fonts/arial-15.png";
 
     // ========================================================================
 
@@ -89,8 +89,8 @@ public class BitmapFont
     /// False by default. If true, the glyphs will be flipped for use with a perspective
     /// where 0,0 is the upper left corner.
     /// </param>
-    public BitmapFont( bool flip = false ) : this( Engine.Files.Internal( DefaultFont ),
-                                                   Engine.Files.Internal( DefaultFontImage ),
+    public BitmapFont( bool flip = false ) : this( Engine.Files.Content( DefaultFont ),
+                                                   Engine.Files.Content( DefaultFontImage ),
                                                    flip )
     {
     }

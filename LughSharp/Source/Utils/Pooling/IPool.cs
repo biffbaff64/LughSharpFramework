@@ -24,16 +24,35 @@
 
 namespace LughSharp.Source.Utils.Pooling;
 
+/// <summary>
+/// Represents a pool of objects that can be obtained and freed.
+/// </summary>
 [PublicAPI]
 public interface IPool
 {
+    /// <summary>
+    /// Clears all objects from the pool.
+    /// </summary>
     void Clear();
 }
 
+/// <summary>
+/// Represents a pool of objects that can be obtained and freed.
+/// </summary>
+/// <typeparam name="T"></typeparam>
 [PublicAPI]
 public interface IPool< T > : IPool where T : class
 {
+    /// <summary>
+    /// Obtains an object from the pool.
+    /// </summary>
+    /// <returns> </returns>
     T Obtain();
+    
+    /// <summary>
+    /// Frees an object back to the pool.
+    /// </summary>
+    /// <param name="obj"> The object to free. </param>
     void Free( T obj );
 }
 

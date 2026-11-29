@@ -27,10 +27,12 @@ using System.Collections.Concurrent;
 namespace LughSharp.Source.Utils.Pooling;
 
 /// <summary>
-/// 
+/// A concurrent pool of objects.
 /// </summary>
-/// <param name="supplier"></param>
-/// <typeparam name="T"></typeparam>
+/// <param name="supplier">
+/// The supplier function used to create new objects when the pool is empty.
+/// </param>
+/// <typeparam name="T"> The type of objects stored in the pool. </typeparam>
 [PublicAPI]
 public class ConcurrentPool< T >( Func< T > supplier ) : IPool< T > where T : class
 {
@@ -51,10 +53,10 @@ public class ConcurrentPool< T >( Func< T > supplier ) : IPool< T > where T : cl
     }
 
     /// <summary>
-    /// 
+    /// Frees an object back to the pool.
     /// </summary>
-    /// <param name="obj"></param>
-    /// <exception cref="ArgumentNullException"></exception>
+    /// <param name="obj"> The object to free. </param>
+    /// <exception cref="ArgumentNullException"> Thrown if the object is null. </exception>
     public void Free( T obj )
     {
         if ( obj == null )

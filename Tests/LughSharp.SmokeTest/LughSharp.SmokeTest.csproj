@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!--
+        Runtime smoke test for the framework's native interop.
+
+        Run it as both architectures to catch native-binary and calling-convention problems:
+
+            dotnet publish Tests/LughSharp.SmokeTest -c Release -r win-x64 -o out/x64
+            dotnet publish Tests/LughSharp.SmokeTest -c Release -r win-x86 -o out/x86
+            out/x64/LughSharp.SmokeTest.exe   (pass the window switch to also test OpenGL)
+            out/x86/LughSharp.SmokeTest.exe
+
+        Publishing self-contained means no separate x86 .NET runtime needs to be installed.
+    -->
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <!-- Single framework: clear the multi-target list inherited from Directory.Build.props. -->
+        <TargetFrameworks></TargetFrameworks>
+        <TargetFramework>net10.0</TargetFramework>
+        <IsPackable>false</IsPackable>
+        <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
+        <RootNamespace>LughSharp.SmokeTest</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\LughSharpDesktopGLBackend\LughSharpDesktopGLBackend.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="DotGLFW" />
+    </ItemGroup>
+
+</Project>

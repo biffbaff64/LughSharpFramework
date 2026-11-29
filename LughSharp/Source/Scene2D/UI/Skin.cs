@@ -54,7 +54,7 @@ namespace LughSharp.Source.Scene2D.UI;
 /// instance of the object in the skin.
 /// </para>
 /// <para>
-/// The new methods return a copy of an instance in the skin.
+/// The new* methods return a copy of an instance in the skin.
 /// </para>
 /// </summary>
 [PublicAPI]
@@ -84,11 +84,11 @@ public class Skin : IDisposable
     /// <summary>
     /// The scale used to size drawables created by this skin.
     /// <para>
-    /// This can be useful when scaling an entire UI (eg with a stage's viewport) then using an
-    /// atlas with images whose resolution matches the UI scale. The skin can then be scaled the
-    /// opposite amount so that the larger or smaller images are drawn at the original size. For
-    /// example, if the UI is scaled 2x, the atlas would have images that are twice the size, then
-    /// the skin's scale would be set to 0.5.
+    /// This can be useful when scaling an entire UI (eg with a stage's viewport) then
+    /// using anatlas with images whose resolution matches the UI scale. The skin can
+    /// then be scaled the opposite amount so that the larger or smaller images are drawn
+    /// at the original size. For example, if the UI is scaled 2x, the atlas would have
+    /// images that are twice the size, then the skin's scale would be set to 0.5.
     /// </para>
     /// </summary>
     public float Scale { get; set; } = 1.0f;
@@ -103,16 +103,10 @@ public class Skin : IDisposable
     /// providing a mapping between string identifiers and their associated types.
     /// </para>
     /// </summary>
-    protected struct Tag
+    protected struct Tag( string name, Type type )
     {
-        public readonly string Name;
-        public readonly Type   Type;
-
-        public Tag( string name, Type type )
-        {
-            Name = name;
-            Type = type;
-        }
+        public readonly string Name = name;
+        public readonly Type   Type = type;
     }
 
     /// <summary>
@@ -202,6 +196,8 @@ public class Skin : IDisposable
     /// <param name="atlas"> The atlas to load texture regions from. </param>
     public Skin( FileInfo? skinFile, TextureAtlas? atlas )
     {
+        TraceLog.Debug( $"Loading skin from: {skinFile?.FullName}" );
+        
         Guard.Against.Null( atlas );
         Guard.Against.Null( skinFile );
 
@@ -210,23 +206,10 @@ public class Skin : IDisposable
         _skinHome = skinFile.DirectoryName ?? Files.ContentRoot;
         Atlas     = atlas;
 
+        TraceLog.Debug( $"_skinHome: {_skinHome}" );
+        
         AddRegions( atlas );
         Load( skinFile );
-    }
-
-    /// <summary>
-    /// Initialises the table of default tag classes into the working dictionary.
-    /// Further tag classes can be added to the working dictionary if required.
-    /// </summary>
-    private void InitialiseJsonClassTags()
-    {
-        // Start afresh
-        JsonClassTags.Clear();
-
-        foreach ( Tag tag in DefaultTagClasses )
-        {
-            JsonClassTags.Add( tag.Name, tag.Type );
-        }
     }
 
     /// <summary>
@@ -258,6 +241,8 @@ public class Skin : IDisposable
     {
         try
         {
+            TraceLog.Debug( $"Loading skin file: {skinFile.FullName}" );
+            
             string jsonText = File.ReadAllText( skinFile.FullName );
             var    settings = new JsonSerializerSettings();
 
@@ -371,7 +356,7 @@ public class Skin : IDisposable
     /// <exception cref="LughRuntimeException">if the resource was not found.</exception>
     public T Get< T >()
     {
-        return ( T )Get( "default", typeof( T ) );
+        return Get<T>("default");
     }
 
     /// <summary>
@@ -480,6 +465,8 @@ public class Skin : IDisposable
     /// <param name="name"> The name of the texture region to retrieve.</param>
     public TextureRegion GetRegion( string name )
     {
+        TraceLog.Debug( $"Retrieving texture region with name {name}" );
+        
         var region = Optional< TextureRegion? >( name );
 
         if ( region != null )
@@ -970,9 +957,8 @@ public class Skin : IDisposable
     /// Outputs a list of all loaded styles of the specified type to the console.
     /// </summary>
     /// <param name="style">The type representing the styles to be listed.</param>
-    public void Debug( Type style )
+    public void OutputStylesForType( Type style )
     {
-        // Debug: List all loaded TextButtonStyles
         Dictionary< string, object >? styles = GetAll( style );
 
         if ( styles?.Keys != null )
@@ -981,6 +967,21 @@ public class Skin : IDisposable
             {
                 Console.WriteLine( $"Loaded Style: {name}" );
             }
+        }
+    }
+
+    /// <summary>
+    /// Initialises the table of default tag classes into the working dictionary.
+    /// Further tag classes can be added to the working dictionary if required.
+    /// </summary>
+    private void InitialiseJsonClassTags()
+    {
+        // Start afresh
+        JsonClassTags.Clear();
+
+        foreach ( Tag tag in DefaultTagClasses )
+        {
+            JsonClassTags.Add( tag.Name, tag.Type );
         }
     }
 
@@ -1363,25 +1364,6 @@ public class Skin : IDisposable
     }
 
     /// <summary>
-    /// Holds the state shared by the calls making up a single <see cref="ToJson"/> write.
-    /// </summary>
-    /// <param name="names"> Maps each resource of the skin to its registered name. </param>
-    private sealed class JsonWriteContext( Dictionary< object, string > names )
-    {
-        /// <summary>
-        /// Maps each resource of the skin, by reference, to the name it is registered under.
-        /// </summary>
-        public Dictionary< object, string > Names { get; } = names;
-
-        /// <summary>
-        /// The objects currently being written, used to detect cycles.
-        /// </summary>
-        public HashSet< object > Visiting { get; } = new( ReferenceEqualityComparer.Instance );
-    }
-
-    // ========================================================================
-
-    /// <summary>
     /// Searches for a method with the specified name in the provided type, including
     /// public, non-public, instance, and static methods.
     /// </summary>
@@ -1408,8 +1390,6 @@ public class Skin : IDisposable
 
         return null;
     }
-
-    // ========================================================================
 
     /// <summary>
     /// Disposes the <see cref="TextureAtlas"/> and all <see cref="IDisposable"/>
@@ -1450,6 +1430,26 @@ public class Skin : IDisposable
 
             _disposed = true;
         }
+    }
+
+    // ========================================================================
+    // ========================================================================
+
+    /// <summary>
+    /// Holds the state shared by the calls making up a single <see cref="ToJson"/> write.
+    /// </summary>
+    /// <param name="names"> Maps each resource of the skin to its registered name. </param>
+    private sealed class JsonWriteContext( Dictionary< object, string > names )
+    {
+        /// <summary>
+        /// Maps each resource of the skin, by reference, to the name it is registered under.
+        /// </summary>
+        public Dictionary< object, string > Names { get; } = names;
+
+        /// <summary>
+        /// The objects currently being written, used to detect cycles.
+        /// </summary>
+        public HashSet< object > Visiting { get; } = new( ReferenceEqualityComparer.Instance );
     }
 
     // ========================================================================
@@ -1650,12 +1650,16 @@ public class Skin : IDisposable
 
             path = Path.Combine( _skin._skinHome, path );
 
+            TraceLog.Debug( $"Font file path: {path}" );
+
             var fontFile = new FileInfo( Path.Combine( file.DirectoryName ?? string.Empty, path ) );
 
             if ( !fontFile.Exists )
             {
                 fontFile = Engine.Files.Internal( path );
             }
+
+            TraceLog.Debug( $"Font file full name: {fontFile.FullName}" );
 
             string regionName = Path.GetFileNameWithoutExtension( fontFile.Name );
 

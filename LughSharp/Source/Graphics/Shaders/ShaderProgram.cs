@@ -31,31 +31,6 @@ using GLuint = uint;
 
 namespace LughSharp.Source.Graphics.Shaders;
 
-// ============================================================================
-// ============================================================================
-
-[PublicAPI]
-public struct ShaderData
-{
-    public int    ProgHandle;
-    public string VertexShaderSrc;
-    public string FragmentShaderSrc;
-}
-
-// ============================================================================
-// ============================================================================
-
-[PublicAPI]
-public enum ShaderProgramID
-{
-    None            = -1,
-    VertexShader    = 1,
-    FragementShader = 2
-}
-
-// ============================================================================
-// ============================================================================
-
 /// <summary>
 /// A shader program encapsulates a vertex and fragment shader pair linked to form
 /// a shader program. After construction a ShaderProgram can be used to draw
@@ -68,6 +43,12 @@ public enum ShaderProgramID
 /// when it is no longer needed
 /// </para>
 /// </summary>
+/// <remarks>
+/// Every shader program looks up the default names (a_position, a_color, a_texCoord0,
+/// u_combinedMatrix, u_texture). A shader that doesn't use one of them, such as a
+/// colour-only shader without u_texture, will log one line about it in Debug builds.
+/// This is expected behaviour.
+/// </remarks>
 [PublicAPI]
 public class ShaderProgram : IDisposable
 {
@@ -725,6 +706,28 @@ public class ShaderProgram : IDisposable
 
         GC.SuppressFinalize( this );
     }
+}
+
+// ============================================================================
+// ============================================================================
+
+[PublicAPI]
+public struct ShaderData
+{
+    public int    ProgHandle;
+    public string VertexShaderSrc;
+    public string FragmentShaderSrc;
+}
+
+// ============================================================================
+// ============================================================================
+
+[PublicAPI]
+public enum ShaderProgramID
+{
+    None            = -1,
+    VertexShader    = 1,
+    FragementShader = 2
 }
 
 // ============================================================================

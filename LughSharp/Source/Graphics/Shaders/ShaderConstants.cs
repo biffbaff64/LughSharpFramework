@@ -25,7 +25,7 @@
 namespace LughSharp.Source.Graphics.Shaders;
 
 /// <summary>
-/// Names of the standard vertex attributes, uniforms and varyings used by the framework's
+/// Names of the standard vertex attributes, uniforms and varyings used by the frameworks
 /// shaders. These must match the names written in the GLSL sources; if a name drifts,
 /// <see cref="ShaderProgram"/> logs the missing attribute or uniform (Debug builds).
 /// </summary>

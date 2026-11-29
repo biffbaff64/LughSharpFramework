@@ -42,21 +42,21 @@ public class PoolManager
     // ========================================================================
 
     /// <summary>
-    /// 
+    /// Registers a pool for the given type to the manager.
     /// </summary>
-    /// <param name="poolSupplier"></param>
-    /// <typeparam name="T"></typeparam>
+    /// <param name="poolSupplier"> A supplier function that creates new instances of the pool type. </param>
+    /// <typeparam name="T"> The type of the pool to register. </typeparam>
     public void AddPool< T >( Func< T > poolSupplier ) where T : class
     {
         AddPool( new ConcurrentPool< T >( poolSupplier ) );
     }
 
     /// <summary>
-    /// 
+    /// Registers a pool for the given type to the manager.
     /// </summary>
-    /// <param name="pool"></param>
-    /// <typeparam name="T"></typeparam>
-    /// <exception cref="InvalidOperationException"></exception>
+    /// <param name="pool"> The pool to register. </param>
+    /// <typeparam name="T"> The type of the pool to register. </typeparam>
+    /// <exception cref="InvalidOperationException"> Thrown if a pool with the same type already exists. </exception>
     public void AddPool< T >( IPool< T > pool ) where T : class
     {
         Type type = typeof( T );
@@ -72,11 +72,11 @@ public class PoolManager
     }
 
     /// <summary>
-    /// 
+    /// Retrieves a pool for the given type from the manager.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
-    /// <exception cref="InvalidOperationException"></exception>
+    /// <typeparam name="T"> The type of the pool to retrieve. </typeparam>
+    /// <returns> The pool for the given type. </returns>
+    /// <exception cref="InvalidOperationException"> Thrown if no pool with the given type exists. </exception>
     public IPool< T > GetPool< T >() where T : class
     {
         Type type = typeof( T );
@@ -90,35 +90,35 @@ public class PoolManager
     }
 
     /// <summary>
-    /// 
+    /// Retrieves a pool for the given type from the manager, or null if no pool exists.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
+    /// <typeparam name="T"> The type of the pool to retrieve. </typeparam>
+    /// <returns> The pool for the given type, or null if no pool exists. </returns>
     public IPool< T >? GetPoolOrNull< T >() where T : class
     {
         return _typePools.TryGetValue( typeof( T ), out IPool? pool ) ? ( IPool< T > )pool : null;
     }
 
     /// <summary>
-    /// 
+    /// Determines whether a pool exists for the given type.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
+    /// <typeparam name="T"> The type of the pool to check. </typeparam>
+    /// <returns> True if a pool exists for the given type, false otherwise. </returns>
     public bool HasPool< T >() where T : class => HasPool( typeof( T ) );
 
     /// <summary>
-    /// 
+    /// Determines whether a pool exists for the given type.
     /// </summary>
-    /// <param name="type"></param>
-    /// <returns></returns>
+    /// <param name="type"> The type of the pool to check. </param>
+    /// <returns> True if a pool exists for the given type, false otherwise. </returns>
     public bool HasPool( Type type ) => _typePools.ContainsKey( type );
 
     /// <summary>
-    /// 
+    /// Obtains an object from the pool for the given type.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
-    /// <exception cref="InvalidOperationException"></exception>
+    /// <typeparam name="T"> The type of the pooled object to obtain. </typeparam>
+    /// <returns> An object from the pool for the given type. </returns>
+    /// <exception cref="InvalidOperationException"> Thrown if no pool exists for the given type. </exception>
     public T Obtain< T >() where T : class
     {
         Type type = typeof( T );
@@ -132,10 +132,10 @@ public class PoolManager
     }
 
     /// <summary>
-    /// 
+    /// Retrieves an object from the pool for the given type, or null if no pool exists.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns></returns>
+    /// <typeparam name="T"> The type of the pooled object to obtain. </typeparam>
+    /// <returns> An object from the pool for the given type, or null if no pool exists. </returns>
     public T? ObtainOrNull< T >() where T : class
     {
         Type type = typeof( T );
@@ -144,12 +144,12 @@ public class PoolManager
     }
 
     /// <summary>
-    /// 
+    /// Frees an object back to the pool for the given type.
     /// </summary>
-    /// <param name="obj"></param>
-    /// <typeparam name="T"></typeparam>
-    /// <exception cref="ArgumentNullException"></exception>
-    /// <exception cref="InvalidOperationException"></exception>
+    /// <param name="obj"> The object to free. </param>
+    /// <typeparam name="T"> The type of the pooled object to free. </typeparam>
+    /// <exception cref="ArgumentNullException"> Thrown if the object is null. </exception>
+    /// <exception cref="InvalidOperationException"> Thrown if no pool exists for the given type. </exception>
     public void Free< T >( T obj ) where T : class
     {
         if ( obj == null ) throw new ArgumentNullException( nameof( obj ) );
@@ -165,7 +165,7 @@ public class PoolManager
     }
 
     /// <summary>
-    /// 
+    /// Clears all pools managed by this instance.
     /// </summary>
     public void Clear()
     {

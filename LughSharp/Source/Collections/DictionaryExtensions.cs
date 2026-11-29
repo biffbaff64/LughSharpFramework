@@ -84,7 +84,8 @@ public static class DictionaryExtension
         }
 
         /// <summary>
-        /// Gets an entry from the Dictionary referenced by <paramref name="self" />.
+        /// Uses <c>TryGetValue</c> to get an entry from the Dictionary referenced
+        /// by <paramref name="self" />.
         /// </summary>
         /// <param name="key"> The key index to use to get the entry. </param>
         /// <returns> The value associated with <paramref name="key" />. </returns>

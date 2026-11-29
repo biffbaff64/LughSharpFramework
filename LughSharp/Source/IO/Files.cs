@@ -183,7 +183,7 @@ public class Files : IFiles
     public virtual FileInfo Content( string path )
     {
         string contentRoot = GetContentStoragePath();
-        
+
         return new FileInfo( $"{contentRoot}{path}" );
     }
 
@@ -789,20 +789,21 @@ public class Files : IFiles
     {
         try
         {
-            const string Path = @"\packedimages\output\text.atlas";
+            TraceLog.Checkpoint();
 
-            TraceLog.Debug( $"ClassPath           : {Engine.Files.ClassPath( Path )}" );
-            TraceLog.Debug( $"Internal            : {Engine.Files.Internal( Path )}" );
-            TraceLog.Debug( $"Absolute            : {Engine.Files.Absolute( Path )}" );
-            TraceLog.Debug( $"External            : {Engine.Files.External( Path )}" );
-            // --------------------------------------------------------------------
             TraceLog.Debug( $"ExternalPath        : {ExternalPath}" );
             TraceLog.Debug( $"InternalPath        : {InternalPath}" );
             TraceLog.Debug( $"LocalPath           : {LocalPath}" );
             TraceLog.Debug( $"AssemblyPath        : {AssemblyPath}" );
             TraceLog.Debug( $"ContentRoot         : {ContentRoot}" );
             // --------------------------------------------------------------------
+//            TraceLog.Debug( $"ClassPath           : {Engine.Files.ClassPath( ContentRoot )}" );
+//            TraceLog.Debug( $"Internal            : {Engine.Files.Internal( ContentRoot )}" );
+//            TraceLog.Debug( $"Absolute            : {Engine.Files.Absolute( ContentRoot )}" );
+//            TraceLog.Debug( $"External            : {Engine.Files.External( ContentRoot )}" );
+            // --------------------------------------------------------------------
             TraceLog.Debug( $"LughSharpUser       : {LughSharpUser}" );
+            TraceLog.Checkpoint();
         }
         catch ( Exception )
         {

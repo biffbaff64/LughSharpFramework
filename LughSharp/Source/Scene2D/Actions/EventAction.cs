@@ -33,14 +33,14 @@ namespace LughSharp.Source.Scene2D.Actions;
 [PublicAPI]
 public abstract class EventAction< T > : SceneAction, IEventListener where T : Event
 {
+    public bool Active     { get; set; }
+    public T    EventClass { get; set; }
+    public bool Result     { get; set; }
+
     protected EventAction( T eventClass )
     {
         EventClass = eventClass;
     }
-
-    public bool Active     { get; set; }
-    public T    EventClass { get; set; }
-    public bool Result     { get; set; }
 
     /// <summary>
     /// Called when the specific type of event occurs on the actor.
@@ -85,7 +85,11 @@ public abstract class EventAction< T > : SceneAction, IEventListener where T : E
         }
     }
 
-    // ReSharper disable once MemberCanBeProtected.Global
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="e"></param>
+    /// <returns></returns>
     public abstract bool HandleDelegate( Event e );
 
     /// <summary>
