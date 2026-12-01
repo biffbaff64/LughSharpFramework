@@ -35,13 +35,8 @@ namespace LughSharp.Source.Graphics.Fonts.Freetype;
 /// used to generate the BitmapFont (size, characters, etc.)
 /// </summary>
 [PublicAPI]
-public class FreetypeFontLoader : AsynchronousAssetLoader
+public class FreetypeFontLoader( IFileHandleResolver resolver ) : AsynchronousAssetLoader( resolver )
 {
-    public FreetypeFontLoader( IFileHandleResolver resolver )
-        : base( resolver )
-    {
-    }
-
     /// <summary>
     /// Loads the non-OpenGL part of the asset and injects any dependencies of
     /// the asset into the <paramref name="manager"/>.

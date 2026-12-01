@@ -25,6 +25,7 @@
 namespace LughSharp.Source.IO;
 
 [PublicAPI]
+[UnstableApi( "Class in development, not all methods are safe to use." )]
 public class StreamUtils
 {
     /// <summary>
@@ -46,11 +47,24 @@ public class StreamUtils
         }
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="input"></param>
+    /// <param name="i"></param>
+    /// <returns></returns>
+    /// <exception cref="NotImplementedException"></exception>
     public static byte[] CopyStreamToByteArray( FileStream input, int i )
     {
         throw new NotImplementedException();
     }
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="input"></param>
+    /// <param name="data"></param>
+    /// <exception cref="NotImplementedException"></exception>
     public static void CopyStream( FileStream input, byte[] data )
     {
         throw new NotImplementedException();

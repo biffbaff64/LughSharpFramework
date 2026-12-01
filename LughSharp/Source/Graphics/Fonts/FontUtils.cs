@@ -62,9 +62,7 @@ public static class FontUtils
         }
         catch ( Exception e )
         {
-            TraceLog.Error( e.Message );
-
-            font = new BitmapFont();
+            throw new Exception( $"Failed to create font from file '{fontFile}' with size {size}.", e );
         }
 
         return font;
@@ -97,9 +95,7 @@ public static class FontUtils
         }
         catch ( Exception e )
         {
-            TraceLog.Debug( e.Message );
-
-            font = new BitmapFont();
+            throw new Exception( $"Failed to create font from file '{fontFile}' with size {size}.", e );
         }
 
         return font;

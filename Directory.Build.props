@@ -1,0 +1,32 @@
+<Project>
+
+    <!--
+        Settings shared by every project in the repository.
+        Project files only need to contain what is specific to them.
+    -->
+
+    <PropertyGroup>
+        <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+        <LangVersion>latestmajor</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <!-- Package metadata. -->
+    <PropertyGroup>
+        <Authors>Richard Ikin</Authors>
+        <Company>Circa64 Software Projects</Company>
+        <Copyright>Copyright 2024 Circa64 Software Projects</Copyright>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageProjectUrl>https://github.com/biffbaff64/LughSharpFramework</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/biffbaff64/LughSharpFramework</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+    </PropertyGroup>
+
+    <!-- Deterministic, reproducible builds when running under CI (GitHub Actions sets GITHUB_ACTIONS=true). -->
+    <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    </PropertyGroup>
+
+</Project>

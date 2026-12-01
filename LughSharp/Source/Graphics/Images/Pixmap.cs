@@ -71,8 +71,6 @@ public class Pixmap : IDisposable
     /// <param name="format">The <see cref="PixFormat"/> </param>
     public Pixmap( int width, int height, int format )
     {
-        TraceLog.Debug( $"Creating pixmap with width: {width}, height: {height}, format: {format}" );
-
         try
         {
             Gdx2DPixmap = new Gdx2DPixmap( width, height, format );
@@ -344,7 +342,8 @@ public class Pixmap : IDisposable
     /// <param name="y2"> The y-coordinate of the second point  </param>
     public void DrawLine( int x, int y, int x2, int y2 )
     {
-        Gdx2DPixmap.DrawLineNative( x, y, x2, y2, Color );
+        SyncDrawState();
+        Gdx2DPixmap.DrawLine( x, y, x2, y2, Color );
     }
 
     /// <summary>
@@ -357,7 +356,8 @@ public class Pixmap : IDisposable
     /// <param name="height"> The height in pixels  </param>
     public void DrawRectangle( int x, int y, uint width, uint height )
     {
-        Gdx2DPixmap.DrawRectNative( x, y, width, height, Color );
+        SyncDrawState();
+        Gdx2DPixmap.DrawRect( x, y, width, height, Color );
     }
 
     /// <summary>
@@ -385,6 +385,7 @@ public class Pixmap : IDisposable
     {
         try
         {
+            SyncDrawState();
             Gdx2DPixmap.DrawPixmap( pixmap.Gdx2DPixmap, srcx, srcy, x, y, srcWidth, srcHeight );
         }
         catch ( Exception ex )
@@ -415,7 +416,8 @@ public class Pixmap : IDisposable
     {
         try
         {
-            Gdx2DPixmap.DrawPixmapNative( pixmap.Gdx2DPixmap,
+            SyncDrawState();
+            Gdx2DPixmap.DrawPixmap( pixmap.Gdx2DPixmap,
                                           srcx,
                                           srcy,
                                           srcWidth,
@@ -441,7 +443,8 @@ public class Pixmap : IDisposable
     /// <param name="height"> The height in pixels  </param>
     public void FillRectangle( int x, int y, uint width, uint height )
     {
-        Gdx2DPixmap.FillRectNative( x, y, width, height, Color );
+        SyncDrawState();
+        Gdx2DPixmap.FillRect( x, y, width, height, Color );
     }
 
     /// <summary>
@@ -453,7 +456,8 @@ public class Pixmap : IDisposable
     /// <param name="radius"> The radius in pixels  </param>
     public void DrawCircle( int x, int y, uint radius )
     {
-        Gdx2DPixmap.DrawCircleNative( x, y, radius, Color );
+        SyncDrawState();
+        Gdx2DPixmap.DrawCircle( x, y, radius, Color );
     }
 
     /// <summary>
@@ -464,7 +468,8 @@ public class Pixmap : IDisposable
     /// <param name="radius"> The radius in pixels </param>
     public void FillCircle( int x, int y, uint radius )
     {
-        Gdx2DPixmap.FillCircleNative( x, y, radius, Color );
+        SyncDrawState();
+        Gdx2DPixmap.FillCircle( x, y, radius, Color );
     }
 
     /// <summary>
@@ -478,7 +483,8 @@ public class Pixmap : IDisposable
     /// <param name="y3"> The y-coordinate of vertex 3  </param>
     public void FillTriangle( int x1, int y1, int x2, int y2, int x3, int y3 )
     {
-        Gdx2DPixmap.FillTriangleNative( x1, y1, x2, y2, x3, y3, Color );
+        SyncDrawState();
+        Gdx2DPixmap.FillTriangle( x1, y1, x2, y2, x3, y3, Color );
     }
 
     /// <summary>
@@ -511,6 +517,7 @@ public class Pixmap : IDisposable
     /// <param name="color"> The color in RGBA8888 format. </param>
     public void SetPixel( int x, int y, Color color )
     {
+        SyncDrawState();
         Gdx2DPixmap.SetPixel( x, y, ( int )color.PackedColorRgba() );
     }
 
@@ -522,7 +529,18 @@ public class Pixmap : IDisposable
     /// <param name="color"> The color in RGBA8888 format. </param>
     public void SetPixel( int x, int y, int color )
     {
+        SyncDrawState();
         Gdx2DPixmap.SetPixel( x, y, color );
+    }
+
+    /// <summary>
+    /// Copies <see cref="Blending"/> and the filter (<see cref="Scale"/>) to the underlying
+    /// <see cref="Gdx2DPixmap"/>, which applies them when drawing.
+    /// </summary>
+    private void SyncDrawState()
+    {
+        Gdx2DPixmap.Blend = ( uint )Blending;
+        Gdx2DPixmap.Scale = ( uint )Scale;
     }
 
     /// <summary>
@@ -563,15 +581,10 @@ public class Pixmap : IDisposable
     {
         try
         {
-            if ( !File.Exists( file.FullName ) )
-            {
-                File.OpenWrite( file.FullName );
-            }
-
             TraceLog.Debug( $"Saving pixmap to file: {file}" );
 
             PixmapIO.WritePNG( file, pixmap );
-
+            
             TraceLog.Debug( "Pixmap saved successfully." );
         }
         catch ( Exception ex )

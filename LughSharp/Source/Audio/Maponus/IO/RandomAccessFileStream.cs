@@ -27,6 +27,13 @@ namespace LughSharp.Source.Audio.Maponus.IO;
 [PublicAPI]
 public class RandomAccessFileStream
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="filename"></param>
+    /// <param name="mode"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
     public static FileStream CreateRandomAccessFile( string filename, string mode )
     {
         FileStream newFile;

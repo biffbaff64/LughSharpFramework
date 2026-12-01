@@ -22,13 +22,59 @@
 //  SOFTWARE.
 // /////////////////////////////////////////////////////////////////////////////
 
+using System.Runtime.InteropServices.JavaScript;
+
+using LughSharp.Source.Assets.Loaders;
+using LughSharp.Source.Assets.Loaders.Resolvers;
+using LughSharp.Source.IO;
+
 namespace LughSharp.Source.Graphics.Fonts.Freetype;
 
+/// <summary>
+/// Makes <see cref="FreeTypeFontGenerator"/> managable via <see cref="AssetManager"/>.
+/// </summary>
 [PublicAPI]
-public class FreeTypeFontGeneratorLoader
+public class FreeTypeFontGeneratorLoader( IFileHandleResolver resolver )
+    : SynchronousAssetLoader< FreeTypeFontGenerator >( resolver )
 {
+    /// <inheritdoc />
+    public override FreeTypeFontGenerator Load( AssetManager assetManager,
+                                       FileInfo file,
+                                       AssetLoaderParameters parameter )
+    {
+        FreeTypeFontGenerator? generator;
+
+        if ( file.Extension.Equals( ".gen" ) )
+        {
+            string sibling = Path.GetDirectoryName( file.FullName ) ?? string.Empty;
+            generator = new FreeTypeFontGenerator( new FileInfo( sibling ) );
+        }
+        else
+        {
+            generator = new FreeTypeFontGenerator( file );
+        }
+
+        return generator;
+    }
+
+    /// <inheritdoc />
+    public override List< AssetDescriptor > GetDependencies< TP >( string fileName,
+                                                                   FileInfo file,
+                                                                   TP? parameter ) where TP : class
+    {
+        return null!;
+    }
+
+    // ========================================================================
+    // ========================================================================
+
+    /// <summary>
+    /// Parameters for loading a <see cref="FreeTypeFontGenerator"/>
+    /// </summary>
+    public class FreeTypeFontGeneratorParameters : AssetLoaderParameters
+    {
+    }
 }
 
 // ============================================================================
 // ============================================================================
-

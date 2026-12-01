@@ -229,7 +229,7 @@ LUGHSHARP/SOURCE/AUDIO/MAPONUS/DECODING/DECODERS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - DONE -      - DONE - ASubband
+    - DONE - IP   - DONE - ASubband
     - DONE - DONE - DONE - IFrameDecoder
     - DONE - DONE - DONE - LayerIDecoder
     - DONE - DONE - DONE - LayerIIDecoder
@@ -1185,19 +1185,6 @@ LUGHSHARP/SOURCE/UTILS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - DONE - DONE - DONE - StarField
-    - DONE - DONE - DONE - StarFieldMode
-    - DONE - DONE - DONE - StarObject
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-LUGHSHARP/SOURCE/UTILS
-----------------------
-
-      CODE   DOCU   FOOTER
-      ----   ----   ------
     - DONE - DONE - DONE - Align
     - DONE - DONE - DONE - AlignUtils
     - DONE - DONE - DONE - AsyncExecutor
@@ -1238,6 +1225,19 @@ LUGHSHARP/SOURCE/UTILS
     - DONE - DONE - DONE - SystemArrayUtils
     - DONE - DONE - DONE - TimeUtils
     - DONE - DONE - DONE - TimSort
+
+LUGHSHARP/SOURCE/UTILS/EFFECTS
+------------------------------
+
+      CODE   DOCU   FOOTER
+      ----   ----   ------
+    - DONE - DONE - DONE - StarField
+    - DONE - DONE - DONE - StarFieldMode
+    - DONE - DONE - DONE - StarObject
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 LUGHSHARP/SOURCE/UTILS/EXCEPTIONS
 ---------------------------------

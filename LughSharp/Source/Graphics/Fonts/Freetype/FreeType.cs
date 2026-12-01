@@ -25,10 +25,24 @@
 using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.IO;
 
+using static FreeTypeSharp.FT;
+
 namespace LughSharp.Source.Graphics.Fonts.Freetype;
 
+/// <summary>
+/// Object-oriented wrapper over the FreeType C API, modelled on LibGDX's <c>FreeType.java</c>.
+/// <para>
+/// LibGDX implements this layer as JNI glue in C. Here the same work (reading struct fields,
+/// expanding macros, converting error codes to success flags) is done in C# on top of the raw
+/// bindings supplied by the <c>FreeTypeSharp</c> package, which also ships the native libraries.
+/// </para>
+/// <para>
+/// Values documented by FreeType as 26.6 fixed point (metrics, advances, kerning) are returned
+/// unconverted, as in LibGDX; use <c>NumberUtils.ToInt</c> to convert them to pixels.
+/// </para>
+/// </summary>
 [PublicAPI]
-public class FreeType
+public unsafe class FreeType
 {
     public const int FtPixelModeNone                = 0;
     public const int FtPixelModeMono                = 1;
@@ -110,40 +124,40 @@ public class FreeType
 
     // ========================================================================
 
-    private const string NativeLib = "freetype";
+    // FreeType has no "last error" API; LibGDX's JNI glue keeps one, and so do we.
+    [ThreadStatic]
+    private static FT_Error _lastError;
 
-    // ========================================================================
+    /// <summary>Returns the error code of the most recent failed FreeType call on this thread.</summary>
+    public static int GetLastErrorCode() => ( int )_lastError;
 
-    /// <summary>Returns the last error code FreeType reported.</summary>
-    public static int GetLastErrorCode()
+    /// <summary>Records <paramref name="error"/> and returns <c>true</c> if it indicates success.</summary>
+    private static bool Check( FT_Error error )
     {
-        return GetLastErrorCodeNative();
+        if ( error == FT_Error.FT_Err_Ok )
+        {
+            return true;
+        }
 
-        // --------------------------------------
+        _lastError = error;
 
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Last_ErrorCode", CallingConvention = CallingConvention.Cdecl )]
-        static extern int GetLastErrorCodeNative();
+        return false;
     }
+
+    private static string LastErrorText => $"{_lastError} ({( int )_lastError})";
 
     public static Library InitFreeType()
     {
-        IntPtr address = IntPtr.Zero;
-        _ = InitFreeTypeNative( ref address );
+        FT_LibraryRec_* library;
 
-        if ( address == IntPtr.Zero )
+        if ( !Check( FT_Init_FreeType( &library ) ) || ( library == null ) )
         {
-            throw new LughRuntimeException( "Couldn't initialize FreeType library, FreeType error code: "
-                                      + GetLastErrorCode() );
+            throw new LughRuntimeException( $"Couldn't initialize FreeType library, FreeType error: {LastErrorText}" );
         }
 
-        TraceLog.Debug( $"Freetype initialized successfully. Address: {address}" );
+        TraceLog.Debug( $"Freetype initialized successfully. Address: {( IntPtr )library}" );
 
-        return new Library( address );
-
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Init_FreeType", CallingConvention = CallingConvention.Cdecl )]
-        static extern int InitFreeTypeNative( ref IntPtr address );
+        return new Library( ( IntPtr )library );
     }
 
     private static int Encode( char a, char b, char c, char d )
@@ -155,14 +169,9 @@ public class FreeType
     // ========================================================================
 
     [PublicAPI]
-    public abstract class Pointer
+    public abstract class Pointer( IntPtr address )
     {
-        public IntPtr Address { get; protected set; }
-
-        protected Pointer( IntPtr address )
-        {
-            Address = address;
-        }
+        public IntPtr Address { get; protected set; } = address;
     }
 
     // ========================================================================
@@ -174,12 +183,22 @@ public class FreeType
         // FT_New_Memory_Face retains a reference to the buffer for the lifetime of the face.
         public Dictionary< IntPtr, IntPtr > FontData { get; } = new();
 
+        // Faces still open. FT_Done_FreeType destroys these itself, so they must not be
+        // released again afterwards.
+        private readonly HashSet< Face > _faces = [ ];
+
         internal Library( IntPtr address ) : base( address )
         {
         }
 
+        internal bool IsDisposed => Address == IntPtr.Zero;
+
+        private FT_LibraryRec_* Rec => ( FT_LibraryRec_* )Address;
+
         public Face NewFace( FileInfo fontFile, int faceIndex )
         {
+            TraceLog.Checkpoint();
+
             byte[]? data = null;
 
             try
@@ -220,44 +239,52 @@ public class FreeType
 
         public Face NewMemoryFace( byte[] buffer, int faceIndex )
         {
+            TraceLog.Checkpoint();
+
             IntPtr unmanagedBuffer = Marshal.AllocHGlobal( buffer.Length );
             Marshal.Copy( buffer, 0, unmanagedBuffer, buffer.Length );
 
-            IntPtr faceAddress = NewMemoryFaceNative( Address, unmanagedBuffer, buffer.Length, faceIndex );
+            FT_FaceRec_* face;
 
-            if ( faceAddress == IntPtr.Zero )
+            if ( !Check( FT_New_Memory_Face( Rec, ( byte* )unmanagedBuffer, buffer.Length, faceIndex, &face ) )
+              || ( face == null ) )
             {
                 Marshal.FreeHGlobal( unmanagedBuffer );
 
-                throw new LughRuntimeException( "Couldn't load font, FreeType error code: " + GetLastErrorCode() );
+                throw new LughRuntimeException( $"Couldn't load font, FreeType error: {LastErrorText}" );
             }
 
-            FontData[ faceAddress ] = unmanagedBuffer;
+            FontData[ ( IntPtr )face ] = unmanagedBuffer;
 
-            return new Face( faceAddress, this );
+            var result = new Face( ( IntPtr )face, this );
+            _faces.Add( result );
 
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_New_Memory_Face", CallingConvention = CallingConvention.Cdecl )]
-            static extern IntPtr NewMemoryFaceNative( IntPtr library, IntPtr data, int dataSize, int faceIndex );
+            return result;
         }
 
         public Stroker CreateStroker()
         {
-            IntPtr strokerAddress = StrokerNewNative( Address );
+            TraceLog.Checkpoint();
 
-            if ( strokerAddress == IntPtr.Zero )
+            FT_StrokerRec_* stroker;
+
+            if ( !Check( FT_Stroker_New( Rec, &stroker ) ) || ( stroker == null ) )
             {
-                throw new LughRuntimeException( "Couldn't create FreeType stroker, FreeType error code: "
-                                          + GetLastErrorCode() );
+                throw new LughRuntimeException( $"Couldn't create FreeType stroker, FreeType error: {LastErrorText}" );
             }
 
-            return new Stroker( strokerAddress );
+            return new Stroker( ( IntPtr )stroker, this );
+        }
 
-            // ----------------------------------
+        /// <summary>Called by <see cref="Face"/> when it has released itself.</summary>
+        internal void OnFaceDisposed( Face face, IntPtr faceAddress )
+        {
+            _faces.Remove( face );
 
-            [DllImport( NativeLib, EntryPoint = "FT_Stroker_New", CallingConvention = CallingConvention.Cdecl )]
-            static extern IntPtr StrokerNewNative( IntPtr library );
+            if ( FontData.Remove( faceAddress, out IntPtr bufferPtr ) && ( bufferPtr != IntPtr.Zero ) )
+            {
+                Marshal.FreeHGlobal( bufferPtr );
+            }
         }
 
         ~Library()
@@ -273,9 +300,17 @@ public class FreeType
 
         protected virtual void Dispose( bool disposing )
         {
-            if ( Address == IntPtr.Zero ) return;
+            if ( IsDisposed ) return;
 
-            DoneFreeTypeNative( Address );
+            // FT_Done_FreeType destroys every face, glyph and stroker created from this library.
+            foreach ( Face face in _faces )
+            {
+                face.Detach();
+            }
+
+            _faces.Clear();
+
+            FT_Done_FreeType( Rec );
             Address = IntPtr.Zero;
 
             foreach ( IntPtr bufferPtr in FontData.Values )
@@ -286,16 +321,8 @@ public class FreeType
                 }
             }
 
-            if ( disposing )
-            {
-                FontData.Clear();
-            }
+            FontData.Clear();
         }
-
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Done_FreeType", CallingConvention = CallingConvention.Cdecl )]
-        private static extern void DoneFreeTypeNative( IntPtr library );
     }
 
     // ========================================================================
@@ -305,7 +332,7 @@ public class FreeType
     public class Face : Pointer, IDisposable
     {
         internal Library Library { get; }
-        
+
         // ====================================================================
 
         internal Face( IntPtr address, Library library ) : base( address )
@@ -313,211 +340,85 @@ public class FreeType
             Library = library;
         }
 
-        public int GetFaceFlags()
-        {
-            return GetFaceFlagsNative( Address );
-            
-            // ----------------------------------
+        private FT_FaceRec_* Rec => ( FT_FaceRec_* )Address;
 
-            [DllImport( NativeLib, EntryPoint = "FT_Face", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetFaceFlagsNative( IntPtr face );
-        }
+        public int GetFaceFlags() => ( int )Rec->face_flags;
 
-        public int GetStyleFlags()
-        {
-            return GetStyleFlagsNative( Address );
+        public int GetStyleFlags() => ( int )Rec->style_flags;
 
-            // ----------------------------------
+        public int GetNumGlyphs() => ( int )Rec->num_glyphs;
 
-            [DllImport( NativeLib, EntryPoint = "FT_Get_StyleFlags", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetStyleFlagsNative( IntPtr face );
-        }
+        public int GetAscender() => Rec->ascender;
 
-        public int GetNumGlyphs()
-        {
-            return GetNumGlyphsNative( Address );
+        public int GetDescender() => Rec->descender;
 
-            // ----------------------------------
+        public int GetHeight() => Rec->height;
 
-            [DllImport( NativeLib, EntryPoint = "FT_Get_NumGlyphs", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetNumGlyphsNative( IntPtr face );
-        }
+        public int GetMaxAdvanceWidth() => Rec->max_advance_width;
 
-        public int GetAscender()
-        {
-            return GetAscenderNative( Address );
+        public int GetMaxAdvanceHeight() => Rec->max_advance_height;
 
-            // ----------------------------------
+        public int GetUnderlinePosition() => Rec->underline_position;
 
-            [DllImport( NativeLib, EntryPoint = "FT_Get_Ascender", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetAscenderNative( IntPtr face );
-        }
+        public int GetUnderlineThickness() => Rec->underline_thickness;
 
-        public int GetDescender()
-        {
-            return GetDescenderNative( Address );
+        /// <summary>Equivalent of the <c>FT_HAS_KERNING</c> macro.</summary>
+        public bool HasKerning() => ( GetFaceFlags() & FtFaceFlagKerning ) != 0;
 
-            // ----------------------------------
+        /// <summary>Returns the glyph index of <paramref name="charCode"/>, or 0 if the face has no glyph for it.</summary>
+        public int GetCharIndex( int charCode ) => ( int )FT_Get_Char_Index( Rec, ( nuint )( uint )charCode );
 
-            [DllImport( NativeLib, EntryPoint = "FT_Get_Descender", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetDescenderNative( IntPtr face );
-        }
-
-        public int GetHeight()
-        {
-            return GetHeightNative( Address );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_Get_Height", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetHeightNative( IntPtr face );
-        }
-
-        public int GetMaxAdvanceWidth()
-        {
-            return GetMaxAdvanceWidthNative( Address );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_Get_MaxAdvanceWidth", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetMaxAdvanceWidthNative( IntPtr face );
-        }
-
-        public int GetMaxAdvanceHeight()
-        {
-            return GetMaxAdvanceHeightNative( Address );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib,
-                        EntryPoint = "FT_Get_MaxAdvanceHeight",
-                        CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetMaxAdvanceHeightNative( IntPtr face );
-        }
-
-        public int GetUnderlinePosition()
-        {
-            return GetUnderlinePositionNative( Address );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib,
-                        EntryPoint = "FT_Get_UnderlinePosition",
-                        CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetUnderlinePositionNative( IntPtr face );
-        }
-
-        public int GetUnderlineThickness()
-        {
-            return GetUnderlineThicknessNative( Address );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib,
-                        EntryPoint = "FT_Get_UnderlineThickness",
-                        CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetUnderlineThicknessNative( IntPtr face );
-        }
-
-        public bool HasKerning()
-        {
-            return HasKerningNative( Address );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_HasKerning", CallingConvention = CallingConvention.Cdecl )]
-            static extern bool HasKerningNative( IntPtr face );
-        }
-
-        public int GetCharIndex( int charCode )
-        {
-            return GetCharIndexNative( Address, charCode );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_Get_CharIndex", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetCharIndexNative( IntPtr face, int charCode );
-        }
-
-        public bool SelectSize( int strikeIndex )
-        {
-            return SelectSizeNative( Address, strikeIndex );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_SelectSize", CallingConvention = CallingConvention.Cdecl )]
-            static extern bool SelectSizeNative( IntPtr face, int strikeIndex );
-        }
+        public bool SelectSize( int strikeIndex ) => Check( FT_Select_Size( Rec, strikeIndex ) );
 
         public bool SetCharSize( int charWidth, int charHeight, int horzResolution, int vertResolution )
         {
-            return SetCharSizeNative( Address, charWidth, charHeight, horzResolution, vertResolution );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_SetCharSize", CallingConvention = CallingConvention.Cdecl )]
-            static extern bool SetCharSizeNative( IntPtr face, int charWidth, int charHeight,
-                                                  int horzResolution, int vertResolution );
+            return Check( FT_Set_Char_Size( Rec, charWidth, charHeight, ( uint )horzResolution, ( uint )vertResolution ) );
         }
 
         public bool SetPixelSizes( int pixelWidth, int pixelHeight )
         {
-            return SetPixelSizesNative( Address, pixelWidth, pixelHeight );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_SetPixelSizes", CallingConvention = CallingConvention.Cdecl )]
-            static extern bool SetPixelSizesNative( IntPtr face, int pixelWidth, int pixelHeight );
+            return Check( FT_Set_Pixel_Sizes( Rec, ( uint )pixelWidth, ( uint )pixelHeight ) );
         }
 
         public bool LoadGlyph( int glyphIndex, int loadFlags )
         {
-            return LoadGlyphNative( Address, glyphIndex, loadFlags );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_LoadGlyph", CallingConvention = CallingConvention.Cdecl )]
-            static extern bool LoadGlyphNative( IntPtr face, int glyphIndex, int loadFlags );
+            return Check( FT_Load_Glyph( Rec, ( uint )glyphIndex, ( FT_LOAD )loadFlags ) );
         }
 
         public bool LoadChar( int charCode, int loadFlags )
         {
-            return LoadCharNative( Address, charCode, loadFlags );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_LoadChar", CallingConvention = CallingConvention.Cdecl )]
-            static extern bool LoadCharNative( IntPtr face, int charCode, int loadFlags );
+            return Check( FT_Load_Char( Rec, ( nuint )( uint )charCode, ( FT_LOAD )loadFlags ) );
         }
 
-        public GlyphSlot GetGlyph()
-        {
-            return new GlyphSlot( GetGlyphNative( Address ) );
+        /// <summary>Returns the face's glyph slot, which holds the most recently loaded glyph.</summary>
+        public GlyphSlot GetGlyph() => new( ( IntPtr )Rec->glyph, Library );
 
-            // ----------------------------------
+        public Size GetSize() => new( ( IntPtr )Rec->size );
 
-            [DllImport( NativeLib, EntryPoint = "FT_Get_Glyph", CallingConvention = CallingConvention.Cdecl )]
-            static extern IntPtr GetGlyphNative( IntPtr face );
-        }
-
-        public Size GetSize()
-        {
-            return new Size( GetSizeNative( Address ) );
-
-            // ----------------------------------
-
-            [DllImport( NativeLib, EntryPoint = "FT_Get_Size", CallingConvention = CallingConvention.Cdecl )]
-            static extern IntPtr GetSizeNative( IntPtr face );
-        }
-
+        /// <summary>
+        /// Returns the horizontal kerning between two glyph indices (26.6 fixed point
+        /// unless <see cref="FtKerningUnscaled"/> is used), or 0 if there is none.
+        /// </summary>
         public int GetKerning( int leftGlyph, int rightGlyph, int kernMode )
         {
-            return GetKerningNative( Address, leftGlyph, rightGlyph, kernMode );
+            FT_Vector_ kerning;
 
-            // ----------------------------------
+            if ( !Check( FT_Get_Kerning( Rec, ( uint )leftGlyph, ( uint )rightGlyph,
+                                         ( FT_Kerning_Mode_ )kernMode, &kerning ) ) )
+            {
+                return 0;
+            }
 
-            [DllImport( NativeLib, EntryPoint = "FT_Get_Kerning", CallingConvention = CallingConvention.Cdecl )]
-            static extern int GetKerningNative( IntPtr face, int leftGlyph, int rightGlyph, int kernMode );
+            return ( int )kerning.x;
+        }
+
+        /// <summary>
+        /// Marks this face as already destroyed, because its <see cref="Library"/> is being disposed.
+        /// </summary>
+        internal void Detach()
+        {
+            Address = IntPtr.Zero;
+            GC.SuppressFinalize( this );
         }
 
         ~Face()
@@ -535,25 +436,15 @@ public class FreeType
         {
             if ( Address == IntPtr.Zero ) return;
 
-            DoneFaceNative( Address );
-
-            if ( Library.FontData.TryGetValue( Address, out IntPtr bufferPtr ) && ( bufferPtr != IntPtr.Zero ) )
-            {
-                Marshal.FreeHGlobal( bufferPtr );
-
-                if ( disposing )
-                {
-                    Library.FontData.Remove( Address );
-                }
-            }
-
+            IntPtr address = Address;
             Address = IntPtr.Zero;
+
+            // If the library has gone, FT_Done_FreeType has already destroyed this face.
+            if ( Library.IsDisposed ) return;
+
+            FT_Done_Face( ( FT_FaceRec_* )address );
+            Library.OnFaceDisposed( this, address );
         }
-
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Done_Face", CallingConvention = CallingConvention.Cdecl )]
-        private static extern void DoneFaceNative( IntPtr face );
     }
 
     // ========================================================================
@@ -565,13 +456,7 @@ public class FreeType
         {
         }
 
-        public SizeMetrics GetMetrics()
-        {
-            return new SizeMetrics( GetMetricsNative( Address ) );
-        }
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Metrics", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr GetMetricsNative( IntPtr address );
+        public SizeMetrics GetMetrics() => new( ( IntPtr )( &( ( FT_SizeRec_* )Address )->metrics ) );
     }
 
     // ========================================================================
@@ -584,71 +469,23 @@ public class FreeType
         {
         }
 
-        public int GetXppem()
-        {
-            return GetXppemNative( Address );
-        }
+        private FT_Size_Metrics_* Rec => ( FT_Size_Metrics_* )Address;
 
-        public int GetYppem()
-        {
-            return GetYppemNative( Address );
-        }
+        public int GetXppem() => Rec->x_ppem;
 
-        public int GetXScale()
-        {
-            return GetXScaleNative( Address );
-        }
+        public int GetYppem() => Rec->y_ppem;
 
-        public int GetYScale()
-        {
-            return GetYScaleNative( Address );
-        }
+        public int GetXScale() => ( int )Rec->x_scale;
 
-        public int GetAscender()
-        {
-            return GetAscenderNative( Address );
-        }
+        public int GetYScale() => ( int )Rec->y_scale;
 
-        public int GetDescender()
-        {
-            return GetDescenderNative( Address );
-        }
+        public int GetAscender() => ( int )Rec->ascender;
 
-        public int GetHeight()
-        {
-            return GetHeightNative( Address );
-        }
+        public int GetDescender() => ( int )Rec->descender;
 
-        public int GetMaxAdvance()
-        {
-            return GetMaxAdvanceNative( Address );
-        }
+        public int GetHeight() => ( int )Rec->height;
 
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Xppem", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetXppemNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Yppem", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetYppemNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Xscale", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetXScaleNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Yscale", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetYScaleNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Ascender", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetAscenderNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Descender", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetDescenderNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Height", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetHeightNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_MaxAdvance", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetMaxAdvanceNative( IntPtr metrics );
+        public int GetMaxAdvance() => ( int )Rec->max_advance;
     }
 
     // ========================================================================
@@ -657,106 +494,47 @@ public class FreeType
     [PublicAPI]
     public class GlyphSlot : Pointer
     {
-        internal GlyphSlot( IntPtr address ) : base( address )
+        private readonly Library _library;
+
+        internal GlyphSlot( IntPtr address, Library library ) : base( address )
         {
+            _library = library;
         }
 
-        public GlyphMetrics GetMetrics()
-        {
-            return new GlyphMetrics( GetMetricsNative( Address ) );
-        }
+        private FT_GlyphSlotRec_* Rec => ( FT_GlyphSlotRec_* )Address;
 
-        public int GetLinearHoriAdvance()
-        {
-            return GetLinearHoriAdvanceNative( Address );
-        }
+        public GlyphMetrics GetMetrics() => new( ( IntPtr )( &Rec->metrics ) );
 
-        public int GetLinearVertAdvance()
-        {
-            return GetLinearVertAdvanceNative( Address );
-        }
+        public int GetLinearHoriAdvance() => ( int )Rec->linearHoriAdvance;
 
-        public int GetAdvanceX()
-        {
-            return GetAdvanceXNative( Address );
-        }
+        public int GetLinearVertAdvance() => ( int )Rec->linearVertAdvance;
 
-        public int GetAdvanceY()
-        {
-            return GetAdvanceYNative( Address );
-        }
+        public int GetAdvanceX() => ( int )Rec->advance.x;
 
-        public int GetFormat()
-        {
-            return GetFormatNative( Address );
-        }
+        public int GetAdvanceY() => ( int )Rec->advance.y;
 
-        public Bitmap GetBitmap()
-        {
-            return new Bitmap( GetBitmapNative( Address ) );
-        }
+        public int GetFormat() => ( int )Rec->format;
 
-        public int GetBitmapLeft()
-        {
-            return GetBitmapLeftNative( Address );
-        }
+        public Bitmap GetBitmap() => new( ( IntPtr )( &Rec->bitmap ) );
 
-        public int GetBitmapTop()
-        {
-            return GetBitmapTopNative( Address );
-        }
+        public int GetBitmapLeft() => Rec->bitmap_left;
 
-        public bool RenderGlyph( int renderMode )
-        {
-            return RenderGlyphNative( Address, ( int )renderMode );
-        }
+        public int GetBitmapTop() => Rec->bitmap_top;
 
+        public bool RenderGlyph( int renderMode ) => Check( FT_Render_Glyph( Rec, ( FT_Render_Mode_ )renderMode ) );
+
+        /// <summary>Copies the slot's current glyph into a standalone <see cref="Glyph"/>, which must be disposed.</summary>
         public Glyph GetGlyph()
         {
-            IntPtr glyphAddress = GetGlyphFromSlotNative( Address );
+            FT_GlyphRec_* glyph;
 
-            if ( glyphAddress == IntPtr.Zero )
+            if ( !Check( FT_Get_Glyph( Rec, &glyph ) ) || ( glyph == null ) )
             {
-                throw new LughRuntimeException( "Couldn't get glyph, FreeType error code: " + GetLastErrorCode() );
+                throw new LughRuntimeException( $"Couldn't get glyph, FreeType error: {LastErrorText}" );
             }
 
-            return new Glyph( glyphAddress );
+            return new Glyph( ( IntPtr )glyph, _library );
         }
-
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Metrics", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr GetMetricsNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_LinearHoriAdvance", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetLinearHoriAdvanceNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_LinearVertAdvance", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetLinearVertAdvanceNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_AdvanceX", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetAdvanceXNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_AdvanceY", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetAdvanceYNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Format", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetFormatNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Bitmap", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr GetBitmapNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_BitmapLeft", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetBitmapLeftNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_BitmapTop", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetBitmapTopNative( IntPtr slot );
-
-        [DllImport( NativeLib, EntryPoint = "FT_renderGlyph", CallingConvention = CallingConvention.Cdecl )]
-        private static extern bool RenderGlyphNative( IntPtr slot, int renderMode );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Glyph", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr GetGlyphFromSlotNative( IntPtr glyphSlot );
     }
 
     // ========================================================================
@@ -765,51 +543,59 @@ public class FreeType
     [PublicAPI]
     public class Glyph : Pointer, IDisposable
     {
-        private bool _rendered;
+        private readonly Library _library;
+        private          bool    _rendered;
 
-        internal Glyph( IntPtr address ) : base( address )
+        internal Glyph( IntPtr address, Library library ) : base( address )
         {
+            _library = library;
         }
 
+        /// <summary>Replaces this glyph's outline with its stroked border.</summary>
         public void StrokeBorder( Stroker? stroker, bool inside )
         {
             Guard.Against.Null( stroker );
-            Address = StrokeBorderNative( Address, stroker.Address, inside );
-        }
 
-        public void ToBitmap( int renderMode )
-        {
-            IntPtr bitmapAddress = ToBitmapNative( Address, ( int )renderMode );
+            var glyph = ( FT_GlyphRec_* )Address;
 
-            if ( bitmapAddress == IntPtr.Zero )
+            // On failure FreeType leaves the original glyph in place.
+            if ( !Check( FT_Glyph_StrokeBorder( &glyph, ( FT_StrokerRec_* )stroker.Address, inside ? ( byte )1 : ( byte )0, 1 ) ) )
             {
-                throw new LughRuntimeException( "Couldn't render glyph, FreeType error code: " + GetLastErrorCode() );
+                throw new LughRuntimeException( $"Couldn't stroke glyph, FreeType error: {LastErrorText}" );
             }
 
-            Address   = bitmapAddress;
+            Address = ( IntPtr )glyph;
+        }
+
+        /// <summary>Converts this glyph to a bitmap glyph, replacing the outline.</summary>
+        public void ToBitmap( int renderMode )
+        {
+            var glyph = ( FT_GlyphRec_* )Address;
+
+            if ( !Check( FT_Glyph_To_Bitmap( &glyph, ( FT_Render_Mode_ )renderMode, null, 1 ) ) )
+            {
+                throw new LughRuntimeException( $"Couldn't render glyph, FreeType error: {LastErrorText}" );
+            }
+
+            Address   = ( IntPtr )glyph;
             _rendered = true;
         }
 
-        public Bitmap GetBitmap()
+        private BitmapGlyphRec* RenderedRec
         {
-            if ( !_rendered ) throw new LughRuntimeException( "Glyph is not yet rendered" );
+            get
+            {
+                if ( !_rendered ) throw new LughRuntimeException( "Glyph is not yet rendered" );
 
-            return new Bitmap( GetBitmapFromGlyphNative( Address ) );
+                return ( BitmapGlyphRec* )Address;
+            }
         }
 
-        public int GetLeft()
-        {
-            if ( !_rendered ) throw new LughRuntimeException( "Glyph is not yet rendered" );
+        public Bitmap GetBitmap() => new( ( IntPtr )( &RenderedRec->bitmap ) );
 
-            return GetLeftNative( Address );
-        }
+        public int GetLeft() => RenderedRec->left;
 
-        public int GetTop()
-        {
-            if ( !_rendered ) throw new LughRuntimeException( "Glyph is not yet rendered" );
-
-            return GetTopNative( Address );
-        }
+        public int GetTop() => RenderedRec->top;
 
         ~Glyph()
         {
@@ -826,29 +612,27 @@ public class FreeType
         {
             if ( Address == IntPtr.Zero ) return;
 
-            DoneNative( Address );
+            // Glyph memory belongs to the library; if it has gone, so has the glyph.
+            if ( !_library.IsDisposed )
+            {
+                FT_Done_Glyph( ( FT_GlyphRec_* )Address );
+            }
+
             Address = IntPtr.Zero;
         }
 
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Done", CallingConvention = CallingConvention.Cdecl )]
-        private static extern void DoneNative( IntPtr glyph );
-
-        [DllImport( NativeLib, EntryPoint = "FT_To_Bitmap", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr ToBitmapNative( IntPtr glyph, int renderMode );
-
-        [DllImport( NativeLib, EntryPoint = "FT_StrokeBorder", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr StrokeBorderNative( IntPtr glyph, IntPtr stroker, bool inside );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Bitmap", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr GetBitmapFromGlyphNative( IntPtr glyph );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Left", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetLeftNative( IntPtr glyph );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Top", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetTopNative( IntPtr glyph );
+        /// <summary>
+        /// <c>FT_BitmapGlyphRec</c>, which FreeTypeSharp does not expose. A rendered glyph
+        /// (after <c>FT_Glyph_To_Bitmap</c>) has this layout.
+        /// </summary>
+        [StructLayout( LayoutKind.Sequential )]
+        private struct BitmapGlyphRec
+        {
+            public FT_GlyphRec_ root;
+            public int          left;
+            public int          top;
+            public FT_Bitmap_   bitmap;
+        }
     }
 
     // ========================================================================
@@ -861,30 +645,17 @@ public class FreeType
         {
         }
 
-        public int GetRows()
-        {
-            return GetRowsNative( Address );
-        }
+        private FT_Bitmap_* Rec => ( FT_Bitmap_* )Address;
 
-        public int GetWidth()
-        {
-            return GetWidthNative( Address );
-        }
+        public int GetRows() => ( int )Rec->rows;
 
-        public int GetPitch()
-        {
-            return GetPitchNative( Address );
-        }
+        public int GetWidth() => ( int )Rec->width;
 
-        public int GetNumGray()
-        {
-            return GetNumGrayNative( Address );
-        }
+        public int GetPitch() => Rec->pitch;
 
-        public int GetPixelMode()
-        {
-            return GetPixelModeNative( Address );
-        }
+        public int GetNumGray() => Rec->num_grays;
+
+        public int GetPixelMode() => ( int )Rec->pixel_mode;
 
         public byte[] GetBuffer()
         {
@@ -893,7 +664,7 @@ public class FreeType
 
             if ( rows == 0 ) return new byte[ 1 ];
 
-            IntPtr nativeBufferPtr = GetBufferNative( Address );
+            var nativeBufferPtr = ( IntPtr )Rec->buffer;
 
             if ( nativeBufferPtr == IntPtr.Zero ) return new byte[ 1 ];
 
@@ -903,78 +674,87 @@ public class FreeType
             return managedBuffer;
         }
 
+        /// <summary>
+        /// Converts this bitmap to a <see cref="Pixmap"/>, tinted with <paramref name="color"/>
+        /// and with <paramref name="gamma"/> applied to the coverage values.
+        /// </summary>
+        /// <param name="format">
+        /// The <see cref="LughFormat"/> of the returned pixmap. <see cref="LughFormat.RGBA8888"/> is
+        /// always supported; <see cref="LughFormat.Alpha"/> is supported for untinted grayscale
+        /// bitmaps. Any other format is produced by converting from RGBA8888.
+        /// </param>
+        /// <param name="color"> Tint colour. Its alpha scales the glyph's coverage. </param>
+        /// <param name="gamma"> Gamma applied to coverage values; 1 leaves them unchanged. </param>
         public Pixmap GetPixmap( int format, Color color, float gamma )
         {
-            int         width     = GetWidth();
-            int         rows      = GetRows();
-            byte[]      src       = GetBuffer();
-            int pixelMode = GetPixelMode();
-            int         rowBytes  = Math.Abs( GetPitch() );
-            Pixmap      pixmap;
+            int    width     = GetWidth();
+            int    rows      = GetRows();
+            byte[] src       = GetBuffer();
+            int    pixelMode = GetPixelMode();
+            int    rowBytes  = Math.Abs( GetPitch() );
 
-            if ( ( color == Color.White )
+            // Fast path: an untinted grayscale bitmap is already an Alpha pixmap.
+            if ( ( format == LughFormat.Alpha )
+              && ( color == Color.White )
               && ( pixelMode == FtPixelModeGray )
-              && ( rowBytes == width )
               && ( Math.Abs( gamma - 1f ) < NumberUtils.FloatTolerance ) )
             {
-                pixmap = new Pixmap( width, rows, LughFormat.Alpha );
-//TODO: BufferUtils.Copy<byte>(src, 0, pixmap.ByteBuffer, 0, src.Length);
+                var alphaPixmap = new Pixmap( width, rows, LughFormat.Alpha );
+                byte[] dst = alphaPixmap.PixelData;
+
+                for ( var y = 0; y < rows; y++ )
+                {
+                    Array.Copy( src, y * rowBytes, dst, y * width, width );
+                }
+
+                return alphaPixmap;
             }
-            else
+
+            var    pixmap = new Pixmap( width, rows, LughFormat.RGBA8888 );
+            byte[] pixels = pixmap.PixelData;
+
+            // OpenGL RGBA / GL_UNSIGNED_BYTE expects bytes in R, G, B, A order.
+            var r = ( byte )( color.R * 255 );
+            var g = ( byte )( color.G * 255 );
+            var b = ( byte )( color.B * 255 );
+            var a = ( byte )( color.A * 255 );
+
+            // Coverage (0-255) → output alpha, with tint alpha and gamma applied.
+            var alphaTable = new byte[ 256 ];
+
+            for ( var coverage = 0; coverage < 256; coverage++ )
             {
-                pixmap = new Pixmap( width, rows, LughFormat.RGBA8888 );
+                alphaTable[ coverage ] = coverage switch
+                                         {
+                                             0   => 0,
+                                             255 => a,
+                                             var _ => ( byte )( a * MathF.Pow( coverage / 255f, gamma ) ),
+                                         };
+            }
 
-                uint rgba   = Color.ToRgba8888( color );
-                var  srcRow = new byte[ rowBytes ];
-                var  dstRow = new int[ width ];
+            for ( var y = 0; y < rows; y++ )
+            {
+                int srcRow = y * rowBytes;
+                int dstRow = y * width * 4;
 
-                if ( pixelMode == FtPixelModeMono )
+                for ( var x = 0; x < width; x++ )
                 {
-                    for ( var y = 0; y < rows; y++ )
-                    {
-                        Array.Copy( src, y * rowBytes, srcRow, 0, rowBytes );
+                    int coverage = pixelMode == FtPixelModeMono
+                                       ? ( ( src[ srcRow + ( x >> 3 ) ] >> ( 7 - ( x & 7 ) ) ) & 1 ) * 255
+                                       : src[ srcRow + x ];
 
-                        for ( int i = 0, x = 0; x < width; i++, x += 8 )
-                        {
-                            byte b = srcRow[ i ];
+                    int p = dstRow + ( x * 4 );
 
-                            for ( int ii = 0, n = Math.Min( 8, width - x ); ii < n; ii++ )
-                            {
-                                dstRow[ x + ii ] = ( ( b & ( 1 << ( 7 - ii ) ) ) != 0 ) ? ( int )rgba : 0;
-                            }
-                        }
-
-//TODO: pixmap.SetPixels(y, dstRow);
-                    }
-                }
-                else
-                {
-                    uint rgb = rgba & 0xffffff00;
-                    uint a   = rgba & 0xff;
-
-                    for ( var y = 0; y < rows; y++ )
-                    {
-                        Array.Copy( src, y * rowBytes, srcRow, 0, rowBytes );
-
-                        for ( var x = 0; x < width; x++ )
-                        {
-                            int alpha = srcRow[ x ] & 0xff;
-
-                            dstRow[ x ] = alpha switch
-                                          {
-                                              0   => ( int )rgb,
-                                              255 => ( int )( rgb | a ),
-                                              _ => ( int )
-                                                  ( rgb | ( uint )( a * ( float )Math.Pow( alpha / 255f, gamma ) ) ),
-                                          };
-                        }
-
-//TODO: pixmap.SetPixels(y, dstRow);
-                    }
+                    // Transparent pixels keep the tint colour so that filtering at glyph
+                    // edges doesn't bleed black into the glyph.
+                    pixels[ p ]     = r;
+                    pixels[ p + 1 ] = g;
+                    pixels[ p + 2 ] = b;
+                    pixels[ p + 3 ] = alphaTable[ coverage ];
                 }
             }
 
-            if ( format == pixmap.GLPixelFormat ) return pixmap;
+            if ( format == pixmap.GetColorFormat() ) return pixmap;
 
             var converted = new Pixmap( pixmap.Width, pixmap.Height, format );
             converted.Blending = Pixmap.BlendType.None;
@@ -984,26 +764,6 @@ public class FreeType
 
             return converted;
         }
-
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Rows", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetRowsNative( IntPtr bitmap );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Width", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetWidthNative( IntPtr bitmap );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Pitch", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetPitchNative( IntPtr bitmap );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Buffer", CallingConvention = CallingConvention.Cdecl )]
-        private static extern IntPtr GetBufferNative( IntPtr bitmap );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_NumGray", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetNumGrayNative( IntPtr bitmap );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_PixelMode", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetPixelModeNative( IntPtr bitmap );
     }
 
     // ========================================================================
@@ -1016,71 +776,23 @@ public class FreeType
         {
         }
 
-        public int GetWidth()
-        {
-            return GetWidthNative( Address );
-        }
+        private FT_Glyph_Metrics_* Rec => ( FT_Glyph_Metrics_* )Address;
 
-        public int GetHeight()
-        {
-            return GetHeightNative( Address );
-        }
+        public int GetWidth() => ( int )Rec->width;
 
-        public int GetHoriBearingX()
-        {
-            return GetHoriBearingXNative( Address );
-        }
+        public int GetHeight() => ( int )Rec->height;
 
-        public int GetHoriBearingY()
-        {
-            return GetHoriBearingYNative( Address );
-        }
+        public int GetHoriBearingX() => ( int )Rec->horiBearingX;
 
-        public int GetHoriAdvance()
-        {
-            return GetHoriAdvanceNative( Address );
-        }
+        public int GetHoriBearingY() => ( int )Rec->horiBearingY;
 
-        public int GetVertBearingX()
-        {
-            return GetVertBearingXNative( Address );
-        }
+        public int GetHoriAdvance() => ( int )Rec->horiAdvance;
 
-        public int GetVertBearingY()
-        {
-            return GetVertBearingYNative( Address );
-        }
+        public int GetVertBearingX() => ( int )Rec->vertBearingX;
 
-        public int GetVertAdvance()
-        {
-            return GetVertAdvanceNative( Address );
-        }
+        public int GetVertBearingY() => ( int )Rec->vertBearingY;
 
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Width", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetWidthNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_Height", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetHeightNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_HoriBearingX", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetHoriBearingXNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_HoriBearingY", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetHoriBearingYNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_HoriAdvance", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetHoriAdvanceNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_VertBearingX", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetVertBearingXNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_VertBearingY", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetVertBearingYNative( IntPtr metrics );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Get_VertAdvance", CallingConvention = CallingConvention.Cdecl )]
-        private static extern int GetVertAdvanceNative( IntPtr metrics );
+        public int GetVertAdvance() => ( int )Rec->vertAdvance;
     }
 
     // ========================================================================
@@ -1089,13 +801,24 @@ public class FreeType
     [PublicAPI]
     public class Stroker : Pointer, IDisposable
     {
-        internal Stroker( IntPtr address ) : base( address )
+        private readonly Library _library;
+
+        internal Stroker( IntPtr address, Library library ) : base( address )
         {
+            _library = library;
         }
 
+        /// <param name="radius">Border radius, 26.6 fixed point.</param>
+        /// <param name="lineCap">One of the <c>FtStrokerLinecap*</c> constants.</param>
+        /// <param name="lineJoin">One of the <c>FtStrokerLinejoin*</c> constants.</param>
+        /// <param name="miterLimit">Miter limit, 16.16 fixed point.</param>
         public void Set( int radius, int lineCap, int lineJoin, int miterLimit )
         {
-            SetNative( Address, radius, ( int )lineCap, ( int )lineJoin, miterLimit );
+            FT_Stroker_Set( ( FT_StrokerRec_* )Address,
+                            radius,
+                            ( FT_Stroker_LineCap_ )lineCap,
+                            ( FT_Stroker_LineJoin_ )lineJoin,
+                            miterLimit );
         }
 
         ~Stroker()
@@ -1113,17 +836,14 @@ public class FreeType
         {
             if ( Address == IntPtr.Zero ) return;
 
-            DoneStrokerNative( Address );
+            // Stroker memory belongs to the library; if it has gone, so has the stroker.
+            if ( !_library.IsDisposed )
+            {
+                FT_Stroker_Done( ( FT_StrokerRec_* )Address );
+            }
+
             Address = IntPtr.Zero;
         }
-
-        // --------------------------------------
-
-        [DllImport( NativeLib, EntryPoint = "FT_Stroker_Set", CallingConvention = CallingConvention.Cdecl )]
-        private static extern void SetNative( IntPtr stroker, int radius, int lineCap, int lineJoin, int miterLimit );
-
-        [DllImport( NativeLib, EntryPoint = "FT_Stroker_Done", CallingConvention = CallingConvention.Cdecl )]
-        private static extern void DoneStrokerNative( IntPtr stroker );
     }
 }
 

@@ -82,18 +82,11 @@ public static class PixmapIO
         try
         {
             // Guess at deflated size.
-            var writer = new PNG( ( int )( pixmap.Width * pixmap.Height * 1.5f ) );
+            using var writer = new PNG( ( int )( pixmap.Width * pixmap.Height * 1.5f ) );
 
-            try
-            {
-                writer.FlipY = flipY;
-                writer.SetCompression( compression );
-                writer.Write( file, pixmap );
-            }
-            finally
-            {
-                writer.Dispose();
-            }
+            writer.FlipY = flipY;
+            writer.SetCompression( compression );
+            writer.Write( file, pixmap );
         }
         catch ( IOException ex )
         {

@@ -51,12 +51,35 @@ public abstract class ASubband
         0.00000190734863f, 0.00000151386361f, 0.00000120155435f, 0.00000000000000f
     ];
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="stream"></param>
+    /// <param name="header"></param>
+    /// <param name="crc"></param>
     public abstract void ReadAllocation( Bitstream stream, Header? header, Crc16 crc );
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="stream"></param>
+    /// <param name="header"></param>
     public abstract void ReadScaleFactor( Bitstream stream, Header? header );
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="stream"></param>
+    /// <returns></returns>
     public abstract bool ReadSampleData( Bitstream stream );
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="channels"></param>
+    /// <param name="filter1"></param>
+    /// <param name="filter2"></param>
+    /// <returns></returns>
     public abstract bool PutNextSample( int channels, SynthesisFilter? filter1, SynthesisFilter? filter2 );
 }
 

@@ -47,7 +47,7 @@ public enum PathType
     Absolute,
 
     /// <summary>
-    /// Path relative to the asset directory on Android and to the application's root
+    /// Path relative to the asset directory on Mobile and to the application's root
     /// directory on the desktop. On the desktop, if the file is not found, then the
     /// classpath is checked.
     /// <para>
@@ -64,7 +64,7 @@ public enum PathType
     Internal,
 
     /// <summary>
-    /// Path relative to the root of the app external storage on Android and
+    /// Path relative to the root of the app external storage on Mobile and
     /// to the home directory of the current user on the desktop.
     /// <para>
     /// An example External path would be:-
@@ -76,7 +76,7 @@ public enum PathType
     External,
 
     /// <summary>
-    /// Path relative to the private files directory on Android and to the
+    /// Path relative to the private files directory on Mobile and to the
     /// application's root directory on the desktop.
     /// </summary>
     Local,

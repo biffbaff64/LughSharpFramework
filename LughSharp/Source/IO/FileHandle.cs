@@ -101,7 +101,7 @@ public class FileHandle
     /// <param name="type"></param>
     /// <returns></returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
-    private static string ResolvePath( string path, PathType type )
+    public static string ResolvePath( string path, PathType type )
     {
         switch ( type )
         {

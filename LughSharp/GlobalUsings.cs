@@ -50,6 +50,11 @@ global using System.Text.Json.Serialization;
 // ============================================================================
 // ============================================================================
 
+global using FreeTypeSharp;
+
+// ============================================================================
+// ============================================================================
+
 global using LughSharp.Source.Assets;
 global using LughSharp.Source.Audio;
 global using LughSharp.Source.Graphics;

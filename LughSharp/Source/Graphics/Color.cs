@@ -86,22 +86,22 @@ public class Color : ICloneable, IEquatable< Color >
     /// <summary>
     /// Red Color Component
     /// </summary>
-    public float R { get; set; }
+    public float R { get; private set; }
 
     /// <summary>
     /// Green Color Component
     /// </summary>
-    public float G { get; set; }
+    public float G { get; private set; }
 
     /// <summary>
     /// Blue Color Component
     /// </summary>
-    public float B { get; set; }
+    public float B { get; private set; }
 
     /// <summary>
     /// Alpha Color Component
     /// </summary>
-    public float A { get; set; }
+    public float A { get; private set; }
 
     /// <summary>
     /// Color Components packed into a <b>uint</b>, stored in RGBA format.
@@ -1118,10 +1118,10 @@ public class Color : ICloneable, IEquatable< Color >
 
             if ( parts.Length >= 3 )
             {
-                float r = float.Parse( parts[ 0 ] ) / 255f;
-                float g = float.Parse( parts[ 1 ] ) / 255f;
-                float b = float.Parse( parts[ 2 ] ) / 255f;
-                float a = parts.Length == 4 ? float.Parse( parts[ 3 ] ) / 255f : 1.0f;
+                float r = float.Parse( parts[ 0 ], CultureInfo.InvariantCulture ) / 255f;
+                float g = float.Parse( parts[ 1 ], CultureInfo.InvariantCulture ) / 255f;
+                float b = float.Parse( parts[ 2 ], CultureInfo.InvariantCulture ) / 255f;
+                float a = parts.Length == 4 ? float.Parse( parts[ 3 ], CultureInfo.InvariantCulture ) / 255f : 1.0f;
 
                 return new Color( r, g, b, a );
             }
@@ -1317,7 +1317,8 @@ public class Color : ICloneable, IEquatable< Color >
             return false;
         }
 
-        if ( this == obj )
+        // ReferenceEquals, not ==: operator == calls Equals( object ), so == here recursed forever.
+        if ( ReferenceEquals( this, obj ) )
         {
             return true;
         }

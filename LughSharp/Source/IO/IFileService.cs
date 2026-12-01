@@ -39,8 +39,18 @@ public interface IFileService
     /// <param name="rootLimit">Optional. An absolute path that acts as a security boundary. 
     /// Access outside this path will throw an exception.</param>
     /// <returns>A <see cref="FileInfo"/> object for the resolved path, or <c>null</c> if inputs are invalid.</returns>
-    /// <exception cref="UnauthorizedAccessException">Thrown if the resolved path is outside the <paramref name="rootLimit"/>.</exception>
+    /// <exception cref="UnauthorizedAccessException">
+    /// Thrown if the resolved path is outside the <paramref name="rootLimit"/>.
+    /// </exception>
     FileInfo? GetRelativeFileHandle( FileInfo? baseFile, string? relativePath, string? rootLimit = null );
+
+    /// <summary>
+    /// Validates that a resolved path sits within a specific root boundary.
+    /// </summary>
+    /// <param name="fullPath">The fully resolved absolute path to check.</param>
+    /// <param name="rootPath">The absolute path of the allowed root directory.</param>
+    /// <returns><c>true</c> if the path is within the root; otherwise, <c>false</c>.</returns>
+    bool IsPathSafe( string fullPath, string rootPath );
 }
 
 // ============================================================================

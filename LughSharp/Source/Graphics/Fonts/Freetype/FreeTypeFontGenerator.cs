@@ -492,7 +492,10 @@ public class FreeTypeFontGenerator : IDisposable
             ownsAtlas = true;
             packer    = new PixmapPacker( size, size, LughFormat.RGBA8888, 1, false, packStrategy );
 
-            packer.TransparentColor   = parameter.BorderWidth > 0 ? parameter.BorderColor : parameter.Color;
+            // Copy: Color is a mutable class, and the parameter colours default to shared statics
+            // (Color.White / Color.Black). Setting A on the original would make them transparent
+            // everywhere - including the glyphs generated below.
+            packer.TransparentColor   = new Color( parameter.BorderWidth > 0 ? parameter.BorderColor : parameter.Color );
             packer.TransparentColor.A = 0;
         }
 
@@ -750,6 +753,9 @@ public class FreeTypeFontGenerator : IDisposable
                 int shadowH       = mainH + Math.Abs( parameter.ShadowOffsetY );
                 var shadowPixmap  = new Pixmap( shadowW, shadowH, mainPixmap.GetColorFormat() );
 
+                // Pixmap's constructor fills with opaque white; the shadow canvas must start transparent.
+                Array.Clear( shadowPixmap.PixelData );
+
                 Color shadowColor = parameter.ShadowColor;
                 float a           = shadowColor.A;
 
@@ -759,8 +765,9 @@ public class FreeTypeFontGenerator : IDisposable
                          g = ( byte )( shadowColor.G * 255 ),
                          b = ( byte )( shadowColor.B * 255 );
 
-                    Buffer< byte > mainPixels   = mainPixmap.ByteBuffer;
-                    Buffer< byte > shadowPixels = shadowPixmap.ByteBuffer;
+                    // Both pixmaps are RGBA8888: bytes R, G, B, A.
+                    byte[] mainPixels   = mainPixmap.PixelData;
+                    byte[] shadowPixels = shadowPixmap.PixelData;
 
                     for ( var y = 0; y < mainH; y++ )
                     {
@@ -769,7 +776,7 @@ public class FreeTypeFontGenerator : IDisposable
                         for ( var x = 0; x < mainW; x++ )
                         {
                             int mainPixel = ( ( mainW * y ) + x ) * 4;
-                            int mainA     = mainPixels.GetInt( mainPixel + 3 );
+                            int mainA     = mainPixels[ mainPixel + 3 ];
 
                             if ( mainA == 0 )
                             {
@@ -777,10 +784,10 @@ public class FreeTypeFontGenerator : IDisposable
                             }
 
                             int shadowPixel = ( shadowRow + x ) * 4;
-                            shadowPixels.PutInt( shadowPixel, r );
-                            shadowPixels.PutInt( shadowPixel + 1, g );
-                            shadowPixels.PutInt( shadowPixel + 2, b );
-                            shadowPixels.PutInt( shadowPixel + 3, ( byte )( ( mainA & 0xff ) * a ) );
+                            shadowPixels[ shadowPixel ]     = r;
+                            shadowPixels[ shadowPixel + 1 ] = g;
+                            shadowPixels[ shadowPixel + 2 ] = b;
+                            shadowPixels[ shadowPixel + 3 ] = ( byte )( mainA * a );
                         }
                     }
                 }
@@ -815,6 +822,9 @@ public class FreeTypeFontGenerator : IDisposable
                     Blending = Pixmap.BlendType.None
                 };
 
+                // Pixmap's constructor fills with opaque white; padding must be transparent.
+                Array.Clear( padPixmap.PixelData );
+
                 padPixmap.DrawPixmap( mainPixmap, parameter.PadLeft, parameter.PadTop );
                 mainPixmap.Dispose();
                 mainPixmap = padPixmap;
@@ -844,21 +854,39 @@ public class FreeTypeFontGenerator : IDisposable
 
         if ( _bitmapped )
         {
-            mainPixmap.SetColor( Color.Clear );
-            mainPixmap.FillWithCurrentColor();
+            // Fixed-size (bitmap) fonts: redraw the 1-bit glyph as plain white on transparent.
+            // Read the bitmap from the current glyph; mainBitmap may belong to a disposed glyph.
+            FreeType.Bitmap bitmap = mainGlyph.GetBitmap();
 
-//            byte[] buf = mainBitmap.GetBuffer();
+            if ( ( bitmap.GetPixelMode() == FreeType.FtPixelModeMono ) && mainPixmap.IsRGBA8888() )
+            {
+                byte[] buf    = bitmap.GetBuffer();
+                byte[] pixels = mainPixmap.PixelData;
+                int    pitch  = Math.Abs( bitmap.GetPitch() );
+                int    width  = Math.Min( glyph.Width + glyph.Xoffset, Math.Min( mainPixmap.Width, bitmap.GetWidth() ) );
+                int    height = Math.Min( glyph.Height, Math.Min( mainPixmap.Height, bitmap.GetRows() ) );
 
-//            for ( var h = 0; h < glyph.Height; h++ )
-//            {
-//                int idx = h * mainBitmap.GetPitch();
+                Array.Clear( pixels );
 
-//                for ( var w = 0; w < ( glyph.Width + glyph.Xoffset ); w++ )
-//                {
-//TODO:                    var bit = ( buf.GetInt( idx + ( w / 8 ) ) >>> ( 7 - ( w % 8 ) ) ) & 1;
-//TODO:                    mainPixmap.SetPixel( w, h, bit == 1 ? Color.White : Color.Clear );
-//                }
-//            }
+                for ( var h = 0; h < height; h++ )
+                {
+                    int idx = h * pitch;
+
+                    for ( var w = 0; w < width; w++ )
+                    {
+                        int bit = ( buf[ idx + ( w / 8 ) ] >> ( 7 - ( w % 8 ) ) ) & 1;
+
+                        if ( bit == 1 )
+                        {
+                            int p = ( ( h * mainPixmap.Width ) + w ) * 4;
+                            pixels[ p ]     = 0xff;
+                            pixels[ p + 1 ] = 0xff;
+                            pixels[ p + 2 ] = 0xff;
+                            pixels[ p + 3 ] = 0xff;
+                        }
+                    }
+                }
+            }
         }
 
         Rectangle? rect = packer.Pack( mainPixmap );

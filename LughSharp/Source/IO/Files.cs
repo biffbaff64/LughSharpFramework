@@ -614,6 +614,31 @@ public class Files : IFiles
     }
 
     /// <summary>
+    /// Indicate if an path is a file or folder. If the path does not exists the
+    /// method returns false.
+    /// </summary>
+    /// <param name="path"> The path to check. </param>
+    /// <returns>
+    /// ( true, true ) if the path is a folder, ( false, true ) if the path is a file,
+    /// ( false, false ) if the path does not exists.
+    /// </returns>
+    public static (bool isFolder, bool success) IsFileOrFolder( string path )
+    {
+        try
+        {
+            var attr = File.GetAttributes( path );
+
+            return attr.HasFlag( FileAttributes.Directory )
+                       ? ( true, true )
+                       : ( false, true );
+        }
+        catch ( FileNotFoundException )
+        {
+            return ( false, false );
+        }
+    }
+
+    /// <summary>
     /// Removes the specified file extension from the given file name, if it exists.
     /// </summary>
     /// <param name="filename">

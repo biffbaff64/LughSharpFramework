@@ -24,6 +24,7 @@
         <PackageReference Include="JetBrains.Annotations" />
         <PackageReference Include="Newtonsoft.Json" />
         <PackageReference Include="RestSharp" />
+        <PackageReference Include="FreeTypeSharp" />
         <PackageReference Include="SharpZipLib" />
         <PackageReference Include="SixLabors.ImageSharp" />
         <PackageReference Include="System.Drawing.Common" />
