@@ -150,20 +150,14 @@ public class FreeTypeFontGenerator : IDisposable
     /// <exception cref="LughRuntimeException"> Thrown if loading failed. </exception>
     public FreeTypeFontGenerator( FileInfo fontFile, int faceIndex = 0 )
     {
-        TraceLog.Checkpoint();
         _name = Path.GetFileNameWithoutExtension( fontFile.Name );
-        TraceLog.Debug( $"fontFile Name: {fontFile.FullName}" );
         _library = FreeType.InitFreeType();
-        TraceLog.Checkpoint();
         _face = _library.NewFace( fontFile, faceIndex );
-        TraceLog.Checkpoint();
 
         if ( CheckForBitmapFont() )
         {
             return;
         }
-
-        TraceLog.Checkpoint();
 
         SetPixelSizes( 0, 15 );
 

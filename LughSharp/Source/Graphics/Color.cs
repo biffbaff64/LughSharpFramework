@@ -86,22 +86,22 @@ public class Color : ICloneable, IEquatable< Color >
     /// <summary>
     /// Red Color Component
     /// </summary>
-    public float R { get; private set; }
+    public float R { get; set; }
 
     /// <summary>
     /// Green Color Component
     /// </summary>
-    public float G { get; private set; }
+    public float G { get; set; }
 
     /// <summary>
     /// Blue Color Component
     /// </summary>
-    public float B { get; private set; }
+    public float B { get; set; }
 
     /// <summary>
     /// Alpha Color Component
     /// </summary>
-    public float A { get; private set; }
+    public float A { get; set; }
 
     /// <summary>
     /// Color Components packed into a <b>uint</b>, stored in RGBA format.
