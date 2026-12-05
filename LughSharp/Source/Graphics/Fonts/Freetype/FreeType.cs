@@ -125,13 +125,18 @@ public unsafe class FreeType
     // ========================================================================
 
     // FreeType has no "last error" API; LibGDX's JNI glue keeps one, and so do we.
-    [ThreadStatic]
-    private static FT_Error _lastError;
+    [ThreadStatic] private static FT_Error _lastError;
 
-    /// <summary>Returns the error code of the most recent failed FreeType call on this thread.</summary>
+    [ThreadStatic] private static Library? _library;
+
+    /// <summary>
+    /// Returns the error code of the most recent failed FreeType call on this thread.
+    /// </summary>
     public static int GetLastErrorCode() => ( int )_lastError;
 
-    /// <summary>Records <paramref name="error"/> and returns <c>true</c> if it indicates success.</summary>
+    /// <summary>
+    /// Records <paramref name="error"/> and returns <c>true</c> if it indicates success.
+    /// </summary>
     private static bool Check( FT_Error error )
     {
         if ( error == FT_Error.FT_Err_Ok )
@@ -150,14 +155,22 @@ public unsafe class FreeType
     {
         FT_LibraryRec_* library;
 
+        if ( _library != null )
+        {
+            return _library;
+        }
+
         if ( !Check( FT_Init_FreeType( &library ) ) || ( library == null ) )
         {
-            throw new LughRuntimeException( $"Couldn't initialize FreeType library, FreeType error: {LastErrorText}" );
+            throw new
+                LughRuntimeException( $"Couldn't initialize FreeType library, FreeType error: {LastErrorText}" );
         }
 
         TraceLog.Debug( $"Freetype initialized successfully. Address: {( IntPtr )library}" );
 
-        return new Library( ( IntPtr )library );
+        _library = new Library( ( IntPtr )library );
+        
+        return _library;
     }
 
     private static int Encode( char a, char b, char c, char d )
@@ -197,8 +210,6 @@ public unsafe class FreeType
 
         public Face NewFace( FileInfo fontFile, int faceIndex )
         {
-            TraceLog.Checkpoint();
-
             byte[]? data = null;
 
             try
@@ -239,8 +250,6 @@ public unsafe class FreeType
 
         public Face NewMemoryFace( byte[] buffer, int faceIndex )
         {
-            TraceLog.Checkpoint();
-
             IntPtr unmanagedBuffer = Marshal.AllocHGlobal( buffer.Length );
             Marshal.Copy( buffer, 0, unmanagedBuffer, buffer.Length );
 
@@ -264,8 +273,6 @@ public unsafe class FreeType
 
         public Stroker CreateStroker()
         {
-            TraceLog.Checkpoint();
-
             FT_StrokerRec_* stroker;
 
             if ( !Check( FT_Stroker_New( Rec, &stroker ) ) || ( stroker == null ) )
@@ -372,7 +379,8 @@ public unsafe class FreeType
 
         public bool SetCharSize( int charWidth, int charHeight, int horzResolution, int vertResolution )
         {
-            return Check( FT_Set_Char_Size( Rec, charWidth, charHeight, ( uint )horzResolution, ( uint )vertResolution ) );
+            return Check( FT_Set_Char_Size( Rec, charWidth, charHeight, ( uint )horzResolution,
+                                            ( uint )vertResolution ) );
         }
 
         public bool SetPixelSizes( int pixelWidth, int pixelHeight )
@@ -559,7 +567,8 @@ public unsafe class FreeType
             var glyph = ( FT_GlyphRec_* )Address;
 
             // On failure FreeType leaves the original glyph in place.
-            if ( !Check( FT_Glyph_StrokeBorder( &glyph, ( FT_StrokerRec_* )stroker.Address, inside ? ( byte )1 : ( byte )0, 1 ) ) )
+            if ( !Check( FT_Glyph_StrokeBorder( &glyph, ( FT_StrokerRec_* )stroker.Address,
+                                                inside ? ( byte )1 : ( byte )0, 1 ) ) )
             {
                 throw new LughRuntimeException( $"Couldn't stroke glyph, FreeType error: {LastErrorText}" );
             }
@@ -699,8 +708,8 @@ public unsafe class FreeType
               && ( pixelMode == FtPixelModeGray )
               && ( Math.Abs( gamma - 1f ) < NumberUtils.FloatTolerance ) )
             {
-                var alphaPixmap = new Pixmap( width, rows, LughFormat.Alpha );
-                byte[] dst = alphaPixmap.PixelData;
+                var    alphaPixmap = new Pixmap( width, rows, LughFormat.Alpha );
+                byte[] dst         = alphaPixmap.PixelData;
 
                 for ( var y = 0; y < rows; y++ )
                 {
@@ -726,8 +735,8 @@ public unsafe class FreeType
             {
                 alphaTable[ coverage ] = coverage switch
                                          {
-                                             0   => 0,
-                                             255 => a,
+                                             0     => 0,
+                                             255   => a,
                                              var _ => ( byte )( a * MathF.Pow( coverage / 255f, gamma ) ),
                                          };
             }

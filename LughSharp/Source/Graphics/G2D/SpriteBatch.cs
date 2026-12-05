@@ -1603,6 +1603,9 @@ public class SpriteBatch : IBatch
     {
         lock ( _lockObject )
         {
+//            TraceLog.Debug( $"{regionX},{regionY},{regionWidth},{regionHeight},"
+//                          + $"{originX},{originY},{scaleX},{scaleY},{rotation}" );
+            
             Validate( textureRegion );
 
             Texture2D? texture = textureRegion.Texture;
@@ -1634,12 +1637,19 @@ public class SpriteBatch : IBatch
             }
 
             // construct corner points, start from top left and go counter clockwise
+            // -- Top left --
             float p1X = fx;
             float p1Y = fy;
+
+            // -- Bottom left --
             float p2X = fx;
             float p2Y = fy2;
+
+            // -- Bottom right --
             float p3X = fx2;
             float p3Y = fy2;
+
+            // -- Top right --
             float p4X = fx2;
             float p4Y = fy;
 
@@ -1747,9 +1757,13 @@ public class SpriteBatch : IBatch
     /// <param name="scaleY"> The scaling factor in the y-direction. </param>
     /// <param name="rotation"> The angle of counter clockwise rotation of the rectangle around originX, originY. </param>
     /// <param name="clockwise"> Whether the rotation should be clockwise or counter clockwise. </param>
-    public void Draw( TextureRegion textureRegion, int regionX, int regionY, int regionWidth, int regionHeight,
-                      int originX,
-                      int originY, float scaleX, float scaleY, float rotation, bool clockwise )
+    public void Draw( TextureRegion textureRegion,
+                      int regionX, int regionY,
+                      int regionWidth, int regionHeight,
+                      int originX, int originY,
+                      float scaleX, float scaleY,
+                      float rotation,
+                      bool clockwise )
     {
         lock ( _lockObject )
         {

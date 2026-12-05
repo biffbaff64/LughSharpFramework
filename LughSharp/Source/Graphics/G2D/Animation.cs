@@ -22,6 +22,8 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
+using System.Collections;
+
 namespace LughSharp.Source.Graphics.G2D;
 
 /// <summary>
@@ -72,12 +74,18 @@ public enum AnimationMode
 // ============================================================================
 
 [PublicAPI]
-public class Animation< T >
+public class Animation< T > : IEnumerable< T >
 {
     /// <summary>
     /// The animation play mode.
     /// </summary>
     public AnimationMode PlayMode { get; set; } = AnimationMode.Normal;
+
+    /// <summary>
+    /// the duration of the entire animation, (number of frames x frame duration),
+    /// in seconds.
+    /// </summary>
+    public float AnimationDuration { get; private set; }
 
     /// <summary>
     /// The duration of a frame in seconds.
@@ -93,21 +101,17 @@ public class Animation< T >
     }
 
     /// <summary>
-    /// the duration of the entire animation, (number of frames x frame duration),
-    /// in seconds.
-    /// </summary>
-    public float AnimationDuration { get; private set; }
-
-    /// <summary>
     /// The keyframes[] array where all the frames of the animation are stored.
     /// </summary>
-    public T[] KeyFrames
+    public required T[] KeyFrames
     {
         get;
         set
         {
+            Guard.Against.Null( value );
+            
             field             = value;
-            AnimationDuration = field.Length * FrameDuration;
+            AnimationDuration = value.Length * FrameDuration;
         }
     }
 
@@ -119,14 +123,25 @@ public class Animation< T >
     // ========================================================================
 
     /// <summary>
+    /// Default constructor. Can be used to create an empty animation, or used
+    /// with an object initializer to set the frame duration and key frames.
+    /// </summary>
+    public Animation()
+    {
+    }
+
+    /// <summary>
     /// Constructor, storing the frame duration and animation frames.
     /// </summary>
     /// <param name="frameDuration"> The desired time between frames in seconds. </param>
     /// <param name="keyFrames"> A List holding the animation frames. </param>
     public Animation( float frameDuration, List< T > keyFrames )
     {
-        FrameDuration = frameDuration;
+        Guard.Against.NullOrEmpty( keyFrames );
+        Guard.Against.NegativeOrZero( frameDuration );
+        
         KeyFrames     = keyFrames.ToArray();
+        FrameDuration = frameDuration;
     }
 
     /// <summary>
@@ -152,8 +167,11 @@ public class Animation< T >
     /// <param name="keyFrames"> the objects representing the frames.</param>
     public Animation( float frameDuration, T[] keyFrames )
     {
-        FrameDuration = frameDuration;
+        Guard.Against.NullOrEmpty( keyFrames );
+        Guard.Against.NegativeOrZero( frameDuration );
+
         KeyFrames     = keyFrames;
+        FrameDuration = frameDuration;
     }
 
     /// <summary>
@@ -210,15 +228,16 @@ public class Animation< T >
     /// </summary>
     public int GetKeyFrameIndex( float stateTime )
     {
-        if ( KeyFrames.Length == 1 )
+        if ( ( KeyFrames.Length == 1 ) || ( PlayMode == AnimationMode.None ) )
         {
             return 0;
         }
 
-        var frameNumber = ( int )( stateTime / FrameDuration );
+        int frameNumber = ( int )( stateTime / FrameDuration );
 
         switch ( PlayMode )
         {
+            // Runs through the animation from position 0, then stops.
             case AnimationMode.Normal:
             {
                 frameNumber = Math.Min( KeyFrames.Length - 1, frameNumber );
@@ -226,6 +245,7 @@ public class Animation< T >
                 break;
             }
 
+            // Loops through the animation.
             case AnimationMode.Loop:
             {
                 frameNumber %= KeyFrames.Length;
@@ -233,6 +253,7 @@ public class Animation< T >
                 break;
             }
 
+            // Loops through the animation from position 0 to the end, and then back again.
             case AnimationMode.LoopPingpong:
             {
                 frameNumber %= ( KeyFrames.Length * 2 ) - 2;
@@ -245,6 +266,7 @@ public class Animation< T >
                 break;
             }
 
+            // Loops through the animation randomly.
             case AnimationMode.LoopRandom:
             {
                 var lastFrameNumber = ( int )( _lastStateTime / FrameDuration );
@@ -256,6 +278,7 @@ public class Animation< T >
                 break;
             }
 
+            // Runs through the animation in reverse and then stops.
             case AnimationMode.Reversed:
             {
                 frameNumber = Math.Max( KeyFrames.Length - frameNumber - 1, 0 );
@@ -263,12 +286,19 @@ public class Animation< T >
                 break;
             }
 
+            // Loops through the animation in reverse.
             case AnimationMode.LoopReversed:
             {
                 frameNumber %= KeyFrames.Length;
                 frameNumber =  KeyFrames.Length - frameNumber - 1;
 
                 break;
+            }
+
+            // Unknown animation mode.
+            default:
+            {
+                throw new ArgumentOutOfRangeException();
             }
         }
 
@@ -289,6 +319,27 @@ public class Animation< T >
         var frameNumber = ( int )( stateTime / FrameDuration );
 
         return ( KeyFrames.Length - 1 ) < frameNumber;
+    }
+
+    /// <summary>
+    /// an enumerator that iterates through the collection.
+    /// </summary>
+    /// <returns>An enumerator that can be used to iterate through the collection.</returns>
+    public IEnumerator< T > GetEnumerator()
+    {
+        return ( ( IEnumerable< T > )KeyFrames ).GetEnumerator();
+    }
+
+    /// <summary>
+    /// Returns an enumerator that iterates through a collection.
+    /// </summary>
+    /// <returns>
+    /// An <see cref="T:System.Collections.IEnumerator" /> object that can be used to
+    /// iterate through the collection.
+    /// </returns>
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return GetEnumerator();
     }
 }
 

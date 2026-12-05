@@ -125,7 +125,7 @@ public class Guard
         /// </summary>
         /// <param name="collection"></param>
         /// <param name="argumentName"></param>
-        public static void NullOrEmpty( ICollection collection,
+        public static void NullOrEmpty( ICollection? collection,
                                         [CallerArgumentExpression( nameof( collection ) )]
                                         string argumentName = "" )
         {
@@ -168,6 +168,22 @@ public class Guard
         }
 
         /// <summary>
+        /// Throws ArgumentException if <paramref name="value"/> is &lt;= 0.
+        /// Provides a clear error message with the argumentName.
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="argumentName"></param>
+        public static void NegativeOrZero( float value,
+                                           [CallerArgumentExpression( nameof( value ) )]
+                                           string argumentName = "" )
+        {
+            if ( value <= 0 )
+            {
+                throw new LughRuntimeException( $"{argumentName} must be greater than zero: {value}" );
+            }
+        }
+
+        /// <summary>
         /// Throws ArgumentException if <paramref name="value"/> is out of range.
         /// Provides a clear error message with the argumentName.
         /// </summary>
@@ -182,7 +198,27 @@ public class Guard
             if ( ( value < minimum ) || ( value > maximum ) )
             {
                 argumentName += $": {value}";
-                
+
+                throw new ArgumentOutOfRangeException( argumentName );
+            }
+        }
+
+        /// <summary>
+        /// Throws ArgumentException if <paramref name="value"/> is out of range.
+        /// Provides a clear error message with the argumentName.
+        /// </summary>
+        /// <param name="value"> The value to range check. </param>
+        /// <param name="minimum"> The minimum allowed value. </param>
+        /// <param name="maximum"> The maximim allowed value. </param>
+        /// <param name="argumentName"> The name of the passed argument ( optional ).</param>
+        public static void OutOfRange( float value, float minimum, float maximum,
+                                       [CallerArgumentExpression( nameof( value ) )]
+                                       string argumentName = "" )
+        {
+            if ( ( value < minimum ) || ( value > maximum ) )
+            {
+                argumentName += $": {value}";
+
                 throw new ArgumentOutOfRangeException( argumentName );
             }
         }

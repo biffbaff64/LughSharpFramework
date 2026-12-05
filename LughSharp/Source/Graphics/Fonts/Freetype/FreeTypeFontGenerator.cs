@@ -160,8 +160,6 @@ public class FreeTypeFontGenerator : IDisposable
         }
 
         SetPixelSizes( 0, 15 );
-
-        TraceLog.Checkpoint();
     }
 
     /// <summary>

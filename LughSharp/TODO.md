@@ -407,6 +407,7 @@ LUGHSHARP/SOURCE/GRAPHICS/CAMERAS
       ----   ----   ------
     - DONE - DONE - DONE - Camera
     - DONE - DONE - DONE - CameraData
+    - DONE - DONE - DONE - CameraUtils
     - DONE - DONE - DONE - IGameCamera
     - DONE - DONE - DONE - OrthographicCamera
     - DONE - DONE - DONE - OrthographicGameCamera
@@ -428,7 +429,7 @@ LUGHSHARP/SOURCE/GRAPHICS/FONTS
     - DONE - DONE - DONE - Glyph
     - DONE - DONE - DONE - GlyphLayout
 
-LUGHSHARP/SOURCE/GRAPHICS/FONTS/FREETYPE - TEMPORARILY SHELVED
+LUGHSHARP/SOURCE/GRAPHICS/FONTS/FREETYPE
 ----------------------------------------
 
     These classes do not need to be completed as yet.
@@ -437,10 +438,10 @@ LUGHSHARP/SOURCE/GRAPHICS/FONTS/FREETYPE - TEMPORARILY SHELVED
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - IP   - IP   - DONE - FreeType
-    - IP   - IP   - DONE - FreeTypeFontGenerator
-    - IP   - IP   - DONE - FreeTypeFontGeneratorLoader
-    - IP   - IP   - DONE - FreeTypeFontLoader
+    - DONE - DONE - DONE - FreeType
+    - DONE - DONE - DONE - FreeTypeFontGenerator
+    - DONE - DONE - DONE - FreeTypeFontGeneratorLoader
+    - DONE - DONE - DONE - FreeTypeFontLoader
 
 
 LUGHSHARP/SOURCE/GRAPHICS/FRAMEBUFFERS
@@ -972,6 +973,98 @@ LUGHSHARP/SOURCE/MATH/COLLISION
     - DONE - DONE - DONE - Ray
     -      -      - DONE - Segment
     -      -      - DONE - Sphere
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+LUGHPHYSICS
+-----------
+
+    CODE    DOCU    FOOTER
+    ----    ----    ------
+    -      -      -      - Body
+    -      -      -      - BodyDef
+    -      -      -      - Box2D
+    -      -      -      - Box2DDebugRenderer
+    -      -      -      - Contact
+    -      -      -      - ContactImpulse
+    -      -      -      - Filter
+    -      -      -      - Fixture
+    -      -      -      - IContactFilter
+    -      -      -      - IContactListener
+    -      -      -      - IDestructionListener
+    -      -      -      - IQueryCallback
+    -      -      -      - IRayCastCallback
+    -      -      -      - LockPolyfill
+    -      -      -      - Manifold
+    -      -      -      - MassData
+    -      -      -      - PhysicsContants
+    -      -      -      - Transform
+    -      -      -      - World
+    -      -      -      - WorldManifold
+
+LUGHPHYSICS/GRAPHICS
+--------------------
+
+    CODE    DOCU    FOOTER
+    ----    ----    ------
+    -      -      -      - ParticleEmitterBox2D
+
+LUGHPHYSICS/JOINTS
+------------------
+
+    CODE    DOCU    FOOTER
+    ----    ----    ------
+    -      -      -      - DistanceJoint
+    -      -      -      - DistanceJointDef
+    -      -      -      - FrictionJoint
+    -      -      -      - FrictionJointDef
+    -      -      -      - GearJoint
+    -      -      -      - GearJointDef
+    -      -      -      - Joint
+    -      -      -      - JointDef
+    -      -      -      - JointEdge
+    -      -      -      - MotorJoint
+    -      -      -      - MotorJointDef
+    -      -      -      - MouseJoint
+    -      -      -      - MouseJointDef
+    -      -      -      - PrismaticJoint
+    -      -      -      - PrismaticJointDef
+    -      -      -      - PulleyJoint
+    -      -      -      - PulleyJointDef
+    -      -      -      - RevoluteJoint
+    -      -      -      - RevoluteJointDef
+    -      -      -      - RopeJoint
+    -      -      -      - RopeJointDef
+    -      -      -      - WeldJoint
+    -      -      -      - WeldJointDef
+    -      -      -      - WheelJoint
+    -      -      -      - WheelJointDef
+
+LUGHPHYSICS/SHAPES
+------------------
+
+    CODE    DOCU    FOOTER
+    ----    ----    ------
+    -      -      -      - ChainShape
+    -      -      -      - CircleShape
+    -      -      -      - EdgeShape
+    -      -      -      - PolygonShape
+    -      -      -      - Shape
+
+LUGHPHYSICS/UTILS
+-----------------
+
+    CODE    DOCU    FOOTER
+    ----    ----    ------
+    - DONE - IP   - DONE - B2BodyDescriptor
+    -      -      -      - BodyBuilder
+    -      -      -      - Box2DContactListener
+    -      -      -      - CollisionFilter
+    -      -      -      - PhysicsBody
+    -      -      -      - PhysicsBodyType
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

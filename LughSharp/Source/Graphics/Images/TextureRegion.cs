@@ -83,7 +83,7 @@ public class TextureRegion
     {
         Texture = texture
                ?? throw new LughRuntimeException( "Cannot create TextureRegion from null texture." );
-        
+
         SetRegion( 0, 0, width, height );
     }
 
@@ -122,7 +122,7 @@ public class TextureRegion
     {
         Texture = texture
                ?? throw new LughRuntimeException( "Cannot create TextureRegion from null texture." );
-        
+
         SetRegionSafe( u, v, u2, v2 );
     }
 
@@ -228,8 +228,13 @@ public class TextureRegion
     /// <summary>
     /// </summary>
     /// <param name="region"></param>
-    public void SetRegion( TextureRegion region )
+    public void SetRegion( TextureRegion? region )
     {
+        if ( region == null )
+        {
+            throw new LughRuntimeException( "Cannot set TextureRegion to null" );
+        }
+
         Texture = region.Texture;
         SetRegion( region.U, region.V, region.U2, region.V2 );
     }

@@ -32,6 +32,12 @@ public class BufferUtils
 {
     //TODO: the byte-by-byte loops in these methods are a performance liability for large
     // vertex/index uploads — replace them with MemoryMarshal.Cast + Span<T>.CopyTo eventually. 
+
+    //TODO:
+    public static long GetUnsafeBufferAddress( Buffer< byte > buffer )
+    {
+        return 0L;
+    }
     
     /// <summary>
     /// Copies the content of the source buffer to the destination buffer.

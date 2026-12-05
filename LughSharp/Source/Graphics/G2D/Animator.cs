@@ -76,9 +76,11 @@ public class Animator
 
             Array.Copy( splits, animFrames, splits.Length );
 
-            var animation = new Animation< TextureRegion >( frameDuration / 6.0f, animFrames )
+            var animation = new Animation< TextureRegion >
             {
-                PlayMode = playMode,
+                FrameDuration = frameDuration / 6f,
+                KeyFrames     = animFrames,
+                PlayMode      = playMode,
             };
 
             return animation;
@@ -114,9 +116,13 @@ public class Animator
 
         Array.Copy( splits, animFrames, splits.Length );
 
-        var animation = new Animation< TextureRegion >( frameDuration / 6f, animFrames )
+        TraceLog.Debug( $"Created animation with {animFrames.Length} frames" );
+
+        var animation = new Animation< TextureRegion >
         {
-            PlayMode = playMode
+            FrameDuration = frameDuration / 6f,
+            KeyFrames     = animFrames,
+            PlayMode      = playMode
         };
 
         return animation;
