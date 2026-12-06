@@ -1003,7 +1003,7 @@ LUGHPHYSICS
     -      -      -      - PhysicsContants
     -      -      -      - Transform
     -      -      -      - World
-    -      -      -      - WorldManifold
+    - DONE - DONE - DONE - WorldManifold
 
 LUGHPHYSICS/GRAPHICS
 --------------------
@@ -1060,11 +1060,11 @@ LUGHPHYSICS/UTILS
     CODE    DOCU    FOOTER
     ----    ----    ------
     - DONE - IP   - DONE - B2BodyDescriptor
-    -      -      -      - BodyBuilder
-    -      -      -      - Box2DContactListener
-    -      -      -      - CollisionFilter
-    -      -      -      - PhysicsBody
-    -      -      -      - PhysicsBodyType
+    - DONE - DONE - DONE - BodyBuilder
+    - DONE - DONE - DONE - Box2DContactListener
+    - DONE - DONE - DONE - CollisionFilter          Needs more descriptive comments
+    - DONE - DONE - DONE - PhysicsBody
+    - DONE - IP   - DONE - PhysicsBodyType
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

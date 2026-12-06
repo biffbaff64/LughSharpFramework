@@ -36,7 +36,7 @@ public enum AnimationMode
     /// No animation mode set.
     /// </summary>
     None,
-    
+
     /// <summary>
     /// Runs through the animation from frame 0 to the last frame, then stops.
     /// </summary>
@@ -85,7 +85,7 @@ public class Animation< T > : IEnumerable< T >
     /// the duration of the entire animation, (number of frames x frame duration),
     /// in seconds.
     /// </summary>
-    public float AnimationDuration { get; private set; }
+    public float AnimationDuration { get; private set; } = 0.0f;
 
     /// <summary>
     /// The duration of a frame in seconds.
@@ -96,9 +96,13 @@ public class Animation< T > : IEnumerable< T >
         set
         {
             field             = value;
-            AnimationDuration = KeyFrames.Length * value;
+            
+            if ( KeyFrames.Length > 0 )
+            {
+                AnimationDuration = KeyFrames.Length * value;
+            }
         }
-    }
+    } = 0.0f;
 
     /// <summary>
     /// The keyframes[] array where all the frames of the animation are stored.
@@ -109,11 +113,11 @@ public class Animation< T > : IEnumerable< T >
         set
         {
             Guard.Against.Null( value );
-            
+
             field             = value;
             AnimationDuration = value.Length * FrameDuration;
         }
-    }
+    } = [ ];
 
     // ========================================================================
 
@@ -139,7 +143,7 @@ public class Animation< T > : IEnumerable< T >
     {
         Guard.Against.NullOrEmpty( keyFrames );
         Guard.Against.NegativeOrZero( frameDuration );
-        
+
         KeyFrames     = keyFrames.ToArray();
         FrameDuration = frameDuration;
     }
@@ -192,14 +196,14 @@ public class Animation< T > : IEnumerable< T >
         if ( looping && ( PlayMode is AnimationMode.Normal or AnimationMode.Reversed ) )
         {
             PlayMode = PlayMode == AnimationMode.Normal
-                ? AnimationMode.Loop
-                : AnimationMode.LoopReversed;
+                           ? AnimationMode.Loop
+                           : AnimationMode.LoopReversed;
         }
         else if ( !looping && !( PlayMode is AnimationMode.Normal or AnimationMode.Reversed ) )
         {
             PlayMode = PlayMode == AnimationMode.LoopReversed
-                ? AnimationMode.Reversed
-                : AnimationMode.Loop;
+                           ? AnimationMode.Reversed
+                           : AnimationMode.Loop;
         }
 
         T frame = GetKeyFrame( stateTime );
@@ -272,8 +276,8 @@ public class Animation< T > : IEnumerable< T >
                 var lastFrameNumber = ( int )( _lastStateTime / FrameDuration );
 
                 frameNumber = lastFrameNumber != frameNumber
-                    ? MathUtils.Random( KeyFrames.Length - 1 )
-                    : _lastFrameNumber;
+                                  ? MathUtils.Random( KeyFrames.Length - 1 )
+                                  : _lastFrameNumber;
 
                 break;
             }

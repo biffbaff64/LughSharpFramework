@@ -116,8 +116,6 @@ public class Animator
 
         Array.Copy( splits, animFrames, splits.Length );
 
-        TraceLog.Debug( $"Created animation with {animFrames.Length} frames" );
-
         var animation = new Animation< TextureRegion >
         {
             FrameDuration = frameDuration / 6f,
