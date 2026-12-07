@@ -984,25 +984,28 @@ LUGHPHYSICS
 
     CODE    DOCU    FOOTER
     ----    ----    ------
-    -      -      -      - Body
-    -      -      -      - BodyDef
-    -      -      -      - Box2D
-    -      -      -      - Box2DDebugRenderer
-    -      -      -      - Contact
+    - DONE - DONE - DONE - Body
+    - DONE - DONE - DONE - BodyDef
+    - DONE - DONE - DONE - Box2D
+    - DONE - IP   - DONE - Box2DDebugRenderer
+    - DONE - IP   - DONE - Contact
     -      -      -      - ContactImpulse
-    -      -      -      - Filter
-    -      -      -      - Fixture
+    - DONE - DONE - DONE - Filter
+    - DONE - IP   - DONE - Fixture
+    - DONE - DONE - DONE - FixtureDef
     -      -      -      - IContactFilter
     -      -      -      - IContactListener
     -      -      -      - IDestructionListener
     -      -      -      - IQueryCallback
-    -      -      -      - IRayCastCallback
-    -      -      -      - LockPolyfill
-    -      -      -      - Manifold
-    -      -      -      - MassData
-    -      -      -      - PhysicsContants
-    -      -      -      - Transform
-    -      -      -      - World
+    - DONE - IP   - DONE - IRayCastCallback
+    - DONE - IP   - DONE - LockPolyfill
+    - DONE - IP   - DONE - Manifold
+    - DONE - IP   - DONE - ManifoldPoint
+    - DONE - DONE - DONE - MassData
+    - DONE - DONE - DONE - NativeScratch
+    - DONE - DONE - DONE - PhysicsContants
+    - DONE - DONE - DONE - Transform
+    - DONE - IP   - DONE - World
     - DONE - DONE - DONE - WorldManifold
 
 LUGHPHYSICS/GRAPHICS
@@ -1010,7 +1013,7 @@ LUGHPHYSICS/GRAPHICS
 
     CODE    DOCU    FOOTER
     ----    ----    ------
-    -      -      -      - ParticleEmitterBox2D
+    - DONE - IP   - DONE - ParticleEmitterBox2D
 
 LUGHPHYSICS/JOINTS
 ------------------
@@ -1052,7 +1055,7 @@ LUGHPHYSICS/SHAPES
     -      -      -      - CircleShape
     -      -      -      - EdgeShape
     -      -      -      - PolygonShape
-    -      -      -      - Shape
+    - DONE - IP   - DONE - Shape
 
 LUGHPHYSICS/UTILS
 -----------------
