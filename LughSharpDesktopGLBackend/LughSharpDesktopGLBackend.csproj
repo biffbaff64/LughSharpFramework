@@ -3,7 +3,24 @@
     <!-- Shared settings (target frameworks, language, nullable, package metadata) live in ..\Directory.Build.props. -->
     <!-- Package versions live in ..\Directory.Packages.props. -->
 
+    <PropertyGroup>
+        <AssemblyName>LughSharpDesktopGLBackend</AssemblyName>
+        <RootNamespace>LughSharpDesktopGLBackend</RootNamespace>
+        <PackageId>LughSharpDesktopGLBackend</PackageId>
+        <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+        <Title>LughSharp Desktop GL Backend</Title>
+        <Version>0.2.0</Version>
+        <AssemblyVersion>0.0.0.1</AssemblyVersion>
+        <FileVersion>0.0.0.1</FileVersion>
+        <Description>Windows Desktop (OpenGL / GLFW) Backend for LughSharpFramework.</Description>
+        <PackageTags>CSharp;2D;Framework;OpenGL;GLFW;Desktop;LughSharp;</PackageTags>
+        <PackageReleaseNotes>Initial release</PackageReleaseNotes>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>lughicon.png</PackageIcon>
+    </PropertyGroup>
+
     <ItemGroup>
+        <!-- Becomes a NuGet dependency on the LughSharp package (same version as LughSharp.csproj) when packed. -->
         <ProjectReference Include="..\LughSharp\LughSharp.csproj"/>
     </ItemGroup>
 
@@ -11,6 +28,11 @@
         <PackageReference Include="DotGLFW" />
         <PackageReference Include="JetBrains.Annotations" />
         <PackageReference Include="System.Drawing.Common" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\README.md" Pack="true" PackagePath="\"/>
+        <None Include="..\LughSharp\assets\lughicon.png" Pack="true" PackagePath="\" Visible="false"/>
     </ItemGroup>
 
 </Project>

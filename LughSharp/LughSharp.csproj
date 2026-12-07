@@ -8,29 +8,29 @@
         <RootNamespace>LughSharp</RootNamespace>
         <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
         <Title>LughSharp</Title>
-        <Version>0.1.0</Version>
+        <Version>0.2.0</Version>
         <AssemblyVersion>0.0.0.1</AssemblyVersion>
         <FileVersion>0.0.0.1</FileVersion>
         <Description>C# 2D/3D Game Framework.</Description>
         <PackageTags>CSharp;2D;Framework;OpenGL;</PackageTags>
-        <PackageReleaseNotes>Release v0.1.0 for use with my game project. This will most likely still have issues and they will be fixed along the way</PackageReleaseNotes>
+        <PackageReleaseNotes>Release v0.2.0 for use with my game project. This will most likely still have issues and they will be fixed along the way</PackageReleaseNotes>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <!--        <PackageIcon>lughicon.png</PackageIcon>-->
+        <PackageIcon>lughicon.png</PackageIcon>
         <UserSecretsId>15077a63-55d3-46e9-b882-0b5cf985e7cc</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="DotGLFW" />
-        <PackageReference Include="JetBrains.Annotations" />
-        <PackageReference Include="Newtonsoft.Json" />
-        <PackageReference Include="RestSharp" />
-        <PackageReference Include="FreeTypeSharp" />
-        <PackageReference Include="SharpZipLib" />
-        <PackageReference Include="SixLabors.ImageSharp" />
-        <PackageReference Include="System.Drawing.Common" />
-        <PackageReference Include="System.IO.Abstractions" />
-        <PackageReference Include="System.IO.Hashing" />
-        <PackageReference Include="System.Text.Json" />
+        <PackageReference Include="DotGLFW"/>
+        <PackageReference Include="JetBrains.Annotations"/>
+        <PackageReference Include="Newtonsoft.Json"/>
+        <PackageReference Include="RestSharp"/>
+        <PackageReference Include="FreeTypeSharp"/>
+        <PackageReference Include="SharpZipLib"/>
+        <PackageReference Include="SixLabors.ImageSharp"/>
+        <PackageReference Include="System.Drawing.Common"/>
+        <PackageReference Include="System.IO.Abstractions"/>
+        <PackageReference Include="System.IO.Hashing"/>
+        <PackageReference Include="System.Text.Json"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -41,6 +41,7 @@
 
     <ItemGroup>
         <None Include="..\README.md" Pack="true" PackagePath="\"/>
+        <None Include="assets\lughicon.png" Pack="true" PackagePath=""/>
     </ItemGroup>
 
     <!-- Native libraries. -->
@@ -55,11 +56,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="Source\Input\Controllers\Mappings\" />
+        <Folder Include="Source\Input\Controllers\Mappings\"/>
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="LughSharp.SmokeTest" />
+        <InternalsVisibleTo Include="LughSharp.SmokeTest"/>
     </ItemGroup>
 
 </Project>
