@@ -54,7 +54,7 @@ public class Button : Table, IDisableable, IStyleable< ButtonStyle >
     /// The button remains in this state until acted upon again. Examples include
     /// filter buttons, toggle buttons, or menu selections.
     /// </summary>
-    public bool IsChecked { get; private set; }
+    public bool IsChecked { get; set; }
 
     public bool                   IsDisabled    { get; set; }
     public ButtonGroup< Button >? ButtonGroup   { get; set; }

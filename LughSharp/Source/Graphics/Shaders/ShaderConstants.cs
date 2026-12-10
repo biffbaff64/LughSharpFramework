@@ -25,24 +25,30 @@
 namespace LughSharp.Source.Graphics.Shaders;
 
 /// <summary>
-/// Names of the standard vertex attributes, uniforms and varyings used by the frameworks
-/// shaders. These must match the names written in the GLSL sources; if a name drifts,
+/// Names of the standard vertex attributes, uniforms and varyings used by the
+/// frameworks shaders.
+/// <para>
+/// These names must match the names written in the GLSL sources; if a name drifts,
 /// <see cref="ShaderProgram"/> logs the missing attribute or uniform (Debug builds).
+/// </para>
 /// </summary>
 [PublicAPI]
 public class ShaderConstants
 {
+    // ----- Attributes -----
     public const string AColor     = "a_color";
     public const string APosition  = "a_position";
     public const string ATexCoord  = "a_texCoord";
     public const string ATexCoord0 = "a_texCoord0";
 
+    // ----- Uniforms -----
     public const string UProjectionMatrix = "u_projectionMatrix";
     public const string UViewMatrix       = "u_viewMatrix";
     public const string UModelMatrix      = "u_modelMatrix";
     public const string UTexture          = "u_texture";
     public const string UCombinedMatrix   = "u_combinedMatrix";
 
+    // ----- Varyings -----
     public const string VTextureCoordinates = "v_texCoords";
     public const string VVcolor             = "v_color";
     public const string VFragColor          = "fragColor";

@@ -107,8 +107,6 @@ public class ShaderProgram : IDisposable
     {
     }
 
-    // ========================================================================
-
     /// <summary>
     /// Loads and compiles the shaders, creates a new program and links the shaders.
     /// </summary>
@@ -152,13 +150,6 @@ public class ShaderProgram : IDisposable
         Engine.GL.DeleteShader( _vertexShaderHandle );
         Engine.GL.DeleteShader( _fragmentShaderHandle );
 
-//        CacheAttribute( "a_position" );
-//        CacheAttribute( ShaderConstants.AColor );
-//        CacheAttribute( "a_texCoord0" );
-//
-//        CacheUniform( "u_combinedMatrix" );
-//        CacheUniform( "u_texture" );
-        
         CacheAttribute( ShaderConstants.APosition );
         CacheAttribute( ShaderConstants.AColor );
         CacheAttribute( ShaderConstants.ATexCoord0 );
@@ -243,8 +234,8 @@ public class ShaderProgram : IDisposable
         {
             switch ( matrixSize )
             {
-                case Mat44:
-                    Engine.GL.UniformMatrix4Fv( name, 1, transpose, ( float* )ptr );
+                case Mat22:
+                    Engine.GL.UniformMatrix2Fv( name, 1, transpose, ( float* )ptr );
 
                     break;
 
@@ -253,8 +244,8 @@ public class ShaderProgram : IDisposable
 
                     break;
 
-                case Mat22:
-                    Engine.GL.UniformMatrix2Fv( name, 1, transpose, ( float* )ptr );
+                case Mat44:
+                    Engine.GL.UniformMatrix4Fv( name, 1, transpose, ( float* )ptr );
 
                     break;
 

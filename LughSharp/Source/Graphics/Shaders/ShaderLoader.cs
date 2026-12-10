@@ -24,16 +24,19 @@
 
 namespace LughSharp.Source.Graphics.Shaders;
 
+/// <summary>
+/// Provides methods for loading <c>GLSL (OpenGL Shader Language) shader files</c>.
+/// </summary>
 [PublicAPI]
-public class ShaderLoader
+public static class ShaderLoader
 {
     /// <summary>
-    /// Loads a GLSL shader file from the specified path and returns its content as a string.
+    /// Loads a <c>GLSL shader file</c> from the specified path and returns its content as a string.
     /// </summary>
-    /// <param name="filePath">The path to the GLSL file to load</param>
-    /// <returns>The content of the GLSL file as a string</returns>
-    /// <exception cref="FileNotFoundException">Thrown when the specified file does not exist</exception>
-    /// <exception cref="IOException">Thrown when there's an error reading the file</exception>
+    /// <param name="filePath"> The path to the GLSL file to load </param>
+    /// <returns> The content of the GLSL file as a string </returns>
+    /// <exception cref="FileNotFoundException"> Thrown when the specified file does not exist </exception>
+    /// <exception cref="IOException"> Thrown when there's an error reading the file </exception>
     public static string Load( string filePath )
     {
         if ( !File.Exists( filePath ) )

@@ -26,24 +26,23 @@ using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.Scene2D.Actions;
 using LughSharp.Source.Scene2D.UI;
 
-namespace LughSharp.Source.Graphics.UIPanels;
+namespace LughSharp.Source.Scene2D.UIPanels;
 
 /// <summary>
 /// A default UI panel. This is essentially the base class for all UI panels.
 /// </summary>
 [PublicAPI]
-public class DefaultPanel : IDefaultUIPanel, IDisposable
+public class DefaultUIPanel : IUIPanel, IDisposable
 {
-    public bool           IsActive        { get; set; } = false;
-    public bool           IsImageDrawable { get; set; } = false;
-    public Table?         Table           { get; set; }
-    public Skin?          Skin            { get; set; }
-    public ScrollPane?    ScrollPane      { get; set; }
-    public TextureRegion? TextureRegion   { get; set; }
-    public LughGameState  PanelState      { get; set; }
-    public string         NameID          { get; set; } = "unnamed";
-    public Vec2< float >? Position        { get; set; } = new();
-    
+    public bool           IsEnabled     { get; set; } = false;
+    public Table?         Table         { get; set; }
+    public Skin?          Skin          { get; set; }
+    public ScrollPane?    ScrollPane    { get; set; }
+    public TextureRegion? TextureRegion { get; set; }
+    public LughGameState  PanelState    { get; set; }
+    public string         Name          { get; set; } = "unnamed";
+    public Vec2< float >? Position      { get; set; } = new();
+
     // ========================================================================
 
     /// <inheritdoc />
@@ -75,7 +74,7 @@ public class DefaultPanel : IDefaultUIPanel, IDisposable
     /// <inheritdoc />
     public virtual bool NameExists( string nameID )
     {
-        return nameID.Equals( this.NameID );
+        return nameID.Equals( this.Name );
     }
 
     /// <inheritdoc />
@@ -119,7 +118,7 @@ public class DefaultPanel : IDefaultUIPanel, IDisposable
     /// <inheritdoc />
     public virtual void Dispose()
     {
-        Position     = null;
+        Position      = null;
         TextureRegion = null;
         Skin          = null;
 
@@ -136,7 +135,7 @@ public class DefaultPanel : IDefaultUIPanel, IDisposable
             ScrollPane.AddAction( SceneActions.RemoveActor() );
             ScrollPane = null;
         }
-        
+
         GC.SuppressFinalize( this );
     }
 }

@@ -22,6 +22,7 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
+using LughSharp.Source.Assets.Loaders;
 using LughSharp.Source.Graphics.Atlases;
 using LughSharp.Source.Graphics.Fonts;
 using LughSharp.Source.Graphics.Images;
@@ -72,6 +73,24 @@ public static class UIElementBuilder
         return new Scene2DImage( drawable );
     }
 
+    /// <summary>
+    /// Convenience method for creating a <see cref="Scene2DImage"/> from a file.
+    /// <para>
+    /// An example use would be:-
+    /// <code>
+    ///     var image = UIElementBuilder.CreateScene2DImage( "path/to/image.png" );
+    /// </code>
+    /// </para>
+    /// </summary>
+    /// <param name="fileName"> The path to the file. </param>
+    /// <returns> The <see cref="Scene2DImage"/>. </returns>
+    public static Scene2DImage CreateScene2DImage( string fileName )
+    {
+        var image = new Scene2DImage( new Texture2D( fileName ) );
+
+        return image;
+    }
+    
     /// <summary>
     /// Convenience method for creating a <see cref="LughSharp.Source.Utils.IDrawable"/>.
     /// </summary>

@@ -25,19 +25,21 @@
 using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.Scene2D.UI;
 
-namespace LughSharp.Source.Graphics.UIPanels;
+namespace LughSharp.Source.Scene2D.UIPanels;
 
 [PublicAPI]
-public interface IDefaultUIPanel
+public interface IUIPanel
 {
-    bool           IsActive        { get; set; }
-    bool           IsImageDrawable { get; set; }
-    Table?         Table           { get; set; }
-    Skin?          Skin            { get; set; }
-    ScrollPane?    ScrollPane      { get; set; }
-    TextureRegion? TextureRegion   { get; set; }
-    LughGameState  PanelState      { get; set; }
-    string         NameID          { get; set; }
+    bool           IsEnabled     { get; set; }
+    string         Name          { get; set; }
+    Table?         Table         { get; set; }
+    Skin?          Skin          { get; set; }
+    ScrollPane?    ScrollPane    { get; set; }
+    TextureRegion? TextureRegion { get; set; }
+    LughGameState  PanelState    { get; set; }
+    Vec2< float >? Position      { get; set; }
+
+    // ========================================================================
 
     /// <summary>
     /// Opens the panel. The panel must have been previously created and initialized.
@@ -106,7 +108,7 @@ public interface IDefaultUIPanel
     /// </summary>
     /// <returns> A <see cref="Vec2{float}"/> holding the position of the panel.</returns>
     Vec2< float > GetPosition();
-    
+
     /// <summary>
     /// Gets the width, in pixels, of the panel.
     /// </summary>
@@ -120,4 +122,3 @@ public interface IDefaultUIPanel
 
 // ============================================================================
 // ============================================================================
-

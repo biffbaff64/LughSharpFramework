@@ -704,14 +704,6 @@ LUGHSHARP/SOURCE/GRAPHICS/UTILS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - DONE - DONE - DONE - DefaultPanel
-    - DONE - IP   - DONE - IDefaultUIPanel
-
-LUGHSHARP/SOURCE/GRAPHICS/UTILS
--------------------------------
-
-      CODE   DOCU   FOOTER
-      ----   ----   ------
     - DONE - DONE - DONE - CharacterUtils
     - DONE - DONE - DONE - HdpiUtils
     -      -      - DONE - IImmediateModeRenderer
@@ -1247,6 +1239,15 @@ LUGHSHARP/SOURCE/SCENE2D/UI/STYLES
     - DONE - DONE - DONE - TouchpadStyle
     - DONE - DONE - DONE - TreeStyle
     - DONE - DONE - DONE - WindowStyle
+
+LUGHSHARP/SOURCE/SCENE2D/UTPANELS
+---------------------------------
+
+      CODE   DOCU   FOOTER
+      ----   ----   ------
+    - IP   - IP   - DONE - AbstractUIPanelManager
+    - DONE - DONE - DONE - DefaultUIPanel
+    - DONE - DONE - DONE - IUIPanel
 
 LUGHSHARP/SOURCE/SCENE2D/UTILS
 ------------------------------

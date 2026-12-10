@@ -19,6 +19,7 @@ COMPLETED:
 - OpenGL 2D Graphics.
 - TiledMap support.
 - BitmapFont support.
+- Freetype Font support.
 - Json handling to support Scene2D Skins.
 - Ninepatch support
 - Sprite2D animations.
@@ -26,14 +27,14 @@ COMPLETED:
 - Input System.
 - TiledMap Animated Tiles.
 - Sprite Scrolling.
-- Update Logger.Debug and Logger.Error to acceot NULL messages and report them as such.
+- Update Logger.Debug and Logger.Error to accept NULL messages and report them as such.
+- Box2D Physics support ( via LughPhysics )
 
 IN PROGRESS:
 ------------
 
 - Audio needs testing and/or finishing.
 - TiledMapPacker support.
-- Box2D Physics support.
 - Wiki
 - Scene2D UI is not yet complete.
       1. I'm currently testing the UI Actors and their functionality.
@@ -62,6 +63,8 @@ TODO:
 - 3D Graphics needs testing and/or finishing.
 - 2D Particle System needs testing and/or finishing.
 - Distance Field Font generation.
+- Full LughJson library.
+- Full LughXML library.
 
 TESTS NEEDED:
 -------------
