@@ -380,7 +380,7 @@ public class Dialog : Window, IStyleable< WindowStyle >
         }
         else
         {
-            Remove();
+            RemoveFromParent();
         }
     }
 

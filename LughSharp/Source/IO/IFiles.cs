@@ -70,6 +70,10 @@ public interface IFiles : IDisposable
 
     // ========================================================================
 
+    /// <summary>
+    /// Convenience method that returns a <see cref="FileInfo"/> pointing at
+    /// <see cref="Files.ContentRoot"/> + path.
+    /// </summary>
     FileInfo Content( string path );
 
     // ========================================================================

@@ -52,7 +52,7 @@ public interface IUIPanel
     void Close();
 
     /// <summary>
-    /// Initializes the panel.
+    /// Initialises panels which use a <see cref="TextureRegion"/>.
     /// </summary>
     /// <param name="region"> The texture region to use for the panel. </param>
     /// <param name="nameID"> The name ID of the panel. </param>
@@ -60,6 +60,17 @@ public interface IUIPanel
     /// <exception cref="LughRuntimeException"></exception>
     void Initialise( TextureRegion? region, string nameID, params object[] args );
 
+    /// <summary>
+    /// Initialises panels which use a <see cref="string"/> instead of
+    /// a <see cref="TextureRegion"/>.
+    /// </summary>
+    /// <param name="text"> The text to use for the panel. </param>
+    /// <param name="x"> The X position of where to draw the text. </param>
+    /// <param name="y"> The Y position of where to draw the text. </param>
+    /// <param name="nameID"> The name ID of the panel. </param>
+    /// <param name="args"> Additional arguments for initialization. </param>
+    void Initialise( string text, int x, int y, string nameID, params object[] args );
+    
     /// <summary>
     /// Updates any actions that the panel needs to perform.
     /// </summary>

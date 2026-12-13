@@ -571,7 +571,7 @@ public class Table : WidgetGroup
             Cell   cell  = cells[ i ];
             Actor? actor = cell.GetActor();
 
-            actor?.Remove();
+            actor?.RemoveFromParent();
         }
 
         CellPool.FreeAll( Cells );

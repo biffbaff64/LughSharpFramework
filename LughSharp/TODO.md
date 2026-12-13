@@ -467,6 +467,7 @@ LUGHSHARP/SOURCE/GRAPHICS/G2D
       CODE   DOCU   FOOTER
       ----   ----   ------
     - DONE - DONE - DONE - Animation
+    - DONE - DONE - DONE - AnimationMode
     - DONE - DONE - DONE - Animator
     - DONE - DONE - DONE - CpuSpriteBatch
     - DONE - DONE - DONE - IBatch
@@ -1110,6 +1111,7 @@ LUGHSHARP/SOURCE/SCENE2D
     - DONE - DONE - DONE - SceneAction
     - DONE - DONE - DONE - Stage
     - DONE - DONE - DONE - Touchable
+    - DONE - DONE - DONE - TouchFocus
 
 LUGHSHARP/SOURCE/SCENE2D/ACTIONS
 --------------------------------

@@ -26,50 +26,6 @@ using System.Collections;
 
 namespace LughSharp.Source.Graphics.G2D;
 
-/// <summary>
-/// Defines possible playback modes for an <see cref="Animation{T}"/>.
-/// </summary>
-[PublicAPI]
-public enum AnimationMode
-{
-    /// <summary>
-    /// No animation mode set.
-    /// </summary>
-    None,
-
-    /// <summary>
-    /// Runs through the animation from frame 0 to the last frame, then stops.
-    /// </summary>
-    Normal,
-
-    /// <summary>
-    /// Runs through the animation from the last frame to frame 0, then stops.
-    /// </summary>
-    Reversed,
-
-    /// <summary>
-    /// As <see cref="Normal"/> but looped.
-    /// </summary>
-    Loop,
-
-    /// <summary>
-    /// As <see cref="Reversed"/> but looped.
-    /// </summary>
-    LoopReversed,
-
-    /// <summary>
-    /// Looped animation sequence that runs from frame 0 to the last frame, and then
-    /// back down the frames to frame 0 again.
-    /// </summary>
-    LoopPingpong,
-
-    /// <summary>
-    /// Looped animation sequence that displays random frames from the animation#
-    /// sequence.
-    /// </summary>
-    LoopRandom
-}
-
 // ============================================================================
 // ============================================================================
 
@@ -95,8 +51,8 @@ public class Animation< T > : IEnumerable< T >
         get;
         set
         {
-            field             = value;
-            
+            field = value;
+
             if ( KeyFrames.Length > 0 )
             {
                 AnimationDuration = KeyFrames.Length * value;
@@ -139,6 +95,7 @@ public class Animation< T > : IEnumerable< T >
     /// </summary>
     /// <param name="frameDuration"> The desired time between frames in seconds. </param>
     /// <param name="keyFrames"> A List holding the animation frames. </param>
+    [SetsRequiredMembers]
     public Animation( float frameDuration, List< T > keyFrames )
     {
         Guard.Against.NullOrEmpty( keyFrames );
@@ -158,6 +115,7 @@ public class Animation< T > : IEnumerable< T >
     /// Otherwise, it returns an object[].
     /// </param>
     /// <param name="playMode"> The required animation playback mode. </param>
+    [SetsRequiredMembers]
     public Animation( float frameDuration, List< T > keyFrames, AnimationMode playMode )
         : this( frameDuration, keyFrames )
     {
@@ -169,6 +127,7 @@ public class Animation< T > : IEnumerable< T >
     /// </summary>
     /// <param name="frameDuration"> the time between frames in seconds.</param>
     /// <param name="keyFrames"> the objects representing the frames.</param>
+    [SetsRequiredMembers]
     public Animation( float frameDuration, T[] keyFrames )
     {
         Guard.Against.NullOrEmpty( keyFrames );
@@ -232,19 +191,31 @@ public class Animation< T > : IEnumerable< T >
     /// </summary>
     public int GetKeyFrameIndex( float stateTime )
     {
+        if ( KeyFrames.Length == 0 )
+        {
+            throw new InvalidOperationException( "Animation has no key frames." );
+        }
+
         if ( ( KeyFrames.Length == 1 ) || ( PlayMode == AnimationMode.None ) )
         {
             return 0;
         }
 
-        int frameNumber = ( int )( stateTime / FrameDuration );
+        if ( !( FrameDuration > 0 ) )
+        {
+            throw new InvalidOperationException( "FrameDuration must be greater than zero." );
+        }
+
+        // Floor, rather than truncate, so that negative state times map onto
+        // the correct frame instead of being biased towards zero.
+        var frameNumber = ( int )MathF.Floor( stateTime / FrameDuration );
 
         switch ( PlayMode )
         {
             // Runs through the animation from position 0, then stops.
             case AnimationMode.Normal:
             {
-                frameNumber = Math.Min( KeyFrames.Length - 1, frameNumber );
+                frameNumber = Math.Clamp( frameNumber, 0, KeyFrames.Length - 1 );
 
                 break;
             }
@@ -252,7 +223,7 @@ public class Animation< T > : IEnumerable< T >
             // Loops through the animation.
             case AnimationMode.Loop:
             {
-                frameNumber %= KeyFrames.Length;
+                frameNumber = PositiveModulo( frameNumber, KeyFrames.Length );
 
                 break;
             }
@@ -260,7 +231,7 @@ public class Animation< T > : IEnumerable< T >
             // Loops through the animation from position 0 to the end, and then back again.
             case AnimationMode.LoopPingpong:
             {
-                frameNumber %= ( KeyFrames.Length * 2 ) - 2;
+                frameNumber = PositiveModulo( frameNumber, ( KeyFrames.Length * 2 ) - 2 );
 
                 if ( frameNumber >= KeyFrames.Length )
                 {
@@ -285,7 +256,7 @@ public class Animation< T > : IEnumerable< T >
             // Runs through the animation in reverse and then stops.
             case AnimationMode.Reversed:
             {
-                frameNumber = Math.Max( KeyFrames.Length - frameNumber - 1, 0 );
+                frameNumber = Math.Clamp( KeyFrames.Length - frameNumber - 1, 0, KeyFrames.Length - 1 );
 
                 break;
             }
@@ -293,8 +264,8 @@ public class Animation< T > : IEnumerable< T >
             // Loops through the animation in reverse.
             case AnimationMode.LoopReversed:
             {
-                frameNumber %= KeyFrames.Length;
-                frameNumber =  KeyFrames.Length - frameNumber - 1;
+                frameNumber = PositiveModulo( frameNumber, KeyFrames.Length );
+                frameNumber = KeyFrames.Length - frameNumber - 1;
 
                 break;
             }
@@ -310,6 +281,18 @@ public class Animation< T > : IEnumerable< T >
         _lastStateTime   = stateTime;
 
         return frameNumber;
+    }
+
+    /// <summary>
+    /// Returns <paramref name="value"/> modulo <paramref name="modulus"/>, always in
+    /// the range 0 to modulus - 1, even when <paramref name="value"/> is negative.
+    /// (The C# % operator returns a negative remainder for negative operands.)
+    /// </summary>
+    private static int PositiveModulo( int value, int modulus )
+    {
+        int result = value % modulus;
+
+        return result < 0 ? result + modulus : result;
     }
 
     /// <summary>

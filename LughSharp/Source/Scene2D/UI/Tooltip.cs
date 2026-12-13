@@ -195,7 +195,7 @@ public class Tooltip< T > : InputListener where T : Actor
 
             if ( _parent.TargetActor != null && _parent.TargetActor.GetStage() == null )
             {
-                Remove();
+                RemoveFromParent();
             }
         }
     }

@@ -1228,21 +1228,6 @@ public class Stage : InputAdapter, IDisposable
     /// <see cref="Group.Children "/>
     public SnapshotArrayList< Actor > Actors => RootGroup.Children;
 
-    /// <inheritdoc/>
-    public void Dispose()
-    {
-        Clear();
-
-        if ( _ownsBatch && Batch is IDisposable disposableBatch )
-        {
-            disposableBatch.Dispose();
-        }
-
-        _debugShapes?.Dispose();
-
-        GC.SuppressFinalize( this );
-    }
-
     /// <summary>
     /// If true, debug is enabled only for the first ascendant of the actor
     /// under the mouse that is a table.
@@ -1374,7 +1359,8 @@ public class Stage : InputAdapter, IDisposable
     }
 
     /// <summary>
-    /// If true, debug lines are shown for all actors.
+    /// Gets or Sets the flag which indicates whether debug lines are shown
+    /// for all actors.
     /// </summary>
     public bool DebugAll
     {
@@ -1400,9 +1386,13 @@ public class Stage : InputAdapter, IDisposable
     }
 
     /// <summary>
-    /// If true, debug is enabled only for the actor under the mouse.
+    /// Gets or Sets the flah which indicates whether debug is enabled only
+    /// for the actor under the mouse pointer.
+    /// <para>
     /// Can be combined with <see cref="DebugAll"/>.
+    /// </para>
     /// </summary>
+    /// <seealso cref="DebugParentUnderMouse"/>
     public bool DebugUnderMouse
     {
         get;
@@ -1427,9 +1417,13 @@ public class Stage : InputAdapter, IDisposable
     }
 
     /// <summary>
-    /// If true, debug is enabled only for the parent of the actor under
-    /// the mouse. Can be combined with <see cref="DebugAll"/>.
+    /// Gets or Sets the flah which indicates whether debug is enabled only
+    /// for the <b>parent</b> of the actor under the mouse pointer.
+    /// <para>
+    /// Can be combined with <see cref="DebugAll"/>.
+    /// </para>
     /// </summary>
+    /// <seealso cref="DebugUnderMouse"/>
     public bool DebugParentUnderMouse
     {
         get;
@@ -1453,8 +1447,9 @@ public class Stage : InputAdapter, IDisposable
         }
     }
 
-    // ========================================================================
-
+    /// <summary>
+    /// Output debug information about the stage.
+    /// </summary>
     public void DebugPrint()
     {
         TraceLog.Block();
@@ -1465,41 +1460,19 @@ public class Stage : InputAdapter, IDisposable
         TraceLog.Block();
     }
 
-    // ========================================================================
-    // ========================================================================
-
-    /// <summary>
-    /// Represents a focus management structure used to track touch input interactions
-    /// in a 2D scene graph. TouchFocus stores information about an input event, including
-    /// the target actor, the associated listener, and touch-specific attributes such as
-    /// pointer and button. This class is used by the Stage to manage and dispatch
-    /// touch-based input events to the appropriate listeners.
-    /// </summary>
-    /// <remarks>
-    /// This class is designed for use in a pooling system and implements the
-    /// <see cref="IPoolable"/> interface. The implemented <c>Reset</c> method clears
-    /// the internal state of the instance to prepare it for reuse.
-    /// </remarks>
-    [PublicAPI]
-    public class TouchFocus : IPoolable //IComparable< TouchFocus >
+    /// <inheritdoc/>
+    public void Dispose()
     {
-        public IEventListener? Listener      { get; set; }
-        public Actor?          ListenerActor { get; set; }
-        public Actor?          Target        { get; set; }
-        public int             Button        { get; set; }
-        public int             Pointer       { get; set; }
+        Clear();
 
-        /// <summary>
-        /// Resets the touch focus state to default values.
-        /// </summary>
-        public void Reset()
+        if ( _ownsBatch && Batch is IDisposable disposableBatch )
         {
-            ListenerActor = null;
-            Listener      = null;
-            Target        = null;
-            Pointer       = 0;
-            Button        = 0;
+            disposableBatch.Dispose();
         }
+
+        _debugShapes?.Dispose();
+
+        GC.SuppressFinalize( this );
     }
 }
 

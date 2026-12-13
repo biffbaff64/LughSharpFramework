@@ -134,7 +134,7 @@ public class ParticleEffectActor : Actor, IDisposable
 
         if ( AutoRemove && ParticleEffect.IsComplete() )
         {
-            Remove();
+            RemoveFromParent();
         }
     }
 

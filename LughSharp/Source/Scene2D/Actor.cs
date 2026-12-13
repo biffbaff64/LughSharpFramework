@@ -428,7 +428,7 @@ public class Actor : IComparable< Actor >
     /// Removes this actor from its parent, if it has a parent.
     /// </summary>
     /// <returns> True if successful. </returns>
-    public virtual bool Remove()
+    public virtual bool RemoveFromParent()
     {
         return ( Parent != null ) && Parent.RemoveActor( this, true );
     }

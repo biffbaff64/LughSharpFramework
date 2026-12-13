@@ -152,7 +152,7 @@ public class TooltipManager< T > where T : Actor
     {
         CancelTask();
 
-        tooltip.Container.Remove();
+        tooltip.Container.RemoveFromParent();
 
         _time = InitialTime;
 

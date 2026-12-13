@@ -352,7 +352,7 @@ public class Scene2DImage : Widget
 
     /// <summary>
     /// Enables this Scene2DImage to be displayed by adding it to the supplied stage.
-    /// ALso clears any actions on the image, and adds the specified action to it.
+    /// Also clears any actions on the image, and adds the specified action to it.
     /// </summary>
     /// <param name="stage"> The <see cref="Stage"/>. </param>
     /// <param name="action"> The action, may be null. </param>

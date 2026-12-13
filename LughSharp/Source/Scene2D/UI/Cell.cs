@@ -126,7 +126,7 @@ public class Cell : IPoolable, IResetable
         {
             if ( _actor?.Parent == Table )
             {
-                _actor?.Remove();
+                _actor?.RemoveFromParent();
             }
 
             _actor = newActor;

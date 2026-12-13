@@ -41,6 +41,7 @@ public class DefaultUIPanel : IUIPanel, IDisposable
     public TextureRegion? TextureRegion { get; set; }
     public LughGameState  PanelState    { get; set; }
     public string         Name          { get; set; } = "unnamed";
+    public string         PanelText     { get; set; } = "";
     public Vec2< float >? Position      { get; set; } = new();
 
     // ========================================================================
@@ -57,6 +58,11 @@ public class DefaultUIPanel : IUIPanel, IDisposable
 
     /// <inheritdoc />
     public virtual void Initialise( TextureRegion? region, string nameID, params object[] args )
+    {
+    }
+
+    /// <inheritdoc />
+    public virtual void Initialise( string text, int x, int y, string nameID, params object[] args )
     {
     }
 

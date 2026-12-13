@@ -175,6 +175,7 @@ public class VertexBufferObject : IVertexData
 
         _isDirty = true;
 
+        _byteBuffer.Position = 0;
         _byteBuffer.PutFloats( vertices, offset, count );
 
         _floatBuffer.Position = 0;

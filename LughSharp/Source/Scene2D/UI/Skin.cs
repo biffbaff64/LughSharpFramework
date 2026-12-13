@@ -151,8 +151,8 @@ public class Skin : IDisposable
 
     // ========================================================================
 
-    private readonly string _skinHome;
-    private          bool   _disposed;
+    private string _skinHome = "";
+    private bool   _disposed = false;
 
     // ========================================================================
     // ========================================================================
@@ -160,7 +160,7 @@ public class Skin : IDisposable
     /// <summary>
     /// Creates an empty Skin.
     /// </summary>
-    public Skin() : this( null, null )
+    public Skin()
     {
     }
 

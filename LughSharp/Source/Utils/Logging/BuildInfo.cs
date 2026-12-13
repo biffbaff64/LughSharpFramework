@@ -22,30 +22,61 @@
 // //  SOFTWARE.
 // // /////////////////////////////////////////////////////////////////////////////
 
-using System.Reflection;
-
 namespace LughSharp.Source.Utils.Logging;
 
 [PublicAPI]
-public static class BuildInfo
+public class BuildInfo
 {
-    private static readonly Assembly _asm = typeof( BuildInfo ).Assembly;
+//    private readonly Assembly _asm = typeof( BuildInfo ).Assembly;
+    private readonly Assembly? _asm;
 
-    // <AssemblyVersion>  -> System.Version (Major.Minor.Build.Revision)
-    public static Version? AssemblyVersion => _asm.GetName().Version;
+    // ========================================================================
+    
+    /// <summary>
+    /// Creates a new instance of <see cref="BuildInfo"/>.
+    /// </summary>
+    /// <param name="asm"> The assembly to get build information from. </param>
+    public BuildInfo( Assembly asm )
+    {
+        //TODO: I haven't made this a primary constructor yet as this constructor
+        // may do more than just set the assembly.
+        _asm = asm;
+    }
+    
+    // <AssemblyVersion> -> System.Version (Major.Minor.Build.Revision)
+
+    public Version? GetAssemblyVersion()
+    {
+        Assembly asm = _asm ?? typeof( BuildInfo ).Assembly;
+        
+        return asm.GetName().Version;
+    }
 
     // <FileVersion>
-    public static string? FileVersion =>
-        _asm.GetCustomAttribute< AssemblyFileVersionAttribute >()?.Version;
+    public string? GetFileVersion()
+    {
+        Assembly asm = _asm ?? typeof( BuildInfo ).Assembly;
+
+        return asm.GetCustomAttribute< AssemblyFileVersionAttribute >()?.Version;
+    }
 
     // <Version> / <InformationalVersion>  (the "product version", can include text like -beta)
-    public static string? ProductVersion =>
-        _asm.GetCustomAttribute< AssemblyInformationalVersionAttribute >()?.InformationalVersion;
+    public string? GetProductVersion()
+    {
+        Assembly asm = _asm ?? typeof( BuildInfo ).Assembly;
+
+        return asm.GetCustomAttribute< AssemblyInformationalVersionAttribute >()?.InformationalVersion;
+    }
 
     // The custom build number from the .csproj file
-    public static string BuildNumber =>
-        _asm.GetCustomAttributes< AssemblyMetadataAttribute >()
-           .FirstOrDefault( a => a.Key == "BuildNumber" )?.Value ?? "dev";
+
+    public string GetBuildNumber()
+    {
+        Assembly asm = _asm ?? typeof( BuildInfo ).Assembly;
+
+        return asm.GetCustomAttributes< AssemblyMetadataAttribute >()
+                   .FirstOrDefault( a => a.Key == "BuildNumber" )?.Value ?? "dev";
+    }
 }
 
 // ============================================================================

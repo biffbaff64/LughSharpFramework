@@ -39,6 +39,34 @@ namespace LughSharp.Source.Scene2D.Utils;
 public static class UIElementBuilder
 {
     /// <summary>
+    /// Creates a new <see cref="ProgressBar"/>.
+    /// </summary>
+    /// <param name="pos"> The position of the progress bar. </param>
+    /// <param name="width"> The width of the progress bar. </param>
+    /// <param name="height"> The height of the progress bar. </param>
+    /// <param name="skin"> The skin to use for the progress bar. </param>
+    /// <param name="animateDuration"> The duration of the animation. </param>
+    /// <returns> The created progress bar. </returns>
+    public static ProgressBar CreateProgressBar( Vector2 pos,
+                                                 int width,
+                                                 int height,
+                                                 Skin skin,
+                                                 float animateDuration = 2f)
+    {
+        var progressBar = new ProgressBar( 0f, 10f, 1f, false, skin )
+        {
+            IsVisible = true,
+        };
+
+        progressBar.SetPosition( pos.X, pos.Y );
+        progressBar.SetWidth( width );
+        progressBar.SetHeight( height );
+        progressBar.SetAnimateDuration( animateDuration );
+        
+        return progressBar;
+    }
+    
+    /// <summary>
     /// Creates a <see cref="Table"/>, without adding it to the stage.
     /// </summary>
     /// <param name="pos"> X, Y Display coordinates. </param>
@@ -87,6 +115,24 @@ public static class UIElementBuilder
     public static Scene2DImage CreateScene2DImage( string fileName )
     {
         var image = new Scene2DImage( new Texture2D( fileName ) );
+
+        return image;
+    }
+
+    /// <summary>
+    /// Convenience method for creating a <see cref="Scene2DImage"/> from a Texture2D.
+    /// <para>
+    /// An example use would be:-
+    /// <code>
+    ///     var image = UIElementBuilder.CreateScene2DImage( new Texture2D( "path/to/image.png" ) );
+    /// </code>
+    /// </para>
+    /// </summary>
+    /// <param name="texture"> The texture to use. </param>
+    /// <returns> The <see cref="Scene2DImage"/>. </returns>
+    public static Scene2DImage CreateScene2DImage( Texture2D texture )
+    {
+        var image = new Scene2DImage( texture );
 
         return image;
     }

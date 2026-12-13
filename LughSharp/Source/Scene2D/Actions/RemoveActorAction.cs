@@ -48,7 +48,7 @@ public class RemoveActorAction : SceneAction
         if ( !_removed )
         {
             _removed = true;
-            Target?.Remove();
+            Target?.RemoveFromParent();
         }
 
         return true;

@@ -343,7 +343,7 @@ public class DragAndDrop
             {
                 if ( ( oldDragActor != null ) && _parent._removeDragActor )
                 {
-                    oldDragActor.Remove();
+                    oldDragActor.RemoveFromParent();
                 }
 
                 _parent.DragActor        = actor;
@@ -401,7 +401,7 @@ public class DragAndDrop
 
             if ( _parent is { DragActor: not null, _removeDragActor: true } )
             {
-                _parent.DragActor.Remove();
+                _parent.DragActor.RemoveFromParent();
             }
 
             if ( _parent._isValidTarget )

@@ -170,6 +170,7 @@ public class VertexBufferObjectWithVAO : IVertexData
         _isDirty = true;
 
         _byteBuffer.Limit = Math.Min( _byteBuffer.Capacity, count << 2 );
+        _byteBuffer.Position = 0;
         _byteBuffer.PutFloats( vertices, offset, count );
 
         _buffer.Position = 0;
