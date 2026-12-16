@@ -24,6 +24,7 @@
 
 using LughSharp.Source.Graphics.Atlases;
 using LughSharp.Source.Graphics.Images;
+using LughSharp.Source.IO;
 
 namespace LughSharp.Source.Assets;
 
@@ -41,19 +42,24 @@ public class AssetUtils( AssetManager assetManager )
     /// of the specified type.
     /// </summary>
     /// <typeparam name="T"> The Type of the asset to load. </typeparam>
-    /// <param name="asset"> the asset to load. </param>
+    /// <param name="assetPath"> the asset to load. </param>
     /// <returns>
     /// An object of the specified type, or null if the asset could not be loaded.
     /// </returns>
-    public T? LoadSingleAsset< T >( string asset ) where T : class
+    public T? LoadSingleAsset< T >( string assetPath ) where T : class
     {
-        if ( !assetManager.IsLoaded( asset ) )
+        if ( !assetPath.StartsWith( Files.ContentRoot ) )
         {
-            assetManager.Load< T >( asset );
-            assetManager.FinishLoadingAsset< T >( asset );
+            assetPath = $"{Files.ContentRoot}{assetPath}";
+        }
+        
+        if ( !assetManager.IsLoaded( assetPath ) )
+        {
+            assetManager.Load< T >( assetPath );
+            assetManager.FinishLoadingAsset< T >( assetPath );
         }
 
-        return assetManager.Get< T >( asset );
+        return assetManager.Get< T >( assetPath );
     }
 
     /// <summary>

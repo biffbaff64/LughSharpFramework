@@ -28,12 +28,9 @@ namespace LughSharp.Source.Utils.Pooling;
 /// Represents a pool of objects that can be obtained and freed.
 /// </summary>
 [PublicAPI]
-public interface IPool
+public interface IPool : IClearablePool
 {
-    /// <summary>
-    /// Clears all objects from the pool.
-    /// </summary>
-    void Clear();
+    // Clear() is inherited from IClearablePool.
 }
 
 /// <summary>

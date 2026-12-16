@@ -22,7 +22,6 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-
 namespace LughSharp.Source.Audio.OpenAL;
 
 [PublicAPI]
@@ -51,31 +50,31 @@ public class ALC
 
     #region Constants
 
-    public const int False                            = 0;
-    public const int True                             = 1;
-    public const int Frequency                        = 0x1007;
-    public const int Refresh                          = 0x1008;
-    public const int Sync                             = 0x1009;
-    public const int MonoSources                     = 0x1010;
-    public const int StereoSources                   = 0x1011;
-    public const int NoError                         = False;
-    public const int InvalidDevice                   = 0xA001;
-    public const int InvalidContext                  = 0xA002;
-    public const int InvalidEnum                     = 0xA003;
-    public const int InvalidValue                    = 0xA004;
-    public const int OutOfMemory                    = 0xA005;
-    public const int DefaultDeviceSpecifier         = 0x1004;
-    public const int DeviceSpecifier                 = 0x1005;
-    public const int Extensions                       = 0x1006;
-    public const int MajorVersion                    = 0x1000;
-    public const int MinorVersion                    = 0x1001;
-    public const int AttributesSize                  = 0x1002;
-    public const int AllAttributes                   = 0x1003;
+    public const int False                         = 0;
+    public const int True                          = 1;
+    public const int Frequency                     = 0x1007;
+    public const int Refresh                       = 0x1008;
+    public const int Sync                          = 0x1009;
+    public const int MonoSources                   = 0x1010;
+    public const int StereoSources                 = 0x1011;
+    public const int NoError                       = False;
+    public const int InvalidDevice                 = 0xA001;
+    public const int InvalidContext                = 0xA002;
+    public const int InvalidEnum                   = 0xA003;
+    public const int InvalidValue                  = 0xA004;
+    public const int OutOfMemory                   = 0xA005;
+    public const int DefaultDeviceSpecifier        = 0x1004;
+    public const int DeviceSpecifier               = 0x1005;
+    public const int Extensions                    = 0x1006;
+    public const int MajorVersion                  = 0x1000;
+    public const int MinorVersion                  = 0x1001;
+    public const int AttributesSize                = 0x1002;
+    public const int AllAttributes                 = 0x1003;
     public const int DefaultAllDevicesSpecifier    = 0x1012;
-    public const int AllDevicesSpecifier            = 0x1013;
-    public const int CaptureDeviceSpecifier         = 0x310;
+    public const int AllDevicesSpecifier           = 0x1013;
+    public const int CaptureDeviceSpecifier        = 0x310;
     public const int CaptureDefaultDeviceSpecifier = 0x311;
-    public const int EnumCaptureSamples             = 0x312;
+    public const int EnumCaptureSamples            = 0x312;
 
     #endregion Constants
 

@@ -28,7 +28,7 @@ namespace LughSharp.Source.Utils.Pooling;
 /// A pool of objects that can be reused to avoid allocation.
 /// </summary>
 [PublicAPI]
-public class Pool< T > where T : class
+public class Pool< T > : IPool< T >, IClearablePool where T : class
 {
     public const int DefaultInitialCapacity = 16;
 
@@ -90,10 +90,12 @@ public class Pool< T > where T : class
         
         if ( _freeObjects.Count < MaxFreeObjects )
         {
+            // Reset BEFORE pushing, so a re-entrant Free() triggered from inside
+            // Reset() can never leave the same object on the stack twice.
+            Reset( obj );
+
             _freeObjects.Push( obj );
             PeakFreeObjects = Math.Max( PeakFreeObjects, _freeObjects.Count );
-
-            Reset( obj );
         }
         else
         {
@@ -150,12 +152,16 @@ public class Pool< T > where T : class
     {
         for ( int i = 0, n = objects.Count; i < n; i++ )
         {
-            T obj = objects[ i ];
+            T? obj = objects[ i ];
+
+            // Null objects are silently ignored (previously they were pushed
+            // onto the stack, and a later Obtain() would hand out null).
+            if ( obj == null ) continue;
 
             if ( _freeObjects.Count < MaxFreeObjects )
             {
-                _freeObjects.Push( obj );
                 Reset( obj );
+                _freeObjects.Push( obj );
             }
             else
             {

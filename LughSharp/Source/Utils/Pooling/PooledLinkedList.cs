@@ -30,7 +30,7 @@ namespace LughSharp.Source.Utils.Pooling;
 [PublicAPI]
 public class PooledLinkedList< T >
 {
-    public int Size { get; set; }
+    public int Size { get; private set; }
 
     // ========================================================================
 
@@ -71,31 +71,26 @@ public class PooledLinkedList< T >
     /// </summary>
     public void Add( T obj )
     {
-        Item< T >? item;
+        Item< T > item = _pool.Obtain();
 
-        if ( ( item = _pool.Obtain() ) != null )
+        item.Payload = obj;
+        item.Next    = null;
+        item.Prev    = _tail;
+
+        if ( _tail == null )
         {
-            item.Payload = obj;
-            item.Next    = null;
-            item.Prev    = null;
-
-            if ( _head == null )
-            {
-                _head = item;
-                _tail = item;
-
-                Size++;
-
-                return;
-            }
-
-            item.Prev = _tail;
-
-            _tail      = item;
-            _tail.Next = item;
-
-            Size++;
+            _head = item;
         }
+        else
+        {
+            // Link the OLD tail to the new item (previously the new item was
+            // assigned as the tail first, so it ended up pointing at itself).
+            _tail.Next = item;
+        }
+
+        _tail = item;
+
+        Size++;
     }
 
     /// <summary>
@@ -103,33 +98,30 @@ public class PooledLinkedList< T >
     /// </summary>
     public void AddFirst( T obj )
     {
-        Item< T >? item;
+        Item< T > item = _pool.Obtain();
 
-        if ( ( item = _pool.Obtain() ) != null )
+        item.Payload = obj;
+        item.Next    = _head;
+        item.Prev    = null;
+
+        if ( _head != null )
         {
-            item.Payload = obj;
-            item.Next    = _head;
-            item.Prev    = null;
-
-            if ( _head != null )
-            {
-                _head.Prev = item;
-            }
-            else
-            {
-                _tail = item;
-            }
-
-            _head = item;
-
-            Size++;
+            _head.Prev = item;
         }
+        else
+        {
+            _tail = item;
+        }
+
+        _head = item;
+
+        Size++;
     }
 
     /// <summary>
     /// Starts iterating over the list's items from the head of the list
     /// </summary>
-    protected void Iterate()
+    public void Iterate()
     {
         _iterator = _head;
     }
@@ -145,8 +137,8 @@ public class PooledLinkedList< T >
     /// <summary>
     /// Gets the next item in the list
     /// </summary>
-    /// <returns> the next item in the list or null if there are no more items</returns>
-    protected T? Next()
+    /// <returns> the next item in the list or default if there are no more items</returns>
+    public T? Next()
     {
         if ( _iterator == null )
         {
@@ -165,7 +157,7 @@ public class PooledLinkedList< T >
     /// Gets the previous item in the list
     /// </summary>
     /// <returns>
-    /// The previous item in the list or null if there are no more items.
+    /// The previous item in the list or default if there are no more items.
     /// </returns>
     public T? Previous()
     {
@@ -183,50 +175,34 @@ public class PooledLinkedList< T >
     }
 
     /// <summary>
-    /// Removes the current list item based on the iterator position.
+    /// Removes the current list item based on the iterator position (the item most
+    /// recently returned by <see cref="Next"/> or <see cref="Previous"/>).
     /// </summary>
-    protected void Remove()
+    public void Remove()
     {
-        if ( ( _current?.Prev == null ) || ( _current.Next == null ) )
+        // Previously this bailed out if Prev or Next was null, which made it
+        // impossible to remove the head, the tail or a single-element list.
+        if ( _current == null )
         {
             return;
         }
+
+        Item< T > c = _current;
+        Item< T >? n = c.Next;
+        Item< T >? p = c.Prev;
+
+        _current = null;
+
+        if ( p != null ) p.Next = n;
+        else _head              = n;
+
+        if ( n != null ) n.Prev = p;
+        else _tail              = p;
 
         Size--;
 
-        Item< T >? c = _current;
-        Item< T >? n = _current.Next;
-        Item< T >? p = _current.Prev;
-
-        _pool.Free( _current );
-        _current = null;
-
-        if ( Size == 0 )
-        {
-            _head = null;
-            _tail = null;
-
-            return;
-        }
-
-        if ( c == _head )
-        {
-            n.Prev = null;
-            _head  = n;
-
-            return;
-        }
-
-        if ( c == _tail )
-        {
-            p.Next = null;
-            _tail  = p;
-
-            return;
-        }
-
-        p.Next = n;
-        n.Prev = p;
+        // Free last: the pool resets the item (clears Payload/Next/Prev).
+        _pool.Free( c );
     }
 
     /// <summary>
@@ -239,57 +215,69 @@ public class PooledLinkedList< T >
             return default( T? );
         }
 
-        T? payload = _tail.Payload;
+        Item< T > t       = _tail;
+        T?        payload = t.Payload;
+        Item< T >? p      = t.Prev;
+
+        if ( p != null ) p.Next = null;
+        else _head              = null;
+
+        _tail = p;
+
+        if ( _current == t ) _current = null;
+        if ( _iterator == t ) _iterator = null;
 
         Size--;
 
-        Item< T >? p = _tail.Prev;
-
-        _pool.Free( _tail );
-
-        if ( Size == 0 )
-        {
-            _head = null;
-            _tail = null;
-        }
-        else
-        {
-            _tail = p;
-
-            if ( _tail != null )
-            {
-                _tail.Next = null;
-            }
-        }
+        _pool.Free( t );
 
         return payload;
     }
 
     /// <summary>
-    /// Clears this linked list.
+    /// Clears this linked list, returning all nodes to the pool.
     /// </summary>
     public void Clear()
     {
-        Iterate();
+        Item< T >? item = _head;
 
-        while ( Next() != null )
+        while ( item != null )
         {
-            Remove();
+            // Capture Next first: freeing resets the item.
+            Item< T >? next = item.Next;
+
+            _pool.Free( item );
+            item = next;
         }
+
+        _head     = null;
+        _tail     = null;
+        _current  = null;
+        _iterator = null;
+        Size      = 0;
     }
 
     // ========================================================================
     // ========================================================================
 
     [PublicAPI]
-    public class Item< TT >
+    public class Item< TT > : IPoolable
     {
         internal TT?         Payload { get; set; }
         internal Item< TT >? Next    { get; set; }
         internal Item< TT >? Prev    { get; set; }
+
+        /// <summary>
+        /// Clears references so pooled nodes don't keep payloads (or neighbours) alive.
+        /// </summary>
+        public void Reset()
+        {
+            Payload = default;
+            Next    = null;
+            Prev    = null;
+        }
     }
 }
 
 // ============================================================================
 // ============================================================================
-

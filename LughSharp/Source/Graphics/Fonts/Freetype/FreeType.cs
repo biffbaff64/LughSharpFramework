@@ -124,6 +124,14 @@ public unsafe class FreeType
 
     // ========================================================================
 
+    /// <summary>
+    /// A record of the FreeType library address. Can be used for debug or any
+    /// other purposes.
+    /// </summary>
+    public static IntPtr LibraryRecord { get; private set; }
+
+    // ========================================================================
+
     // FreeType has no "last error" API; LibGDX's JNI glue keeps one, and so do we.
     [ThreadStatic] private static FT_Error _lastError;
 
@@ -149,8 +157,11 @@ public unsafe class FreeType
         return false;
     }
 
-    private static string LastErrorText => $"{_lastError} ({( int )_lastError})";
-
+    /// <summary>
+    /// Initializes FreeType library.
+    /// </summary>
+    /// <returns>  </returns>
+    /// <exception cref="LughRuntimeException"></exception>
     public static Library InitFreeType()
     {
         FT_LibraryRec_* library;
@@ -162,16 +173,17 @@ public unsafe class FreeType
 
         if ( !Check( FT_Init_FreeType( &library ) ) || ( library == null ) )
         {
-            throw new
-                LughRuntimeException( $"Couldn't initialize FreeType library, FreeType error: {LastErrorText}" );
+            throw new LughRuntimeException( $"Couldn't initialize FreeType "
+                                          + $"library, FreeType error: {LastErrorText}" );
         }
 
-        TraceLog.Debug( $"Freetype initialized successfully. Address: {( IntPtr )library}" );
+        LibraryRecord = ( IntPtr )library;
+        _library      = new Library( ( IntPtr )library );
 
-        _library = new Library( ( IntPtr )library );
-        
         return _library;
     }
+
+    private static string LastErrorText => $"{_lastError} ({( int )_lastError})";
 
     private static int Encode( char a, char b, char c, char d )
     {
@@ -181,6 +193,10 @@ public unsafe class FreeType
     // ========================================================================
     // ========================================================================
 
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="address"></param>
     [PublicAPI]
     public abstract class Pointer( IntPtr address )
     {
@@ -189,6 +205,9 @@ public unsafe class FreeType
 
     // ========================================================================
 
+    /// <summary>
+    /// 
+    /// </summary>
     [PublicAPI]
     public class Library : Pointer, IDisposable
     {
@@ -817,6 +836,9 @@ public unsafe class FreeType
             _library = library;
         }
 
+        /// <summary>
+        /// Sets the stroker parameters.
+        /// </summary>
         /// <param name="radius">Border radius, 26.6 fixed point.</param>
         /// <param name="lineCap">One of the <c>FtStrokerLinecap*</c> constants.</param>
         /// <param name="lineJoin">One of the <c>FtStrokerLinejoin*</c> constants.</param>

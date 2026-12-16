@@ -92,8 +92,19 @@ public class FlushablePool< T > : Pool< T > where T : class
     public override void Free( T? obj )
     {
         if ( obj == null ) return;
-        
-        Obtained.Remove( obj );
+
+        // Search from the end (most recently obtained are most likely to be freed
+        // first) and compare by reference.
+        for ( int i = Obtained.Count - 1; i >= 0; i-- )
+        {
+            if ( ReferenceEquals( Obtained[ i ], obj ) )
+            {
+                Obtained.RemoveAt( i );
+
+                break;
+            }
+        }
+
         base.Free( obj );
     }
 
@@ -105,24 +116,25 @@ public class FlushablePool< T > : Pool< T > where T : class
     /// <param name="objects">The list of objects to be freed.</param>
     public override void FreeAll( List< T > objects )
     {
-        // If we are freeing everything, just clear the list!
-        if ( objects.Count == Obtained.Count )
+        // NOTE: Matching on Count alone is wrong (two different lists can have the
+        // same length), so always remove by reference.
+        if ( ReferenceEquals( objects, Obtained ) )
         {
-            Obtained.Clear();
-        }
-        else
-        {
-            var hashSet = new HashSet< T? >( objects );
+            // Flush() path: base.FreeAll() reads the list, Flush() clears it afterwards.
+            base.FreeAll( objects );
 
-            // Iterate backwards when removing to keep indices stable
-            for ( int i = Obtained.Count - 1; i >= 0; i-- )
-            {
-                if ( hashSet.Contains( Obtained[ i ] ) )
-                {
-                    Obtained.RemoveAt( i );
-                }
-            }
+            return;
         }
+
+        IEqualityComparer< object? > refComparer = ReferenceEqualityComparer.Instance;
+        var                         set          = new HashSet< T >( refComparer );
+
+        foreach ( T? o in objects )
+        {
+            if ( o != null ) set.Add( o );
+        }
+
+        Obtained.RemoveAll( set.Contains );
 
         base.FreeAll( objects );
     }

@@ -50,7 +50,11 @@ public sealed class ScenePoolAdapter< T > : IScenePool where T : SceneAction, ne
     /// </returns>
     public SceneAction Obtain()
     {
-        return _inner.Obtain();
+        // Pool<T> is not thread-safe, but this adapter is shared via a static dictionary.
+        lock ( _inner )
+        {
+            return _inner.Obtain();
+        }
     }
 
     /// <summary>
@@ -64,7 +68,10 @@ public sealed class ScenePoolAdapter< T > : IScenePool where T : SceneAction, ne
     {
         if ( action is T typed )
         {
-            _inner.Free( typed );
+            lock ( _inner )
+            {
+                _inner.Free( typed );
+            }
         }
     }
 }

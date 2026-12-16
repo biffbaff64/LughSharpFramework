@@ -91,11 +91,13 @@ public class AtlasLoader
     /// <param name="path">
     /// The path to the atlas to register. This path should be relative to the library's
     /// content root, which will be added to the provided path when registering the atlas.
-    /// The provided path should NOT begin with a Directory Seperator Character.
+    /// <b>The provided path should NOT begin with a Directory Seperator Character.</b>
+    /// <para>
     /// An example would be:
     /// <code>
     ///     @"PackedImages\output\animations.atlas"
     /// </code>
+    /// </para>
     /// </param>
     /// <returns> This atlas loader for chaining. </returns>
     /// <exception cref="FileNotFoundException"> Thrown if the atlas cannot be found. </exception>

@@ -83,7 +83,7 @@ public class PoolsMap
     /// <exception cref="InvalidOperationException">
     /// Thrown if no pool is registered for the specified type.
     /// </exception>
-    public T Obtain< T >() where T : class, new()
+    public T Obtain< T >() where T : class
     {
         Pool< T > pool = GetRegisteredPool< T >();
 
@@ -96,12 +96,9 @@ public class PoolsMap
     /// </summary>
     /// <typeparam name="T">The type of object to obtain.</typeparam>
     /// <returns>
-    /// An object from the pool, or default(T) if the pool is exhausted or creation failed.
+    /// An object from the pool, or null if no pool is registered for the specified type.
     /// </returns>
-    /// <exception cref="InvalidOperationException">
-    /// Thrown if no pool is registered for the specified type.
-    /// </exception>
-    public T? ObtainOrNull< T >() where T : class, new()
+    public T? ObtainOrNull< T >() where T : class
     {
         return TryGetRegisteredPool< T >( out Pool< T > pool ) ? pool.Obtain() : null;
     }

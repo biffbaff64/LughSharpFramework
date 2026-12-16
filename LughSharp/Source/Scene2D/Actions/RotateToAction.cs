@@ -98,6 +98,17 @@ public class RotateToAction : TemporalAction
 
         Target.Rotation = rotation;
     }
+
+    /// <summary>
+    /// Resets optional state so a pooled instance doesn't carry
+    /// <see cref="UseShortestDirection"/> over from a previous use.
+    /// </summary>
+    public override void Reset()
+    {
+        base.Reset();
+
+        UseShortestDirection = false;
+    }
 }
 
 // ============================================================================

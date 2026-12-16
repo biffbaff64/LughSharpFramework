@@ -23,6 +23,7 @@
 // ///////////////////////////////////////////////////////////////////////////////
 
 using LughSharp.Source.Scene2D.Utils;
+using LughSharp.Source.Utils.Pooling;
 
 namespace LughSharp.Source.Scene2D.Actions;
 
@@ -30,7 +31,7 @@ namespace LughSharp.Source.Scene2D.Actions;
 /// Base class for all scene actions.
 /// </summary>
 [PublicAPI]
-public abstract class SceneAction : IAction, IResetable
+public abstract class SceneAction : IAction, IPoolable, IResetable
 {
     /// <summary>
     /// The pool of actions.
@@ -68,13 +69,14 @@ public abstract class SceneAction : IAction, IResetable
 
             Target ??= value;
 
-            if ( value == null )
+            if ( ( value == null ) && ( Pool != null ) )
             {
-                if ( Pool != null )
-                {
-                    Pool.Free( this );
-                    Pool = null;
-                }
+                // Clear Pool BEFORE freeing. Free() -> Reset() -> Actor = null would
+                // otherwise re-enter this setter, see a non-null Pool and recurse.
+                IScenePool pool = Pool;
+                Pool = null;
+
+                pool.Free( this );
             }
         }
     }
@@ -113,9 +115,11 @@ public abstract class SceneAction : IAction, IResetable
     /// </summary>
     public virtual void Reset()
     {
+        // Pool must be cleared first so that setting Actor to null below cannot
+        // trigger another Pool.Free() of this (already freed) action.
+        Pool   = null;
         Actor  = null;
         Target = null;
-        Pool   = null;
 
         Restart();
     }

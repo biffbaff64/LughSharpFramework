@@ -97,11 +97,17 @@ public class Vector2 : IVector< Vector2 >
         return new Vector2( this );
     }
 
+    /// <summary>
+    /// Returns the length of this vector.
+    /// </summary>
     public float Len()
     {
         return ( float )Math.Sqrt( ( X * X ) + ( Y * Y ) );
     }
 
+    /// <summary>
+    /// Returns the squared length of this vector.
+    /// </summary>
     public float Len2()
     {
         return ( X * X ) + ( Y * Y );

@@ -30,7 +30,7 @@ using LughSharp.Source.Scene2D.Utils;
 namespace LughSharp.Source.Scene2D.Actions;
 
 [PublicAPI]
-public class SceneActions
+public static class SceneActions
 {
     /// <summary>
     /// The default pool for scene actions.
@@ -54,7 +54,11 @@ public class SceneActions
     /// </summary>
     public static T ObtainAction< T >() where T : SceneAction, new()
     {
+        #if DEBUG
+        // Only in debug builds: building this string on every Obtain allocates,
+        // which defeats the purpose of pooling.
         TraceLog.Debug( $"Obtaining new action of type {typeof( T ).Name}" );
+        #endif
 
         IScenePool pool   = GetPool< T >();
         var        action = pool.Obtain() as T;
@@ -198,16 +202,16 @@ public class SceneActions
     /// <returns></returns>
     /// <exception cref="ArgumentException"></exception>
     public static MoveByAction MoveBy( float amountX,
-                                       float amountY,
-                                       float duration = 0,
-                                       IInterpolation? interpolation = null )
+                                        float amountY,
+                                        float duration = 0,
+                                        IInterpolation? interpolation = null )
     {
         var action = ObtainAction< MoveByAction >();
 
         action.SetAmount( amountX, amountY );
         action.Duration      = duration;
         action.Interpolation = interpolation;
-
+        
         return action;
     }
 
@@ -571,7 +575,7 @@ public class SceneActions
             throw new ArgumentException( "No SceneActions provided for sequencing." );
         }
 
-        if ( actions.Contains( null ) )
+        if ( Array.IndexOf( actions, null ) >= 0 )
         {
             throw new ArgumentException( "Actions list contains null. This is not allowed." );
         }
@@ -583,12 +587,14 @@ public class SceneActions
             action.AddAction( actions[ i ] );
         }
 
+#if DEBUG
         TraceLog.Debug( $"Created SequenceAction with {actions.Length} actions." );
 
         foreach ( SceneAction act in actions )
         {
             TraceLog.Debug( $" - {act}" );
         }
+#endif
 
         return action;
     }
@@ -620,7 +626,7 @@ public class SceneActions
                 );
         }
 
-        if ( actions.Contains( null ) )
+        if ( Array.IndexOf( actions, null ) >= 0 )
         {
             throw new ArgumentException( "Actions list contains null. This is not allowed." );
         }
@@ -819,7 +825,7 @@ public class SceneActions
     /// <param name="target"> the desired target of the action </param>
     /// <param name="sceneAction"> the action on which to set the target </param>
     /// <returns> the action with its target set </returns>
-    public static SceneAction Targeting( Actor target, SceneAction sceneAction )
+    public static T Targeting< T >( Actor target, T sceneAction ) where T : SceneAction
     {
         Guard.Against.Null( target );
         Guard.Against.Null( sceneAction );

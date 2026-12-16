@@ -207,10 +207,6 @@ public class TextButton : Button, IStyleable< TextButtonStyle >
         {
             Label.GetStyle().FontColor = GetFontColor();
 
-//            #if DEBUG
-//            SetText( GetDebugText() );
-//            #endif
-
             base.Draw( batch, parentAlpha );
         }
     }

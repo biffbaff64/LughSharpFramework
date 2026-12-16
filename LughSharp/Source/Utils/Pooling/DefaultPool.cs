@@ -25,34 +25,26 @@
 namespace LughSharp.Source.Utils.Pooling;
 
 /// <summary>
-/// Default Pool implementation that creates a new instances of a type based on a supplier.
+/// Default Pool implementation that creates new instances of a type based on a supplier.
 /// </summary>
 [PublicAPI]
 public class DefaultPool< T > : Pool< T > where T : class
 {
     /// <summary>
-    /// Creates a new Default Pool implementation that creates a new instances
-    /// of a type based on a supplier.
+    /// Creates a new Default Pool implementation that creates new instances of a type
+    /// using the supplied <see cref="IPoolSupplier{T}"/>.
     /// </summary>
-    /// <param name="supplier"> The supplier of the type. </param>
-    /// <param name="initialCapacity"> The initial capacity of the pool. </param>
-    public DefaultPool( IPoolSupplier< T > supplier, int initialCapacity )
-        : this( supplier, initialCapacity, int.MaxValue )
-    {
-    }
-
-    /// <summary>
-    /// Creates a new Default Pool implementation that creates a new instance
-    /// of a type based on a supplier. The Initial capacity of the pool will be set
-    /// to the specified value, which has a default value of <c>16</c>. The maximum capacity
-    /// will be set to the specified value, which has a default value of <c>int.MaxValue</c>.
-    /// </summary>
-    /// <param name="supplier"> The supplier of the type. </param>
-    /// <param name="initialCapacity"> The initial capacity of the pool. </param>
-    /// <param name="max"> The maximum capacity of the pool. </param>
+    /// <param name="supplier"> The supplier of the type. Must not be null. </param>
+    /// <param name="initialCapacity"> The initial capacity of the pool. Default is 16. </param>
+    /// <param name="max"> The maximum capacity of the pool. Default is <c>int.MaxValue</c>. </param>
+    [SetsRequiredMembers]
     public DefaultPool( IPoolSupplier< T > supplier, int initialCapacity = 16, int max = int.MaxValue )
         : base( initialCapacity, max )
     {
+        ArgumentNullException.ThrowIfNull( supplier );
+
+        // Fix 14.12.26: Previously the supplier was ignored, leaving NewObjectFactory null.
+        NewObjectFactory = supplier.Get;
     }
 }
 

@@ -37,7 +37,7 @@ public class StarObject( TextureRegion textureRegion ) : IDisposable
     private float _z;
 
     /// <summary>
-    /// Resets the star position based on the operating mode.
+    /// Resets the star position based on the <see cref="StarFieldMode"/>.
     /// </summary>
     public void Reset( StarFieldMode mode, int screenWidth, int screenHeight, float maxDepth, bool isInitialSpawn )
     {
@@ -79,6 +79,9 @@ public class StarObject( TextureRegion textureRegion ) : IDisposable
 
                 break;
             }
+
+            default:
+                throw new LughRuntimeException( $"Invalid star field mode: {mode}" );
         }
     }
 
@@ -109,6 +112,9 @@ public class StarObject( TextureRegion textureRegion ) : IDisposable
                 UpdateAndRender2DHorizontal( speed, deltaTime, screenWidth, screenHeight, maxDepth, spriteBatch );
 
                 break;
+
+            default:
+                throw new LughRuntimeException( $"Invalid star field mode: {mode}" );
         }
     }
 

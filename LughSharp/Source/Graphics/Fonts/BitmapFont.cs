@@ -664,6 +664,28 @@ public class BitmapFont
 
         Cache.Draw( batch );
     }
+    
+    /// <summary>
+    /// Calculates the width, in pixels, of the specified text.
+    /// <para>
+    /// WARNING: This method is expensive and should not be called frequently,
+    /// and definitely not in any render loops.
+    /// </para>
+    /// </summary>
+    /// <param name="textString"> The text to calculate the width of. </param>
+    /// <param name="font"> The font to use for the calculation. </param>
+    /// <returns> The width, in pixels, of the specified text. </returns>
+    public float GetStringWidth( string textString, BitmapFont font )
+    {
+        GlyphLayout layout = new GlyphLayout( font, textString );
+        
+        return layout.Width;
+    }
+
+    /// <summary>
+    /// Returns the name of the font used to construct this BitmapFont.
+    /// </summary>
+    public string Name => FontData.Name ?? "Unnamed";
 
     /// <summary>
     /// Disposes the texture used by this BitmapFont's region IF this BitmapFont
@@ -679,11 +701,6 @@ public class BitmapFont
             }
         }
     }
-
-    /// <summary>
-    /// Returns the name of the font used to construct this BitmapFont.
-    /// </summary>
-    public string Name => FontData.Name ?? "Unnamed";
 
     /// <inheritdoc/>
     public override string? ToString()

@@ -432,10 +432,6 @@ LUGHSHARP/SOURCE/GRAPHICS/FONTS
 LUGHSHARP/SOURCE/GRAPHICS/FONTS/FREETYPE
 ----------------------------------------
 
-    These classes do not need to be completed as yet.
-    Possibly advocate using SharpFont instead of these classes,
-    as the work has already been done?
-
       CODE   DOCU   FOOTER
       ----   ----   ------
     - DONE - DONE - DONE - FreeType
