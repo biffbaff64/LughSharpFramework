@@ -42,6 +42,7 @@ using LughSharpDesktopGLBackend.Input;
 using LughSharpDesktopGLBackend.Utils;
 using LughSharpDesktopGLBackend.Window;
 
+using AudioManager = LughSharpDesktopGLBackend.Audio.AudioManager;
 using Monitor = DotGLFW.Monitor;
 
 namespace LughSharpDesktopGLBackend;
@@ -146,7 +147,7 @@ public class DesktopGLApplication : IApplication
         // and are used in backend code only.
         // Note: Engine.Graphics and Engine.Input are set later, during window creation as
         // each window that is created will have its own instances.
-        Engine.Audio = AudioManager.CreateAudio( ApplicationConfig );
+        Engine.Audio = AudioManager.CreateAudioDevice( ApplicationConfig );
         Engine.Files = new Files();
         Engine.Net   = new DesktopGLNet( ApplicationConfig );
         

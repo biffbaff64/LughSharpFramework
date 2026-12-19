@@ -22,8 +22,7 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-
-namespace LughSharp.Source.Mock.Audio;
+namespace LughSharp.Source.Audio.MockAudio;
 
 /// <summary>
 /// Audio stubs for use when Audio is disabled, or when Audio failed to initialise.

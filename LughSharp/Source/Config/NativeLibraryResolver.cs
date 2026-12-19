@@ -22,8 +22,6 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using LughSharp.Source.Audio.OpenAL;
-
 namespace LughSharp.Source.Config;
 
 /// <summary>
@@ -74,7 +72,7 @@ internal static class NativeLibraryResolver
 
     private static IntPtr Resolve( string libraryName, Assembly assembly, DllImportSearchPath? searchPath )
     {
-        if ( libraryName == AL.OpenALDll )
+        if ( libraryName == AudioConstants.OpenALDll )
         {
             return ResolveOpenAL( assembly );
         }

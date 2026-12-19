@@ -25,162 +25,228 @@
 using JetBrains.Annotations;
 
 using LughSharp.Source.Audio;
-using LughSharp.Source.Audio.OpenAL;
 using LughSharp.Source.Collections;
 using LughSharp.Source.Maths;
 using LughSharp.Source.Utils.Exceptions;
 
 using Exception = System.Exception;
 
+using JetBrains.Annotations;
+
+using LughSharp.Source.Utils.Logging;
+
+using Silk.NET.OpenAL;
+
 namespace LughSharpDesktopGLBackend.Audio;
 
+public delegate OpenALSound SoundFactory( OpenALAudio audio, FileInfo file );
+public delegate OpenALMusic MusicFactory( OpenALAudio audio, FileInfo file );
+
 [PublicAPI]
-public class OpenALAudio : IAudio
+public sealed unsafe class OpenALAudio : IAudio
 {
-    public bool                NoDevice { get; set; }
-    public List< OpenALMusic > Music    { get; set; } = new( 1 );
-
-    // ========================================================================
-
-    private readonly uint[]?                    _allSources;
-    private readonly IntPtr                     _context;
-    private readonly IntPtr                     _device;
-    private readonly int                        _deviceBufferCount;
-    private readonly int                        _deviceBufferSize;
-    private readonly Dictionary< string, Type > _extensionToMusicClass = new();
-    private readonly Dictionary< string, Type > _extensionToSoundClass = new();
-    private readonly List< uint >?              _idleSources;
-    private readonly OpenALSound?[]?            _recentSounds;
-    private readonly Dictionary< long, int >?   _soundIdToSource;
-    private readonly Dictionary< int, long >?   _sourceToSoundId;
-
-    private int  _mostRecentSound = -1;
-    private long _nextSoundId;
-
-    // ========================================================================
-    // ========================================================================
+    /// <summary>
+    /// True if OpenAL couldn't be loaded or no device/context could be created.
+    /// While true, every method is a safe no-op.
+    /// </summary>
+    public bool NoDevice { get; private set; }
 
     /// <summary>
+    /// Shared OpenAL API instance for OpenALSound / OpenALMusic to use.
+    /// Only valid when <see cref="NoDevice"/> is false.
     /// </summary>
-    /// <param name="simultaneousSources"></param>
-    /// <param name="deviceBufferCount"></param>
-    /// <param name="deviceBufferSize"></param>
+    public AL Al { get; private set; } = null!;
+
+    /// <summary>
+    /// Currently playing streamed music, updated every frame by <see cref="Update"/>.
+    /// </summary>
+    public List< OpenALMusic > Music { get; } = new( 1 );
+
+    // ========================================================================
+
+    private readonly List< uint >                      _allSources;
+    private readonly List< uint >                      _idleSources;
+    private readonly Dictionary< long, int >           _soundIdToSource = new();
+    private readonly Dictionary< int, long >           _sourceToSoundId = new();
+    private readonly Dictionary< string, MusicFactory> _musicFactories  = new();
+    private readonly Dictionary< string, SoundFactory> _soundFactories  = new();
+    private readonly OpenALSound?[]                    _recentSounds;
+    private readonly int                               _deviceBufferCount;
+    private readonly int                               _deviceBufferSize;
+
+    private ALContext? _alc;
+    private Device*    _device;
+    private Context*   _context;
+    private int        _mostRecentSound = -1;
+    private long       _nextSoundId;
+    private bool       _disposed;
+
+    // ========================================================================
+
     public OpenALAudio( int simultaneousSources = 16,
                         int deviceBufferCount = 9,
                         int deviceBufferSize = 512 )
     {
         _deviceBufferSize  = deviceBufferSize;
         _deviceBufferCount = deviceBufferCount;
+        _allSources        = new List< uint >( simultaneousSources );
+        _idleSources       = new List< uint >( simultaneousSources );
+        _recentSounds      = new OpenALSound?[ Math.Max( simultaneousSources, 1 ) ];
 
-        RegisterMusic( "ogg", typeof( Ogg.Music ) );
-        RegisterMusic( "wav", typeof( Wav.Music ) );
-        RegisterMusic( "mp3", typeof( Mp3.Music ) );
+        // Assumes constructors of the form (OpenALAudio, FileInfo) as in LibGDX.
+        RegisterMusic( "ogg", ( a, f ) => new Ogg.Music( a, f ) );
+        RegisterMusic( "wav", ( a, f ) => new Wav.Music( a, f ) );
+        RegisterMusic( "mp3", ( a, f ) => new Mp3.Music( a, f ) );
 
-        RegisterSound( "ogg", typeof( Ogg.Sound ) );
-        RegisterSound( "wav", typeof( Wav.Sound ) );
-        RegisterSound( "mp3", typeof( Mp3.Sound ) );
+        RegisterSound( "ogg", ( a, f ) => new Ogg.Sound( a, f ) );
+        RegisterSound( "wav", ( a, f ) => new Wav.Sound( a, f ) );
+        RegisterSound( "mp3", ( a, f ) => new Mp3.Sound( a, f ) );
 
-        _device = ALC.OpenDevice( string.Empty ); //TODO: Find which value to use for default device
-
-        if ( _device == 0L )
+        if ( !TryInitialiseDevice() )
         {
             NoDevice = true;
 
             return;
         }
 
-        //TODO: Don't think this is needed?
-//        ALC.Capabilities deviceCapabilities = ALC.CreateCapabilities( _device );
-
-        _context = ALC.CreateContext( _device, ALC.AttrList );
-
-        if ( _context == 0L )
+        // The hardware/driver may give us fewer sources than requested
+        for ( var i = 0; i < simultaneousSources; i++ )
         {
-            ALC.CloseDevice( _device );
-            NoDevice = true;
+            uint sourceId = Al.GenSource();
 
-            return;
+            if ( Al.GetError() != AudioError.NoError )
+            {
+                break;
+            }
+
+            _allSources.Add( sourceId );
         }
 
-        if ( !ALC.MakeContextCurrent( _context ) )
-        {
-            NoDevice = true;
+        _idleSources.AddRange( _allSources );
 
-            return;
-        }
+        float* orientation = stackalloc float[] { 0f, 0f, -1f, 0f, 1f, 0f };
 
-        _allSources = new uint[ simultaneousSources ];
-
-        AL.GenSources( simultaneousSources, out _allSources );
-
-        _idleSources     = [ .._allSources ];
-        _soundIdToSource = new Dictionary< long, int >();
-        _sourceToSoundId = new Dictionary< int, long >();
-
-        AL.Listenerfv( AL.Orientation, [ 0.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.0f ] );
-        AL.Listenerfv( AL.Velocity, [ 0.0f, 0.0f, 0.0f ] );
-        AL.Listenerfv( AL.Position, [ 0.0f, 0.0f, 0.0f ] );
-
-        _recentSounds = new OpenALSound[ simultaneousSources ];
+        Al.SetListenerProperty( ListenerFloatArray.Orientation, orientation );
+        Al.SetListenerProperty( ListenerVector3.Velocity, 0f, 0f, 0f );
+        Al.SetListenerProperty( ListenerVector3.Position, 0f, 0f, 0f );
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="file"></param>
-    /// <returns></returns>
-    /// <exception cref="LughRuntimeException"></exception>
-    /// <exception cref="NullReferenceException"></exception>
+    private bool TryInitialiseDevice()
+    {
+        try
+        {
+            _alc = ALContext.GetApi();
+            Al   = AL.GetApi();
+
+            // Empty string = default device
+            _device = _alc.OpenDevice( "" );
+
+            if ( _device == null )
+            {
+                TraceLog.Error( "Unable to initialise Audio Device: No device found" );
+                
+                return false;
+            }
+
+            _context = _alc.CreateContext( _device, null );
+
+            if ( ( _context == null ) || !_alc.MakeContextCurrent( _context ) )
+            {
+                TraceLog.Error( "Unable to initialise Audio Device: Failed to create context" );
+                
+                DestroyDevice();
+
+                return false;
+            }
+
+            return true;
+        }
+        catch ( Exception ex )
+        {
+            // Typically DllNotFoundException when the OpenAL native library is missing.
+            TraceLog.Error( $"Unable to initialise Audio Device: {ex.GetType()}, {ex.Message}" );
+            
+            DestroyDevice();
+
+            return false;
+        }
+    }
+
+    private void DestroyDevice()
+    {
+        if ( _alc == null )
+        {
+            return;
+        }
+
+        if ( _context != null )
+        {
+            _alc.MakeContextCurrent( null );
+            _alc.DestroyContext( _context );
+            _context = null;
+        }
+
+        if ( _device != null )
+        {
+            _alc.CloseDevice( _device );
+            _device = null;
+        }
+    }
+
+    // ========================================================================
+
     public ISound NewSound( FileInfo? file )
     {
         Guard.Against.Null( file );
 
-        Type? soundClass = _extensionToSoundClass.Get( file.Extension.ToLower() );
-
-        if ( soundClass == null )
+        if ( !_soundFactories.TryGetValue( GetExtension( file ), out SoundFactory? factory ) )
         {
             throw new LughRuntimeException( $"Unknown file extension for sound: {file}" );
         }
 
         try
         {
-            var snd = Activator.CreateInstance( soundClass ) as OpenALSound;
-
-            return snd ?? throw new NullReferenceException();
+            return factory( this, file );
         }
         catch ( Exception ex )
         {
-            throw new LughRuntimeException( $"Error creating sound {soundClass.Name} for file: {file}", ex );
+            throw new LughRuntimeException( $"Error creating sound for file: {file}", ex );
         }
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="file"></param>
-    /// <returns></returns>
-    /// <exception cref="ArgumentException"> If the provided FieHandle is null </exception>
-    /// <exception cref="LughRuntimeException"> If an unknown file extension is provided </exception>
-    /// <exception cref="NullReferenceException"></exception>
     public IMusic NewMusic( FileInfo? file )
     {
         Guard.Against.Null( file );
 
-        Type? musicClass = _extensionToMusicClass.Get( file.Extension.ToLower() );
-
-        if ( musicClass == null )
+        if ( !_musicFactories.TryGetValue( GetExtension( file ), out MusicFactory? factory ) )
         {
-            throw new LughRuntimeException( "Unknown file extension for music: " + file );
+            throw new LughRuntimeException( $"Unknown file extension for music: {file}" );
         }
 
         try
         {
-            var snd = Activator.CreateInstance( musicClass ) as OpenALMusic;
-
-            return snd ?? throw new NullReferenceException();
+            return factory( this, file );
         }
         catch ( Exception ex )
         {
-            throw new LughRuntimeException( $"Error creating music {musicClass.Name} for file: {file}", ex );
+            throw new LughRuntimeException( $"Error creating music for file: {file}", ex );
         }
+    }
+
+    public void RegisterSound( string extension, SoundFactory factory )
+    {
+        Guard.Against.Null( extension );
+        Guard.Against.Null( factory );
+
+        _soundFactories[ NormaliseExtension( extension ) ] = factory;
+    }
+
+    public void RegisterMusic( string extension, MusicFactory factory )
+    {
+        Guard.Against.Null( extension );
+        Guard.Against.Null( factory );
+
+        _musicFactories[ NormaliseExtension( extension ) ] = factory;
     }
 
     public void Update()
@@ -190,9 +256,14 @@ public class OpenALAudio : IAudio
             return;
         }
 
-        foreach ( OpenALMusic alm in Music )
+        // Music.Update() can end up calling Stop(), which removes the track from this list.
+        // A foreach would throw, so walk backwards (and re-check the bounds each time).
+        for ( int i = Music.Count - 1; i >= 0; i-- )
         {
-            alm.Update();
+            if ( i < Music.Count )
+            {
+                Music[ i ].Update();
+            }
         }
     }
 
@@ -200,386 +271,237 @@ public class OpenALAudio : IAudio
 
     public IAudioDevice NewAudioDevice( int sampleRate, bool isMono )
     {
-//        if ( NoDevice )
-//        {
-//            return new IAudioDevice()
-//            {
-//                public void writeSamples (float[] samples, int offset, int numSamples)
-//                {
-//            }
-//            }
-//            public void WriteSamples( short[] samples, int offset, int numSamples )
-//            {
-//            }
-//            public void SetVolume( float volume )
-//            {
-//            }
-//            public bool ISMono()
-//            {
-//                return ISMono;
-//            }
-//            public int GetLatency()
-//            {
-//                return 0;
-//            }
-//            public void Dispose()
-//            {
-//            }
-//        }
-//        
-//        return new OpenALAudioDevice( this, sampleRate, isMono, _deviceBufferSize, _deviceBufferCount );
+        if ( NoDevice )
+        {
+            return new NoOpAudioDevice( isMono );
+        }
 
-        return null!;
+        return new OpenALAudioDevice( this, sampleRate, isMono, _deviceBufferSize, _deviceBufferCount );
     }
 
     public IAudioRecorder NewAudioRecorder( int samplingRate, bool isMono )
     {
-//        if ( NoDevice )
-//        {
-//            return new IAudioRecorder()
-//            {
-//                public void read (short[] samples, int offset, int numSamples) {
-//            }
-//            }
-//            public void Dispose()
-//            {
-//            }
-//        }
-//        
-//        return new GdxSoundAudioRecorder( samplingRate, isMono );
-
-        return null!;
+        // Recording isn't implemented. Options for later: OpenAL capture (ALC_EXT_CAPTURE),
+        // or NAudio's WaveInEvent if a Windows-only recorder is acceptable.
+        throw new NotSupportedException( "Audio recording is not supported by this backend yet." );
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="extension"></param>
-    /// <param name="soundClass"></param>
-    public void RegisterSound( string extension, Type soundClass )
-    {
-        Guard.Against.Null( extension );
-        Guard.Against.Null( soundClass );
+    // ========================================================================
+    // Source management
+    // ========================================================================
 
-        _extensionToSoundClass.Put( extension, soundClass );
-    }
-
-    /// <summary>
-    /// </summary>
-    /// <param name="extension"></param>
-    /// <param name="musicClass"></param>
-    public void RegisterMusic( string extension, Type musicClass )
-    {
-        Guard.Against.Null( extension );
-        Guard.Against.Null( musicClass );
-
-        _extensionToMusicClass.Put( extension, musicClass );
-    }
-
-    /// <summary>
-    /// </summary>
-    /// <param name="isMusic"></param>
-    /// <returns></returns>
+    /// <returns>
+    /// A source id, 0 if there is no device, or -1 if every source is busy.
+    /// </returns>
     public int ObtainSource( bool isMusic )
     {
-        if ( NoDevice || ( _idleSources == null ) )
+        if ( NoDevice )
         {
             return 0;
         }
 
-        for ( int i = 0, n = _idleSources.Count; i < n; i++ )
+        for ( var i = 0; i < _idleSources.Count; i++ )
         {
             uint sourceId = _idleSources[ i ];
 
-            AL.GetSourcei( sourceId, AL.SourceState, out int state );
+            Al.GetSourceProperty( sourceId, GetSourceInteger.SourceState, out int state );
 
-            if ( ( state != AL.Playing ) && ( state != AL.Paused ) )
+            if ( ( state == ( int )SourceState.Playing ) || ( state == ( int )SourceState.Paused ) )
             {
-                if ( isMusic )
-                {
-                    _idleSources.RemoveAt( i );
-                }
-                else
-                {
-                    long? oldSoundId = _sourceToSoundId?[ ( int )sourceId ];
-
-                    if ( oldSoundId != null )
-                    {
-                        _soundIdToSource?.Remove( ( long )oldSoundId );
-                    }
-
-                    long soundId = _nextSoundId++;
-
-                    _sourceToSoundId?.Put( ( int )sourceId, soundId );
-                    _soundIdToSource?.Put( soundId, ( int )sourceId );
-                }
-
-                AL.SourceStop( sourceId );
-                AL.Sourcei( sourceId, AL.Buffer, 0 );
-                AL.Sourcef( sourceId, AL.Gain, 1 );
-                AL.Sourcef( sourceId, AL.Pitch, 1 );
-                AL.Source3F( sourceId, AL.Position, 0, 0, 1f );
-
-                return ( int )sourceId;
+                continue;
             }
+
+            if ( isMusic )
+            {
+                // Music owns its source until FreeSource() hands it back
+                _idleSources.RemoveAt( i );
+            }
+            else
+            {
+                // Sound sources stay in the idle list and get recycled
+                ForgetSource( ( int )sourceId );
+
+                long soundId = _nextSoundId++;
+
+                _sourceToSoundId[ ( int )sourceId ] = soundId;
+                _soundIdToSource[ soundId ]         = ( int )sourceId;
+            }
+
+            Al.SourceStop( sourceId );
+            Al.SetSourceProperty( sourceId, SourceInteger.Buffer, 0 );
+            Al.SetSourceProperty( sourceId, SourceFloat.Gain, 1f );
+            Al.SetSourceProperty( sourceId, SourceFloat.Pitch, 1f );
+            Al.SetSourceProperty( sourceId, SourceVector3.Position, 0f, 0f, 1f );
+
+            return ( int )sourceId;
         }
 
         return -1;
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="sourceID"></param>
-    public void FreeSource( int sourceID )
+    public void FreeSource( int sourceId )
     {
         if ( NoDevice )
         {
             return;
         }
 
-        AL.SourceStop( ( uint )sourceID );
-        AL.Sourcei( ( uint )sourceID, AL.Buffer, 0 );
+        Al.SourceStop( ( uint )sourceId );
+        Al.SetSourceProperty( ( uint )sourceId, SourceInteger.Buffer, 0 );
 
-        long? soundId = _sourceToSoundId?[ sourceID ];
+        ForgetSource( sourceId );
 
-        _sourceToSoundId?.Remove( sourceID );
-
-        if ( soundId != null )
-        {
-            _soundIdToSource?.Remove( ( long )soundId );
-        }
-
-        _idleSources?.Add( ( uint )sourceID );
+        _idleSources.Add( ( uint )sourceId );
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="bufferID"></param>
-    public void FreeBuffer( int bufferID )
+    public void FreeBuffer( int bufferId )
     {
-        if ( NoDevice || ( _idleSources == null ) )
+        if ( NoDevice )
         {
             return;
         }
 
-        for ( int i = 0, n = _idleSources.Count; i < n; i++ )
+        foreach ( uint sourceId in _idleSources )
         {
-            uint? sourceID = _idleSources?[ i ];
-
-            if ( sourceID == null )
+            if ( SourceUsesBuffer( sourceId, bufferId ) )
             {
-                continue;
-            }
+                ForgetSource( ( int )sourceId );
 
-            AL.GetSourcei( ( uint )sourceID, AL.Buffer, out int outval );
-
-            if ( outval == bufferID )
-            {
-                long? soundId = _sourceToSoundId?[ ( int )sourceID ];
-
-                _sourceToSoundId?.Remove( ( int )sourceID );
-
-                if ( soundId != null )
-                {
-                    _soundIdToSource?.Remove( ( int )soundId );
-                }
-
-                AL.SourceStop( ( uint )sourceID );
-                AL.Sourcei( ( uint )sourceID, AL.Buffer, 0 );
+                Al.SourceStop( sourceId );
+                Al.SetSourceProperty( sourceId, SourceInteger.Buffer, 0 );
             }
         }
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="bufferID"></param>
-    public void StopSourcesWithBuffer( int bufferID )
+    public void StopSourcesWithBuffer( int bufferId )
     {
-        if ( NoDevice || ( _idleSources == null ) )
+        if ( NoDevice )
         {
             return;
         }
 
-        for ( int i = 0, n = _idleSources.Count; i < n; i++ )
+        foreach ( uint sourceId in _idleSources )
         {
-            uint sourceID = _idleSources[ i ];
-
-            AL.GetSourcei( sourceID, AL.Buffer, out int outval );
-
-            if ( outval == bufferID )
+            if ( SourceUsesBuffer( sourceId, bufferId ) )
             {
-                long? soundId = _sourceToSoundId?[ ( int )sourceID ];
+                ForgetSource( ( int )sourceId );
 
-                _sourceToSoundId?.Remove( ( int )sourceID );
-
-                if ( soundId != null )
-                {
-                    _soundIdToSource?.Remove( ( long )soundId );
-                }
-
-                AL.SourceStop( sourceID );
+                Al.SourceStop( sourceId );
             }
         }
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="bufferID"></param>
-    public void PauseSourcesWithBuffer( int bufferID )
+    public void PauseSourcesWithBuffer( int bufferId )
     {
-        if ( NoDevice || ( _idleSources == null ) )
+        if ( NoDevice )
         {
             return;
         }
 
-        for ( int i = 0, n = _idleSources.Count; i < n; i++ )
+        foreach ( uint sourceId in _idleSources )
         {
-            uint sourceID = _idleSources[ i ];
-
-            AL.GetSourcei( sourceID, AL.Buffer, out int outval );
-
-            if ( outval == bufferID )
+            if ( SourceUsesBuffer( sourceId, bufferId ) )
             {
-                AL.SourcePause( sourceID );
+                Al.SourcePause( sourceId );
             }
         }
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="bufferID"></param>
-    public void ResumeSourcesWithBuffer( int bufferID )
+    public void ResumeSourcesWithBuffer( int bufferId )
     {
-        if ( NoDevice || ( _idleSources == null ) )
+        if ( NoDevice )
         {
             return;
         }
 
-        for ( int i = 0, n = _idleSources.Count; i < n; i++ )
+        foreach ( uint sourceId in _idleSources )
         {
-            uint sourceID = _idleSources[ i ];
-
-            AL.GetSourcei( sourceID, AL.Buffer, out int outval );
-
-            if ( outval == bufferID )
+            if ( SourceUsesBuffer( sourceId, bufferId ) && IsPaused( sourceId ) )
             {
-                AL.GetSourcei( sourceID, AL.SourceState, out int state );
-
-                if ( state == AL.Paused )
-                {
-                    AL.SourcePlay( sourceID );
-                }
+                Al.SourcePlay( sourceId );
             }
         }
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="sourceId"></param>
-    /// <returns></returns>
+    // ========================================================================
+    // Per-sound control (by sound id)
+    // ========================================================================
+
     public long GetSoundId( int sourceId )
     {
-        long? soundId = _sourceToSoundId?[ sourceId ];
-
-        return soundId ?? -1;
+        return _sourceToSoundId.TryGetValue( sourceId, out long soundId ) ? soundId : -1;
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="soundId"></param>
-    /// <returns></returns>
     public int GetSourceId( long soundId )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId );
-
-        return sourceId ?? -1;
+        return _soundIdToSource.TryGetValue( soundId, out int sourceId ) ? sourceId : -1;
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="soundId"></param>
     public void StopSound( long soundId )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId );
-
-        if ( sourceId != null )
+        if ( !NoDevice && TryGetSource( soundId, out uint source ) )
         {
-            AL.SourceStop( ( uint )sourceId );
+            Al.SourceStop( source );
         }
     }
 
-    /// <summary>
-    /// </summary>
-    /// <param name="soundId"></param>
     public void PauseSound( long soundId )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId );
-
-        if ( sourceId != null )
+        if ( !NoDevice && TryGetSource( soundId, out uint source ) )
         {
-            AL.SourcePause( ( uint )sourceId );
+            Al.SourcePause( source );
         }
     }
 
     public void ResumeSound( long soundId )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId, -1 );
-
-        if ( ( sourceId != null ) && ( sourceId != -1 ) )
+        if ( !NoDevice && TryGetSource( soundId, out uint source ) && IsPaused( source ) )
         {
-            AL.GetSourcei( ( uint )sourceId, AL.SourceState, out int outval );
-
-            if ( outval == AL.Paused )
-            {
-                AL.SourcePlay( ( uint )sourceId );
-            }
+            Al.SourcePlay( source );
         }
     }
 
     public void SetSoundGain( long soundId, float volume )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId );
-
-        if ( sourceId != null )
+        if ( !NoDevice && TryGetSource( soundId, out uint source ) )
         {
-            AL.Sourcef( ( uint )sourceId, AL.Gain, volume );
+            Al.SetSourceProperty( source, SourceFloat.Gain, volume );
         }
     }
 
     public void SetSoundLooping( long soundId, bool looping )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId );
-
-        if ( sourceId != null )
+        if ( !NoDevice && TryGetSource( soundId, out uint source ) )
         {
-            AL.Sourcei( ( uint )sourceId, AL.Looping, looping ? AL.True : AL.False );
+            Al.SetSourceProperty( source, SourceBoolean.Looping, looping );
         }
     }
 
     public void SetSoundPitch( long soundId, float pitch )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId );
-
-        if ( sourceId != null )
+        if ( !NoDevice && TryGetSource( soundId, out uint source ) )
         {
-            AL.Sourcef( ( uint )sourceId, AL.Pitch, pitch );
+            Al.SetSourceProperty( source, SourceFloat.Pitch, pitch );
         }
     }
 
     public void SetSoundPan( long soundId, float pan, float volume )
     {
-        int? sourceId = _soundIdToSource?.Get( soundId, -1 );
-
-        if ( ( sourceId != null ) && ( sourceId != -1 ) )
+        if ( !NoDevice && TryGetSource( soundId, out uint source ) )
         {
-            AL.Source3F( ( uint )sourceId,
-                         AL.Position,
-                         MathUtils.Cos( ( pan - 1 ) * MathUtils.HalfPi ),
-                         0,
-                         MathUtils.Sin( ( pan + 1 ) * MathUtils.HalfPi ) );
+            Al.SetSourceProperty( source,
+                                  SourceVector3.Position,
+                                  MathUtils.Cos( ( pan - 1 ) * MathUtils.HalfPi ),
+                                  0f,
+                                  MathUtils.Sin( ( pan + 1 ) * MathUtils.HalfPi ) );
 
-            AL.Sourcef( ( uint )sourceId, AL.Gain, volume );
+            Al.SetSourceProperty( source, SourceFloat.Gain, volume );
         }
     }
+
+    // ========================================================================
+    // Recently-played tracking
+    // ========================================================================
 
     /// <summary>
     /// Retains a list of the most recently played sounds and stops the sound played
@@ -587,28 +509,16 @@ public class OpenALAudio : IAudio
     /// </summary>
     public void Retain( OpenALSound sound, bool stop )
     {
-        if ( _recentSounds == null )
-        {
-            return;
-        }
-
         // Move the pointer ahead and wrap
-        _mostRecentSound++;
-        _mostRecentSound %= _recentSounds.Length;
+        _mostRecentSound = ( _mostRecentSound + 1 ) % _recentSounds.Length;
 
         if ( stop )
         {
             // Stop the least recent sound (the one we are about to bump off the buffer)
-            if ( _recentSounds[ _mostRecentSound ] != null )
-            {
-                _recentSounds?[ _mostRecentSound ]?.Stop();
-            }
+            _recentSounds[ _mostRecentSound ]?.Stop();
         }
 
-        if ( _recentSounds != null )
-        {
-            _recentSounds[ _mostRecentSound ] = sound;
-        }
+        _recentSounds[ _mostRecentSound ] = sound;
     }
 
     /// <summary>
@@ -616,7 +526,7 @@ public class OpenALAudio : IAudio
     /// </summary>
     public void Forget( OpenALSound sound )
     {
-        for ( var i = 0; i < _recentSounds?.Length; i++ )
+        for ( var i = 0; i < _recentSounds.Length; i++ )
         {
             if ( _recentSounds[ i ] == sound )
             {
@@ -626,49 +536,87 @@ public class OpenALAudio : IAudio
     }
 
     // ========================================================================
+    // Helpers
+    // ========================================================================
 
-    #region IDisposable implementation
-
-    protected void Dispose( bool disposing )
+    private bool TryGetSource( long soundId, out uint source )
     {
-        if ( disposing )
+        if ( _soundIdToSource.TryGetValue( soundId, out int id ) )
         {
-            if ( NoDevice )
-            {
-                return;
-            }
+            source = ( uint )id;
 
-            if ( _allSources != null )
-            {
-                for ( int i = 0, n = _allSources.Length; i < n; i++ )
-                {
-                    uint sourceID = _allSources[ i ];
+            return true;
+        }
 
-                    AL.GetSourcei( sourceID, AL.SourceState, out int state );
+        source = 0;
 
-                    if ( state != AL.Stopped )
-                    {
-                        AL.SourceStop( sourceID );
-                    }
+        return false;
+    }
 
-                    AL.DeleteSources( ( int )sourceID, _allSources.ToArray() );
-                }
-            }
-
-            _sourceToSoundId?.Clear();
-            _soundIdToSource?.Clear();
-
-            ALC.DestroyContext( _context );
-            ALC.CloseDevice( _device );
+    private void ForgetSource( int sourceId )
+    {
+        if ( _sourceToSoundId.Remove( sourceId, out long soundId ) )
+        {
+            _soundIdToSource.Remove( soundId );
         }
     }
 
-    public void Dispose()
+    private bool SourceUsesBuffer( uint sourceId, int bufferId )
     {
-        Dispose( true );
+        Al.GetSourceProperty( sourceId, GetSourceInteger.Buffer, out int current );
+
+        return current == bufferId;
     }
 
-    #endregion IDisposable implementation
+    private bool IsPaused( uint sourceId )
+    {
+        Al.GetSourceProperty( sourceId, GetSourceInteger.SourceState, out int state );
+
+        return state == ( int )SourceState.Paused;
+    }
+
+    // FileInfo.Extension includes the dot (".ogg"), registrations don't ("ogg")
+    private static string GetExtension( FileInfo file ) => NormaliseExtension( file.Extension );
+
+    private static string NormaliseExtension( string extension ) => extension.TrimStart( '.' ).ToLowerInvariant();
+
+    // ========================================================================
+
+    public void Dispose()
+    {
+        if ( _disposed )
+        {
+            return;
+        }
+
+        _disposed = true;
+
+        if ( !NoDevice )
+        {
+            foreach ( uint sourceId in _allSources )
+            {
+                Al.GetSourceProperty( sourceId, GetSourceInteger.SourceState, out int state );
+
+                if ( state != ( int )SourceState.Stopped )
+                {
+                    Al.SourceStop( sourceId );
+                }
+            }
+
+            Al.DeleteSources( _allSources.ToArray() );
+
+            _sourceToSoundId.Clear();
+            _soundIdToSource.Clear();
+            _allSources.Clear();
+            _idleSources.Clear();
+
+            DestroyDevice();
+
+            Al.Dispose();
+        }
+
+        _alc?.Dispose();
+    }
 }
 
 // ============================================================================

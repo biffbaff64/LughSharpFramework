@@ -27,6 +27,10 @@
     <ItemGroup>
         <PackageReference Include="DotGLFW" />
         <PackageReference Include="JetBrains.Annotations" />
+        <PackageReference Include="NLayer" />
+        <PackageReference Include="NVorbis" />
+        <PackageReference Include="Silk.NET.OpenAL" />
+        <PackageReference Include="Silk.NET.OpenAL.Soft.Native" />
         <PackageReference Include="System.Drawing.Common" />
     </ItemGroup>
 

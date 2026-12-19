@@ -25,7 +25,7 @@
 using JetBrains.Annotations;
 
 using LughSharp.Source.Audio;
-using LughSharp.Source.Mock.Audio;
+using LughSharp.Source.Audio.MockAudio;
 using LughSharp.Source.Utils.Logging;
 
 namespace LughSharpDesktopGLBackend.Audio;
@@ -36,7 +36,7 @@ public static class AudioManager
     /// <summary>
     /// Creates the Audio device.
     /// </summary>
-    public static IAudio CreateAudio( DesktopGLApplicationConfiguration config )
+    public static IAudio CreateAudioDevice( DesktopGLApplicationConfiguration config )
     {
         IAudio audio;
 

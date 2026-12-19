@@ -24,7 +24,6 @@
 
 using System.Runtime.InteropServices;
 
-using LughSharp.Source.Audio.OpenAL;
 using LughSharp.Source.Config;
 using LughSharp.Source.Graphics.Fonts.Freetype;
 
@@ -100,26 +99,26 @@ internal static class Program
         // ------------------------------------------------------------------
         // OpenAL is a system install, not bundled, so a missing library is a skip by default.
 
-        results.Run( "OpenAL open / close default device", () =>
-        {
-            IntPtr device;
-
-            try
-            {
-                device = ALC.OpenDevice( null! );
-            }
-            catch ( DllNotFoundException ) when ( !requireOpenAL )
-            {
-                throw new SkipException( "OpenAL is not installed" );
-            }
-
-            if ( device == IntPtr.Zero )
-            {
-                throw new SkipException( "OpenAL loaded, but no audio device is available" );
-            }
-
-            ALC.CloseDevice( device );
-        } );
+//        results.Run( "OpenAL open / close default device", () =>
+//        {
+//            IntPtr device;
+//
+//            try
+//            {
+//                device = ALC.OpenDevice( null! );
+//            }
+//            catch ( DllNotFoundException ) when ( !requireOpenAL )
+//            {
+//                throw new SkipException( "OpenAL is not installed" );
+//            }
+//
+//            if ( device == IntPtr.Zero )
+//            {
+//                throw new SkipException( "OpenAL loaded, but no audio device is available" );
+//            }
+//
+//            ALC.CloseDevice( device );
+//        } );
 
         // ------------------------------------------------------------------
 

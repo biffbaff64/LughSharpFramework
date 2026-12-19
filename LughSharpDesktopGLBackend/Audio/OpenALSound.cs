@@ -25,197 +25,102 @@
 using JetBrains.Annotations;
 
 using LughSharp.Source.Audio;
-using LughSharp.Source.Audio.OpenAL;
 using LughSharp.Source.Utils;
+using LughSharp.Source.Utils.Exceptions;
+
+using JetBrains.Annotations;
+
+using Silk.NET.OpenAL;
 
 namespace LughSharpDesktopGLBackend.Audio;
 
 [PublicAPI]
-public class OpenALSound( OpenALAudio audio ) : ISound
+public unsafe class OpenALSound : ISound
 {
-    private int _bufferID = -1;
+    private readonly OpenALAudio _audio;
+    private          int         _bufferId = -1;
 
-    public float Duration { get; set; }
+    /// <summary>
+    /// Length of the sound in seconds. Set by <see cref="Setup"/>.
+    /// </summary>
+    public float Duration { get; private set; }
+
+    // ========================================================================
+
+    public OpenALSound( OpenALAudio audio, FileInfo file )
+        : this( audio )
+    {
+    }
+
+    public OpenALSound( OpenALAudio audio )
+    {
+        _audio = audio;
+    }
+
+    // ========================================================================
 
     public long Play( float volume = 1f )
     {
-        if ( audio.NoDevice )
+        if ( _audio.NoDevice )
         {
             return 0;
         }
 
-        int sourceID = audio.ObtainSource( false );
+        if ( _bufferId == -1 )
+        {
+            return -1; // Disposed, or Setup() never ran
+        }
 
-        if ( sourceID == -1 )
+        int sourceId = _audio.ObtainSource( false );
+
+        if ( sourceId == -1 )
         {
             // Attempt to recover by stopping the least recently played sound
-            audio.Retain( this, true );
-            sourceID = audio.ObtainSource( false );
+            _audio.Retain( this, true );
+            sourceId = _audio.ObtainSource( false );
         }
         else
         {
-            audio.Retain( this, false );
+            _audio.Retain( this, false );
         }
 
         // In case it still didn't work
-        if ( sourceID == -1 )
+        if ( sourceId == -1 )
         {
             return -1;
         }
 
-        long soundId = audio.GetSoundId( sourceID );
+        long soundId = _audio.GetSoundId( sourceId );
 
-        AL.Sourcei( ( uint )sourceID, AL.Buffer, _bufferID );
-        AL.Sourcei( ( uint )sourceID, AL.Looping, AL.False );
-        AL.Sourcef( ( uint )sourceID, AL.Gain, volume );
-        AL.SourcePlay( ( uint )sourceID );
+        StartSource( sourceId, false, volume );
 
         return soundId;
     }
 
     public long Loop( float volume = 1f )
     {
-        if ( audio.NoDevice )
+        if ( _audio.NoDevice )
         {
             return 0;
         }
 
-        int sourceID = audio.ObtainSource( false );
-
-        if ( sourceID == -1 )
+        if ( _bufferId == -1 )
         {
             return -1;
         }
 
-        long soundId = audio.GetSoundId( sourceID );
+        int sourceId = _audio.ObtainSource( false );
 
-        AL.Sourcei( ( uint )sourceID, AL.Buffer, _bufferID );
-        AL.Sourcei( ( uint )sourceID, AL.Looping, AL.True );
-        AL.Sourcef( ( uint )sourceID, AL.Gain, volume );
-        AL.SourcePlay( ( uint )sourceID );
+        if ( sourceId == -1 )
+        {
+            return -1;
+        }
+
+        long soundId = _audio.GetSoundId( sourceId );
+
+        StartSource( sourceId, true, volume );
 
         return soundId;
-    }
-
-    public void Stop()
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.StopSourcesWithBuffer( _bufferID );
-    }
-
-    public void Dispose()
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        if ( _bufferID == -1 )
-        {
-            return;
-        }
-
-        audio.FreeBuffer( _bufferID );
-
-//TODO: AL.DeleteBuffers( _bufferID );
-
-        _bufferID = -1;
-
-        audio.Forget( this );
-    }
-
-    public void Stop( long soundId )
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.StopSound( soundId );
-    }
-
-    public void Pause()
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.PauseSourcesWithBuffer( _bufferID );
-    }
-
-    public void Pause( long soundId )
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.PauseSound( soundId );
-    }
-
-    public void Resume()
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.ResumeSourcesWithBuffer( _bufferID );
-    }
-
-    public void Resume( long soundId )
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.ResumeSound( soundId );
-    }
-
-    public void SetPitch( long soundId, float pitch )
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.SetSoundPitch( soundId, pitch );
-    }
-
-    public void SetVolume( long soundId, float volume )
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.SetSoundGain( soundId, volume );
-    }
-
-    public void SetLooping( long soundId, bool looping )
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.SetSoundLooping( soundId, looping );
-    }
-
-    public void SetPan( long soundId, float pan, float volume )
-    {
-        if ( audio.NoDevice )
-        {
-            return;
-        }
-
-        audio.SetSoundPan( soundId, pan, volume );
     }
 
     public long Play( float volume, float pitch, float pan )
@@ -238,6 +143,131 @@ public class OpenALSound( OpenALAudio audio ) : ISound
         return id;
     }
 
+    private void StartSource( int sourceId, bool looping, float volume )
+    {
+        AL   al     = _audio.Al;
+        uint source = ( uint )sourceId;
+
+        al.SetSourceProperty( source, SourceInteger.Buffer, _bufferId );
+        al.SetSourceProperty( source, SourceBoolean.Looping, looping );
+        al.SetSourceProperty( source, SourceFloat.Gain, volume );
+        al.SourcePlay( source );
+    }
+
+    // ========================================================================
+    // Whole-sound control (every instance playing this buffer)
+    // ========================================================================
+
+    public void Stop()
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.StopSourcesWithBuffer( _bufferId );
+    }
+
+    public void Pause()
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.PauseSourcesWithBuffer( _bufferId );
+    }
+
+    public void Resume()
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.ResumeSourcesWithBuffer( _bufferId );
+    }
+
+    // ========================================================================
+    // Single-instance control (by sound id)
+    // ========================================================================
+
+    public void Stop( long soundId )
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.StopSound( soundId );
+    }
+
+    public void Pause( long soundId )
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.PauseSound( soundId );
+    }
+
+    public void Resume( long soundId )
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.ResumeSound( soundId );
+    }
+
+    public void SetPitch( long soundId, float pitch )
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.SetSoundPitch( soundId, pitch );
+    }
+
+    public void SetVolume( long soundId, float volume )
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.SetSoundGain( soundId, volume );
+    }
+
+    public void SetLooping( long soundId, bool looping )
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.SetSoundLooping( soundId, looping );
+    }
+
+    public void SetPan( long soundId, float pan, float volume )
+    {
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        _audio.SetSoundPan( soundId, pan, volume );
+    }
+
+    // ========================================================================
+
+    /// <summary>
+    /// Called by the decoder subclasses (Wav.Sound etc.) with 16-bit little-endian PCM.
+    /// Subclasses should skip decoding entirely when <c>audio.NoDevice</c> is true.
+    /// </summary>
     protected void Setup( byte[] pcm, int channels, int sampleRate )
     {
         int bytes   = pcm.Length - ( pcm.Length % ( channels > 1 ? 4 : 2 ) );
@@ -245,24 +275,56 @@ public class OpenALSound( OpenALAudio audio ) : ISound
 
         Duration = samples / ( float )sampleRate;
 
-        Buffer< byte > buffer = Buffer< byte >.Allocate( bytes );
+        if ( _audio.NoDevice || ( _bufferId != -1 ) )
+        {
+            return;
+        }
 
-        buffer.SetOrder( ByteOrder.NativeOrder );
-        buffer.PutBytes( pcm, 0, 0, bytes );
-        buffer.Flip();
+        AL al = _audio.Al;
 
-//TODO:
-//        if ( _bufferID == -1 )
-//        {
-//            _bufferID = AL.GenBuffers();
-//
-//            AL.BufferData( _bufferID,
-//                           channels > 1
-//                               ? AL.FORMAT_STEREO16
-//                               : AL.FORMAT_MONO16,
-//                           buffer.AsShortBuffer(),
-//                           sampleRate );
-//        }
+        al.GetError(); // Clear any stale error
+
+        uint id = al.GenBuffer();
+
+        // Straight from the managed array - no intermediate copy needed
+        fixed ( byte* data = pcm )
+        {
+            al.BufferData( id,
+                           channels > 1 ? BufferFormat.Stereo16 : BufferFormat.Mono16,
+                           data,
+                           bytes,
+                           sampleRate );
+        }
+
+        AudioError err = al.GetError();
+
+        if ( err != AudioError.NoError )
+        {
+            al.DeleteBuffer( id );
+
+            throw new LughRuntimeException( $"Unable to create sound buffer. AL Error: {err}" );
+        }
+
+        _bufferId = ( int )id;
+    }
+
+    // ========================================================================
+
+    public void Dispose()
+    {
+        if ( _audio.NoDevice || ( _bufferId == -1 ) )
+        {
+            return;
+        }
+
+        // Detach the buffer from any source still using it, then delete it
+        _audio.FreeBuffer( _bufferId );
+
+        _audio.Al.DeleteBuffer( ( uint )_bufferId );
+
+        _bufferId = -1;
+
+        _audio.Forget( this );
     }
 }
 

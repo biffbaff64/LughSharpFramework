@@ -25,67 +25,75 @@
 using JetBrains.Annotations;
 
 using LughSharp.Source.Audio;
-using LughSharp.Source.Audio.OpenAL;
+using LughSharp.Source.Maths;
 using LughSharp.Source.Utils.Exceptions;
 
 namespace LughSharpDesktopGLBackend.Audio;
 
+// NOTE: add your own namespace. Written against Silk.NET.OpenAL 2.x - not compiled here,
+// so check enum/overload names against your installed version.
+
+using JetBrains.Annotations;
+
+using Silk.NET.OpenAL;
+
 [PublicAPI]
-public abstract class OpenALMusic : IMusic
+public abstract unsafe class OpenALMusic : IMusic
 {
-    public const int InvalidSourceID = AL.InvalidValue;
+    public const int InvalidSourceId = -1;
+
+    public int                           SourceId             { get; private set; } = InvalidSourceId;
+    public IMusic.IOnCompletionListener? OnCompletionListener { get; set; }
+    public bool                          IsLooping            { get; set; }
 
     // ========================================================================
 
-    protected readonly FileInfo? File;
-    
-    // ========================================================================
-    
-    private static readonly int           _bufferSize     = 4096 * 10;
-    private static readonly int           _bufferCount    = 3;
-    private static readonly int           _bytesPerSample = 2;
-    private static readonly byte[]        _tempBytes      = new byte[ _bufferSize ];
-    private static readonly byte[]        _tempBuffer     = new byte[ _bufferSize ];
-    private readonly        OpenALAudio?  _audio;
-    private                 float         _pan;
-    private readonly        List< float > _renderedSecondsQueue = new( _bufferCount );
-    private                 float         _volume               = 1;
-
-    private uint[]? _buffers;
-    private int     _format;
-    private bool    _isPlaying;
-    private float   _maxSecondsPerBuffer;
-    private float   _renderedSeconds;
-    private int     _sampleRate;
+    protected readonly FileInfo File;
 
     // ========================================================================
-    
-    protected OpenALMusic()
-    {
-        _audio               = null;
-        File                 = null;
-        OnCompletionListener = null;
-    }
+
+    private const int BufferSize     = 4096 * 10;
+    private const int BufferCount    = 3;
+    private const int BytesPerSample = 2;
+
+    // Shared scratch buffer, as in LibGDX. Safe because all music is updated on one thread.
+    private static readonly byte[] _tempBytes = new byte[ BufferSize ];
+
+    private readonly OpenALAudio  _audio;
+    private readonly List< float > _renderedSecondsQueue = new( BufferCount );
+
+    private uint[]?      _buffers;
+    private BufferFormat _format = BufferFormat.Stereo16;
+    private int          _channels = 2;
+    private int          _sampleRate;
+    private float        _pan;
+    private float        _volume = 1;
+    private float        _maxSecondsPerBuffer;
+    private float        _renderedSeconds;
+    private bool         _isPlaying;
+
+    // ========================================================================
 
     protected OpenALMusic( OpenALAudio audio, FileInfo file )
     {
-        _audio               = audio;
-        File                 = file;
-        OnCompletionListener = null;
+        _audio = audio;
+        File   = file;
     }
 
     public void Play()
     {
-        if ( _audio == null || _audio.NoDevice )
+        if ( _audio.NoDevice )
         {
             return;
         }
 
-        if ( SourceId == InvalidSourceID )
+        AL al = _audio.Al;
+
+        if ( SourceId == InvalidSourceId )
         {
             SourceId = _audio.ObtainSource( true );
 
-            if ( SourceId == InvalidSourceID )
+            if ( SourceId == InvalidSourceId )
             {
                 return;
             }
@@ -94,48 +102,52 @@ public abstract class OpenALMusic : IMusic
 
             if ( _buffers == null )
             {
-                _buffers = new uint[ _bufferCount ];
+                al.GetError(); // Clear any stale error
 
-                AL.GenBuffers( 1, out _buffers );
+                _buffers = al.GenBuffers( BufferCount );
 
-                int err = AL.GetError();
+                AudioError err = al.GetError();
 
-                if ( err != AL.NoError )
+                if ( err != AudioError.NoError )
                 {
+                    _buffers = null;
+
+                    Stop(); // Give the source back before throwing
+
                     throw new LughRuntimeException( $"Unable to allocate audio buffers. AL Error: {err}" );
                 }
             }
 
-            AL.Sourcei( ( uint )SourceId, AL.DirectChannelsSoft, AL.True );
-            AL.Sourcei( ( uint )SourceId, AL.Looping, AL.False );
+            al.SetSourceProperty( Source, SourceBoolean.Looping, false );
 
             SetPan( _pan, _volume );
 
-            AL.SourceQueueBuffers( ( uint )SourceId, _bufferCount, _buffers );
+            var filled = false; // Check if there's anything to actually play.
 
-            //TODO: 
-//            var filled = false; // Check if there's anything to actually play.
-//
-//            for ( var i = 0; i < _bufferCount; i++ )
-//            {
-//                var bufferID = ( int )_buffers[ i ];
-//
-//                if ( !Fill( bufferID ) )
-//                {
-//                    break;
-//                }
-//
-//                filled = true;
-//                
-//                AL.SourceQueueBuffers( ( uint )_sourceID, 1, bufferID );
-//            }
-//
-//            if ( !filled && ( OnCompletionListener != null ) )
-//            {
-//                OnCompletionListener.OnCompletion( this );
-//            }
+            for ( var i = 0; i < BufferCount; i++ )
+            {
+                uint bufferId = _buffers[ i ];
 
-            if ( AL.GetError() != AL.NoError )
+                if ( !Fill( bufferId ) )
+                {
+                    break;
+                }
+
+                filled = true;
+
+                al.SourceQueueBuffers( Source, 1, &bufferId );
+            }
+
+            if ( !filled )
+            {
+                Stop();
+
+                OnCompletionListener?.OnCompletion( this );
+
+                return;
+            }
+
+            if ( al.GetError() != AudioError.NoError )
             {
                 Stop();
 
@@ -143,21 +155,23 @@ public abstract class OpenALMusic : IMusic
             }
         }
 
-        if ( !IsPlaying )
+        if ( !_isPlaying )
         {
-            AL.SourcePlay( ( uint )SourceId );
+            al.SourcePlay( Source );
+
             _isPlaying = true;
         }
     }
 
+    public bool IsPlaying
+    {
+        get => !_audio.NoDevice && ( SourceId != InvalidSourceId ) && _isPlaying;
+        set { }
+    }
+
     public void Stop()
     {
-        if ( _audio == null || _audio.NoDevice )
-        {
-            return;
-        }
-
-        if ( SourceId == InvalidSourceID )
+        if ( _audio.NoDevice || ( SourceId == InvalidSourceId ) )
         {
             return;
         }
@@ -168,7 +182,7 @@ public abstract class OpenALMusic : IMusic
 
         _audio.FreeSource( SourceId );
 
-        SourceId         = InvalidSourceID;
+        SourceId         = InvalidSourceId;
         _renderedSeconds = 0;
 
         _renderedSecondsQueue.Clear();
@@ -178,32 +192,32 @@ public abstract class OpenALMusic : IMusic
 
     public void Pause()
     {
-//        if ( _audio.NoDevice )
-//        {
-//            return;
-//        }
-//
-//        if ( SourceId != INVALID_SOURCE_ID )
-//        {
-//            AL.SourcePause( SourceId );
-//        }
-//
-//        _isPlaying = false;
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        if ( SourceId != InvalidSourceId )
+        {
+            _audio.Al.SourcePause( Source );
+        }
+
+        _isPlaying = false;
     }
 
     public void SetVolume( float volume )
     {
-//        _volume = volume;
-//
-//        if ( _audio.NoDevice )
-//        {
-//            return;
-//        }
-//
-//        if ( SourceId != INVALID_SOURCE_ID )
-//        {
-//            AL.Sourcef( SourceId, AL.GAIN, volume );
-//        }
+        _volume = volume;
+
+        if ( _audio.NoDevice )
+        {
+            return;
+        }
+
+        if ( SourceId != InvalidSourceId )
+        {
+            _audio.Al.SetSourceProperty( Source, SourceFloat.Gain, volume );
+        }
     }
 
     public float GetVolume()
@@ -216,137 +230,134 @@ public abstract class OpenALMusic : IMusic
         _volume = volume;
         _pan    = pan;
 
-        if ( _audio == null || _audio.NoDevice )
+        if ( _audio.NoDevice || ( SourceId == InvalidSourceId ) )
         {
             return;
         }
 
-        if ( SourceId == InvalidSourceID )
-        {
-            return;
-        }
+        AL al = _audio.Al;
 
-//        AL.Source3F( SourceId,
-//                    AL.POSITION,
-//                    MathUtils.Cos( ( pan - 1 ) * MathUtils.HALF_PI ),
-//                    0,
-//                    MathUtils.Sin( ( pan + 1 ) * MathUtils.HALF_PI ) );
-//
-//        AL.Sourcef( SourceId, AL.GAIN, volume );
+        al.SetSourceProperty( Source,
+                              SourceVector3.Position,
+                              MathUtils.Cos( ( pan - 1 ) * MathUtils.HalfPi ),
+                              0f,
+                              MathUtils.Sin( ( pan + 1 ) * MathUtils.HalfPi ) );
+
+        al.SetSourceProperty( Source, SourceFloat.Gain, volume );
     }
 
     public void SetPosition( float position )
     {
-        if ( _audio == null || _audio.NoDevice )
+        if ( _audio.NoDevice || ( SourceId == InvalidSourceId ) )
         {
             return;
         }
 
-        if ( SourceId == InvalidSourceID )
+        AL al = _audio.Al;
+
+        bool wasPlaying = _isPlaying;
+
+        _isPlaying = false;
+
+        al.SourceStop( Source );
+
+        // On a stopped source, setting Buffer to 0 unqueues everything
+        al.SetSourceProperty( Source, SourceInteger.Buffer, 0 );
+
+        while ( _renderedSecondsQueue.Count > 0 )
         {
+            _renderedSeconds = PopOldest();
+        }
+
+        if ( position <= _renderedSeconds )
+        {
+            Reset();
+
+            _renderedSeconds = 0;
+        }
+
+        while ( _renderedSeconds < ( position - _maxSecondsPerBuffer ) )
+        {
+            if ( Read( _tempBytes ) <= 0 )
+            {
+                break;
+            }
+
+            _renderedSeconds += _maxSecondsPerBuffer;
+        }
+
+        _renderedSecondsQueue.Insert( 0, _renderedSeconds );
+
+        var filled = false;
+
+        for ( var i = 0; i < BufferCount; i++ )
+        {
+            uint bufferId = _buffers![ i ];
+
+            if ( !Fill( bufferId ) )
+            {
+                break;
+            }
+
+            filled = true;
+
+            al.SourceQueueBuffers( Source, 1, &bufferId );
+        }
+
+        PopOldest();
+
+        if ( !filled )
+        {
+            Stop();
+
+            OnCompletionListener?.OnCompletion( this );
+
             return;
         }
 
-//        var wasPlaying = IsPlaying;
-//        IsPlaying = false;
-//        alSourceStop( SourceId );
-//        alSourceUnqueueBuffers( SourceId, _buffers );
-//
-//        while ( _renderedSecondsQueue.size > 0 )
-//        {
-//            _renderedSeconds = _renderedSecondsQueue.pop();
-//        }
-//
-//        if ( position <= _renderedSeconds )
-//        {
-//            Reset();
-//            _renderedSeconds = 0;
-//        }
-//
-//        while ( _renderedSeconds < ( position - _maxSecondsPerBuffer ) )
-//        {
-//            if ( Read( _tempBytes ) <= 0 )
-//            {
-//                break;
-//            }
-//
-//            _renderedSeconds += _maxSecondsPerBuffer;
-//        }
-//
-//        _renderedSecondsQueue.add( _renderedSeconds );
-//        var filled = false;
-//
-//        for ( var i = 0; i < _bufferCount; i++ )
-//        {
-//            int bufferID = _buffers.get( i );
-//
-//            if ( !Fill( bufferID ) )
-//            {
-//                break;
-//            }
-//
-//            filled = true;
-//            alSourceQueueBuffers( SourceId, bufferID );
-//        }
-//
-//        _renderedSecondsQueue.pop();
-//
-//        if ( !filled )
-//        {
-//            Stop();
-//
-//            if ( OnCompletionListener != null )
-//            {
-//                OnCompletionListener.onCompletion( this );
-//            }
-//        }
-//
-//        AL.Sourcef( SourceId, AL11.Al.SEC_OFFSET, position - _renderedSeconds );
-//
-//        if ( wasPlaying )
-//        {
-//            AL.SourcePlay( SourceId );
-//            IsPlaying = true;
-//        }
+        al.SetSourceProperty( Source, SourceFloat.SecOffset, position - _renderedSeconds );
+
+        if ( wasPlaying )
+        {
+            al.SourcePlay( Source );
+
+            _isPlaying = true;
+        }
     }
 
     public float GetPosition()
     {
-        if ( _audio == null || _audio.NoDevice )
+        if ( _audio.NoDevice || ( SourceId == InvalidSourceId ) )
         {
             return 0;
         }
 
-        if ( SourceId == InvalidSourceID )
-        {
-            return 0;
-        }
+        _audio.Al.GetSourceProperty( Source, SourceFloat.SecOffset, out float offset );
 
-        AL.GetSourcef( ( uint )SourceId, AL.SecOffset, out float value );
-
-        return _renderedSeconds + value;
+        return _renderedSeconds + offset;
     }
 
     public void Dispose()
     {
-//        Stop();
-//
-//        if ( _audio.NoDevice || ( _buffers == null ) )
-//        {
-//            return;
-//        }
-//
-//        AL.DeleteBuffers( _buffers );
-//
-//        _buffers             = null;
-//        OnCompletionListener = null;
+        Stop();
+
+        if ( _audio.NoDevice || ( _buffers == null ) )
+        {
+            return;
+        }
+
+        _audio.Al.DeleteBuffers( _buffers );
+
+        _buffers             = null;
+        OnCompletionListener = null;
     }
 
     protected void Setup( int channels, int sampleRate )
     {
-        _format              = channels > 1 ? AL.FormatStereo16 : AL.FormatMono16;
+        _channels            = channels;
+        _format              = channels > 1 ? BufferFormat.Stereo16 : BufferFormat.Mono16;
         _sampleRate          = sampleRate;
-        _maxSecondsPerBuffer = ( float )_bufferSize / ( _bytesPerSample * channels * sampleRate );
+        _maxSecondsPerBuffer = ( float )BufferSize / ( BytesPerSample * channels * sampleRate );
     }
 
     /// <summary>
@@ -361,17 +372,17 @@ public abstract class OpenALMusic : IMusic
     public abstract void Reset();
 
     /// <summary>
-    /// By default, does just the same as reset().
-    /// Used to add special behaviour in Ogg.Music.
+    /// By default, does just the same as Reset().
+    /// Override to add special behaviour (e.g. in Ogg.Music).
     /// </summary>
-    protected void Loop()
+    protected virtual void Loop()
     {
         Reset();
     }
 
     public int GetChannels()
     {
-        return _format == AL.FormatStereo16 ? 2 : 1;
+        return _channels;
     }
 
     public int GetRate()
@@ -379,135 +390,135 @@ public abstract class OpenALMusic : IMusic
         return _sampleRate;
     }
 
+    /// <summary>
+    /// Called every frame by <see cref="OpenALAudio.Update"/>. Recycles processed
+    /// buffers, refills them from the decoder and restarts the source after an underrun.
+    /// </summary>
     public void Update()
     {
-//        if ( _audio.NoDevice )
-//        {
-//            return;
-//        }
-//
-//        if ( SourceId == INVALID_SOURCE_ID )
-//        {
-//            return;
-//        }
-//
-//        var end     = false;
-//        int buffers = AL.GetSourcei( SourceId, AL.BUFFERS_PROCESSED );
-//
-//        while ( buffers-- > 0 )
-//        {
-//            int bufferID = AL.SourceUnqueueBuffers( SourceId );
-//
-//            if ( bufferID == AL.INVALID_VALUE )
-//            {
-//                break;
-//            }
-//
-//            if ( _renderedSecondsQueue.Count > 0 )
-//            {
-//                _renderedSeconds = _renderedSecondsQueue.Pop();
-//            }
-//
-//            if ( end )
-//            {
-//                continue;
-//            }
-//
-//            if ( Fill( bufferID ) )
-//            {
-//                AL.SourceQueueBuffers( SourceId, bufferID );
-//            }
-//            else
-//            {
-//                end = true;
-//            }
-//        }
-//
-//        if ( end && ( AL.GetSourcei( SourceId, AL.BUFFERS_QUEUED ) == 0 ) )
-//        {
-//            Stop();
-//
-//            if ( OnCompletionListener != null )
-//            {
-//                OnCompletionListener.OnCompletion( this );
-//            }
-//        }
-//
-//        // A buffer underflow will cause the source to stop.
-//        if ( _isPlaying && ( AL.GetSourcei( SourceId, AL.SOURCE_STATE ) != AL.PLAYING ) )
-//        {
-//            AL.SourcePlay( SourceId );
-//        }
-    }
-
-    private bool Fill( uint bufferID )
-    {
-//        _tempBuffer.Clear();
-//
-//        int length;
-//
-//        if ( ( length = Read( _tempBytes ) ) <= 0 )
-//        {
-//            if ( IsLooping )
-//            {
-//                Loop();
-//
-//                if ( ( length = Read( _tempBytes ) ) <= 0 )
-//                {
-//                    return false;
-//                }
-//
-//                if ( _renderedSecondsQueue.Count > 0 )
-//                {
-//                    _renderedSecondsQueue[ 0 ] = 0;
-//                }
-//            }
-//            else
-//            {
-//                return false;
-//            }
-//        }
-//
-//        var previousLoadedSeconds = _renderedSecondsQueue.Count > 0 ? _renderedSecondsQueue.First() : 0;
-//        var currentBufferSeconds  = ( _maxSecondsPerBuffer * length ) / _bufferSize;
-//
-//        _renderedSecondsQueue.Insert( 0, previousLoadedSeconds + currentBufferSeconds );
-//
-//        _tempBuffer.Put( _tempBytes, 0, length ).Flip();
-//
-//        AL.BufferData( bufferID,
-//                       _format,
-//                       _tempBuffer,
-//                       _tempBuffer.BackingArray().Length,
-//                       _sampleRate );
-
-        return true;
-    }
-
-    // ========================================================================
-    // ========================================================================
-
-    #region properties
-
-    public int                           SourceId             { get; private set; } = InvalidSourceID;
-    public IMusic.IOnCompletionListener? OnCompletionListener { get; set; }
-    public bool                          IsLooping            { get; set; }
-
-    public bool IsPlaying
-    {
-        get
+        if ( _audio.NoDevice || ( SourceId == InvalidSourceId ) )
         {
-            if ( _audio == null || _audio.NoDevice )
+            return;
+        }
+
+        AL   al     = _audio.Al;
+        uint source = Source;
+        var  end    = false;
+
+        al.GetError(); // Clear any stale error so the checks below are meaningful
+
+        al.GetSourceProperty( source, GetSourceInteger.BuffersProcessed, out int processed );
+
+        while ( processed-- > 0 )
+        {
+            uint bufferId;
+
+            al.SourceUnqueueBuffers( source, 1, &bufferId );
+
+            if ( al.GetError() != AudioError.NoError )
+            {
+                break;
+            }
+
+            if ( _renderedSecondsQueue.Count > 0 )
+            {
+                _renderedSeconds = PopOldest();
+            }
+
+            if ( end )
+            {
+                continue;
+            }
+
+            if ( Fill( bufferId ) )
+            {
+                al.SourceQueueBuffers( source, 1, &bufferId );
+            }
+            else
+            {
+                end = true;
+            }
+        }
+
+        if ( end )
+        {
+            al.GetSourceProperty( source, GetSourceInteger.BuffersQueued, out int queued );
+
+            if ( queued == 0 )
+            {
+                Stop();
+
+                OnCompletionListener?.OnCompletion( this );
+
+                return;
+            }
+        }
+
+        // A buffer underflow will cause the source to stop.
+        if ( _isPlaying )
+        {
+            al.GetSourceProperty( source, GetSourceInteger.SourceState, out int state );
+
+            if ( state != ( int )SourceState.Playing )
+            {
+                al.SourcePlay( source );
+            }
+        }
+    }
+
+    private bool Fill( uint bufferId )
+    {
+        int length = Read( _tempBytes );
+
+        if ( length <= 0 )
+        {
+            if ( !IsLooping )
             {
                 return false;
             }
 
-            return ( SourceId != InvalidSourceID ) && _isPlaying;
+            Loop();
+
+            length = Read( _tempBytes );
+
+            if ( length <= 0 )
+            {
+                return false;
+            }
+
+            if ( _renderedSecondsQueue.Count > 0 )
+            {
+                _renderedSecondsQueue[ 0 ] = 0;
+            }
         }
-        set => _isPlaying = value;
+
+        // Queue is newest-first: index 0 is the most recently filled buffer
+        float previousLoadedSeconds = _renderedSecondsQueue.Count > 0 ? _renderedSecondsQueue[ 0 ] : 0;
+        float currentBufferSeconds  = ( _maxSecondsPerBuffer * length ) / BufferSize;
+
+        _renderedSecondsQueue.Insert( 0, previousLoadedSeconds + currentBufferSeconds );
+
+        // Upload only the bytes actually read, not the whole scratch buffer
+        fixed ( byte* data = _tempBytes )
+        {
+            _audio.Al.BufferData( bufferId, _format, data, length, _sampleRate );
+        }
+
+        return true;
     }
 
-    #endregion properties
+    // Removes and returns the oldest entry (the end of the newest-first list)
+    private float PopOldest()
+    {
+        int   last  = _renderedSecondsQueue.Count - 1;
+        float value = _renderedSecondsQueue[ last ];
+
+        _renderedSecondsQueue.RemoveAt( last );
+
+        return value;
+    }
+
+    private uint Source => ( uint )SourceId;
 }
 
 // ============================================================================

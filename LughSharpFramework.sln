@@ -20,6 +20,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LughSharp.SmokeTest", "Test
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject", "..\TestProject\TestProject.csproj", "{9C8E95A9-7D77-4CDE-9EF3-73AC4B0B88E3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LughSharpAndroidBackend", "LughSharpAndroidBackend\LughSharpAndroidBackend.csproj", "{BB8CF84D-9A6D-4CE5-A1BD-19AEFB018AFA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -46,6 +48,10 @@ Global
 		{9C8E95A9-7D77-4CDE-9EF3-73AC4B0B88E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9C8E95A9-7D77-4CDE-9EF3-73AC4B0B88E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9C8E95A9-7D77-4CDE-9EF3-73AC4B0B88E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB8CF84D-9A6D-4CE5-A1BD-19AEFB018AFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB8CF84D-9A6D-4CE5-A1BD-19AEFB018AFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB8CF84D-9A6D-4CE5-A1BD-19AEFB018AFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB8CF84D-9A6D-4CE5-A1BD-19AEFB018AFA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

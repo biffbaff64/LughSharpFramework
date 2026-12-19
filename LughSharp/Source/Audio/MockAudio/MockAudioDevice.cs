@@ -22,7 +22,7 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-namespace LughSharp.Source.Mock.Audio;
+namespace LughSharp.Source.Audio.MockAudio;
 
 /// <summary>
 /// Audio stubs for use when Audio is disabled, or when Audio failed to initialise.
@@ -31,10 +31,7 @@ namespace LughSharp.Source.Mock.Audio;
 public class MockAudioDevice : IAudioDevice
 {
     /// <inheritdoc/>
-    public bool IsMono()
-    {
-        return false;
-    }
+    public bool IsMono { get; } = false;
 
     /// <inheritdoc/>
     public void WriteSamples( int[] samples, int offset, int numSamples )

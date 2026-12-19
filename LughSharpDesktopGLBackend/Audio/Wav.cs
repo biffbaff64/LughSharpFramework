@@ -26,11 +26,17 @@ using JetBrains.Annotations;
 
 using LughSharp.Source.Utils.Exceptions;
 
+using System.Buffers.Binary;
+
 namespace LughSharpDesktopGLBackend.Audio;
 
 [PublicAPI]
-public class Wav
+public static class Wav
 {
+    /// <summary>
+    /// Streamed WAV playback. Only the header is read at construction; the file stays
+    /// closed until the first <see cref="Read"/>, and is closed again by <see cref="Reset"/>.
+    /// </summary>
     [PublicAPI]
     public class Music : OpenALMusic
     {
@@ -39,198 +45,268 @@ public class Wav
         public Music( OpenALAudio audio, FileInfo file )
             : base( audio, file )
         {
-//            _input = new WavInputStream( file );
-//
-//            if ( audio.NoDevice )
-//            {
-//                return;
-//            }
-//
-//            Setup( _input.channels, _input.sampleRate );
+            if ( audio.NoDevice )
+            {
+                return;
+            }
+
+            // Read the header just to learn the format, then close the file again.
+            using var probe = new WavInputStream( file );
+
+            Setup( probe.Channels, probe.SampleRate );
         }
 
         public override int Read( byte[] buffer )
         {
-//            if ( _input == null )
-//            {
-//                _input = new WavInputStream( file );
-//                Setup( _input.channels, _input.sampleRate );
-//            }
+            if ( _input == null )
+            {
+                _input = new WavInputStream( File );
+
+                Setup( _input.Channels, _input.SampleRate );
+            }
 
             try
             {
-                return _input!.Read( buffer );
+                return _input.Read( buffer );
             }
             catch ( IOException ex )
             {
-                throw new LughRuntimeException( "Error reading WAV file: " + File, ex );
+                throw new LughRuntimeException( $"Error reading WAV file: {File}", ex );
             }
         }
 
         public override void Reset()
         {
+            _input?.Dispose();
             _input = null;
         }
     }
 
+    /// <summary>
+    /// Fully decoded WAV sound effect, uploaded to a single OpenAL buffer.
+    /// </summary>
     [PublicAPI]
     public class Sound : OpenALSound
     {
         public Sound( OpenALAudio audio, FileInfo file )
             : base( audio )
         {
-//            if ( audio.NoDevice )
-//            {
-//                return;
-//            }
-//
-//            WavInputStream? input = null;
-//
-//            try
-//            {
-//                input = new WavInputStream( file );
-//                Setup( StreamUtils.CopyStreamToByteArray( input, input.dataRemaining ), input.channels, input.sampleRate );
-//            }
-//            catch ( IOException ex )
-//            {
-//                throw new RuntimeException( "Error reading WAV file: " + file, ex );
-//            }
+            if ( audio.NoDevice )
+            {
+                return;
+            }
+
+            try
+            {
+                using var input = new WavInputStream( file );
+
+                Setup( input.ReadRemaining(), input.Channels, input.SampleRate );
+            }
+            catch ( IOException ex )
+            {
+                throw new LughRuntimeException( $"Error reading WAV file: {file}", ex );
+            }
         }
     }
 
-    internal abstract class WavInputStream : Stream
+    /// <summary>
+    /// Minimal RIFF/WAVE reader: 16-bit PCM, mono or stereo. After construction the stream
+    /// is positioned at the start of the sample data.
+    /// </summary>
+    internal sealed class WavInputStream : IDisposable
     {
-//        internal int channels;
-//        internal int dataRemaining;
-//        internal int sampleRate;
+        private readonly Stream _stream;
+
+        public int  Channels      { get; private set; }
+        public int  SampleRate    { get; private set; }
+        public long DataRemaining { get; private set; }
+
+        private int BlockAlign => Channels * 2;
 
         internal WavInputStream( FileInfo file )
         {
-//            try
-//            {
-//                if ( ( Read() != 'R' ) || ( Read() != 'I' ) || ( Read() != 'F' ) || ( Read() != 'F' ) )
-//                {
-//                    throw new RuntimeException( "RIFF header not found: " + file );
-//                }
-//
-//                SkipFully( 4 );
-//
-//                if ( ( Read() != 'W' ) || ( Read() != 'A' ) || ( Read() != 'V' ) || ( Read() != 'E' ) )
-//                {
-//                    throw new RuntimeException( "Invalid wave file header: " + file );
-//                }
-//
-//                var fmtChunkLength = seekToChunk( 'f', 'm', 't', ' ' );
-//
-//                var type = ( Read() & 0xff ) | ( ( Read() & 0xff ) << 8 );
-//
-//                if ( type != 1 )
-//                {
-//                    throw new RuntimeException( "WAV files must be PCM: " + type );
-//                }
-//
-//                channels = ( Read() & 0xff ) | ( ( Read() & 0xff ) << 8 );
-//
-//                if ( ( channels != 1 ) && ( channels != 2 ) )
-//                {
-//                    throw new RuntimeException( "WAV files must have 1 or 2 channels: " + channels );
-//                }
-//
-//                sampleRate = ( Read() & 0xff ) | ( ( Read() & 0xff ) << 8 ) | ( ( Read() & 0xff ) << 16 ) | ( ( Read() & 0xff ) << 24 );
-//
-//                SkipFully( 6 );
-//
-//                var bitsPerSample = ( Read() & 0xff ) | ( ( Read() & 0xff ) << 8 );
-//
-//                if ( bitsPerSample != 16 )
-//                {
-//                    throw new RuntimeException( "WAV files must have 16 bits per sample: " + bitsPerSample );
-//                }
-//
-//                SkipFully( fmtChunkLength - 16 );
-//
-//                dataRemaining = SeekToChunk( 'd', 'a', 't', 'a' );
-//            }
-//            catch ( Exception ex )
-//            {
-////    StreamUtils.closeQuietly( this );
-//
-//                throw new RuntimeException( "Error reading WAV file: " + file, ex );
-//            }
+            _stream = file.OpenRead();
+
+            try
+            {
+                ReadHeader();
+            }
+            catch ( Exception ex )
+            {
+                _stream.Dispose();
+
+                throw new LughRuntimeException( $"Error reading WAV file: {file}", ex );
+            }
         }
 
-        private int SeekToChunk( char c1, char c2, char c3, char c4 )
+        private void ReadHeader()
         {
-//            while ( true )
-//            {
-//                var found = Read() == c1;
-//
-//                found &= Read() == c2;
-//                found &= Read() == c3;
-//                found &= Read() == c4;
-//
-//                var chunkLength = ( Read() & 0xff ) | ( ( Read() & 0xff ) << 8 ) | ( ( Read() & 0xff ) << 16 ) | ( ( Read() & 0xff ) << 24 );
-//
-//                if ( chunkLength == -1 )
-//                {
-//                    throw new IOException( "Chunk not found: " + c1 + c2 + c3 + c4 );
-//                }
-//
-//                if ( found )
-//                {
-//                    return chunkLength;
-//                }
-//
-//                SkipFully( chunkLength );
-//            }
+            Span< byte > riff = stackalloc byte[ 12 ];
 
-            return 0;
+            _stream.ReadExactly( riff );
+
+            if ( !riff[ ..4 ].SequenceEqual( "RIFF"u8 ) )
+            {
+                throw new InvalidDataException( "RIFF header not found" );
+            }
+
+            if ( !riff[ 8..12 ].SequenceEqual( "WAVE"u8 ) )
+            {
+                throw new InvalidDataException( "Invalid wave file header" );
+            }
+
+            Span< byte > chunk  = stackalloc byte[ 8 ];
+            var          gotFmt = false;
+
+            while ( true )
+            {
+                if ( _stream.ReadAtLeast( chunk, 8, throwOnEndOfStream: false ) < 8 )
+                {
+                    throw new InvalidDataException( gotFmt ? "Chunk not found: data" : "Chunk not found: fmt " );
+                }
+
+                uint size = BinaryPrimitives.ReadUInt32LittleEndian( chunk[ 4.. ] );
+
+                if ( chunk[ ..4 ].SequenceEqual( "fmt "u8 ) )
+                {
+                    ReadFormat( size );
+
+                    gotFmt = true;
+                }
+                else if ( chunk[ ..4 ].SequenceEqual( "data"u8 ) )
+                {
+                    if ( !gotFmt )
+                    {
+                        throw new InvalidDataException( "data chunk found before fmt chunk" );
+                    }
+
+                    // Clamp: some writers leave the size as 0 or 0xFFFFFFFF
+                    DataRemaining = Math.Min( size, _stream.Length - _stream.Position );
+
+                    return;
+                }
+                else
+                {
+                    SkipChunk( size );
+                }
+            }
         }
 
-        private void SkipFully( int count )
+        private void ReadFormat( uint size )
         {
-//            while ( count > 0 )
-//            {
-//                long skipped = input.Skip( count );
-//
-//                if ( skipped <= 0 )
-//                {
-//                    throw new EndOfStreamException( "Unable to skip." );
-//                }
-//
-//                count -= skipped;
-//            }
+            if ( ( size < 16 ) || ( size > 4096 ) )
+            {
+                throw new InvalidDataException( $"Unsupported fmt chunk size: {size}" );
+            }
+
+            var fmt = new byte[ size ];
+
+            _stream.ReadExactly( fmt );
+
+            if ( ( size & 1 ) != 0 )
+            {
+                _stream.ReadExactly( new byte[ 1 ] ); // Chunks are word-aligned
+            }
+
+            int type = BinaryPrimitives.ReadUInt16LittleEndian( fmt );
+
+            // WAVE_FORMAT_EXTENSIBLE: the real format tag is the first 2 bytes of the sub-format GUID
+            if ( ( type == 0xFFFE ) && ( fmt.Length >= 26 ) )
+            {
+                type = BinaryPrimitives.ReadUInt16LittleEndian( fmt.AsSpan( 24 ) );
+            }
+
+            if ( type != 1 )
+            {
+                throw new InvalidDataException( $"WAV files must be PCM: {type}" );
+            }
+
+            Channels = BinaryPrimitives.ReadUInt16LittleEndian( fmt.AsSpan( 2 ) );
+
+            if ( ( Channels != 1 ) && ( Channels != 2 ) )
+            {
+                throw new InvalidDataException( $"WAV files must have 1 or 2 channels: {Channels}" );
+            }
+
+            SampleRate = ( int )BinaryPrimitives.ReadUInt32LittleEndian( fmt.AsSpan( 4 ) );
+
+            int bitsPerSample = BinaryPrimitives.ReadUInt16LittleEndian( fmt.AsSpan( 14 ) );
+
+            if ( bitsPerSample != 16 )
+            {
+                throw new InvalidDataException( $"WAV files must have 16 bits per sample: {bitsPerSample}" );
+            }
         }
 
+        private void SkipChunk( uint size )
+        {
+            // Odd-sized chunks are followed by a pad byte
+            long count = size + ( size & 1 );
+
+            if ( _stream.Position + count > _stream.Length )
+            {
+                throw new EndOfStreamException( "Unable to skip." );
+            }
+
+            _stream.Seek( count, SeekOrigin.Current );
+        }
+
+        /// <summary>
+        /// Fills as much of the buffer as possible with sample data.
+        /// Returns the number of bytes read, or -1 at the end of the data.
+        /// </summary>
         public int Read( byte[] buffer )
         {
-//            if ( dataRemaining == 0 )
-//            {
-//                return -1;
-//            }
+            if ( DataRemaining <= 0 )
+            {
+                return -1;
+            }
 
             var offset = 0;
 
-//            do
-//            {
-//                int length = Math.Min( base.Read( buffer, offset, buffer.Length - offset ), dataRemaining );
-//
-//                if ( length == -1 )
-//                {
-//                    if ( offset > 0 )
-//                    {
-//                        return offset;
-//                    }
-//
-//                    return -1;
-//                }
-//
-//                offset        += length;
-//                dataRemaining -= length;
-//            }
-//            while ( offset < buffer.Length );
+            while ( ( offset < buffer.Length ) && ( DataRemaining > 0 ) )
+            {
+                int toRead = ( int )Math.Min( buffer.Length - offset, DataRemaining );
+                int read   = _stream.Read( buffer, offset, toRead );
 
-            return offset;
+                if ( read <= 0 )
+                {
+                    DataRemaining = 0; // File was shorter than its header claimed
+
+                    break;
+                }
+
+                offset        += read;
+                DataRemaining -= read;
+            }
+
+            // OpenAL wants whole sample frames; drop any ragged tail
+            offset -= offset % BlockAlign;
+
+            return offset > 0 ? offset : -1;
+        }
+
+        /// <summary>
+        /// Reads all the remaining sample data into a new array.
+        /// </summary>
+        public byte[] ReadRemaining()
+        {
+            if ( DataRemaining > int.MaxValue )
+            {
+                throw new InvalidDataException( "WAV data too large to load as a Sound; use Music instead." );
+            }
+
+            var pcm   = new byte[ ( int )DataRemaining ];
+            int total = _stream.ReadAtLeast( pcm, pcm.Length, throwOnEndOfStream: false );
+
+            DataRemaining = 0;
+
+            return total == pcm.Length ? pcm : pcm[ ..total ];
+        }
+
+        public void Dispose()
+        {
+            _stream.Dispose();
         }
     }
 }

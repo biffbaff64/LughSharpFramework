@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <LangVersion>latestmajor</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+        <PackageId>LughSharpAndroidBackend</PackageId>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <Authors>Richard Ikin</Authors>
+        <Company>Circa64 Software Projects</Company>
+        <Copyright>Copyright 2024 Circa64 Software Projects</Copyright>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <!-- Becomes a NuGet dependency on the LughSharp package (same version as LughSharp.csproj) when packed. -->
+        <ProjectReference Include="..\LughSharp\LughSharp.csproj"/>
+    </ItemGroup>
+
+</Project>

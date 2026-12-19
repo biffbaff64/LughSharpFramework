@@ -24,36 +24,182 @@
 
 using JetBrains.Annotations;
 
+using LughSharp.Source.Utils.Exceptions;
+
+using NVorbis;
+
 namespace LughSharpDesktopGLBackend.Audio;
 
 [PublicAPI]
-public class Ogg
+public static class Ogg
 {
+    /// <summary>
+    /// Streamed OGG Vorbis playback. Only the header is read at construction;
+    /// the file stays closed until the first <see cref="Read"/>, and is closed
+    /// again by <see cref="Reset"/>.
+    /// </summary>
+    [PublicAPI]
     public class Music : OpenALMusic
     {
-        /// <inheritdoc/>
+        private VorbisReader? _vorbis;
+        private float[]       _samples = [];
+
+        public Music( OpenALAudio audio, FileInfo file )
+            : base( audio, file )
+        {
+            if ( audio.NoDevice )
+            {
+                return;
+            }
+
+            // Open just long enough to learn the format
+            using var probe = new VorbisReader( file.FullName );
+
+            ValidateChannels( probe.Channels, file );
+
+            Setup( probe.Channels, probe.SampleRate );
+        }
+
         public override int Read( byte[] buffer )
         {
-            return 0;
+            if ( _vorbis == null )
+            {
+                _vorbis = new VorbisReader( File.FullName );
+
+                ValidateChannels( _vorbis.Channels, File );
+
+                Setup( _vorbis.Channels, _vorbis.SampleRate );
+            }
+
+            try
+            {
+                int channels = _vorbis.Channels;
+                int wanted   = buffer.Length / 2; // 16-bit samples that fit in the buffer
+
+                wanted -= wanted % channels;
+
+                if ( _samples.Length < wanted )
+                {
+                    _samples = new float[ wanted ];
+                }
+
+                // Keep reading until the buffer is full or the stream ends
+                var total = 0;
+
+                while ( total < wanted )
+                {
+                    int read = _vorbis.ReadSamples( _samples, total, wanted - total );
+
+                    if ( read <= 0 )
+                    {
+                        break;
+                    }
+
+                    total += read;
+                }
+
+                total -= total % channels; // Whole sample frames only
+
+                if ( total <= 0 )
+                {
+                    return -1;
+                }
+
+                PcmConverter.FloatToPcm16( _samples.AsSpan( 0, total ), buffer );
+
+                return total * 2;
+            }
+            catch ( IOException ex )
+            {
+                throw new LughRuntimeException( $"Error reading OGG file: {File}", ex );
+            }
         }
 
-        /// <inheritdoc/>
         public override void Reset()
         {
+            _vorbis?.Dispose();
+            _vorbis = null;
+        }
+
+        /// <summary>
+        /// LibGDX closes and reopens the stream here purely to recycle memory. Seeking back to
+        /// the start of the already-open file does the same job without touching the disk.
+        /// </summary>
+        protected override void Loop()
+        {
+            if ( _vorbis == null )
+            {
+                return; // Next Read() will open it at the start anyway
+            }
+
+            _vorbis.SeekTo( 0 );
         }
     }
 
+    // ========================================================================
+    // ========================================================================
+
+    /// <summary>
+    /// Fully decoded OGG sound effect, uploaded to a single OpenAL buffer.
+    /// </summary>
+    [PublicAPI]
     public class Sound : OpenALSound
     {
-        /// <inheritdoc/>
-        public Sound( OpenALAudio audio ) : base( audio )
+        public Sound( OpenALAudio audio, FileInfo file )
+            : base( audio )
         {
+            if ( audio.NoDevice )
+            {
+                return;
+            }
+
+            try
+            {
+                using var vorbis = new VorbisReader( file.FullName );
+
+                int channels   = vorbis.Channels;
+                int sampleRate = vorbis.SampleRate;
+
+                ValidateChannels( channels, file );
+
+                using var pcm = new MemoryStream( 64 * 1024 );
+
+                var floats = new float[ 8192 ]; // Even, so always whole frames for mono/stereo
+                var bytes  = new byte[ floats.Length * 2 ];
+
+                int read;
+
+                while ( ( read = vorbis.ReadSamples( floats, 0, floats.Length ) ) > 0 )
+                {
+                    read -= read % channels;
+
+                    PcmConverter.FloatToPcm16( floats.AsSpan( 0, read ), bytes );
+
+                    pcm.Write( bytes, 0, read * 2 );
+                }
+
+                if ( pcm.Length == 0 )
+                {
+                    throw new LughRuntimeException( $"Empty OGG: {file}" );
+                }
+
+                Setup( pcm.ToArray(), channels, sampleRate );
+            }
+            catch ( IOException ex )
+            {
+                throw new LughRuntimeException( $"Error reading OGG file: {file}", ex );
+            }
         }
     }
-}
 
-public class OggSound
-{
+    // OpenAL buffers here are mono or stereo 16-bit only
+    private static void ValidateChannels( int channels, FileInfo file )
+    {
+        if ( ( channels != 1 ) && ( channels != 2 ) )
+        {
+            throw new LughRuntimeException( $"OGG files must have 1 or 2 channels ({channels} found): {file}" );
+        }
+    }
 }
 
 // ============================================================================

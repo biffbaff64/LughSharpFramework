@@ -22,191 +22,152 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
+using NLayer;
+
 using JetBrains.Annotations;
+
+using LughSharp.Source.Utils.Exceptions;
 
 namespace LughSharpDesktopGLBackend.Audio;
 
 [PublicAPI]
-public class Mp3
+public static class Mp3
 {
+    /// <summary>
+    /// Streamed MP3 playback. Only the header is read at construction; the file stays
+    /// closed until the first <see cref="Read"/>, and is closed again by <see cref="Reset"/>.
+    /// </summary>
     [PublicAPI]
     public class Music : OpenALMusic
     {
-//        private Bitstream?    _bitstream;
-//        private Decoder?      _decoder;
-//        private SampleBuffer? _outputBuffer;
+        private MpegFile? _mpeg;
+        private float[]    _samples = [];
 
         public Music( OpenALAudio audio, FileInfo file )
             : base( audio, file )
         {
-//            if ( audio.NoDevice )
-//            {
-//                return;
-//            }
-//
-//            _bitstream = new Bitstream( file.OpenRead() );
-//            _decoder   = new MP3Decoder();
-//
-//            try
-//            {
-//                Header header = _bitstream.readFrame();
-//
-//                if ( header == null )
-//                {
-//                    throw new RuntimeException( "Empty MP3" );
-//                }
-//
-//                var channels = header.mode() == Header.SINGLE_CHANNEL ? 1 : 2;
-//                _outputBuffer = new OutputBuffer( channels, false );
-//                _decoder.setOutputBuffer( _outputBuffer );
-//                Setup( channels, header.getSampleRate() );
-//            }
-//            catch ( BitstreamException e )
-//            {
-//                throw new RuntimeException( "error while preloading mp3", e );
-//            }
+            if ( audio.NoDevice )
+            {
+                return;
+            }
+
+            // Open just long enough to learn the format
+            using var probe = new MpegFile( file.FullName );
+
+            Setup( probe.Channels, probe.SampleRate );
         }
 
         public override int Read( byte[] buffer )
         {
-//            try
-//            {
-//                bool setup = _bitstream == null;
-//
-//                if ( setup )
-//                {
-//                    _bitstream = new Bitstream( file.read() );
-//                    _decoder   = new MP3Decoder();
-//                }
-//
-//                var totalLength       = 0;
-//                var minRequiredLength = buffer.length - ( OutputBuffer.BUFFERSIZE * 2 );
-//
-//                while ( totalLength <= minRequiredLength )
-//                {
-//                    Header header = _bitstream.readFrame();
-//
-//                    if ( header == null )
-//                    {
-//                        break;
-//                    }
-//
-//                    if ( setup )
-//                    {
-//                        var channels = header.mode() == Header.SINGLE_CHANNEL ? 1 : 2;
-//                        _outputBuffer = new OutputBuffer( channels, false );
-//                        _decoder.setOutputBuffer( _outputBuffer );
-//                        setup( channels, header.getSampleRate() );
-//                        setup = false;
-//                    }
-//
-//                    try
-//                    {
-//                        _decoder.decodeFrame( header, _bitstream );
-//                    }
-//                    catch ( Exception ignored )
-//                    {
-//                        // JLayer's decoder throws ArrayIndexOutOfBoundsException sometimes!?
-//                    }
-//
-//                    _bitstream.closeFrame();
-//
-//                    int length = _outputBuffer.reset();
-//                    System.arraycopy( _outputBuffer.getBuffer(), 0, buffer, totalLength, length );
-//                    totalLength += length;
-//                }
-//
-//                return totalLength;
-//            }
-//            catch ( Throwable ex )
-//            {
-//                Reset();
-//
-//                throw new RuntimeException( "Error reading audio data.", ex );
-//            }
+            if ( _mpeg == null )
+            {
+                _mpeg = new MpegFile( File.FullName );
 
-            return 0;
+                Setup( _mpeg.Channels, _mpeg.SampleRate );
+            }
+
+            try
+            {
+                int channels = _mpeg.Channels;
+                int wanted   = buffer.Length / 2; // 16-bit samples that fit in the buffer
+
+                wanted -= wanted % channels;
+
+                if ( _samples.Length < wanted )
+                {
+                    _samples = new float[ wanted ];
+                }
+
+                // Keep reading until the buffer is full or the stream ends
+                var total = 0;
+
+                while ( total < wanted )
+                {
+                    int read = _mpeg.ReadSamples( _samples, total, wanted - total );
+
+                    if ( read <= 0 )
+                    {
+                        break;
+                    }
+
+                    total += read;
+                }
+
+                total -= total % channels; // Whole sample frames only
+
+                if ( total <= 0 )
+                {
+                    return -1;
+                }
+
+                PcmConverter.FloatToPcm16( _samples.AsSpan( 0, total ), buffer );
+
+                return total * 2;
+            }
+            catch ( IOException ex )
+            {
+                throw new LughRuntimeException( $"Error reading MP3 file: {File}", ex );
+            }
         }
 
         public override void Reset()
         {
-//            if ( _bitstream == null )
-//            {
-//                return;
-//            }
-//
-//            try
-//            {
-//                _bitstream.close();
-//            }
-//            catch ( BitstreamException ignored )
-//            {
-//            }
-//
-//            _bitstream = null;
+            _mpeg?.Dispose();
+            _mpeg = null;
         }
     }
+    
+    // ========================================================================
+    // ========================================================================
 
+    /// <summary>
+    /// Fully decoded MP3 sound effect, uploaded to a single OpenAL buffer.
+    /// </summary>
     [PublicAPI]
     public class Sound : OpenALSound
     {
         public Sound( OpenALAudio audio, FileInfo file )
             : base( audio )
         {
-//            if ( audio.NoDevice )
-//            {
-//                return;
-//            }
-//
-//            ByteArrayOutputStream output    = new ByteArrayOutputStream( 4096 );
-//            var                   bitstream = new Bitstream( file.read() );
-//            MP3Decoder            decoder   = new MP3Decoder();
-//
-//            try
-//            {
-//                SampleBuffer outputBuffer = null;
-//
-//                int sampleRate = -1, channels = -1;
-//
-//                while ( true )
-//                {
-//                    Header? header = bitstream.ReadFrame();
-//
-//                    if ( header == null )
-//                    {
-//                        break;
-//                    }
-//
-//                    if ( outputBuffer == null )
-//                    {
-//                        channels     = header.Mode() == Header.SINGLE_CHANNEL ? 1 : 2;
-//                        sampleRate   = header.GetSampleFrequency();
-//                        outputBuffer = new SampleBuffer( sampleRate, channels );
-//
-//                        decoder.setOutputBuffer( outputBuffer );
-//                    }
-//
-//                    try
-//                    {
-//                        decoder.decodeFrame( header, bitstream );
-//                    }
-//                    catch ( Exception )
-//                    {
-//                        // Ignored
-//                    }
-//
-//                    bitstream.CloseFrame();
-//                    output.Write( outputBuffer.Buffer, 0, outputBuffer.Reset() );
-//                }
-//
-//                bitstream.Close();
-//
-//                Setup( output.toByteArray(), channels, sampleRate );
-//            }
-//            catch ( Exception ex )
-//            {
-//                throw new RuntimeException( "Error reading audio data.", ex );
-//            }
+            if ( audio.NoDevice )
+            {
+                return;
+            }
+
+            try
+            {
+                using var mpeg = new MpegFile( file.FullName );
+
+                int channels   = mpeg.Channels;
+                int sampleRate = mpeg.SampleRate;
+
+                using var pcm = new MemoryStream( 64 * 1024 );
+
+                var floats = new float[ 8192 ]; // Even, so always whole frames for mono/stereo
+                var bytes  = new byte[ floats.Length * 2 ];
+
+                int read;
+
+                while ( ( read = mpeg.ReadSamples( floats, 0, floats.Length ) ) > 0 )
+                {
+                    read -= read % channels;
+
+                    PcmConverter.FloatToPcm16( floats.AsSpan( 0, read ), bytes );
+
+                    pcm.Write( bytes, 0, read * 2 );
+                }
+
+                if ( pcm.Length == 0 )
+                {
+                    throw new LughRuntimeException( $"Empty MP3: {file}" );
+                }
+
+                Setup( pcm.ToArray(), channels, sampleRate );
+            }
+            catch ( IOException ex )
+            {
+                throw new LughRuntimeException( $"Error reading MP3 file: {file}", ex );
+            }
         }
     }
 }

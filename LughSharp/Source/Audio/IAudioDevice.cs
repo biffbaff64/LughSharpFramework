@@ -39,7 +39,7 @@ public interface IAudioDevice : IDisposable
     /// Returns whether this AudioDevice is in mono or stereo mode.
     /// </summary>
     /// <returns>TRUE for mono, FALSE for stereo.</returns>
-    bool IsMono();
+    bool IsMono { get; }
 
     /// <summary>
     /// Writes the array of 16-bit signed PCM samples to the audio
