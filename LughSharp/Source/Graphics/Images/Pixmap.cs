@@ -52,7 +52,7 @@ public class Pixmap : IDisposable
     public bool        IsDisposed  { get; set; }                // 
     public int         Scale       { get; set; } = 1;           // 
     public Color       Color       { get; set; } = Color.Clear; // 
-    public Gdx2DPixmap Gdx2DPixmap { get; set; }                // 
+    public GLPixmap GLPixmap { get; set; }                // 
     public int         Stride      { get; set; }
 
     /// <summary>
@@ -73,7 +73,7 @@ public class Pixmap : IDisposable
     {
         try
         {
-            Gdx2DPixmap = new Gdx2DPixmap( width, height, format );
+            GLPixmap = new GLPixmap( width, height, format );
 
             SetColor( Color.White );
             FillWithCurrentColor();
@@ -97,7 +97,7 @@ public class Pixmap : IDisposable
 
         try
         {
-            Gdx2DPixmap = new Gdx2DPixmap( encodedData, offset, length, 0 );
+            GLPixmap = new GLPixmap( encodedData, offset, length, 0 );
 
             SetColor( Color.White );
         }
@@ -112,7 +112,9 @@ public class Pixmap : IDisposable
     /// Jpeg or Bitmap. Paletted formats are not supported.
     /// </summary>
     /// <param name="file"> The file. </param>
-    /// <exception cref="LughRuntimeException"> Thrown if there were errors loading or reading the file. </exception>
+    /// <exception cref="LughRuntimeException">
+    /// Thrown if there were errors loading or reading the file.
+    /// </exception>
     public Pixmap( FileInfo file )
     {
         try
@@ -126,8 +128,8 @@ public class Pixmap : IDisposable
             // and is compressed and filtered.
 
             // Create a new Pixmap instance from the data, which will be decoded
-            // and uncompressed by Gdx2DPixmap.
-            Gdx2DPixmap = new Gdx2DPixmap( data, 0, data.Length, 0 );
+            // and uncompressed by GLPixmap.
+            GLPixmap = new GLPixmap( data, 0, data.Length, 0 );
 
             SetColor( Color.White );
         }
@@ -164,24 +166,24 @@ public class Pixmap : IDisposable
     /// <summary>
     /// Returns the width of the Pixmap in pixels.
     /// </summary>
-    public int Width => Gdx2DPixmap.Width;
+    public int Width => GLPixmap.Width;
 
     /// <summary>
     /// Returns the height of the Pixmap in pixels.
     /// </summary>
-    public int Height => Gdx2DPixmap.Height;
+    public int Height => GLPixmap.Height;
 
     /// <summary>
     /// Returns the OpenGL pixel format of this Pixmap.
     /// </summary>
     /// <returns> one of GL_ALPHA, GL_RGB, GL_RGBA, GL_LUMINANCE, or GL_LUMINANCE_ALPHA.</returns>
-    public int GLPixelFormat => PixFormat.ToGLFormat( Gdx2DPixmap.ColorFormat );
+    public int GLPixelFormat => PixFormat.ToGLFormat( GLPixmap.ColorFormat );
 
     /// <summary>
     /// Returns the OpenGL internal pixel format of this Pixmap.
     /// </summary>
     /// <returns> one of GL_ALPHA, GL_LUMINANCE_ALPHA, GL_RGB8, GL_RGBA8, GL_RGB565, or GL_RGBA4.</returns>
-    public int GLInternalPixelFormat => PixFormat.ToGLInternalFormat( Gdx2DPixmap.ColorFormat );
+    public int GLInternalPixelFormat => PixFormat.ToGLInternalFormat( GLPixmap.ColorFormat );
 
     /// <summary>
     /// Returns the OpenGL Data Type of this Pixmap.
@@ -191,7 +193,7 @@ public class Pixmap : IDisposable
     {
         get
         {
-            return Gdx2DPixmap.ColorFormat switch
+            return GLPixmap.ColorFormat switch
                    {
                        LughFormat.Alpha          => IGL.GLUnsignedByte,
                        LughFormat.LuminanceAlpha => IGL.GLUnsignedByte,
@@ -201,7 +203,7 @@ public class Pixmap : IDisposable
                        LughFormat.RGBA4444       => IGL.GLUnsignedShort4444,
                        LughFormat.IndexedColor   => IGL.GLUnsignedByte,
 
-                       var _ => throw new Exception( $"Unsupported color format: {Gdx2DPixmap.ColorFormat}" )
+                       var _ => throw new Exception( $"Unsupported color format: {GLPixmap.ColorFormat}" )
                    };
         }
     }
@@ -232,16 +234,16 @@ public class Pixmap : IDisposable
                 throw new LughRuntimeException( "Pixmap already disposed" );
             }
 
-            return Gdx2DPixmap.PixmapBuffer ?? throw new LughRuntimeException( "Pixmap buffer is null" );
+            return GLPixmap.PixmapBuffer ?? throw new LughRuntimeException( "Pixmap buffer is null" );
         }
 
-        set => Gdx2DPixmap.PixmapBuffer = value;
+        set => GLPixmap.PixmapBuffer = value;
     }
 
     /// <summary>
     /// Provides access to the raw pixel data of the Pixmap as a byte array.
     /// </summary>
-    public byte[] PixelData => Gdx2DPixmap.PixmapBuffer.BackingArray();
+    public byte[] PixelData => GLPixmap.PixmapBuffer.BackingArray();
 
     /// <summary>
     /// Sets the type of interpolation <see cref="BlendType"/> to be used in
@@ -255,8 +257,8 @@ public class Pixmap : IDisposable
             field = value;
 
             Scale = field == Filter.NearestNeighbour
-                        ? Gdx2DPixmap.Gdx2DScaleNearest
-                        : Gdx2DPixmap.Gdx2DScaleLinear;
+                        ? GLPixmap.Gdx2DScaleNearest
+                        : GLPixmap.Gdx2DScaleLinear;
         }
     } = Filter.BiLinear;
 
@@ -299,7 +301,7 @@ public class Pixmap : IDisposable
     /// </summary>
     public void FillWithCurrentColor()
     {
-        Gdx2DPixmap.ClearWithColor( Color );
+        GLPixmap.ClearWithColor( Color );
     }
 
     /// <summary>
@@ -307,14 +309,14 @@ public class Pixmap : IDisposable
     /// </summary>
     public void FillWithColor( Color color )
     {
-        Gdx2DPixmap.ClearWithColor( color );
+        GLPixmap.ClearWithColor( color );
     }
 
     /// <summary>
     /// </summary>
     public int GetColorFormat()
     {
-        return Gdx2DPixmap.ColorFormat;
+        return GLPixmap.ColorFormat;
     }
 
     /// <summary>
@@ -322,7 +324,7 @@ public class Pixmap : IDisposable
     /// </summary>
     public int GetBitDepth()
     {
-        return Gdx2DPixmap.BitDepth;
+        return GLPixmap.BitDepth;
     }
 
     /// <summary>
@@ -343,7 +345,7 @@ public class Pixmap : IDisposable
     public void DrawLine( int x, int y, int x2, int y2 )
     {
         SyncDrawState();
-        Gdx2DPixmap.DrawLine( x, y, x2, y2, Color );
+        GLPixmap.DrawLine( x, y, x2, y2, Color );
     }
 
     /// <summary>
@@ -357,7 +359,7 @@ public class Pixmap : IDisposable
     public void DrawRectangle( int x, int y, uint width, uint height )
     {
         SyncDrawState();
-        Gdx2DPixmap.DrawRect( x, y, width, height, Color );
+        GLPixmap.DrawRect( x, y, width, height, Color );
     }
 
     /// <summary>
@@ -386,7 +388,7 @@ public class Pixmap : IDisposable
         try
         {
             SyncDrawState();
-            Gdx2DPixmap.DrawPixmap( pixmap.Gdx2DPixmap, srcx, srcy, x, y, srcWidth, srcHeight );
+            GLPixmap.DrawPixmap( pixmap.GLPixmap, srcx, srcy, x, y, srcWidth, srcHeight );
         }
         catch ( Exception ex )
         {
@@ -417,7 +419,7 @@ public class Pixmap : IDisposable
         try
         {
             SyncDrawState();
-            Gdx2DPixmap.DrawPixmap( pixmap.Gdx2DPixmap,
+            GLPixmap.DrawPixmap( pixmap.GLPixmap,
                                           srcx,
                                           srcy,
                                           srcWidth,
@@ -444,7 +446,7 @@ public class Pixmap : IDisposable
     public void FillRectangle( int x, int y, uint width, uint height )
     {
         SyncDrawState();
-        Gdx2DPixmap.FillRect( x, y, width, height, Color );
+        GLPixmap.FillRect( x, y, width, height, Color );
     }
 
     /// <summary>
@@ -457,7 +459,7 @@ public class Pixmap : IDisposable
     public void DrawCircle( int x, int y, uint radius )
     {
         SyncDrawState();
-        Gdx2DPixmap.DrawCircle( x, y, radius, Color );
+        GLPixmap.DrawCircle( x, y, radius, Color );
     }
 
     /// <summary>
@@ -469,7 +471,7 @@ public class Pixmap : IDisposable
     public void FillCircle( int x, int y, uint radius )
     {
         SyncDrawState();
-        Gdx2DPixmap.FillCircle( x, y, radius, Color );
+        GLPixmap.FillCircle( x, y, radius, Color );
     }
 
     /// <summary>
@@ -484,7 +486,7 @@ public class Pixmap : IDisposable
     public void FillTriangle( int x1, int y1, int x2, int y2, int x3, int y3 )
     {
         SyncDrawState();
-        Gdx2DPixmap.FillTriangle( x1, y1, x2, y2, x3, y3, Color );
+        GLPixmap.FillTriangle( x1, y1, x2, y2, x3, y3, Color );
     }
 
     /// <summary>
@@ -496,7 +498,7 @@ public class Pixmap : IDisposable
     /// <returns> The pixel color in RGBA8888 format.  </returns>
     public int GetPixel( int x, int y )
     {
-        return Gdx2DPixmap.GetPixel( x, y );
+        return GLPixmap.GetPixel( x, y );
     }
 
     /// <summary>
@@ -518,7 +520,7 @@ public class Pixmap : IDisposable
     public void SetPixel( int x, int y, Color color )
     {
         SyncDrawState();
-        Gdx2DPixmap.SetPixel( x, y, ( int )color.PackedColorRgba() );
+        GLPixmap.SetPixel( x, y, ( int )color.PackedColorRgba() );
     }
 
     /// <summary>
@@ -530,17 +532,17 @@ public class Pixmap : IDisposable
     public void SetPixel( int x, int y, int color )
     {
         SyncDrawState();
-        Gdx2DPixmap.SetPixel( x, y, color );
+        GLPixmap.SetPixel( x, y, color );
     }
 
     /// <summary>
     /// Copies <see cref="Blending"/> and the filter (<see cref="Scale"/>) to the underlying
-    /// <see cref="Gdx2DPixmap"/>, which applies them when drawing.
+    /// <see cref="GLPixmap"/>, which applies them when drawing.
     /// </summary>
     private void SyncDrawState()
     {
-        Gdx2DPixmap.Blend = ( uint )Blending;
-        Gdx2DPixmap.Scale = ( uint )Scale;
+        GLPixmap.Blend = ( uint )Blending;
+        GLPixmap.Scale = ( uint )Scale;
     }
 
     /// <summary>
@@ -599,11 +601,11 @@ public class Pixmap : IDisposable
     public void DebugPrint()
     {
         TraceLog.Debug( $"Format: {GetColorFormat()}, size : {Width * Height} "
-                    + $"( {Width} x {Height} ) : {Gdx2DPixmap.ColorFormat}: "
-                    + $"{PixFormat.LughFormatAsString( Gdx2DPixmap.ColorFormat )}" );
+                    + $"( {Width} x {Height} ) : {GLPixmap.ColorFormat}: "
+                    + $"{PixFormat.LughFormatAsString( GLPixmap.ColorFormat )}" );
         TraceLog.Debug( $"Color : {Color.R}, {Color.G}, {Color.B}, {Color.A}" );
 
-        byte[] a = Gdx2DPixmap.PixmapBuffer.BackingArray();
+        byte[] a = GLPixmap.PixmapBuffer.BackingArray();
 
         TraceLog.Debug( $"Buffer Length : {a.Length}" );
 
@@ -620,11 +622,11 @@ public class Pixmap : IDisposable
 
         TraceLog.Divider();
 
-        a = Gdx2DPixmap.Pixels;
+        a = GLPixmap.Pixels;
 
         if ( a.Length == 0 )
         {
-            TraceLog.Debug( "Gdx2DPixmap.Pixels[] is empty." );
+            TraceLog.Debug( "GLPixmap.Pixels[] is empty." );
 
             return;
         }
@@ -654,16 +656,16 @@ public class Pixmap : IDisposable
     {
         if ( disposing )
         {
-            Gdx2DPixmap.Dispose();
+            GLPixmap.Dispose();
 
             //TODO:
-            // Do not set Gdx2DPixmap to null because Texture may reference
+            // Do not set GLPixmap to null because Texture may reference
             // PixmapTextureData.Width/Height which references Pixmap.Width/Height
-            // which then references Gdx2DPixmap.Width.
+            // which then references GLPixmap.Width.
             // THIS NEEDS SORTING OUT!!!!
             // Only Image.Width/Height are really needed, work out a way for
             // this to happen.
-//            Gdx2DPixmap = null!;
+//            GLPixmap = null!;
             Color      = null!;
             IsDisposed = true;
         }

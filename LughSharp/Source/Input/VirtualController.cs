@@ -23,12 +23,12 @@
 // /////////////////////////////////////////////////////////////////////////////
 
 using LughSharp.Source.Graphics.Images;
-using LughSharp.Source.IO;
 using LughSharp.Source.Scene2D;
 using LughSharp.Source.Scene2D.Actions;
 using LughSharp.Source.Scene2D.UI;
 using LughSharp.Source.Scene2D.UI.Styles;
 using LughSharp.Source.Scene2D.Utils;
+using LughSharp.Source.IO;
 
 namespace LughSharp.Source.Input;
 
@@ -54,7 +54,7 @@ public class VirtualController
     // ========================================================================
 
     /// <summary>
-    /// Creates a Scene2D Virtual Controller that emulates a Joystick on-screen. 
+    /// Creates a GUI Virtual Controller that emulates a Joystick on-screen. 
     /// </summary>
     /// <param name="stage">
     /// The <see cref="Stage"/> to use, which <b>must</b> have added to the

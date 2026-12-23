@@ -35,7 +35,7 @@ public class StaticTiledMapTile : ITiledMapTile
     /// <summary>
     /// The unique identifier of the tile.
     /// </summary>
-    public uint  ID      { get; set; }
+    public uint ID { get; set; }
 
     /// <summary>
     /// The X offset of the tile in the tileset atlas.

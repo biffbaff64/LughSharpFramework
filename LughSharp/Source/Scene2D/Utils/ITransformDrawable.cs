@@ -38,7 +38,7 @@ public interface ITransformDrawable : ISceneDrawable
     /// <param name="origin">The origin point of the transformations.</param>
     /// <param name="scale">The scaling factors applied to the region.</param>
     /// <param name="rotation">The rotation angle, in degrees, to apply to the region.</param>
-    void Draw( IBatch batch, GRect region, Point2D origin, Point2D scale, float rotation );
+    void Draw( IBatch batch, Rect region, Point2D origin, Point2D scale, float rotation );
 }
 
 // ============================================================================

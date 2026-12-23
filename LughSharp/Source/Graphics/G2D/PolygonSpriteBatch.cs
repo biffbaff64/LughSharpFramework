@@ -575,11 +575,11 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// <param name="flipX"> whether to flip the sprite horizontally </param>
     /// <param name="flipY"> whether to flip the sprite vertically </param>
     public void Draw( Texture2D texture,
-                      GRect region,
+                      Rect region,
                       Point2D origin,
                       Point2D scale,
                       float rotation,
-                      GRect src,
+                      Rect src,
                       bool flipX,
                       bool flipY )
     {
@@ -783,8 +783,8 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// <param name="flipX"> whether to flip the sprite horizontally </param>
     /// <param name="flipY"> whether to flip the sprite vertically </param>
     public void Draw( Texture2D texture,
-                      GRect region,
-                      GRect src,
+                      Rect region,
+                      Rect src,
                       bool flipX,
                       bool flipY )
     {
@@ -892,7 +892,7 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// <param name="src">
     /// the x &amp; y coordinates in texel space, and source width &amp; height in texels.
     /// </param>
-    public void Draw( Texture2D texture, float x, float y, GRect src )
+    public void Draw( Texture2D texture, float x, float y, Rect src )
     {
         Draw( texture, x, y, src.X, src.Y, src.Width, src.Height );
     }
@@ -981,7 +981,7 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// <param name="v">  The v-coordinate in texture space </param>
     /// <param name="u2"> The u2-coordinate in texture space </param>
     /// <param name="v2"> The v2-coordinate in texture space </param>
-    public void Draw( Texture2D texture, GRect region, float u, float v, float u2, float v2 )
+    public void Draw( Texture2D texture, Rect region, float u, float v, float u2, float v2 )
     {
         Draw( texture, region.X, region.Y, region.Width, region.Height, u, v, u2, v2 );
     }
@@ -1311,7 +1311,7 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// <param name="scale">The scale factor to be applied to the texture region.</param>
     /// <param name="rotation">The rotation angle in radians to be applied to the texture region.</param>
     public void Draw( TextureRegion textureRegion,
-                      GRect region,
+                      Rect region,
                       Point2D origin,
                       Point2D scale,
                       float rotation )
@@ -1493,7 +1493,7 @@ public class PolygonSpriteBatch : IPolygonBatch
     /// If false, they are rotated 90 degrees counter clockwise.
     /// </param>
     public void Draw( TextureRegion textureRegion,
-                      GRect region,
+                      Rect region,
                       Point2D origin,
                       Point2D scale,
                       float rotation,

@@ -25,13 +25,14 @@
 using System.Xml.Linq;
 
 using LughSharp.Source.Assets.Loaders.Resolvers;
+using LughSharp.Source.Config;
 using LughSharp.Source.Graphics.Atlases;
 using LughSharp.Source.Graphics.Packing.TexturePacker;
 using LughSharp.Source.Maps.Tiled;
 using LughSharp.Source.Maps.Tiled.Loaders;
 using LughSharp.Source.Maps.Tiled.Tiles;
 
-namespace LughSharp.Source.Graphics.Packing.TiledMapPacker;
+namespace LughSharp.Source.Maps.TiledMapPacker;
 
 /// <summary>
 /// Given one or more TMX tilemaps, packs all tileset resources used across the maps, or the
@@ -50,6 +51,7 @@ namespace LughSharp.Source.Graphics.Packing.TiledMapPacker;
 /// </para>
 /// </summary>
 [PublicAPI]
+[UnstableApi("Still in development, results are not guaranteed to be stable")]
 public class TiledMapPacker
 {
     public DirectoryInfo? InputDir;
@@ -598,7 +600,15 @@ public class TiledMapPacker
             ProcessExtraArgs( args, packerSettings );
         }
 
-//		TiledMapPacker packer = new TiledMapPacker(packerSettings);
+		TiledMapPacker packer = new TiledMapPacker(packerSettings);
+        ApplicationConfiguration config = new ApplicationConfiguration();
+//        config.ForceExit = false;
+//        config.Width = 100;
+//        config.Height = 50;
+        config.Title = "TiledMapPacker";
+        
+        
+        
 //		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
 //		config.forceExit = false;
 //		config.width = 100;

@@ -53,6 +53,9 @@ namespace LughSharpDesktopGLBackend.Graphics;
 [PublicAPI]
 public class DesktopGLGraphics : GraphicsDevice
 {
+    /// <summary>
+    /// The DesktopGL window associated with this graphics device.
+    /// </summary>
     public DesktopGLWindow? GLWindow { get; set; }
 
     // ========================================================================
@@ -570,13 +573,6 @@ public class DesktopGLGraphics : GraphicsDevice
 
     private void UpdateGLVersion()
     {
-//        var vendorString   = GdxApi.GL.GetString( IGL.GL_VENDOR );
-//        var rendererString = GdxApi.GL.GetString( IGL.GL_RENDERER );
-
-//        AppVersion = new AppVersion( Platform.ApplicationType.WindowsGL,
-//                                   vendorString,
-//                                   rendererString );
-
         EnableCubeMapSeamless( true );
     }
 
@@ -656,6 +652,7 @@ public class DesktopGLGraphics : GraphicsDevice
     #endregion IDisposable implementation
 
     // ========================================================================
+    // ========================================================================
 
     /// <summary>
     /// Describes a Display Mode for a <see cref="DotGLFW.Monitor"/>
@@ -687,6 +684,7 @@ public class DesktopGLGraphics : GraphicsDevice
         }
     }
 
+    // ========================================================================
     // ========================================================================
 
     /// <summary>

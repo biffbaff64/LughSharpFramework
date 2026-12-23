@@ -22,12 +22,12 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using LughSharp.Source.Graphics.Images;
+using LughSharp.Source.Graphics.Images.Decoders;
 using LughSharp.Source.Graphics.OpenGL.Enums;
 
 using RegexUtils = LughSharp.Source.Graphics.Utils.RegexUtils;
 
-namespace LughSharp.Source.Graphics.G2D;
+namespace LughSharp.Source.Graphics.Images;
 
 /// <summary>
 /// PixmapPacker I/O, saves PixmapPackers to files.
@@ -36,9 +36,9 @@ namespace LughSharp.Source.Graphics.G2D;
 public class PixmapPackerIO
 {
     /// <summary>
-    /// Saves the provided PixmapPacker to the provided file. The resulting
-    /// file will use the standard TextureAtlas file format and can be loaded
-    /// by TextureAtlas as if it had been created using TexturePacker.
+    /// Saves the provided <see cref="PixmapPacker"/> to the provided file. The
+    /// resulting file will use the standard TextureAtlas file format and can be
+    /// loaded by TextureAtlas as if it had been created using TexturePacker.
     /// <para>
     /// Default <see cref="SaveParameters"/> will be used.
     /// </para>
@@ -55,19 +55,20 @@ public class PixmapPackerIO
     }
 
     /// <summary>
-    /// Saves the provided PixmapPacker to the provided file. The resulting file will use the
-    /// standard TextureAtlas file format and can be loaded by TextureAtlas as if it had been
-    /// created using TexturePacker.
+    /// Saves the provided PixmapPacker to the provided file. The resulting file
+    /// will use the standard TextureAtlas file format and can be loaded by TextureAtlas
+    /// as if it had been created using TexturePacker.
     /// </summary>
     /// <param name="file">
-    /// the file to which the atlas descriptor will be written, images will be written as siblings
+    /// The file to which the atlas descriptor will be written, images will be written
+    /// as siblings.
     /// </param>
     /// <param name="packer"> the PixmapPacker to be written </param>
     /// <param name="parameters"> the SaveParameters specifying how to save the PixmapPacker </param>
-    /// @throws IOException if the atlas file can not be written
+    /// <exception cref="IOException"> if the atlas file can not be written </exception>
     public static void Save( FileInfo file, PixmapPacker packer, SaveParameters parameters )
     {
-        var writer = new StreamWriter( file.FullName ); //= file.writer( false );
+        var writer = new StreamWriter( file.FullName );
         var index  = 0;
 
         foreach ( PixmapPacker.Page page in packer.Pages )
@@ -78,14 +79,14 @@ public class PixmapPackerIO
 
                 switch ( parameters.Format.FType )
                 {
-                    case ImageFormat.Fcim:
+                    case ImageFormat.CimFormat:
                     {
                         PixmapIO.WriteCIM( pageFile, page.Image );
 
                         break;
                     }
 
-                    case ImageFormat.Fpng:
+                    case ImageFormat.PngFormat:
                     {
                         PixmapIO.WritePNG( pageFile, page.Image );
 
@@ -163,28 +164,6 @@ public class PixmapPackerIO
     // ========================================================================
     // ========================================================================
 
-    [PublicAPI]
-    public class ImageFormat
-    {
-        public const int Fcim = 0;
-        public const int Fpng = 1;
-
-        public static readonly ImageFormat CIM = new( ".cim", Fcim );
-        public static readonly ImageFormat PNG = new( ".png", Fpng );
-
-        private ImageFormat( string extension, int ftype )
-        {
-            Extension = extension;
-            FType     = ftype;
-        }
-
-        public string Extension { get; }
-        public int    FType     { get; }
-    }
-
-    // ========================================================================
-    // ========================================================================
-
     /// <summary>
     /// Additional parameters which will be used when writing a PixmapPacker.
     /// </summary>
@@ -217,3 +196,6 @@ public class PixmapPackerIO
         }
     }
 }
+
+// ========================================================================
+// ========================================================================

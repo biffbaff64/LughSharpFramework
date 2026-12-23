@@ -23,11 +23,11 @@
 // ///////////////////////////////////////////////////////////////////////////////
 
 using LughSharp.Source;
-using LughSharp.Source.IO;
 using LughSharp.Source.Scene2D;
 using LughSharp.Source.Scene2D.Listeners;
 using LughSharp.Source.Scene2D.UI;
 using LughSharp.Source.Scene2D.UI.Styles;
+using LughSharp.Source.IO;
 
 namespace LughSharp.Tests;
 

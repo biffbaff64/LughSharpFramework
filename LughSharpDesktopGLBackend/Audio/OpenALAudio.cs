@@ -33,6 +33,7 @@ using Exception = System.Exception;
 
 using JetBrains.Annotations;
 
+using LughSharp.Source.Audio.MockAudio;
 using LughSharp.Source.Utils.Logging;
 
 using Silk.NET.OpenAL;
@@ -273,7 +274,7 @@ public sealed unsafe class OpenALAudio : IAudio
     {
         if ( NoDevice )
         {
-            return new NoOpAudioDevice( isMono );
+            return new MockAudioDevice( isMono );
         }
 
         return new OpenALAudioDevice( this, sampleRate, isMono, _deviceBufferSize, _deviceBufferCount );

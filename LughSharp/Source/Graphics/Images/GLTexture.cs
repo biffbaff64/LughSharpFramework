@@ -552,8 +552,8 @@ public abstract class GLTexture : IDisposable
             TraceLog.Debug( $"pixmap.Width           : {pixmap.Width}" );
             TraceLog.Debug( $"pixmap.Height          : {pixmap.Height}" );
             TraceLog.Debug( $"Bit Depth              : {pixmap.GetBitDepth()}" );
-            TraceLog.Debug( $"Pixmap ColorType       : {pixmap.Gdx2DPixmap.ColorFormat}" );
-            TraceLog.Debug( $"Pixmap Pixel Format    : {PixFormat.LughFormatAsString( pixmap.Gdx2DPixmap.ColorFormat )}" );
+            TraceLog.Debug( $"Pixmap ColorType       : {pixmap.GLPixmap.ColorFormat}" );
+            TraceLog.Debug( $"Pixmap Pixel Format    : {PixFormat.LughFormatAsString( pixmap.GLPixmap.ColorFormat )}" );
             TraceLog.Debug( $"pixmap.GLFormat        : {pixmap.GLPixelFormat}" );
             TraceLog.Debug( $"pixmap.GLFormat Name   : {PixFormat.GLFormatAsString( pixmap.GLPixelFormat )}" );
             TraceLog.Debug( $"pixmap.GLInternalFormat: {pixmap.GLInternalPixelFormat}" );

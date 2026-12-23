@@ -52,7 +52,7 @@ public class Sync
     }
 
     /// <summary>
-    /// 
+    /// Syncs the frame rate to the specified frames per second (FPS).
     /// </summary>
     /// <param name="fps"></param>
     public void SyncFrameRate( int fps )

@@ -26,7 +26,7 @@ namespace LughSharp.Source.Graphics.Images;
 
 /// <summary>
 /// Provides functionality for managing and manipulating 2D pixel maps with various
-/// color formats, blending modes, and scaling options. Gdx2DPixmap is designed to
+/// color formats, blending modes, and scaling options. GLPixmap is designed to
 /// handle image processing and manipulation at the pixel level. It supports multiple
 /// color formats, allows drawing operations, and facilitates scaling and format
 /// conversion for efficient rendering in 2D graphics. The class also allows management
@@ -34,7 +34,7 @@ namespace LughSharp.Source.Graphics.Images;
 /// scenarios.
 /// </summary>
 [PublicAPI]
-public class Gdx2DPixmap : IDisposable
+public class GLPixmap : IDisposable
 {
     /// <summary>
     /// Struct holding data for a pixmap which is compatible with the native gdx2d library.
@@ -99,7 +99,7 @@ public class Gdx2DPixmap : IDisposable
     // ========================================================================
 
     /// <summary>
-    /// Creates a new Gdx2DPixmap instance using data from the supplied buffer.
+    /// Creates a new GLPixmap instance using data from the supplied buffer.
     /// <paramref name="len"/> bytes are copied from <paramref name="encodedData"/>,
     /// starting at position specified by <paramref name="offset"/>.
     /// </summary>
@@ -108,7 +108,7 @@ public class Gdx2DPixmap : IDisposable
     /// <param name="len"> The number of bytes to copy from buffer. </param>
     /// <param name="requestedFormat"> The desired color format. </param>
     /// <exception cref="IOException"></exception>
-    public Gdx2DPixmap( byte[] encodedData, int offset, int len, int requestedFormat )
+    public GLPixmap( byte[] encodedData, int offset, int len, int requestedFormat )
     {
         PixmapBuffer = InitializeFromBuffer( encodedData, offset, len );
 
@@ -119,7 +119,7 @@ public class Gdx2DPixmap : IDisposable
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Gdx2DPixmap"/> class by loading
+    /// Initializes a new instance of the <see cref="GLPixmap"/> class by loading
     /// image data from a stream.
     /// <param>
     /// This constructor reads all data from <paramref name="inStream"/> into an in-memory
@@ -134,7 +134,7 @@ public class Gdx2DPixmap : IDisposable
     /// <param name="requestedFormat">
     /// The desired pixel format for the pixmap. Use 0 to keep the original format.
     /// </param>
-    public Gdx2DPixmap( StreamReader inStream, int requestedFormat )
+    public GLPixmap( StreamReader inStream, int requestedFormat )
     {
         MemoryStream memoryStream = new( 1024 );
         StreamWriter writer       = new( memoryStream );
@@ -157,11 +157,11 @@ public class Gdx2DPixmap : IDisposable
     }
 
     /// <summary>
-    /// Creates a new Gdx2DPixmap instance using data from the supplied buffer.
+    /// Creates a new GLPixmap instance using data from the supplied buffer.
     /// </summary>
     /// <param name="buffer"></param>
     /// <exception cref="LughRuntimeException"></exception>
-    public Gdx2DPixmap( byte[] buffer )
+    public GLPixmap( byte[] buffer )
     {
         PixmapBuffer = InitializeFromBuffer( buffer, 0, buffer.Length );
     }
@@ -176,7 +176,7 @@ public class Gdx2DPixmap : IDisposable
     /// <param name="format"> The requested Pixmap.Format color format. </param>
     /// <exception cref="LughRuntimeException"></exception>
     /// <remarks> After buffer creation, the Pixmap BitDepth is undefined. </remarks>
-    public Gdx2DPixmap( int width, int height, int format )
+    public GLPixmap( int width, int height, int format )
     {
         Width       = width;
         Height      = height;
@@ -192,7 +192,7 @@ public class Gdx2DPixmap : IDisposable
     }
 
     /// <summary>
-    /// Initializes the internal buffer of the Gdx2DPixmap from the provided byte array.
+    /// Initializes the internal buffer of the GLPixmap from the provided byte array.
     /// The buffer data is processed starting from the specified offset and continues
     /// up to the given length.
     /// </summary>
@@ -242,7 +242,7 @@ public class Gdx2DPixmap : IDisposable
         if ( ( requestedFormat != 0 ) && ( requestedFormat != ColorFormat ) )
         {
             // Create an empty pixmap of the requested format and size
-            var pixmap = new Gdx2DPixmap( Width, Height, requestedFormat );
+            var pixmap = new GLPixmap( Width, Height, requestedFormat );
 
             pixmap.Blend = Gdx2DBlendNone;
             pixmap.DrawPixmap( this, 0, 0, 0, 0, Width, Height );
@@ -288,7 +288,7 @@ public class Gdx2DPixmap : IDisposable
     /// <param name="dstY"> The destination Y coordinate. </param>
     /// <param name="width"> The width of the area. </param>
     /// <param name="height"> The height of the area. </param>
-    public void DrawPixmap( Gdx2DPixmap src, int srcX, int srcY, int dstX, int dstY, int width, int height )
+    public void DrawPixmap( GLPixmap src, int srcX, int srcY, int dstX, int dstY, int width, int height )
     {
         DrawPixmap( src, srcX, srcY, width, height, dstX, dstY, width, height );
     }
@@ -298,7 +298,7 @@ public class Gdx2DPixmap : IDisposable
     /// with this pixmap's <see cref="Scale"/> filter (nearest or bilinear). Areas outside
     /// either pixmap are clipped. Uses this pixmap's <see cref="Blend"/> mode.
     /// </summary>
-    public void DrawPixmap( Gdx2DPixmap src,
+    public void DrawPixmap( GLPixmap src,
                             int srcX, int srcY, int srcWidth, int srcHeight,
                             int dstX, int dstY, int dstWidth, int dstHeight )
     {
@@ -519,7 +519,7 @@ public class Gdx2DPixmap : IDisposable
         WriteRaw( data, offset, ToPixelFormat( ColorFormat, rgba ) );
     }
 
-    private void BlitSameSize( Gdx2DPixmap src, int srcX, int srcY, int dstX, int dstY, int width, int height )
+    private void BlitSameSize( GLPixmap src, int srcX, int srcY, int dstX, int dstY, int width, int height )
     {
         // Clip the area against both pixmaps.
         int x0 = Math.Max( 0, Math.Max( -srcX, -dstX ) );
@@ -565,7 +565,7 @@ public class Gdx2DPixmap : IDisposable
         }
     }
 
-    private void BlitNearest( Gdx2DPixmap src,
+    private void BlitNearest( GLPixmap src,
                               int srcX, int srcY, int srcWidth, int srcHeight,
                               int dstX, int dstY, int dstWidth, int dstHeight )
     {
@@ -600,7 +600,7 @@ public class Gdx2DPixmap : IDisposable
         }
     }
 
-    private void BlitBilinear( Gdx2DPixmap src,
+    private void BlitBilinear( GLPixmap src,
                                int srcX, int srcY, int srcWidth, int srcHeight,
                                int dstX, int dstY, int dstWidth, int dstHeight )
     {

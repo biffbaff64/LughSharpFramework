@@ -43,6 +43,9 @@ namespace LughSharpDesktopGLBackend.Window;
 
 /// <summary>
 /// Wrapper/Manager class for a <see cref="DotGLFW.Window"/>.
+/// Every <see cref="DesktopGLWindow"/> instance maintains its own
+/// <see cref="DesktopGLGraphics"/> and <see cref="LughSharp.Source.Input.IInput"/>
+/// instances.
 /// </summary>
 [PublicAPI]
 public class DesktopGLWindow : IDisposable
@@ -110,13 +113,11 @@ public class DesktopGLWindow : IDisposable
 
     private List< Action > _executedRunnables = [ ];
     private List< Action > _runnables         = [ ];
-
-    private Vector2 _tmpV2 = new();
-
-    private bool _focused          = false;
-    private bool _iconified        = false;
-    private bool _requestRendering = false;
-    private bool _disposed         = false;
+    private Vector2        _tmpV2             = new();
+    private bool           _focused           = false;
+    private bool           _iconified         = false;
+    private bool           _requestRendering  = false;
+    private bool           _disposed          = false;
 
     // ========================================================================
     // ========================================================================
@@ -138,8 +139,7 @@ public class DesktopGLWindow : IDisposable
 
     /// <summary>
     /// Creates a DesktopGLWindow by initializing the specified DotGLFW window, setting
-    /// up the input and graphics components, and configuring AppVersion and callback
-    /// behaviors.
+    /// up the input and graphics components, and configuring callback behaviors.
     /// </summary>
     /// <param name="window">
     /// The DotGLFW window instance to initialize and associate with this DesktopGLWindow.

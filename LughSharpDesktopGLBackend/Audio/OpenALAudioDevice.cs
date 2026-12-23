@@ -343,45 +343,5 @@ public sealed unsafe class OpenALAudioDevice : IAudioDevice
     }
 }
 
-/// <summary>
-/// Returned by <see cref="OpenALAudio.NewAudioDevice"/> when there is no audio device.
-/// Accepts and discards everything, so game code never needs a NoDevice check.
-/// </summary>
-internal sealed class NoOpAudioDevice : IAudioDevice
-{
-    public NoOpAudioDevice( bool isMono )
-    {
-        IsMono = isMono;
-    }
-
-    public bool IsMono { get; }
-
-    public void WriteSamples( int[] samples, int offset, int numSamples )
-    {
-    }
-
-    public void WriteSamples( float[] samples, int offset, int numSamples )
-    {
-    }
-
-    public int GetLatency() => 0;
-
-    public void SetVolume( float volume )
-    {
-    }
-
-    public void Pause()
-    {
-    }
-
-    public void Resume()
-    {
-    }
-
-    public void Dispose()
-    {
-    }
-}
-
 // ============================================================================
 // ============================================================================

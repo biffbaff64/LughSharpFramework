@@ -30,7 +30,7 @@ namespace LughSharp.Source.Graphics.Images;
 /// y axis pointing downwards.
 /// </summary>
 [PublicAPI]
-public class TextureRegion
+public class TextureRegion : IDisposable
 {
     /// <summary>
     /// Represents the texture associated with a texture region.
@@ -148,8 +148,6 @@ public class TextureRegion
 
     // ========================================================================
     // ========================================================================
-
-    #region SetRegion methods
 
     /// <summary>
     /// Sets texture region coordinates and calculates region dimensions,
@@ -282,8 +280,6 @@ public class TextureRegion
             TraceLog.Debug( $"V: {V} > V2: {V2}, this region will be Y flipped" );
         }
     }
-
-    #endregion SetRegion methods
 
     /// <summary>
     /// Flips this TextureRegion horizontally, vertically, or both.
@@ -674,6 +670,14 @@ public class TextureRegion
     public override string ToString()
     {
         return $"Width: {_regionWidth}, Height: {_regionHeight}, U: {U}, V: {V}, U2: {U2}, V2: {V2}";
+    }
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        Texture?.Dispose();
+
+        GC.SuppressFinalize( this );
     }
 }
 

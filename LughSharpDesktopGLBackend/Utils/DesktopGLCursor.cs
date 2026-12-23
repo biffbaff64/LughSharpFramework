@@ -51,10 +51,22 @@ public class DesktopGLCursor : ICursor, IDisposable
     // ========================================================================
     // ========================================================================
 
+    /// <summary>
+    /// Create a new GL cursor.
+    /// </summary>
+    /// <param name="window"> The associated GL window. </param>
+    /// <param name="pixmap"> The cursor image pixmap. </param>
+    /// <param name="xHotspot"> The X hotspot of the cursor. </param>
+    /// <param name="yHotspot"> The Y hotspot of the cursor. </param>
+    /// <exception cref="LughRuntimeException"></exception>
     public DesktopGLCursor( DesktopGLWindow window, Pixmap pixmap, int xHotspot, int yHotspot )
     {
         Window = window;
 
+        // TODO: Possibles for future update:
+        // 1. Convert to RGBA8888 format if necessary.
+        // 2. If pixmap width or height is not PO2, modify the image.
+        
         if ( pixmap.GetColorFormat() != LughFormat.RGBA8888 )
         {
             throw new LughRuntimeException( "Cursor image pixmap should be in RGBA8888 format." );
@@ -153,6 +165,10 @@ public class DesktopGLCursor : ICursor, IDisposable
         }
     }
 
+    /// <summary>
+    /// Dispose the GL cursor.
+    /// </summary>
+    /// <param name="glWindow"> The associated GL window. </param>
     public static void DisposeGLCursor( DesktopGLWindow glWindow )
     {
         for ( int i = Cursors.Count - 1; i >= 0; i-- )
@@ -166,6 +182,9 @@ public class DesktopGLCursor : ICursor, IDisposable
         }
     }
 
+    /// <summary>
+    /// Dispose all system cursors.
+    /// </summary>
     public static void DisposeSystemCursors()
     {
         foreach ( Cursor systemCursor in SystemCursors.Values )

@@ -29,12 +29,8 @@ using LughSharp.Source.Network;
 namespace LughSharpDesktopGLBackend;
 
 [PublicAPI]
-public class DesktopGLNet : NetHandler
+public class DesktopGLNet( DesktopGLApplicationConfiguration config ) : NetHandler
 {
-    public DesktopGLNet( DesktopGLApplicationConfiguration config )
-    {
-    }
-
     /// <inheritdoc/>
     public override void SendHttpRequest( INet.HttpRequest httpRequest,
                                           INet.IHttpResponseListener httpResponseListener )

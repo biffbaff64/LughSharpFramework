@@ -29,6 +29,7 @@ using System.Runtime.Versioning;
 
 using LughSharp.Source.Graphics.Atlases;
 
+using ImageFormat = System.Drawing.Imaging.ImageFormat;
 using Rectangle = System.Drawing.Rectangle;
 
 namespace LughSharp.Source.Graphics.Packing.TexturePacker;
@@ -402,7 +403,7 @@ public class TextureUnpacker
     /// The file extension (e.g., "png", "jpg", "bmp") used to identify the image format.
     /// </param>
     /// <returns>
-    /// The corresponding <see cref="ImageFormat"/> based on the provided file extension.
+    /// The corresponding <see cref="System.Drawing.Imaging.ImageFormat"/> based on the provided file extension.
     /// Defaults to PNG if the format is unrecognized.
     /// </returns>
     private static ImageFormat GetImageFormat( string extension )

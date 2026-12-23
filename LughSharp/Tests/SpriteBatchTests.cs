@@ -49,7 +49,7 @@ public class SpriteBatchTests
         var pixmap = new Pixmap( TestWidth, TestHeight, LughFormat.RGBA8888 );
 
 //        Assert.That( pixmap, Is.Not.Null, "Pixmap creation failed" );
-//        Assert.That( pixmap.Gdx2DPixmap, Is.Not.Null, "pixmap.Gdx2DPixmap is null" );
+//        Assert.That( pixmap.GLPixmap, Is.Not.Null, "pixmap.GLPixmap is null" );
 //        Assert.That( pixmap.Width, Is.EqualTo( TestWidth ), "Pixmap width incorrect" );
 //        Assert.That( pixmap.Height, Is.EqualTo( TestHeight ), "Pixmap height incorrect" );
 

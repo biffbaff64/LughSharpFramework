@@ -22,11 +22,9 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using LughSharp.Source.Input.Mobile;
-
 using Exception = System.Exception;
 
-namespace LughSharp.Source.Input;
+namespace LughSharp.Source.Input.Mobile;
 
 /// <summary>
 /// Sends all inputs from touch, key, accelerometer and compass to a

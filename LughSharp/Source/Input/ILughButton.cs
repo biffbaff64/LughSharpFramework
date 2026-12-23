@@ -25,7 +25,7 @@
 namespace LughSharp.Source.Input;
 
 /// <summary>
-/// Describes the base properties and methods for non-Scene2D button implementations.
+/// Describes the base properties and methods for non-GUI button implementations.
 /// </summary>
 [PublicAPI]
 public interface ILughButton
@@ -69,7 +69,7 @@ public interface ILughButton
     /// <summary>
     /// Returns <c>true</c> if a press has been detected at the given co-ordinates.
     /// For a <see cref="LughSwitch"/> this will always return <c>false</c> as that
-    /// object has no visual component. Any non-Scene2D visual buttons that implement
+    /// object has no visual component. Any non-GUI visual buttons that implement
     /// this interface should return <c>true</c> or <c>false</c> as required.
     /// </summary>
     /// <param name="touchX"> The X-Coordinate. </param>
@@ -80,7 +80,7 @@ public interface ILughButton
     /// <summary>
     /// Returns <c>true</c> if a release has been detected at the given co-ordinates.
     /// For a <see cref="LughSwitch"/> this will always return <c>false</c> as that
-    /// object has no visual component. Any non-Scene2D visual buttons that implement
+    /// object has no visual component. Any non-GUI visual buttons that implement
     /// this interface should return <c>true</c> or <c>false</c> as required.
     /// </summary>
     /// <param name="touchX"> The X-Coordinate. </param>

@@ -9,8 +9,6 @@ ALL CLASSES WILL BE UP FOR MODIFICATION FOLLOWING TESTING.
 - Complete all conversions so that the code will build.
 - Refactor, where possible and necessary, to take advantage of C# language features.
     - Change Get / Set method declarations to Properties only where appropriate.
-    - switch expressions instead of switch statements where appropriate.
-    - switch expressions instead of if...if/else...else where appropriate.
     - Check methods to see if they can be virtual.
     - Check and/or correct visibility of classes/methods/properties etc.
     - Use sealed classes only where strictly necessary.
@@ -25,17 +23,6 @@ ALL CLASSES WILL BE UP FOR MODIFICATION FOLLOWING TESTING.
 ISSUES:
 -------
 
-- AssetManager needs an update to support Json files
-
-- The framework is currently using NewtonSoft.Json AND System.Text.Json. Until LughSharp.Json
-  is ready, pick ONE of the others and remove the other.
-
-- Scene2D/UI/SelectBox - Has problems involving initial startup state, item selection. I'm
-- currently debugging but having difficulty finding the problem.
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
 - STYLEGUIDE.md needs updating. Some of the information is incorrect.
 - CONTRIBUTING.md needs updating.
 
@@ -49,25 +36,6 @@ ISSUES:
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 - Try to include sample code in the documentation comments where possible and appropriate.
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-- Sort out the mess that is GraphicsCapabilities and GraphicsDevice. Maybe merge
-  them into one class? Maybe rename GraphicsDevice to something like GLContext or GLInfo?
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-- NO MAGIC NUMBERS!!!
-- SORT OUT VERSIONING!!!
-- PRIORITY is 2D classes first
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-- There seems to be different namings for width/height etc. properties and methods.
-  Make it more uniform
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -277,7 +245,6 @@ LUGHSHARP/SOURCE/GRAPHICS
     - DONE - DONE - DONE - Colors                   REWORK
     - DONE - DONE - DONE - Cubemap
     - DONE - DONE - DONE - GraphicsDevice
-    - DONE - DONE - DONE - GStructs
     - DONE - DONE - DONE - ICubemapData
     - DONE - DONE - DONE - ICursor
     - DONE - DONE - DONE - IGraphicsDevice
@@ -285,6 +252,7 @@ LUGHSHARP/SOURCE/GRAPHICS
     - DONE - DONE - DONE - LughFormat               REWORK
     - DONE - DONE - DONE - Mesh
     - DONE - DONE - DONE - PixFormat                REWORK
+    - DONE - DONE - DONE - Rect
     - DONE - DONE - DONE - VertexAttribute
     - DONE - DONE - DONE - VertexAttributes
     - DONE - DONE - DONE - VertexDataType
@@ -393,16 +361,14 @@ LUGHSHARP/SOURCE/GRAPHICS/G3D
 LUGHSHARP/SOURCE/GRAPHICS/IMAGES
 --------------------------------
 
-    Default image coordinates are 0,0 at the top left, y-down, x-right
-
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - DONE - IP   - DONE - Gdx2DPixmap              RENAME
+    - DONE - IP   - DONE - GLPixmap
     - DONE - DONE - DONE - GLTexture
     - DONE - DONE - DONE - GLTextureArray
     - DONE - IP   - DONE - NinePatch
     - DONE - IP   - DONE - Pixmap
-    -      -      -      - PixmapData
+    - DONE - DONE - DONE - PixmapData
     -      -      -      - PixmapDownloader
     -      -      -      - PixmapIO
     -      -      -      - PixmapPacker
@@ -415,20 +381,17 @@ LUGHSHARP/SOURCE/GRAPHICS/IMAGES/DECODERS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - DONE - DONE - DONE - BMPFormatStructs
+    - DONE - DONE - DONE - BitmapCompressionMode
+    - DONE - DONE - DONE - BitmapFileHeader
+    - DONE - DONE - DONE - BitmapFileInfoHeader
+    - DONE - DONE - DONE - BmpPixelArray
     - IP   - IP   - DONE - BMPUtils
     - DONE - DONE - DONE - CIM
+    - DONE - DONE - DONE - ImageFormat
+    - IP   - IP   - DONE - ImageValidator
     - DONE - IP   - DONE - PNG
     - DONE - DONE - DONE - PNGDecoder
     - DONE - DONE - DONE - PNGFormatStructs
-
-    ------------------------------------
-    ( Possible future additions )
-    -      -      -      - IImageDecoder
-    -      -      -      - ImageDecoder
-    -      -      -      - ImageFormat
-    -      -      -      - ImageIO
-    -      -      -      - ImageUtils
 
 LUGHSHARP/SOURCE/GRAPHICS/IMAGES/TEXTUREDATA
 --------------------------------------------
@@ -445,14 +408,6 @@ LUGHSHARP/SOURCE/GRAPHICS/IMAGES/TEXTUREDATA
     -      -      - DONE - MipMapTextureData
     -      -      - DONE - PixmapTextureData
     - DONE - DONE - DONE - TextureDataBase          Rename
-
-LUGHSHARP/SOURCE/GRAPHICS/LOADERS
----------------------------------
-
-      CODE   DOCU   FOOTER
-      ----   ----   ------
-    -      -      -      - FileLoader
-    -      -      -      - KtxLoader
 
 LUGHSHARP/SOURCE/GRAPHICS/OPENGL
 --------------------------------
@@ -691,7 +646,7 @@ LUGHSHARP/SOURCE/INPUT/MOBILE
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - IP   - IP   - DONE - GestureDetector          - Mobile devices, do i keep this?
+    - IP   - IP   - DONE - GestureDetector
     -      -      - DONE - RemoteInput
     -      -      - DONE - RemoteSender
 
@@ -797,7 +752,7 @@ LUGHSHARP/SOURCE/MAPS/TILED/TILES
       ----   ----   ------
     -      -      - DONE - AnimatedTileBuilder
     - DONE - DONE - DONE - AnimatedTileMapTile
-    - DONE - IP   - DONE - StaticTileBuilder
+    -      -      - DONE - StaticTileBuilder
     - DONE - DONE - DONE - StaticTiledMapTile
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -818,8 +773,8 @@ LUGHSHARP/SOURCE/MATHS
     - DONE - DONE - DONE - Circle
     -      -      - DONE - ConvexHull
     -      -      - DONE - CumulativeDistribution
-    -      -      - DONE - DelaunayTriangulator        Unsure about method ComputeTriangles()
-    -      -      - DONE - EarClippingTriangulator     Needs some testing
+    -      -      - DONE - DelaunayTriangulator
+    -      -      - DONE - EarClippingTriangulator
     - DONE - DONE - DONE - Ellipse
     -      -      - DONE - FloatCounter
     -      -      - DONE - FloatMatrixStructs
@@ -831,7 +786,7 @@ LUGHSHARP/SOURCE/MATHS
     -      -      - DONE - Interpolator
     -      -      - DONE - Intersector
     - DONE - IP   - DONE - IPath
-    -      -      - DONE - IShape2D             Add more methods / properties?
+    -      -      - DONE - IShape2D
     - DONE - DONE - DONE - IVector
     -      -      - DONE - MathUtils
     -      -      - DONE - Matrix3
@@ -1097,7 +1052,7 @@ LUGHSHARP/SOURCE/SCENE2D/UI
     - DONE - DONE - DONE - DONE - ---- - Slider               - 
     - DONE - DONE - DONE - DONE - ---- - SplitPane            - 
     - DONE - DONE - DONE - xxxx - ---- - Stack                - 
-    - DONE - DONE - DONE - xxxx - ---- - StyleFactory         -            
+    - DONE - DONE - DONE - xxxx - ---- - StyleFactory         - 
     - DONE - DONE - DONE - xxxx - ---- - StyleRegistry        -
     - DONE - DONE - DONE - xxxx - ---- - Table                - 
     - DONE - DONE - DONE - DONE - ---- - TextArea             - 

@@ -118,7 +118,9 @@ public class PNGDecoder
     /// or if the texture has no image data.
     /// </summary>
     /// <param name="texture">The <see cref="Texture2D"/> image to analyze.</param>
-    /// <param name="verbose">Specifies whether to display the analysis results in the output.</param>
+    /// <param name="verbose">
+    /// Specifies whether to display the analysis results in the output. Defaults to false.
+    /// </param>
     public static void AnalysePNG( Texture2D? texture, bool verbose = false )
     {
         if ( texture == null )
@@ -161,9 +163,11 @@ public class PNGDecoder
     /// is set to true.
     /// Once completed, the PNG data is written to the specified file path as a valid PNG image file. 
     /// </summary>
-    /// <param name="path"></param>
-    /// <param name="pngData"></param>
-    /// <param name="verbose"></param>
+    /// <param name="path">The file path where the analyzed PNG data will be written.</param>
+    /// <param name="pngData">A byte array containing the PNG file data to be analyzed.</param>
+    /// <param name="verbose">
+    /// Indicates whether to display the analysis results after processing. Defaults to false.
+    /// </param>
     public static void AnalyseAndWritePNG( string path, byte[] pngData, bool verbose = false )
     {
         AnalysePNG( pngData, verbose );
@@ -180,7 +184,7 @@ public class PNGDecoder
     /// </summary>
     /// <param name="pngData">A byte array containing the PNG file data to be analyzed.</param>
     /// <param name="verbose">
-    /// Indicates whether to display the analysis results after processing.
+    /// Indicates whether to display the analysis results after processing. Defaults to false.
     /// </param>
     /// <exception cref="ArgumentException">
     /// Thrown if the input byte array is null or empty, or if the PNG data is invalid.

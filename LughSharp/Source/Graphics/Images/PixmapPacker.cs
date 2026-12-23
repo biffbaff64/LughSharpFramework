@@ -24,13 +24,12 @@
 
 using LughSharp.Source.Collections;
 using LughSharp.Source.Graphics.Atlases;
-using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.Graphics.Images.TextureData;
 using LughSharp.Source.Graphics.OpenGL.Enums;
 
 using Rectangle = LughSharp.Source.Maths.Rectangle;
 
-namespace LughSharp.Source.Graphics.G2D;
+namespace LughSharp.Source.Graphics.Images;
 
 /// <summary>
 /// Packs <see cref="Pixmap"/>s into one or more <see cref="Page"/> to generate
@@ -125,7 +124,7 @@ public class PixmapPacker : IDisposable
     /// <param name="pageWidth"> Page Width in pixels. </param>
     /// <param name="pageHeight"> Page Height in pixels. </param>
     /// <param name="pageFormat">
-    /// The graphics format of pages. See <c>Gdx2DPixmap.GDX_2D_FORMAT_XXX</c>
+    /// The graphics format of pages. See <c>GLPixmap.GDX_2D_FORMAT_XXX</c>
     /// </param>
     /// <param name="padding"> the number of blank pixels to insert between pixmaps. </param>
     /// <param name="duplicateBorder">
@@ -149,7 +148,7 @@ public class PixmapPacker : IDisposable
     /// <param name="pageWidth"> Page Width in pixels. </param>
     /// <param name="pageHeight"> Page Height in pixels. </param>
     /// <param name="pageFormat">
-    /// The graphics format of pages. See <c>Gdx2DPixmap.GDX_2D_FORMAT_XXX</c>
+    /// The graphics format of pages. See <c>GLPixmap.GDX_2D_FORMAT_XXX</c>
     /// </param>
     /// <param name="padding"> the number of blank pixels to insert between pixmaps. </param>
     /// <param name="duplicateBorder">
@@ -175,7 +174,7 @@ public class PixmapPacker : IDisposable
     /// <param name="pageWidth"> Page Width in pixels. </param>
     /// <param name="pageHeight"> Page Height in pixels. </param>
     /// <param name="pageFormat">
-    /// The graphics format of pages. See <c>Gdx2DPixmap.GDX_2D_FORMAT_XXX</c>
+    /// The graphics format of pages. See <c>GLPixmap.GDX_2D_FORMAT_XXX</c>
     /// </param>
     /// <param name="padding"> the number of blank pixels to insert between pixmaps. </param>
     /// <param name="duplicateBorder">

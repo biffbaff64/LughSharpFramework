@@ -40,7 +40,7 @@ public static class ScreenUtils
     /// a width and height equal to the current screen size.
     /// <para>
     /// The base <see cref="Texture2D"/> always has <see cref="MathUtils.NextPowerOfTwo"/>
-    /// dimensions and RGBA8888 <c>Gdx2DPixmap.GDX_2D_FORMAT_XXX</c>. It can be
+    /// dimensions and RGBA8888 <c>GLPixmap.GDX_2D_FORMAT_XXX</c>. It can be
     /// accessed via <see cref="TextureRegion.Texture"/>. The texture is not managed and
     /// has to be reloaded manually on a context loss.
     /// </para>
@@ -101,7 +101,7 @@ public static class ScreenUtils
     /// width and height as a <see cref="TextureRegion"/> with the same dimensions.
     /// <para>
     /// The base <see cref="Texture2D"/> always has <see cref="MathUtils.NextPowerOfTwo"/>
-    /// dimensions and RGBA8888 <c>Gdx2DPixmap.GDX_2D_FORMAT_XXX</c>. It can be
+    /// dimensions and RGBA8888 <c>GLPixmap.GDX_2D_FORMAT_XXX</c>. It can be
     /// accessed via <see cref="TextureRegion.Texture"/>.
     /// </para>
     /// <para>

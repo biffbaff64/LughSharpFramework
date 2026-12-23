@@ -38,7 +38,6 @@ namespace LughSharp.SmokeTest;
 /// Arguments:
 /// <list type="bullet">
 /// <item><c>--window</c> : also open a real window and make OpenGL calls (needs a GPU / GL driver).</item>
-/// <item><c>--require-openal</c> : treat a missing OpenAL install as a failure rather than a skip.</item>
 /// </list>
 /// </para>
 /// </summary>
@@ -51,8 +50,7 @@ internal static class Program
             return WindowTest.RunChild();
         }
 
-        bool window        = args.Contains( "--window" );
-        bool requireOpenAL = args.Contains( "--require-openal" );
+        bool window = args.Contains( "--window" );
 
         var results = new SmokeResults();
 
@@ -63,62 +61,39 @@ internal static class Program
         Console.WriteLine();
 
         results.Run( "LughPlatform.Is64Bit matches process", () =>
-        {
-            Check( LughPlatform.Is64Bit == Environment.Is64BitProcess,
-                   $"Is64Bit={LughPlatform.Is64Bit}, Is64BitProcess={Environment.Is64BitProcess}" );
-        } );
+                                                             {
+                                                                 Check( LughPlatform.Is64Bit
+                                                                     == Environment.Is64BitProcess,
+                                                                        $"Is64Bit={LughPlatform.Is64Bit}, Is64BitProcess={Environment.Is64BitProcess}" );
+                                                             } );
 
         // ------------------------------------------------------------------
         // Bundled natives, resolved exactly as the framework's [DllImport]s would be.
 
-        results.Run( "freetype loads and exports symbols", () =>
-        {
-            RequireExports( "freetype", "FT_Init_FreeType", "FT_Done_FreeType", "FT_New_Memory_Face" );
-        } );
+        results.Run( "freetype loads and exports symbols",
+                     () =>
+                     {
+                         RequireExports( "freetype", "FT_Init_FreeType", "FT_Done_FreeType", "FT_New_Memory_Face" );
+                     } );
 
-        results.Run( "gdx2d loads and exports symbols", () =>
-        {
-            RequireExports( "gdx2d", "gdx2d_new", "gdx2d_load", "gdx2d_clear" );
-        } );
+        results.Run( "gdx2d loads and exports symbols",
+                     () => { RequireExports( "gdx2d", "gdx2d_new", "gdx2d_load", "gdx2d_clear" ); } );
 
         results.Run( "FreeType init / done round-trip", () =>
-        {
-            using FreeType.Library library = FreeType.InitFreeType();
-            Check( library.Address != IntPtr.Zero, "FT_Init_FreeType returned a null library" );
-        } );
+                                                        {
+                                                            using FreeType.Library library = FreeType.InitFreeType();
+                                                            Check( library.Address != IntPtr.Zero,
+                                                                   "FT_Init_FreeType returned a null library" );
+                                                        } );
 
         // ------------------------------------------------------------------
         // GLFW (DotGLFW ships its own natives).
 
         results.Run( "GLFW init / terminate", () =>
-        {
-            Check( DotGLFW.Glfw.Init(), "glfwInit returned false" );
-            DotGLFW.Glfw.Terminate();
-        } );
-
-        // ------------------------------------------------------------------
-        // OpenAL is a system install, not bundled, so a missing library is a skip by default.
-
-//        results.Run( "OpenAL open / close default device", () =>
-//        {
-//            IntPtr device;
-//
-//            try
-//            {
-//                device = ALC.OpenDevice( null! );
-//            }
-//            catch ( DllNotFoundException ) when ( !requireOpenAL )
-//            {
-//                throw new SkipException( "OpenAL is not installed" );
-//            }
-//
-//            if ( device == IntPtr.Zero )
-//            {
-//                throw new SkipException( "OpenAL loaded, but no audio device is available" );
-//            }
-//
-//            ALC.CloseDevice( device );
-//        } );
+                                              {
+                                                  Check( DotGLFW.Glfw.Init(), "glfwInit returned false" );
+                                                  DotGLFW.Glfw.Terminate();
+                                              } );
 
         // ------------------------------------------------------------------
 
@@ -209,4 +184,3 @@ internal sealed class SmokeResults
 
 // ============================================================================
 // ============================================================================
-

@@ -26,9 +26,9 @@ using LughSharp.Source.Collections;
 using LughSharp.Source.Graphics.Atlases;
 using LughSharp.Source.Graphics.Fonts;
 using LughSharp.Source.Graphics.Images;
-using LughSharp.Source.IO;
 using LughSharp.Source.Scene2D.UI.Styles;
 using LughSharp.Source.Scene2D.Utils;
+using LughSharp.Source.IO;
 
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;

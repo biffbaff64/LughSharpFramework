@@ -44,6 +44,18 @@ namespace LughSharp.Source.Graphics.Images;
 [PublicAPI]
 public class NinePatch
 {
+    public const int PosTopLeft      = 0;
+    public const int PosTopCenter    = 1;
+    public const int PosTopRight     = 2;
+    public const int PosMiddleLeft   = 3;
+    public const int PosMiddleCenter = 4;
+    public const int PosMiddleRight  = 5;
+    public const int PosBottomLeft   = 6;
+    public const int PosBottomCenter = 7;
+    public const int PosBottomRight  = 8;
+
+    // ========================================================================
+
     public float[]    Vertices     { get; set; } = new float[ 9 * 4 * 5 ];
     public Color      Color        { get; set; } = new( ( Color )Color.White );
     public Texture2D? Texture      { get; set; }
@@ -63,10 +75,6 @@ public class NinePatch
     public float      MiddleHeight { get; set; }
     public float      TopHeight    { get; set; }
     public float      BottomHeight { get; set; }
-
-    public float TotalWidth => LeftWidth + MiddleWidth + RightWidth;
-
-    public float TotalHeight => TopHeight + MiddleHeight + BottomHeight;
 
     public float PadLeft
     {
@@ -94,18 +102,6 @@ public class NinePatch
 
     // ========================================================================
 
-    public const int PosTopLeft      = 0;
-    public const int PosTopCenter    = 1;
-    public const int PosTopRight     = 2;
-    public const int PosMiddleLeft   = 3;
-    public const int PosMiddleCenter = 4;
-    public const int PosMiddleRight  = 5;
-    public const int PosBottomLeft   = 6;
-    public const int PosBottomCenter = 7;
-    public const int PosBottomRight  = 8;
-
-    // ========================================================================
-    
     private static readonly Color _tmpDrawColor = new();
 
     private float _padBottom = -1;
@@ -120,11 +116,11 @@ public class NinePatch
     /// The subsequent parameters define the 4 lines that will cut the texture
     /// region into 9 pieces.
     /// </summary>
-    /// <param name="texture"></param>
-    /// <param name="left">Pixels from left edge.</param>
-    /// <param name="right">Pixels from right edge.</param>
-    /// <param name="top">Pixels from top edge.</param>
-    /// <param name="bottom">Pixels from bottom edge.</param>
+    /// <param name="texture"> The texture to cut up. </param>
+    /// <param name="left"> Pixels from left edge. </param>
+    /// <param name="right"> Pixels from right edge. </param>
+    /// <param name="top"> Pixels from top edge. </param>
+    /// <param name="bottom"> Pixels from bottom edge. </param>
     public NinePatch( Texture2D texture, int left, int right, int top, int bottom )
         : this( new TextureRegion( texture ), left, right, top, bottom )
     {
@@ -135,7 +131,7 @@ public class NinePatch
     /// The subsequent parameters define the 4 lines that will cut the texture region
     /// into 9 pieces.
     /// </summary>
-    /// <param name="region"></param>
+    /// <param name="region"> The texture region to cut up. </param>
     /// <param name="left"> Pixels from left edge. </param>
     /// <param name="right"> Pixels from right edge. </param>
     /// <param name="top"> Pixels from top edge. </param>
@@ -232,7 +228,7 @@ public class NinePatch
     }
 
     /// <summary>
-    /// Construct a degenerate "nine" patch with only a center component.
+    /// Construct a degenerate ninepatch with only a center component.
     /// </summary>
     public NinePatch( Texture2D texture, Color color )
         : this( texture )
@@ -240,14 +236,16 @@ public class NinePatch
         Color = color;
     }
 
-    /// Construct a degenerate "nine" patch with only a center component.
+    /// <summary>
+    /// Construct a degenerate ninepatch with only a center component.
+    /// </summary>
     public NinePatch( Texture2D texture )
         : this( new TextureRegion( texture ) )
     {
     }
 
     /// <summary>
-    /// Construct a degenerate "nine" patch with only a center component.
+    /// Construct a degenerate ninepatch with only a center component.
     /// </summary>
     public NinePatch( TextureRegion region, Color color )
         : this( region )
@@ -256,8 +254,9 @@ public class NinePatch
     }
 
     /// <summary>
-    /// Construct a degenerate "nine" patch with only a center component.
+    /// Construct a degenerate ninepatch with only a center component.
     /// </summary>
+    /// <param name="region"> The texture region to use for the center component. </param>
     public NinePatch( TextureRegion region )
     {
         Load( [
@@ -306,9 +305,11 @@ public class NinePatch
         if ( ( ( patches[ PosBottomLeft ] != null )
             && ( Math.Abs( patches[ PosBottomLeft ]!.GetRegionHeight() - BottomHeight ) > NumberUtils.FloatTolerance ) )
           || ( ( patches[ PosBottomCenter ] != null )
-            && ( Math.Abs( patches[ PosBottomCenter ]!.GetRegionHeight() - BottomHeight ) > NumberUtils.FloatTolerance ) )
+            && ( Math.Abs( patches[ PosBottomCenter ]!.GetRegionHeight() - BottomHeight )
+               > NumberUtils.FloatTolerance ) )
           || ( ( patches[ PosBottomRight ] != null )
-            && ( Math.Abs( patches[ PosBottomRight ]!.GetRegionHeight() - BottomHeight ) > NumberUtils.FloatTolerance ) ) )
+            && ( Math.Abs( patches[ PosBottomRight ]!.GetRegionHeight() - BottomHeight )
+               > NumberUtils.FloatTolerance ) ) )
         {
             throw new LughRuntimeException( "Bottom side patches must have the same height" );
         }
@@ -325,9 +326,9 @@ public class NinePatch
     }
 
     /// <summary>
-    /// Creates a ninepatch from the supplied ninepatch.
+    /// Constructs a ninepatch from the supplied ninepatch.
     /// </summary>
-    /// <param name="ninePatch"></param>
+    /// <param name="ninePatch"> The ninepatch to construct from. </param>
     public NinePatch( NinePatch ninePatch )
         : this( ninePatch, ninePatch.Color )
     {
@@ -337,8 +338,8 @@ public class NinePatch
     /// Creates a ninepatch from the supplied ninepatch and sets
     /// it to the supplied Color.
     /// </summary>
-    /// <param name="ninePatch"></param>
-    /// <param name="color"></param>
+    /// <param name="ninePatch"> The ninepatch to construct from. </param>
+    /// <param name="color"> The color to set the ninepatch to. </param>
     public NinePatch( NinePatch ninePatch, Color color )
     {
         Texture = ninePatch.Texture;
@@ -378,6 +379,7 @@ public class NinePatch
     }
 
     /// <summary>
+    /// 
     /// </summary>
     /// <param name="patches"></param>
     private void Load( IReadOnlyList< TextureRegion? > patches )
@@ -698,7 +700,8 @@ public class NinePatch
                 vertices[ i + 1 ] = ( sin * vx ) + ( cos * vy ) + worldOriginY;
             }
         }
-        else if ( ( Math.Abs( scaleX - 1 ) > NumberUtils.FloatTolerance ) || ( Math.Abs( scaleY - 1 ) > NumberUtils.FloatTolerance ) )
+        else if ( ( Math.Abs( scaleX - 1 ) > NumberUtils.FloatTolerance )
+               || ( Math.Abs( scaleY - 1 ) > NumberUtils.FloatTolerance ) )
         {
             for ( var i = 0; i < n; i += 5 )
             {
@@ -718,6 +721,10 @@ public class NinePatch
     /// is set to match the exterior of the ninepatch, so the content should fit
     /// exactly within the middle patch.
     /// </summary>
+    /// <param name="left"> The left padding amount. </param>
+    /// <param name="right"> The right padding amount. </param>
+    /// <param name="top"> The top padding amount. </param>
+    /// <param name="bottom"> The bottom padding amount. </param>
     public void SetPadding( float left, float right, float top, float bottom )
     {
         PadLeft   = left;
@@ -729,6 +736,8 @@ public class NinePatch
     /// <summary>
     /// Multiplies the top/left/bottom/right sizes and padding by the specified amount.
     /// </summary>
+    /// <param name="scaleX"> The X scale amount. </param>
+    /// <param name="scaleY"> The Y scale amount. </param>
     public void Scale( float scaleX, float scaleY )
     {
         LeftWidth    *= scaleX;
@@ -738,28 +747,22 @@ public class NinePatch
         MiddleWidth  *= scaleX;
         MiddleHeight *= scaleY;
 
-        if ( PadLeft is not -1f )
-        {
-            PadLeft *= scaleX;
-        }
-
-        if ( PadRight is not -1 )
-        {
-            PadRight *= scaleX;
-        }
-
-        if ( PadTop is not -1 )
-        {
-            PadTop *= scaleY;
-        }
-
-        if ( PadBottom is not -1 )
-        {
-            PadBottom *= scaleY;
-        }
+        if ( PadLeft is not -1f ) PadLeft    *= scaleX;
+        if ( PadRight is not -1 ) PadRight   *= scaleX;
+        if ( PadTop is not -1 ) PadTop       *= scaleY;
+        if ( PadBottom is not -1 ) PadBottom *= scaleY;
     }
+
+    /// <summary>
+    /// The total width of the nine patch image.
+    /// </summary>
+    public float TotalWidth => LeftWidth + MiddleWidth + RightWidth;
+
+    /// <summary>
+    /// The total height of the nine patch image.
+    /// </summary>
+    public float TotalHeight => TopHeight + MiddleHeight + BottomHeight;
 }
 
 // ============================================================================
 // ============================================================================
-

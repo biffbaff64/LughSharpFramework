@@ -112,7 +112,7 @@ public class SpriteDrawable : BaseDrawable, ITransformDrawable
     /// <param name="origin">The origin point for scaling and rotation of the sprite.</param>
     /// <param name="scale">The scaling factors to be applied to the sprite along the X and Y axes.</param>
     /// <param name="rotation">The rotation angle, in degrees, to be applied to the sprite.</param>
-    public void Draw( IBatch batch, GRect region, Point2D origin, Point2D scale, float rotation )
+    public void Draw( IBatch batch, Rect region, Point2D origin, Point2D scale, float rotation )
     {
         if ( Sprite == null )
         {

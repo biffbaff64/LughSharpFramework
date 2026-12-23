@@ -27,7 +27,7 @@ using LughSharp.Source.Scene2D.UI;
 namespace LughSharp.Source.Scene2D.Listeners;
 
 /// <summary>
-/// Focus listener for Scene2D dialogs.
+/// Focus listener for GUI dialogs.
 /// </summary>
 /// <param name="dialog"> The parent <see cref="Dialog"/>. </param>
 public sealed class DialogFocusListener( Dialog dialog ) : FocusListener

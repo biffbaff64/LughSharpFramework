@@ -119,7 +119,7 @@ public class TiledDrawable : TextureRegionDrawable
 
                 y = startY;
 
-                var rect = new GRect
+                var rect = new Rect
                 {
                     X      = ( int )x,
                     Y      = ( int )y,
@@ -139,7 +139,7 @@ public class TiledDrawable : TextureRegionDrawable
                 {
                     v = v2 - ( remainingY / ( texture.Height * Scale ) );
 
-                    rect = new GRect
+                    rect = new Rect
                     {
                         X      = ( int )x,
                         Y      = ( int )y,
@@ -159,7 +159,7 @@ public class TiledDrawable : TextureRegionDrawable
 
                 x = startX;
 
-                var rect = new GRect
+                var rect = new Rect
                 {
                     X      = ( int )x,
                     Y      = ( int )y,
@@ -183,7 +183,7 @@ public class TiledDrawable : TextureRegionDrawable
     /// <summary>
     /// Draws this drawable at the specified bounds.
     /// </summary>
-    public override void Draw( IBatch batch, GRect region, Point2D origin, Point2D scale, float rotation )
+    public override void Draw( IBatch batch, Rect region, Point2D origin, Point2D scale, float rotation )
     {
         throw new NotSupportedException();
     }

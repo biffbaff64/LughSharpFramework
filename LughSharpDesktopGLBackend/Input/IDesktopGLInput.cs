@@ -38,8 +38,14 @@ public interface IDesktopGLInput : IInput
     /// <param name="windowHandle"> The new handle. </param>
     void WindowHandleChanged( DotGLFW.Window windowHandle );
 
+    /// <summary>
+    /// Updates input states.
+    /// </summary>
     void Update();
 
+    /// <summary>
+    /// Prepares the input for the next frame.
+    /// </summary>
     void PrepareNext();
 
     /// <summary>

@@ -1102,11 +1102,11 @@ public class SpriteBatch : IBatch
     /// <param name="flipX">Indicates whether the texture should be flipped horizontally.</param>
     /// <param name="flipY">Indicates whether the texture should be flipped vertically.</param>
     public virtual void Draw( Texture2D texture,
-                              GRect destination,
+                              Rect destination,
                               Point2D origin,
                               Point2D scale,
                               float rotation,
-                              GRect src,
+                              Rect src,
                               bool flipX,
                               bool flipY )
     {
@@ -1263,7 +1263,7 @@ public class SpriteBatch : IBatch
     /// <param name="src">The source rectangle in the texture to be drawn.</param>
     /// <param name="flipX">Indicates whether to flip the texture horizontally.</param>
     /// <param name="flipY">Indicates whether to flip the texture vertically.</param>
-    public virtual void Draw( Texture2D texture, GRect destination, GRect src, bool flipX = false, bool flipY = false )
+    public virtual void Draw( Texture2D texture, Rect destination, Rect src, bool flipX = false, bool flipY = false )
     {
         Draw( texture, destination.X, destination.Y, destination.Width, destination.Height, src.X, src.Y, src.Width,
               src.Height, flipX, flipY );
@@ -1337,7 +1337,7 @@ public class SpriteBatch : IBatch
     /// <param name="x">The x-coordinate where the texture should be drawn.</param>
     /// <param name="y">The y-coordinate where the texture should be drawn.</param>
     /// <param name="src">The source rectangle portion of the texture to be drawn.</param>
-    public virtual void Draw( Texture2D texture, float x, float y, GRect src )
+    public virtual void Draw( Texture2D texture, float x, float y, Rect src )
     {
         Draw( texture, x, y, src.X, src.Y, src.Width, src.Height );
     }
@@ -1395,7 +1395,7 @@ public class SpriteBatch : IBatch
     /// <param name="v">The V coordinate of the texture's top-left corner.</param>
     /// <param name="u2">The U coordinate of the texture's bottom-right corner.</param>
     /// <param name="v2">The V coordinate of the texture's bottom-right corner.</param>
-    public virtual void Draw( Texture2D texture, GRect destination, float u, float v, float u2, float v2 )
+    public virtual void Draw( Texture2D texture, Rect destination, float u, float v, float u2, float v2 )
     {
     }
 
@@ -1578,7 +1578,7 @@ public class SpriteBatch : IBatch
     /// <param name="origin">The origin point for transformations such as scaling and rotation.</param>
     /// <param name="scale">The scale factor to be applied to the texture region.</param>
     /// <param name="rotation">The rotation angle in radians to be applied to the texture region.</param>
-    public virtual void Draw( TextureRegion textureRegion, GRect destination, Point2D origin, Point2D scale,
+    public virtual void Draw( TextureRegion textureRegion, Rect destination, Point2D origin, Point2D scale,
                               float rotation )
     {
         Draw( textureRegion,
@@ -1724,7 +1724,7 @@ public class SpriteBatch : IBatch
     /// Specifies whether the rotation is applied in the clockwise direction (true) or counterclockwise (false).
     /// </param>
     public virtual void Draw( TextureRegion textureRegion,
-                              GRect destination,
+                              Rect destination,
                               Point2D origin,
                               Point2D scale,
                               float rotation,

@@ -26,7 +26,7 @@ using LughSharp.Source.Maps.Tiled;
 
 using SixLabors.ImageSharp;
 
-namespace LughSharp.Source.Graphics.Packing.TiledMapPacker;
+namespace LughSharp.Source.Maps.TiledMapPacker;
 
 /// <summary>
 /// Contains extra information that can only be calculated after a Tiled

@@ -1092,7 +1092,7 @@ public class Color : ICloneable, IEquatable< Color >
     }
 
     /// <summary>
-    /// Parse a color code from a Scene2D <see cref="StyleRegistry"/> into a Color instance.
+    /// Parse a color code from a GUI <see cref="StyleRegistry"/> into a Color instance.
     /// </summary>
     /// <param name="value"> The string color code. </param>
     /// <param name="registry"> The registry. </param>

@@ -24,6 +24,7 @@
 
 using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.Graphics.Shaders;
+using LughSharp.Source.Scene2D;
 
 namespace LughSharp.Source.Graphics.G2D;
 
@@ -34,7 +35,7 @@ namespace LughSharp.Source.Graphics.G2D;
 /// through longer batches, for example when drawing Groups with transform enabled.
 /// </summary>
 /// <seealso cref="SpriteBatch.RenderCalls"/>
-/// <seealso cref="Scene2D.Group.Transform"/>
+/// <seealso cref="GUI.Group.Transform"/>
 [PublicAPI]
 public class CpuSpriteBatch : SpriteBatch
 {
@@ -214,11 +215,11 @@ public class CpuSpriteBatch : SpriteBatch
     /// <param name="flipX">Indicates whether the texture should be flipped horizontally.</param>
     /// <param name="flipY">Indicates whether the texture should be flipped vertically.</param>
     public override void Draw( Texture2D? texture,
-                               GRect region,
+                               Rect region,
                                Point2D origin,
                                Point2D scale,
                                float rotation,
-                               GRect src,
+                               Rect src,
                                bool flipX,
                                bool flipY )
     {
@@ -258,8 +259,8 @@ public class CpuSpriteBatch : SpriteBatch
     /// <param name="flipX">Indicates whether to flip the texture horizontally.</param>
     /// <param name="flipY">Indicates whether to flip the texture vertically.</param>
     public override void Draw( Texture2D? texture,
-                               GRect region,
-                               GRect src,
+                               Rect region,
+                               Rect src,
                                bool flipX = false,
                                bool flipY = false )
     {
@@ -297,7 +298,7 @@ public class CpuSpriteBatch : SpriteBatch
     /// <param name="x">The x-coordinate where the texture should be drawn.</param>
     /// <param name="y">The y-coordinate where the texture should be drawn.</param>
     /// <param name="src">The source rectangle portion of the texture to be drawn.</param>
-    public override void Draw( Texture2D? texture, float x, float y, GRect src )
+    public override void Draw( Texture2D? texture, float x, float y, Rect src )
     {
         Guard.Against.Null( texture );
 
@@ -336,7 +337,7 @@ public class CpuSpriteBatch : SpriteBatch
     /// <param name="u2">The U coordinate of the texture's bottom-right corner.</param>
     /// <param name="v2">The V coordinate of the texture's bottom-right corner.</param>
     public override void Draw( Texture2D? texture,
-                               GRect region,
+                               Rect region,
                                float u,
                                float v,
                                float u2,
@@ -522,7 +523,7 @@ public class CpuSpriteBatch : SpriteBatch
     /// <param name="scale">The scale factor to be applied to the texture region.</param>
     /// <param name="rotation">The rotation angle in radians to be applied to the texture region.</param>
     public override void Draw( TextureRegion? textureRegion,
-                               GRect region,
+                               Rect region,
                                Point2D origin,
                                Point2D scale,
                                float rotation )
@@ -559,7 +560,7 @@ public class CpuSpriteBatch : SpriteBatch
     /// <param name="rotation">The angle of rotation, in degrees.</param>
     /// <param name="clockwise">Indicates whether the rotation is applied in a clockwise direction.</param>
     public override void Draw( TextureRegion? textureRegion,
-                               GRect region,
+                               Rect region,
                                Point2D origin,
                                Point2D scale,
                                float rotation,

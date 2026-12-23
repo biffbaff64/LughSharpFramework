@@ -88,7 +88,7 @@ public class NinePatchDrawable : BaseDrawable, ITransformDrawable
     /// <param name="origin">The origin point for scaling and rotation.</param>
     /// <param name="scale">The scaling factors to apply to the width and height of the drawable.</param>
     /// <param name="rotation">The rotation angle, in degrees, to apply to the drawable.</param>
-    public void Draw( IBatch batch, GRect region, Point2D origin, Point2D scale, float rotation )
+    public void Draw( IBatch batch, Rect region, Point2D origin, Point2D scale, float rotation )
     {
         Patch?.Draw( batch,
                      region.X,

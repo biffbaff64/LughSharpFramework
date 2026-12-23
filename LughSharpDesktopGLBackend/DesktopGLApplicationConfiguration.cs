@@ -24,11 +24,7 @@
 
 using DotGLFW;
 
-using JetBrains.Annotations;
-
 using LughSharp.Source.Config;
-using LughSharp.Source.Graphics;
-using LughSharp.Source.Utils.Logging;
 
 using LughSharpDesktopGLBackend.Graphics;
 using LughSharpDesktopGLBackend.Window;
@@ -41,6 +37,9 @@ namespace LughSharpDesktopGLBackend;
 [PublicAPI]
 public class DesktopGLApplicationConfiguration : ApplicationConfiguration
 {
+    /// <summary>
+    /// The monitor to use for fullscreen mode.
+    /// </summary>
     public DesktopGLGraphics.DesktopGLMonitor? MaximizedMonitor { get; set; }
 
     /// <summary>
@@ -57,8 +56,6 @@ public class DesktopGLApplicationConfiguration : ApplicationConfiguration
     /// </para>
     /// </summary>
     public DesktopGLGraphics.DesktopGLDisplayMode? FullscreenMode { get; set; }
-
-    public bool IsFullscreenMode => FullscreenMode != null;
 
     // ========================================================================
 
@@ -78,7 +75,7 @@ public class DesktopGLApplicationConfiguration : ApplicationConfiguration
     /// <inheritdoc/>
     public override IGraphicsDevice.DisplayMode GetDisplayMode( DotGLFW.Monitor monitor )
     {
-        Vidmode? videoMode = Glfw.GetVideoMode( monitor );
+        DotGLFW.Vidmode? videoMode = Glfw.GetVideoMode( monitor );
 
         return new DesktopGLGraphics.DesktopGLDisplayMode( monitor,
                                                            videoMode.Width,
@@ -91,13 +88,13 @@ public class DesktopGLApplicationConfiguration : ApplicationConfiguration
     /// <inheritdoc/>
     public override IGraphicsDevice.DisplayMode[] GetDisplayModes()
     {
-        Vidmode[]? videoModes = Glfw.GetVideoModes( Glfw.GetPrimaryMonitor() );
+        DotGLFW.Vidmode[]? videoModes = Glfw.GetVideoModes( Glfw.GetPrimaryMonitor() );
 
         var result = new IGraphicsDevice.DisplayMode[ videoModes.Length ];
 
         for ( var i = 0; i < result.Length; i++ )
         {
-            Vidmode videoMode = videoModes[ i ];
+            DotGLFW.Vidmode videoMode = videoModes[ i ];
 
             result[ i ] = new DesktopGLGraphics.DesktopGLDisplayMode( Glfw.GetPrimaryMonitor(),
                                                                       videoMode.Width,
@@ -113,20 +110,21 @@ public class DesktopGLApplicationConfiguration : ApplicationConfiguration
     /// <inheritdoc/>
     public override IGraphicsDevice.DisplayMode[] GetDisplayModes( DotGLFW.Monitor monitor )
     {
-        Vidmode[]? videoModes = Glfw.GetVideoModes( monitor );
+        DotGLFW.Vidmode[]? videoModes = Glfw.GetVideoModes( monitor );
 
         var vmode = new IGraphicsDevice.DisplayMode[ videoModes.Length ];
 
         for ( var i = 0; i < vmode.Length; i++ )
         {
-            Vidmode videoMode = videoModes[ i ];
+            DotGLFW.Vidmode videoMode = videoModes[ i ];
 
-            vmode[ i ] = new DesktopGLGraphics.DesktopGLDisplayMode( monitor,
-                                                                     videoMode.Width,
-                                                                     videoMode.Height,
-                                                                     videoMode.RefreshRate,
-                                                                     videoMode.RedBits + videoMode.GreenBits
-                                                                   + videoMode.BlueBits );
+            vmode[ i ] = new DesktopGLGraphics
+                .DesktopGLDisplayMode( monitor,
+                                       videoMode.Width,
+                                       videoMode.Height,
+                                       videoMode.RefreshRate,
+                                       videoMode.RedBits + videoMode.GreenBits
+                                                         + videoMode.BlueBits );
         }
 
         return vmode;
@@ -147,68 +145,76 @@ public class DesktopGLApplicationConfiguration : ApplicationConfiguration
         FullscreenMode   = config.FullscreenMode;
     }
 
+    /// <summary>
+    /// Returns true if this window is configured to run in fullscreen mode.
+    /// </summary>
+    public bool IsFullscreenMode => FullscreenMode != null;
+
+    /// <summary>
+    /// Outputs debug information about this window configuration.
+    /// </summary>
     public void DebugPrint()
     {
         // --------------------------------------
         TraceLog.Divider();
         // --------------------------------------
-        TraceLog.Debug( $"DisableAudio                  : {DisableAudio}");
-        TraceLog.Debug( $"AudioDeviceSimultaneousSources: {AudioDeviceSimultaneousSources}");
-        TraceLog.Debug( $"AudioDeviceBufferSize         : {AudioDeviceBufferSize}");
-        TraceLog.Debug( $"AudioDeviceBufferCount        : {AudioDeviceBufferCount}");
+        TraceLog.Debug( $"DisableAudio                  : {DisableAudio}" );
+        TraceLog.Debug( $"AudioDeviceSimultaneousSources: {AudioDeviceSimultaneousSources}" );
+        TraceLog.Debug( $"AudioDeviceBufferSize         : {AudioDeviceBufferSize}" );
+        TraceLog.Debug( $"AudioDeviceBufferCount        : {AudioDeviceBufferCount}" );
         // --------------------------------------
         TraceLog.Divider();
         // --------------------------------------
-        TraceLog.Debug( $"GLDebug              : {GLDebug}");
-        TraceLog.Debug( $"GLEmulation          : {GLEmulation}");
-        TraceLog.Debug( $"GLContextMajorVersion: {GLContextMajorVersion}");
-        TraceLog.Debug( $"GLContextMinorVersion: {GLContextMinorVersion}");
-        TraceLog.Debug( $"GLContextRevision    : {GLContextRevision}");
-        TraceLog.Debug( $"GLProfilingEnabled   : {GLProfilingEnabled}");
+        TraceLog.Debug( $"GLDebug              : {GLDebug}" );
+        TraceLog.Debug( $"GLEmulation          : {GLEmulation}" );
+        TraceLog.Debug( $"GLContextMajorVersion: {GLContextMajorVersion}" );
+        TraceLog.Debug( $"GLContextMinorVersion: {GLContextMinorVersion}" );
+        TraceLog.Debug( $"GLContextRevision    : {GLContextRevision}" );
+        TraceLog.Debug( $"GLProfilingEnabled   : {GLProfilingEnabled}" );
         // --------------------------------------
         TraceLog.Divider();
         // --------------------------------------
-        TraceLog.Debug( $"InitialBackgroundColor: {InitialBackgroundColor}");
-        TraceLog.Debug( $"Red                   : {Red}");
-        TraceLog.Debug( $"Green                 : {Green}");
-        TraceLog.Debug( $"Blue                  : {Blue}");
-        TraceLog.Debug( $"Alpha                 : {Alpha}");
+        TraceLog.Debug( $"InitialBackgroundColor: {InitialBackgroundColor}" );
+        TraceLog.Debug( $"Red                   : {Red}" );
+        TraceLog.Debug( $"Green                 : {Green}" );
+        TraceLog.Debug( $"Blue                  : {Blue}" );
+        TraceLog.Debug( $"Alpha                 : {Alpha}" );
         // --------------------------------------
         TraceLog.Divider();
         // --------------------------------------
-        TraceLog.Debug(  $"PreferencesDirectory: {PreferencesDirectory}");
-        TraceLog.Debug(  $"PreferencesFileType : {PreferencesFileType}");
+        TraceLog.Debug( $"PreferencesDirectory: {PreferencesDirectory}" );
+        TraceLog.Debug( $"PreferencesFileType : {PreferencesFileType}" );
         // --------------------------------------
         TraceLog.Divider();
         // --------------------------------------
-        TraceLog.Debug( $"Title             : {Title}");
-        TraceLog.Debug( $"WindowX           : {WindowX}");
-        TraceLog.Debug( $"WindowY           : {WindowY}");
-        TraceLog.Debug( $"WindowWidth       : {WindowWidth}");
-        TraceLog.Debug( $"WindowHeight      : {WindowHeight}");
-        TraceLog.Debug( $"WindowMinWidth    : {WindowMinWidth}");
-        TraceLog.Debug( $"WindowMinHeight   : {WindowMinHeight}");
-        TraceLog.Debug( $"WindowMaxWidth    : {WindowMaxWidth}");
-        TraceLog.Debug( $"WindowMaxHeight   : {WindowMaxHeight}");
-        TraceLog.Debug( $"WindowIconPathType: {WindowIconPathType}");
-        TraceLog.Debug( $"WindowIconPaths   : {WindowIconPaths}");
-        TraceLog.Debug( $"WindowResizable   : {WindowResizable}");
-        TraceLog.Debug( $"WindowDecorated   : {WindowDecorated}");
-        TraceLog.Debug( $"WindowMaximized   : {WindowMaximized}");
-        TraceLog.Debug( $"InitialVisibility : {InitialVisibility}");
-        TraceLog.Debug( $"VSyncEnabled      : {VSyncEnabled}");
-        TraceLog.Debug( $"AutoIconify       : {AutoIconify}");
+        TraceLog.Debug( $"Title             : {Title}" );
+        TraceLog.Debug( $"WindowX           : {WindowX}" );
+        TraceLog.Debug( $"WindowY           : {WindowY}" );
+        TraceLog.Debug( $"WindowWidth       : {WindowWidth}" );
+        TraceLog.Debug( $"WindowHeight      : {WindowHeight}" );
+        TraceLog.Debug( $"WindowMinWidth    : {WindowMinWidth}" );
+        TraceLog.Debug( $"WindowMinHeight   : {WindowMinHeight}" );
+        TraceLog.Debug( $"WindowMaxWidth    : {WindowMaxWidth}" );
+        TraceLog.Debug( $"WindowMaxHeight   : {WindowMaxHeight}" );
+        TraceLog.Debug( $"WindowIconPathType: {WindowIconPathType}" );
+        TraceLog.Debug( $"WindowIconPaths   : {WindowIconPaths}" );
+        TraceLog.Debug( $"WindowResizable   : {WindowResizable}" );
+        TraceLog.Debug( $"WindowDecorated   : {WindowDecorated}" );
+        TraceLog.Debug( $"WindowMaximized   : {WindowMaximized}" );
+        TraceLog.Debug( $"InitialVisibility : {InitialVisibility}" );
+        TraceLog.Debug( $"VSyncEnabled      : {VSyncEnabled}" );
+        TraceLog.Debug( $"AutoIconify       : {AutoIconify}" );
         // --------------------------------------
         TraceLog.Divider();
         // --------------------------------------
-        TraceLog.Debug( $"TransparentFramebuffer: {TransparentFramebuffer}");
-        TraceLog.Debug( $"HdpiMode              : {HdpiMode}");
-        TraceLog.Debug( $"Depth                 : {Depth}");
-        TraceLog.Debug( $"Stencil               : {Stencil}");
-        TraceLog.Debug( $"Samples               : {Samples}");
-        TraceLog.Debug( $"IdleFPS               : {IdleFPS}");
-        TraceLog.Debug( $"ForegroundFPS         : {ForegroundFPS}");
-        TraceLog.Debug( $"MaxNetThreads         : {MaxNetThreads}");
+        TraceLog.Debug( $"TransparentFramebuffer: {TransparentFramebuffer}" );
+        TraceLog.Debug( $"HdpiMode              : {HdpiMode}" );
+        TraceLog.Debug( $"Depth                 : {Depth}" );
+        TraceLog.Debug( $"Stencil               : {Stencil}" );
+        TraceLog.Debug( $"Samples               : {Samples}" );
+        TraceLog.Debug( $"IdleFPS               : {IdleFPS}" );
+        TraceLog.Debug( $"ForegroundFPS         : {ForegroundFPS}" );
+        TraceLog.Debug( $"MaxNetThreads         : {MaxNetThreads}" );
     }
 }
 

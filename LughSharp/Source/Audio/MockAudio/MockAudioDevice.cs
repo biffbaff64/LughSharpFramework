@@ -26,12 +26,14 @@ namespace LughSharp.Source.Audio.MockAudio;
 
 /// <summary>
 /// Audio stubs for use when Audio is disabled, or when Audio failed to initialise.
+/// Returned by <see cref="OpenALAudio.NewAudioDevice"/> when there is no audio device.
+/// Accepts and discards everything, so game code never needs a NoDevice check.
 /// </summary>
 [PublicAPI]
-public class MockAudioDevice : IAudioDevice
+public class MockAudioDevice( bool isMono = false ) : IAudioDevice
 {
     /// <inheritdoc/>
-    public bool IsMono { get; } = false;
+    public bool IsMono { get; } = isMono;
 
     /// <inheritdoc/>
     public void WriteSamples( int[] samples, int offset, int numSamples )

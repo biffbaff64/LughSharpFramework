@@ -161,16 +161,16 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
         {
             Guard.Against.Null( _window );
 
-            return ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 ) ==
-                     DotGLFW.InputState.Press )
-                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 ) ==
-                     DotGLFW.InputState.Press )
-                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 ) ==
-                     DotGLFW.InputState.Press )
-                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 ) ==
-                     DotGLFW.InputState.Press )
-                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 ) ==
-                     DotGLFW.InputState.Press );
+            return ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
+                  == DotGLFW.InputState.Press )
+                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
+                   == DotGLFW.InputState.Press )
+                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
+                   == DotGLFW.InputState.Press )
+                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
+                   == DotGLFW.InputState.Press )
+                || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
+                     == DotGLFW.InputState.Press );
         }
 
         return false;
@@ -253,16 +253,19 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
         DotGLFW.Glfw.SetCursorPos( _window.GlfwWindow, x, y );
     }
 
+    /// <inheritdoc/>
     public override bool IsPeripheralAvailable( IInput.Peripheral peripheral )
     {
         return peripheral == IInput.Peripheral.HardwareKeyboard;
     }
 
+    /// <inheritdoc/>
     public override Orientation GetNativeOrientation()
     {
         return Orientation.Landscape;
     }
 
+    // Translates a GLFW mouse button to a DotGLFW.MouseButton.
     private static DotGLFW.MouseButton TranslateToMouseButton( int button )
     {
         return button switch
@@ -282,6 +285,13 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
                };
     }
 
+    /// <summary>
+    /// Returns the character associated with the given key code.
+    /// </summary>
+    /// <param name="key"> The key code from <see cref="IInput.Keys"/> to translate. </param>
+    /// <returns>
+    /// The associated characer, or <c>0</c> if no character is associated with the key.
+    /// </returns>
     protected static char CharacterForKeyCode( int key )
     {
         return key switch
@@ -295,6 +305,11 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
                };
     }
 
+    /// <summary>
+    /// Translates a DotGLFW key code to a LughSharp key code.
+    /// </summary>
+    /// <param name="glKeycode"> The key code from <see cref="DotGLFW.Key"/> to translate. </param>
+    /// <returns> The translated key code from <see cref="IInput.Keys"/>. </returns>
     public static int TranslateKeyCode( DotGLFW.Key glKeycode )
     {
         return glKeycode switch
@@ -422,26 +437,21 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
     }
 
     // ========================================================================
-
-    /// <inheritdoc/>
-    public override void Dispose()
-    {
-        Dispose( true );
-        GC.SuppressFinalize( this );
-    }
-
-    protected void Dispose( bool disposing )
-    {
-        if ( disposing )
-        {
-        }
-    }
-
-    // ========================================================================
     // Callbacks
     // ========================================================================
 
-    public void KeyCallback( DotGLFW.Window window, DotGLFW.Key key, int scancode, DotGLFW.InputState action,
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="window"></param>
+    /// <param name="key"></param>
+    /// <param name="scancode"></param>
+    /// <param name="action"></param>
+    /// <param name="mods"></param>
+    public void KeyCallback( DotGLFW.Window window,
+                             DotGLFW.Key key,
+                             int scancode,
+                             DotGLFW.InputState action,
                              DotGLFW.ModifierKey mods )
     {
         int gdxKey;
@@ -583,21 +593,23 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
     }
 
     /// <summary>
-    /// 
+    /// Called when the mouse cursor position changes.
     /// </summary>
-    /// <param name="window"></param>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
+    /// <param name="window"> The associated GL window. </param>
+    /// <param name="x"> The cursor X position. </param>
+    /// <param name="y"> The cursor Y position. </param>
     public void CursorPosCallback( DotGLFW.Window window, double x, double y )
     {
-        _deltaX = ( int )x - _logicalMouseX;
-        _deltaY = ( int )y - _logicalMouseY;
-        _mouseX = _logicalMouseX = ( int )x;
-        _mouseY = _logicalMouseY = ( int )y;
-
+        _deltaX        = ( int )x - _logicalMouseX;
+        _deltaY        = ( int )y - _logicalMouseY;
+        _mouseX        = ( int )x;
+        _mouseY        = ( int )y;
+        _logicalMouseX = ( int )x;
+        _logicalMouseY = ( int )y;
+        
         if ( _window.AppConfig.HdpiMode == HdpiMode.Pixels )
         {
-            // null check can be surpressed here because of above
+            // null check can be supressed here because of above
             float xScale = _window.Graphics.BackBufferWidth / ( float )_window.Graphics.LogicalWidth;
             float yScale = _window.Graphics.BackBufferHeight / ( float )_window.Graphics.LogicalHeight;
 
@@ -616,6 +628,22 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
         else
         {
             _eventBuffer.OnMouseMoved( _mouseX, _mouseY, TimeUtils.NanoTime() );
+        }
+    }
+
+    // ========================================================================
+
+    /// <inheritdoc/>
+    public override void Dispose()
+    {
+        Dispose( true );
+        GC.SuppressFinalize( this );
+    }
+
+    protected void Dispose( bool disposing )
+    {
+        if ( disposing )
+        {
         }
     }
 }

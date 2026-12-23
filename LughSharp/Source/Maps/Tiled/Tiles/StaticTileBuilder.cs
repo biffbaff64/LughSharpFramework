@@ -30,12 +30,6 @@ namespace LughSharp.Source.Maps.Tiled.Tiles;
 [UnstableApi( "Class still in development" )]
 public class StaticTileBuilder
 {
-    /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="element"></param>
-    /// <param name="tmxFile"></param>
-    /// <param name="imageResolver"></param>
     public StaticTileBuilder( XmlReader.Element? element, FileInfo tmxFile, IImageResolver imageResolver )
     {
     }

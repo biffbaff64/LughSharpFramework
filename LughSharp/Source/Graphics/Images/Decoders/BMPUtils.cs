@@ -29,6 +29,9 @@ using Bitmap = System.Drawing.Bitmap;
 
 namespace LughSharp.Source.Graphics.Images.Decoders;
 
+/// <summary>
+/// Provides utility methods for working with BMP (Bitmap) images.
+/// </summary>
 [PublicAPI]
 [SupportedOSPlatform( "windows" )]
 public static class BmpUtils
@@ -125,10 +128,10 @@ public static class BmpUtils
 
             // Check for Alpha Channel
             if ( bmp.PixelFormat is System.Drawing.Imaging.PixelFormat.Format32bppArgb
-                or System.Drawing.Imaging.PixelFormat.Format32bppPArgb
-                or System.Drawing.Imaging.PixelFormat.Format64bppArgb
-                or System.Drawing.Imaging.PixelFormat.Format64bppPArgb
-                or System.Drawing.Imaging.PixelFormat.Format16bppArgb1555 )
+                                 or System.Drawing.Imaging.PixelFormat.Format32bppPArgb
+                                 or System.Drawing.Imaging.PixelFormat.Format64bppArgb
+                                 or System.Drawing.Imaging.PixelFormat.Format64bppPArgb
+                                 or System.Drawing.Imaging.PixelFormat.Format16bppArgb1555 )
             {
                 TraceLog.Debug( "Image has an Alpha channel." );
             }
@@ -143,8 +146,8 @@ public static class BmpUtils
 
             // Check if it's Indexed
             if ( bmp.PixelFormat is System.Drawing.Imaging.PixelFormat.Format1bppIndexed
-                or System.Drawing.Imaging.PixelFormat.Format4bppIndexed
-                or System.Drawing.Imaging.PixelFormat.Format8bppIndexed )
+                                 or System.Drawing.Imaging.PixelFormat.Format4bppIndexed
+                                 or System.Drawing.Imaging.PixelFormat.Format8bppIndexed )
             {
                 TraceLog.Debug( "Image is Indexed (uses a color palette)." );
                 TraceLog.Debug( $"Number of Palette Entries: {bmp.Palette.Entries.Length}" );
@@ -175,7 +178,9 @@ public static class BmpUtils
     /// <summary>
     /// Analyse a bitmap file and extract its header information.
     /// </summary>
-    /// <param name="bmpData">The byte array containing the bitmap data.</param>
+    /// <param name="bmpData">
+    /// The byte array containing the bitmap data. This MUST be valid Bmp data.
+    /// </param>
     /// <param name="showResults">Whether to display the analysis results.</param>
     /// <exception cref="ArgumentException">Thrown if the BMP data is invalid.</exception>
     public static void AnalyseBitmap( byte[] bmpData, bool showResults = false )
@@ -187,18 +192,28 @@ public static class BmpUtils
 
         BitmapFileHeader = new BitmapFileHeader
         {
-            //TODO:
+            FileType = ( ushort )( bmpData[ 0 ] | ( bmpData[ 1 ] << 8 ) ),
+            FileSize = ( uint )( bmpData[ 2 ]
+                               | ( bmpData[ 3 ] << 8 )
+                               | ( bmpData[ 4 ] << 16 )
+                               | ( bmpData[ 5 ] << 24 ) ),
+            Reserved1 = bmpData[ 6 ],
+            Reserved2 = bmpData[ 7 ],
+            OffsetToPixelArray = ( uint )( bmpData[ 10 ]
+                                         | ( bmpData[ 11 ] << 8 )
+                                         | ( bmpData[ 12 ] << 16 )
+                                         | ( bmpData[ 13 ] << 24 ) ),
         };
 
-//        for ( var i = 0; i < 10; i++ )
-//        {
-//            for ( var j = 0; j < 10; j++ )
-//            {
-//                Logger.Data( $"{bmpData[ ( i * 10 ) + j ]:2X}," );
-//            }
+        for ( var i = 0; i < 10; i++ )
+        {
+            for ( var j = 0; j < 10; j++ )
+            {
+                TraceLog.Debug( $"{bmpData[ ( i * 10 ) + j ]:2X}," );
+            }
 
-//            Logger.NewLine();
-//        }
+            TraceLog.NewLine();
+        }
 
         /*
         try
@@ -246,4 +261,3 @@ public static class BmpUtils
 
 // ============================================================================
 // ============================================================================
-

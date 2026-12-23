@@ -22,7 +22,6 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using LughSharp.Source.Assets.Loaders;
 using LughSharp.Source.Graphics.Atlases;
 using LughSharp.Source.Graphics.Fonts;
 using LughSharp.Source.Graphics.Images;
@@ -33,7 +32,7 @@ namespace LughSharp.Source.Scene2D.Utils;
 
 /// <summary>
 /// A collection of static convenience methods for creating UI elements
-/// in a Scene2D context.
+/// in a GUI context.
 /// </summary>
 [PublicAPI]
 public static class UIElementBuilder

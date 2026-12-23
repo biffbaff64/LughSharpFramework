@@ -22,8 +22,8 @@
 //  SOFTWARE.
 // /////////////////////////////////////////////////////////////////////////////
 
-using LughSharp.Source.Graphics.Packing.TiledMapPacker;
 using LughSharp.Source.IO;
+using LughSharp.Source.Maps.TiledMapPacker;
 
 namespace LughSharp.Tests;
 
@@ -54,7 +54,7 @@ public class TiledMapPackerTest
 
     // ========================================================================
 
-    public static void Run( string[] args )
+    public static void Run( string[]? args = null )
     {
         const string VerboseOpt = "-v";
         const string Unused     = "--strip-unused";

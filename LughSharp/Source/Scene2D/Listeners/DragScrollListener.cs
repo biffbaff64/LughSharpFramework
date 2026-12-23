@@ -23,9 +23,9 @@
 // ///////////////////////////////////////////////////////////////////////////////
 
 using LughSharp.Source.Scene2D.UI;
+using LughSharp.Source.Scene2D.Utils;
 
 using Timer = System.Timers.Timer;
-using LughSharp.Source.Scene2D.Utils;
 
 namespace LughSharp.Source.Scene2D.Listeners;
 

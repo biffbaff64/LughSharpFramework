@@ -31,12 +31,14 @@ public class PNGFormatStructs
     /// The PNG signature is eight bytes in length and contains information
     /// used to identify a file or data stream as conforming to the PNG
     /// specification.
+    /// <para>
+    /// The signature should <b>always be 0x89504E470D0A1A0A</b>.
     /// </summary>
     [PublicAPI]
     [StructLayout( LayoutKind.Sequential, Pack = 1 )]
     public struct PNGSignature
     {
-        public byte[] Signature { get; set; } // Identifier (always 0x89504E470D0A1A0A)
+        public byte[] Signature { get; set; }
     }
 
     /// <summary>

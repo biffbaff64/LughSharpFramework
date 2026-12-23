@@ -27,7 +27,8 @@ using ICSharpCode.SharpZipLib.Zip.Compression.Streams;
 namespace LughSharp.Source.Graphics.Images.Decoders;
 
 /// <summary>
-/// Provides functionality for reading and writing CIM format Pixmaps.
+/// Provides functionality for reading and writing <c>Microsoft Composite IMage</c>,
+/// or CIM, format Pixmaps.
 /// </summary>
 [PublicAPI]
 public static class CIM
@@ -40,7 +41,7 @@ public static class CIM
     // ========================================================================
 
     /// <summary>
-    /// Writes a Pixmap to a file in CIM format.
+    /// Writes a Pixmap to a file in <c>Microsoft Composite IMage</c>, or CIM, format.
     /// </summary>
     /// <param name="file">The file to which the Pixmap will be written.</param>
     /// <param name="pixmap">The Pixmap instance containing image data to write.</param>
@@ -85,7 +86,7 @@ public static class CIM
         }
         catch ( Exception e )
         {
-            throw new LughRuntimeException( "Couldn't write Pixmap to file '" + file + "'", e );
+            throw new LughRuntimeException( $"Couldn't write Pixmap to file '{file}'", e );
         }
     }
 
@@ -129,7 +130,7 @@ public static class CIM
         }
         catch ( Exception e )
         {
-            throw new LughRuntimeException( "Couldn't read Pixmap from file '" + file + "'", e );
+            throw new LughRuntimeException( $"Couldn't read Pixmap from file '{file}'", e );
         }
     }
 }

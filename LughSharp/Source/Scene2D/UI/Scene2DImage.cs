@@ -271,7 +271,7 @@ public class Scene2DImage : Widget
 
             if ( scaleX is not 1 || scaleY is not 1 || rotation is not 0 )
             {
-                var region = new GRect
+                var region = new Rect
                 {
                     X      = ( int )( x + ImageX ),
                     Y      = ( int )( y + ImageY ),

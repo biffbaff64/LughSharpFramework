@@ -129,7 +129,7 @@ public class Texture2D : GLTexture, IManaged
     /// </summary>
     /// <param name="width"> The width in pixels. </param>
     /// <param name="height"> The Height in pixels. </param>
-    /// <param name="format"> The pixmap <c>Gdx2DPixmap.GDX_2D_FORMAT_XXX</c> </param>
+    /// <param name="format"> The pixmap <c>GLPixmap.GDX_2D_FORMAT_XXX</c> </param>
     /// <param name="managed"></param>
     public Texture2D( int width, int height, int format, bool managed = false )
         : this( new PixmapTextureData( new Pixmap( width, height, format ),
@@ -450,8 +450,8 @@ public class Texture2D : GLTexture, IManaged
         TraceLog.Debug( $"BitDepth          : {TextureData.BitDepth}" );
 
         TraceLog.Debug( $"TextureData Length: {pixmap!.PixelData.Length}" +
-                      $" (should be {Width} x {Height} x {pixmap.Gdx2DPixmap.BytesPerPixel}: " +
-                      $"{Width * Height * pixmap.Gdx2DPixmap.BytesPerPixel})" );
+                      $" (should be {Width} x {Height} x {pixmap.GLPixmap.BytesPerPixel}: " +
+                      $"{Width * Height * pixmap.GLPixmap.BytesPerPixel})" );
     }
 
     // ========================================================================

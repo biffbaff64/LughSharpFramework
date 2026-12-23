@@ -30,6 +30,7 @@ using LughSharp.Source.Graphics.OpenGL.Enums;
 
 using Bitmap = System.Drawing.Bitmap;
 using Encoder = System.Drawing.Imaging.Encoder;
+using ImageFormat = System.Drawing.Imaging.ImageFormat;
 using Pen = System.Drawing.Pen;
 
 namespace LughSharp.Source.Graphics.Packing.TexturePacker;

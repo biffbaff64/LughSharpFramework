@@ -529,7 +529,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     }
 
     /// <summary>
-    /// Scene2D Actions to perform when the specified select box is first shown.
+    /// GUI Actions to perform when the specified select box is first shown.
     /// </summary>
     /// <param name="selectBox"> The select box being shown. </param>
     /// <param name="below"> Whether the select box is shown below the actor. </param>
@@ -542,7 +542,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     }
 
     /// <summary>
-    /// Scene2D Actions to perform when the specified select box is hidden.
+    /// GUI Actions to perform when the specified select box is hidden.
     /// </summary>
     /// <param name="selectBox"> The select box being hidden. </param>
     protected void OnHide( Actor selectBox )

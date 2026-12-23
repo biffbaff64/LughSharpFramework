@@ -32,6 +32,10 @@ namespace LughSharp.Source.Assets;
 /// Helper class for loading assets.
 /// Creates a new AssetHelper object, using the specified <see cref="AssetManager"/>
 /// </summary>
+/// <remarks>
+/// This class does not implement <see cref="IDisposable"/>, so no call to
+/// <see cref="IDisposable.Dispose"/> is necessary.
+/// </remarks>
 [PublicAPI]
 public class AssetUtils( AssetManager assetManager )
 {

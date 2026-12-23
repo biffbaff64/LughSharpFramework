@@ -34,8 +34,9 @@ namespace LughSharpDesktopGLBackend.Audio;
 public static class Mp3
 {
     /// <summary>
-    /// Streamed MP3 playback. Only the header is read at construction; the file stays
-    /// closed until the first <see cref="Read"/>, and is closed again by <see cref="Reset"/>.
+    /// Streamed MP3 playback. Only the header is read at construction; the
+    /// file stays closed until the first <see cref="Read"/>, and is closed
+    /// again by <see cref="Reset"/>.
     /// </summary>
     [PublicAPI]
     public class Music : OpenALMusic
@@ -43,6 +44,11 @@ public static class Mp3
         private MpegFile? _mpeg;
         private float[]    _samples = [];
 
+        /// <summary>
+        /// Creates a new <see cref="Music"/> instance.
+        /// </summary>
+        /// <param name="audio"> The audio device. </param>
+        /// <param name="file"> The file to play. </param>
         public Music( OpenALAudio audio, FileInfo file )
             : base( audio, file )
         {
@@ -57,6 +63,12 @@ public static class Mp3
             Setup( probe.Channels, probe.SampleRate );
         }
 
+        /// <summary>
+        /// Reads the next chunk of audio data.
+        /// </summary>
+        /// <param name="buffer"> The buffer to read into. </param>
+        /// <returns> The number of bytes read. </returns>
+        /// <exception cref="LughRuntimeException"> If a read error occurs. </exception>
         public override int Read( byte[] buffer )
         {
             if ( _mpeg == null )
@@ -110,6 +122,9 @@ public static class Mp3
             }
         }
 
+        /// <summary>
+        /// Disposes of the <see cref="MpegFile"/> instance.
+        /// </summary>
         public override void Reset()
         {
             _mpeg?.Dispose();
@@ -126,6 +141,12 @@ public static class Mp3
     [PublicAPI]
     public class Sound : OpenALSound
     {
+        /// <summary>
+        /// Creates a new <see cref="Sound"/> instance.
+        /// </summary>
+        /// <param name="audio"> The audio device. </param>
+        /// <param name="file"> The file to play. </param>
+        /// <exception cref="LughRuntimeException"> If an error occurs while loading the sound. </exception>
         public Sound( OpenALAudio audio, FileInfo file )
             : base( audio )
         {

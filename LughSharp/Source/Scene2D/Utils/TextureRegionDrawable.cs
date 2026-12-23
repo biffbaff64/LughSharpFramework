@@ -113,7 +113,7 @@ public class TextureRegionDrawable : BaseDrawable, ITransformDrawable
     /// <param name="origin"> The origin of the drawable. </param>
     /// <param name="scale"> The scale of the drawable. </param>
     /// <param name="rotation"> The rotation of the drawable. </param>
-    public virtual void Draw( IBatch batch, GRect region, Point2D origin, Point2D scale, float rotation )
+    public virtual void Draw( IBatch batch, Rect region, Point2D origin, Point2D scale, float rotation )
     {
         if ( Region != null )
         {

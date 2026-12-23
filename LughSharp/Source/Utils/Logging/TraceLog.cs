@@ -58,8 +58,9 @@ public static class TraceLog
 
     // ========================================================================
 
-    public static int  TraceLevel { get; set; } = LogNone;
-    public static bool IsMinimal  { get; set; }
+    public static int  TraceLevel       { get; set; } = LogNone;
+    public static bool IsMinimal        { get; set; } = false;
+    public static bool IsNewlineEnabled { get; set; } = true;
 
     // ========================================================================
 
@@ -70,8 +71,6 @@ public static class TraceLog
     // ========================================================================
     // ========================================================================
 
-    #region public methods
-
     /// <summary>
     /// Initialises the Logger.
     /// </summary>
@@ -79,8 +78,9 @@ public static class TraceLog
     [Conditional( "DEBUG" )]
     public static void Initialise( int logLevel = LogDebug | LogError )
     {
-        TraceLevel = logLevel;
-        IsMinimal  = false;
+        TraceLevel       = logLevel;
+        IsMinimal        = false;
+        IsNewlineEnabled = true;
 
         OpenDebugFile( DefaultTraceFilename, true );
     }
@@ -202,7 +202,15 @@ public static class TraceLog
 
         string str = CreateMessage( tag, callerID, message );
 
-        Console.WriteLine( str );
+        if ( IsNewlineEnabled )
+        {
+            Console.WriteLine( str );
+        }
+        else
+        {
+            Console.Write( str );
+        }
+
         WriteToFile( str );
     }
 
@@ -326,15 +334,15 @@ public static class TraceLog
         {
             Console.WriteLine( $"Logs directory not found!: {dnf.Message}" );
 
-            _debugFilePath     = null!;
-            _debugFileName     = null!;
+            _debugFilePath = null!;
+            _debugFileName = null!;
         }
         catch ( Exception )
         {
             Console.WriteLine( $"Unable to open log file: {_debugFilePath + _debugFileName}" );
 
-            _debugFilePath     = null!;
-            _debugFileName     = null!;
+            _debugFilePath = null!;
+            _debugFileName = null!;
         }
     }
 
@@ -358,7 +366,7 @@ public static class TraceLog
             // Determine whether to add a new line based on the content itself
             string contentToWrite = text;
 
-            if ( !text.EndsWith( Environment.NewLine ) )
+            if ( !text.EndsWith( Environment.NewLine ) && IsNewlineEnabled )
             {
                 contentToWrite += Environment.NewLine;
             }
@@ -444,11 +452,7 @@ public static class TraceLog
         Divider();
     }
 
-    #endregion public methods
-
     // ========================================================================
-
-    #region private methods
 
     /// <summary>
     /// Creates a debug/error/info message ready for dumping.
@@ -532,8 +536,6 @@ public static class TraceLog
                    var _ => false
                };
     }
-
-    #endregion private methods
 }
 
 // ============================================================================

@@ -29,8 +29,8 @@ using LughSharp.Source.Graphics.Atlases;
 using LughSharp.Source.Graphics.Fonts;
 using LughSharp.Source.Graphics.Images;
 using LughSharp.Source.Graphics.Shaders;
-using LughSharp.Source.IO;
 using LughSharp.Source.Scene2D.UI;
+using LughSharp.Source.IO;
 
 using BitmapFontLoader = LughSharp.Source.Assets.Loaders.BitmapFontLoader;
 
