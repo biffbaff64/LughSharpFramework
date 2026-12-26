@@ -147,7 +147,7 @@ public class GLOnlyTextureData : ITextureData
     /// <inheritdoc/>
     public int GetPixelFormat()
     {
-        return LughFormat.RGBA8888;
+        return PixFormat.RGBA8888;
     }
 
     /// <inheritdoc/>

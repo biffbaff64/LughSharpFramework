@@ -403,13 +403,13 @@ public class TextureAtlasData
     {
         return format switch
                {
-                   "Alpha"          => LughFormat.Alpha,
-                   "LuminanceAlpha" => LughFormat.LuminanceAlpha,
-                   "RGB888"         => LughFormat.RGB888,
-                   "RGBA8888"       => LughFormat.RGBA8888,
-                   "RGB565"         => LughFormat.RGB565,
-                   "RGBA4444"       => LughFormat.RGBA4444,
-                   "IndexedColor"   => LughFormat.IndexedColor,
+                   "Alpha"          => PixFormat.Alpha,
+                   "LuminanceAlpha" => PixFormat.LuminanceAlpha,
+                   "RGB888"         => PixFormat.RGB888,
+                   "RGBA8888"       => PixFormat.RGBA8888,
+                   "RGB565"         => PixFormat.RGB565,
+                   "RGBA4444"       => PixFormat.RGBA4444,
+                   "IndexedColor"   => PixFormat.IndexedColor,
 
                    // ---------------------------
 
@@ -462,7 +462,7 @@ public class TextureAtlasData
         public FileInfo? TextureFile { get; set; }
 
         public bool              UseMipMaps         { get; set; }
-        public int               Format             { get; set; } = LughFormat.RGBA8888;
+        public int               Format             { get; set; } = PixFormat.RGBA8888;
         public TextureFilterMode MinFilter          { get; set; } = TextureFilterMode.Nearest;
         public TextureFilterMode MagFilter          { get; set; } = TextureFilterMode.Nearest;
         public TextureWrapMode   UWrap              { get; set; } = TextureWrapMode.ClampToEdge;

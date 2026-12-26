@@ -304,7 +304,7 @@ public class TexturePackerSettings
         StripWhitespaceX      = false;
         StripWhitespaceY      = false;
         IsAlias               = true;
-        Format                = LughFormat.RGBA8888;
+        Format                = PixFormat.RGBA8888;
         JpegQuality           = 1.0f;
         OutputFormat          = "png";
         FilterMin             = TextureFilterMode.Nearest;

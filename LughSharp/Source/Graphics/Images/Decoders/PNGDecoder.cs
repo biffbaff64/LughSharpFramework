@@ -238,7 +238,7 @@ public class PNGDecoder
         BytesPerPixel  = GetBytesPerPixel( colorType, bitDepth );
         PNGPixelFormat = PixFormat.FromPNGColorAndBitDepth( colorType, bitDepth );
 
-        if ( PNGPixelFormat == LughFormat.Invalid )
+        if ( PNGPixelFormat == PixFormat.Invalid )
         {
             ImageUtils.RejectInvalidImage
                 (

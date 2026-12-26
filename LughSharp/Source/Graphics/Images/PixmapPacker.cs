@@ -124,7 +124,7 @@ public class PixmapPacker : IDisposable
     /// <param name="pageWidth"> Page Width in pixels. </param>
     /// <param name="pageHeight"> Page Height in pixels. </param>
     /// <param name="pageFormat">
-    /// The graphics format of pages. See <c>GLPixmap.GDX_2D_FORMAT_XXX</c>
+    /// The graphics format of pages. See <see cref="LughFormat"/>.
     /// </param>
     /// <param name="padding"> the number of blank pixels to insert between pixmaps. </param>
     /// <param name="duplicateBorder">
@@ -148,7 +148,7 @@ public class PixmapPacker : IDisposable
     /// <param name="pageWidth"> Page Width in pixels. </param>
     /// <param name="pageHeight"> Page Height in pixels. </param>
     /// <param name="pageFormat">
-    /// The graphics format of pages. See <c>GLPixmap.GDX_2D_FORMAT_XXX</c>
+    /// The graphics format of pages. See <see cref="LughFormat"/>.
     /// </param>
     /// <param name="padding"> the number of blank pixels to insert between pixmaps. </param>
     /// <param name="duplicateBorder">
@@ -174,7 +174,7 @@ public class PixmapPacker : IDisposable
     /// <param name="pageWidth"> Page Width in pixels. </param>
     /// <param name="pageHeight"> Page Height in pixels. </param>
     /// <param name="pageFormat">
-    /// The graphics format of pages. See <c>GLPixmap.GDX_2D_FORMAT_XXX</c>
+    /// The graphics format of pages. See <see cref="LughFormat"/>.
     /// </param>
     /// <param name="padding"> the number of blank pixels to insert between pixmaps. </param>
     /// <param name="duplicateBorder">

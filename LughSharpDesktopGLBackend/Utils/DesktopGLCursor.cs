@@ -67,7 +67,7 @@ public class DesktopGLCursor : ICursor, IDisposable
         // 1. Convert to RGBA8888 format if necessary.
         // 2. If pixmap width or height is not PO2, modify the image.
         
-        if ( pixmap.GetColorFormat() != LughFormat.RGBA8888 )
+        if ( pixmap.GetColorFormat() != PixFormat.RGBA8888 )
         {
             throw new LughRuntimeException( "Cursor image pixmap should be in RGBA8888 format." );
         }
@@ -96,7 +96,7 @@ public class DesktopGLCursor : ICursor, IDisposable
                                       + $"image height bounds: [0, {pixmap.Height})." );
         }
 
-        PixmapCopy          = new Pixmap( pixmap.Width, pixmap.Height, LughFormat.RGBA8888 );
+        PixmapCopy          = new Pixmap( pixmap.Width, pixmap.Height, PixFormat.RGBA8888 );
         PixmapCopy.Blending = Pixmap.BlendType.None;
         PixmapCopy.DrawPixmap( pixmap, 0, 0 );
 

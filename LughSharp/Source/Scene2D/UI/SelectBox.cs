@@ -121,7 +121,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     {
         return new SelectBoxScrollPane( this );
     }
-    
+
     /// <summary>
     /// Sets the stage this select box should be added to. If null, the selectbox
     /// will be hidden.
@@ -918,7 +918,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
             ListBox.Touchable = Touchable.Disabled;
 
             Stage? stage = GetStage();
-            
+
             if ( stage != null )
             {
                 stage.RemoveCaptureListener( _hideListener );
@@ -1088,16 +1088,22 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         {
             if ( button != 0 )
             {
+                TraceLog.Checkpoint();
+
                 return false;
             }
 
             if ( parent.IsDisabled )
             {
+                TraceLog.Checkpoint();
+
                 return false;
             }
 
             if ( parent._scrollPane != null )
             {
+                TraceLog.Checkpoint();
+
                 if ( parent._scrollPane.HasParent() )
                 {
                     parent.HideScrollPane();
@@ -1128,22 +1134,13 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     /// triggering change events even when clicking the already selected item.
     /// </para>
     /// </summary>
+    /// <param name="parent">
+    /// The parent <see cref="SelectBoxScrollPane"/> to which this click listener is associated.
+    /// </param>
     [PublicAPI]
-    public class SelectBoxScrollPaneClickListener : ClickListener
+    public class SelectBoxScrollPaneClickListener( SelectBoxScrollPane parent )
+        : ClickListener
     {
-        private readonly SelectBoxScrollPane _parent;
-
-        /// <summary>
-        /// Handles click interactions for the <see cref="SelectBoxScrollPane"/>.
-        /// </summary>
-        /// <param name="parent">
-        /// The parent <see cref="SelectBoxScrollPane"/> to which this click listener is associated.
-        /// </param>
-        public SelectBoxScrollPaneClickListener( SelectBoxScrollPane parent )
-        {
-            _parent = parent;
-        }
-
         /// <summary>
         /// Handles the click event triggered by a user interaction within the select box scroll pane.
         /// </summary>
@@ -1152,14 +1149,14 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         /// <param name="y">The y-coordinate of the click event relative to the scroll pane.</param>
         public override void OnClicked( InputEvent? ev, float x, float y )
         {
-            T? selected = _parent.ListBox.GetSelected();
+            T? selected = parent.ListBox.GetSelected();
 
             // Force clicking the already selected item to trigger a change event.
             if ( selected != null )
             {
-                _parent.ParentSelectBox._selection.Clear();
-                _parent.ParentSelectBox._selection.Choose( selected );
-                _parent.Hide();
+                parent.ParentSelectBox._selection.Clear();
+                parent.ParentSelectBox._selection.Choose( selected );
+                parent.Hide();
             }
         }
 
@@ -1172,14 +1169,14 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         {
             Vector2 coords = new( x, y );
 
-            _parent.LocalToStageCoordinates( coords );
-            _parent.ListBox.StageToLocalCoordinates( coords );
+            parent.LocalToStageCoordinates( coords );
+            parent.ListBox.StageToLocalCoordinates( coords );
 
-            int index = _parent.ListBox.GetItemIndexAt( y );
+            int index = parent.ListBox.GetItemIndexAt( y );
 
             if ( index != -1 )
             {
-                _parent.ListBox.SetSelectedIndex( index );
+                parent.ListBox.SetSelectedIndex( index );
             }
 
             return true;
@@ -1203,22 +1200,13 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     /// to provide appropriate input handling behavior.
     /// </para>
     /// </summary>
+    /// <param name="parent">
+    /// The parent <see cref="SelectBoxScrollPane"/> to which this listener is attached.
+    /// </param>
     [PublicAPI]
-    public class SelectBoxScrollPaneInputListener : InputListener
+    public class SelectBoxScrollPaneInputListener( SelectBoxScrollPane parent )
+        : InputListener
     {
-        private readonly SelectBoxScrollPane _parent;
-
-        /// <summary>
-        /// Handles input events for a <see cref="SelectBoxScrollPane"/> to enable interactive behaviors.
-        /// </summary>
-        /// <param name="parent">
-        /// The parent <see cref="SelectBoxScrollPane"/> to which this listener is attached.
-        /// </param>
-        public SelectBoxScrollPaneInputListener( SelectBoxScrollPane parent )
-        {
-            _parent = parent;
-        }
-
         /// <summary>
         /// Called any time the mouse cursor or a finger touch is moved out of an actor.
         /// On the desktop, this event occurs even when no mouse buttons are pressed
@@ -1231,9 +1219,9 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         /// <param name="toActor"> The actor that the mouse cursor or touch is exiting. </param>
         public override void ExitActor( InputEvent? ev, float x, float y, int pointer, Actor? toActor )
         {
-            if ( ( toActor == null ) || !_parent.IsAscendantOf( toActor ) )
+            if ( ( toActor == null ) || !parent.IsAscendantOf( toActor ) )
             {
-                _parent.ListBox.Selection.Set( _parent.ParentSelectBox.GetSelected() );
+                parent.ListBox.Selection.Set( parent.ParentSelectBox.GetSelected() );
             }
         }
     }
@@ -1253,23 +1241,13 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     /// originated from outside the list and responds to specific key presses like Enter or Escape
     /// to trigger closure of the dropdown.
     /// </remarks>
+    /// <param name="parent">
+    /// The parent <see cref="SelectBoxScrollPane"/> instance to which this listener is attached.
+    /// </param>
     [PublicAPI]
-    public class SelectBoxScrollPaneHideListener : InputListener
+    public class SelectBoxScrollPaneHideListener( SelectBoxScrollPane parent )
+        : InputListener
     {
-        private readonly SelectBoxScrollPane _parent;
-
-        /// <summary>
-        /// Listener to handle hiding behavior for the <see cref="SelectBoxScrollPane"/>.
-        /// This class provides custom input handling to determine when to hide the scroll pane.
-        /// </summary>
-        /// <param name="parent">
-        /// The parent <see cref="SelectBoxScrollPane"/> instance to which this listener is attached.
-        /// </param>
-        public SelectBoxScrollPaneHideListener( SelectBoxScrollPane parent )
-        {
-            _parent = parent;
-        }
-
         /// <summary>
         /// Called when a mouse button or a finger touch goes down on the actor.
         /// If true is returned, this listener will have
@@ -1282,13 +1260,13 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         {
             Actor? target = ev?.TargetActor;
 
-            if ( _parent.IsAscendantOf( target ) )
+            if ( parent.IsAscendantOf( target ) )
             {
                 return false;
             }
 
-            _parent.ListBox.Selection.Set( _parent.ParentSelectBox.GetSelected() );
-            _parent.Hide();
+            parent.ListBox.Selection.Set( parent.ParentSelectBox.GetSelected() );
+            parent.Hide();
 
             return false;
         }
@@ -1304,8 +1282,8 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
                 case IInput.Keys.NumpadEnter:
                 case IInput.Keys.Enter:
                 {
-                    _parent.ParentSelectBox._selection.Choose( _parent.ListBox.GetSelected()! );
-                    _parent.Hide();
+                    parent.ParentSelectBox._selection.Choose( parent.ListBox.GetSelected()! );
+                    parent.Hide();
                     ev?.Stop();
 
                     break;
@@ -1313,7 +1291,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
 
                 case IInput.Keys.Escape:
                 {
-                    _parent.Hide();
+                    parent.Hide();
                     ev?.Stop();
 
                     return true;

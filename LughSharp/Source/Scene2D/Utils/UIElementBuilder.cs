@@ -161,11 +161,11 @@ public static class UIElementBuilder
     /// <returns> The ISceneDrawable. </returns>
     public static ISceneDrawable GetColoredDrawable( int width, int height, Color color )
     {
-        var pixmap = new Pixmap( width, height, LughFormat.RGBA8888 );
+        var pixmap = new Pixmap( width, height, PixFormat.RGBA8888 );
         pixmap.SetColor( color );
         pixmap.FillWithCurrentColor();
 
-        var drawable = new TextureRegionDrawable( new TextureRegion( new Texture2D( pixmap ) ) );
+        var drawable = new TextureRegionDrawable( new Texture2D( pixmap ) );
 
         pixmap.Dispose();
 

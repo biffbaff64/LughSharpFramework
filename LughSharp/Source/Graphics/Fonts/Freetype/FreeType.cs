@@ -707,8 +707,8 @@ public unsafe class FreeType
         /// and with <paramref name="gamma"/> applied to the coverage values.
         /// </summary>
         /// <param name="format">
-        /// The <see cref="LughFormat"/> of the returned pixmap. <see cref="LughFormat.RGBA8888"/> is
-        /// always supported; <see cref="LughFormat.Alpha"/> is supported for untinted grayscale
+        /// The <see cref="LughFormat"/> of the returned pixmap. <see cref="PixFormat.RGBA8888"/> is
+        /// always supported; <see cref="PixFormat.Alpha"/> is supported for untinted grayscale
         /// bitmaps. Any other format is produced by converting from RGBA8888.
         /// </param>
         /// <param name="color"> Tint colour. Its alpha scales the glyph's coverage. </param>
@@ -722,12 +722,12 @@ public unsafe class FreeType
             int    rowBytes  = Math.Abs( GetPitch() );
 
             // Fast path: an untinted grayscale bitmap is already an Alpha pixmap.
-            if ( ( format == LughFormat.Alpha )
+            if ( ( format == PixFormat.Alpha )
               && ( color == Color.White )
               && ( pixelMode == FtPixelModeGray )
               && ( Math.Abs( gamma - 1f ) < NumberUtils.FloatTolerance ) )
             {
-                var    alphaPixmap = new Pixmap( width, rows, LughFormat.Alpha );
+                var    alphaPixmap = new Pixmap( width, rows, PixFormat.Alpha );
                 byte[] dst         = alphaPixmap.PixelData;
 
                 for ( var y = 0; y < rows; y++ )
@@ -738,7 +738,7 @@ public unsafe class FreeType
                 return alphaPixmap;
             }
 
-            var    pixmap = new Pixmap( width, rows, LughFormat.RGBA8888 );
+            var    pixmap = new Pixmap( width, rows, PixFormat.RGBA8888 );
             byte[] pixels = pixmap.PixelData;
 
             // OpenGL RGBA / GL_UNSIGNED_BYTE expects bytes in R, G, B, A order.

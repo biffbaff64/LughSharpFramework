@@ -249,9 +249,8 @@ LUGHSHARP/SOURCE/GRAPHICS
     - DONE - DONE - DONE - ICursor
     - DONE - DONE - DONE - IGraphicsDevice
     - DONE - DONE - DONE - ITextureArrayData
-    - DONE - DONE - DONE - LughFormat               REWORK
     - DONE - DONE - DONE - Mesh
-    - DONE - DONE - DONE - PixFormat                REWORK
+    - DONE - DONE - DONE - PixFormat
     - DONE - DONE - DONE - Rect
     - DONE - DONE - DONE - VertexAttribute
     - DONE - DONE - DONE - VertexAttributes

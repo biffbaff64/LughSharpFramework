@@ -482,7 +482,7 @@ public class FreeTypeFontGenerator : IDisposable
             }
 
             ownsAtlas = true;
-            packer    = new PixmapPacker( size, size, LughFormat.RGBA8888, 1, false, packStrategy );
+            packer    = new PixmapPacker( size, size, PixFormat.RGBA8888, 1, false, packStrategy );
 
             // Copy: Color is a mutable class, and the parameter colours default to shared statics
             // (Color.White / Color.Black). Setting A on the original would make them transparent
@@ -701,7 +701,7 @@ public class FreeTypeFontGenerator : IDisposable
         }
 
         FreeType.Bitmap mainBitmap = mainGlyph.GetBitmap();
-        Pixmap          mainPixmap = mainBitmap.GetPixmap( LughFormat.RGBA8888, parameter.Color, parameter.Gamma );
+        Pixmap          mainPixmap = mainBitmap.GetPixmap( PixFormat.RGBA8888, parameter.Color, parameter.Gamma );
 
         if ( ( mainBitmap.GetWidth() != 0 ) && ( mainBitmap.GetRows() != 0 ) )
         {
@@ -719,7 +719,7 @@ public class FreeTypeFontGenerator : IDisposable
 
                 // Render border (pixmap is bigger than main).
                 FreeType.Bitmap borderBitmap = borderGlyph.GetBitmap();
-                Pixmap borderPixmap = borderBitmap.GetPixmap( LughFormat.RGBA8888,
+                Pixmap borderPixmap = borderBitmap.GetPixmap( PixFormat.RGBA8888,
                                                               parameter.BorderColor,
                                                               parameter.BorderGamma );
 

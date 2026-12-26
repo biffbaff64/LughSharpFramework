@@ -380,16 +380,16 @@ public class GLPixmap : IDisposable
     {
         return format switch
                {
-                   LughFormat.Alpha          => data[ offset ],
-                   LughFormat.LuminanceAlpha => ( uint )( ( data[ offset ] << 8 ) | data[ offset + 1 ] ),
-                   LughFormat.RGB888 => ( uint )( ( data[ offset ] << 16 )
+                   PixFormat.Alpha          => data[ offset ],
+                   PixFormat.LuminanceAlpha => ( uint )( ( data[ offset ] << 8 ) | data[ offset + 1 ] ),
+                   PixFormat.RGB888 => ( uint )( ( data[ offset ] << 16 )
                                                 | ( data[ offset + 1 ] << 8 )
                                                 | data[ offset + 2 ] ),
-                   LughFormat.RGBA8888 => ( ( uint )data[ offset ] << 24 )
+                   PixFormat.RGBA8888 => ( ( uint )data[ offset ] << 24 )
                                         | ( ( uint )data[ offset + 1 ] << 16 )
                                         | ( ( uint )data[ offset + 2 ] << 8 )
                                         | data[ offset + 3 ],
-                   LughFormat.RGB565 or LughFormat.RGBA4444 => BitConverter.ToUInt16( data, offset ),
+                   PixFormat.RGB565 or PixFormat.RGBA4444 => BitConverter.ToUInt16( data, offset ),
 
                    var _ => throw new LughRuntimeException( $"Unsupported color format: {format}" ),
                };
@@ -399,25 +399,25 @@ public class GLPixmap : IDisposable
     {
         switch ( format )
         {
-            case LughFormat.Alpha:
+            case PixFormat.Alpha:
                 data[ offset ] = ( byte )value;
 
                 break;
 
-            case LughFormat.LuminanceAlpha:
+            case PixFormat.LuminanceAlpha:
                 data[ offset ]     = ( byte )( value >> 8 );
                 data[ offset + 1 ] = ( byte )value;
 
                 break;
 
-            case LughFormat.RGB888:
+            case PixFormat.RGB888:
                 data[ offset ]     = ( byte )( value >> 16 );
                 data[ offset + 1 ] = ( byte )( value >> 8 );
                 data[ offset + 2 ] = ( byte )value;
 
                 break;
 
-            case LughFormat.RGBA8888:
+            case PixFormat.RGBA8888:
                 data[ offset ]     = ( byte )( value >> 24 );
                 data[ offset + 1 ] = ( byte )( value >> 16 );
                 data[ offset + 2 ] = ( byte )( value >> 8 );
@@ -425,8 +425,8 @@ public class GLPixmap : IDisposable
 
                 break;
 
-            case LughFormat.RGB565:
-            case LughFormat.RGBA4444:
+            case PixFormat.RGB565:
+            case PixFormat.RGBA4444:
                 BitConverter.TryWriteBytes( data.AsSpan( offset, 2 ), ( ushort )value );
 
                 break;
@@ -446,18 +446,18 @@ public class GLPixmap : IDisposable
 
         switch ( format )
         {
-            case LughFormat.Alpha:
+            case PixFormat.Alpha:
                 return ( value & 0xff ) | 0xffffff00;
 
-            case LughFormat.LuminanceAlpha:
+            case PixFormat.LuminanceAlpha:
                 uint l = ( value >> 8 ) & 0xff;
 
                 return ( l << 24 ) | ( l << 16 ) | ( l << 8 ) | ( value & 0xff );
 
-            case LughFormat.RGB888:
+            case PixFormat.RGB888:
                 return ( value << 8 ) | 0xff;
 
-            case LughFormat.RGB565:
+            case PixFormat.RGB565:
                 r = ( value >> 11 ) & 0x1f;
                 g = ( value >> 5 ) & 0x3f;
                 b = value & 0x1f;
@@ -469,7 +469,7 @@ public class GLPixmap : IDisposable
 
                 return ( r << 24 ) | ( g << 16 ) | ( b << 8 ) | 0xff;
 
-            case LughFormat.RGBA4444:
+            case PixFormat.RGBA4444:
                 r = ( ( value >> 12 ) & 0xf ) * 17;
                 g = ( ( value >> 8 ) & 0xf ) * 17;
                 b = ( ( value >> 4 ) & 0xf ) * 17;
@@ -477,8 +477,8 @@ public class GLPixmap : IDisposable
 
                 return ( r << 24 ) | ( g << 16 ) | ( b << 8 ) | a;
 
-            case LughFormat.IndexedColor:
-            case LughFormat.RGBA8888:
+            case PixFormat.IndexedColor:
+            case PixFormat.RGBA8888:
                 return value;
 
             default:
@@ -757,10 +757,10 @@ public class GLPixmap : IDisposable
 
         switch ( format )
         {
-            case LughFormat.Alpha:
+            case PixFormat.Alpha:
                 return color & 0xff;
 
-            case LughFormat.LuminanceAlpha:
+            case PixFormat.LuminanceAlpha:
                 r = ( color & 0xff000000 ) >> 24;
                 g = ( color & 0xff0000 ) >> 16;
                 b = ( color & 0xff00 ) >> 8;
@@ -770,17 +770,17 @@ public class GLPixmap : IDisposable
 
                 return ( l & 0xffffff00 ) | a;
 
-            case LughFormat.RGB888:
+            case PixFormat.RGB888:
                 return color >> 8;
 
-            case LughFormat.RGB565:
+            case PixFormat.RGB565:
                 r = ( ( ( color & 0xff000000 ) >> 27 ) << 11 ) & 0xf800;
                 g = ( ( ( color & 0xff0000 ) >> 18 ) << 5 ) & 0x7e0;
                 b = ( ( color & 0xff00 ) >> 11 ) & 0x1f;
 
                 return r | g | b;
 
-            case LughFormat.RGBA4444:
+            case PixFormat.RGBA4444:
                 r = ( ( ( color & 0xff000000 ) >> 28 ) << 12 ) & 0xf000;
                 g = ( ( ( color & 0xff0000 ) >> 20 ) << 8 ) & 0xf00;
                 b = ( ( ( color & 0xff00 ) >> 12 ) << 4 ) & 0xf0;
@@ -788,8 +788,8 @@ public class GLPixmap : IDisposable
 
                 return r | g | b | a;
 
-            case LughFormat.IndexedColor:
-            case LughFormat.RGBA8888:
+            case PixFormat.IndexedColor:
+            case PixFormat.RGBA8888:
                 return color;
 
             default:

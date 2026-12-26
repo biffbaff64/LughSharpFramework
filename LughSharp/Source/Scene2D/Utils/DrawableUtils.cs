@@ -40,7 +40,7 @@ public class DrawableUtils
     /// </returns>
     public static ISceneDrawable GetColoredSceneDrawable( int width, int height, Color color )
     {
-        var pixmap = new Pixmap( width, height, LughFormat.RGBA8888 );
+        var pixmap = new Pixmap( width, height, PixFormat.RGBA8888 );
         pixmap.FillWithColor( color );
 
         var drawable = new TextureRegionDrawable( new TextureRegion( new Texture2D( pixmap ) ) );

@@ -137,7 +137,7 @@ public class FileTextureData : TextureDataBase
     /// </summary>
     public override int GetPixelFormat()
     {
-        return _pixmap?.GetColorFormat() ?? LughFormat.RGBA8888;
+        return _pixmap?.GetColorFormat() ?? PixFormat.RGBA8888;
     }
 
     /// <summary>

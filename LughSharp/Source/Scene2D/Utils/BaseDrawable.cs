@@ -106,13 +106,13 @@ public class BaseDrawable : ISceneDrawable
     {
         var sb = new StringBuilder();
 
-        sb.Append( $"Name:         {Name}\n" );
-        sb.Append( $"MinWidth:     {MinWidth}\n" );
-        sb.Append( $"MinHeight:    {MinHeight}\n" );
-        sb.Append( $"LeftWidth:    {LeftWidth}\n" );
-        sb.Append( $"RightWidth:   {RightWidth}\n" );
-        sb.Append( $"TopHeight:    {TopHeight}\n" );
-        sb.Append( $"BottomHeight: {BottomHeight}\n" );
+        sb.Append( CultureInfo.InvariantCulture, $"Name:         {Name}\n" );
+        sb.Append( CultureInfo.InvariantCulture, $"MinWidth:     {MinWidth}\n" );
+        sb.Append( CultureInfo.InvariantCulture, $"MinHeight:    {MinHeight}\n" );
+        sb.Append( CultureInfo.InvariantCulture, $"LeftWidth:    {LeftWidth}\n" );
+        sb.Append( CultureInfo.InvariantCulture, $"RightWidth:   {RightWidth}\n" );
+        sb.Append( CultureInfo.InvariantCulture, $"TopHeight:    {TopHeight}\n" );
+        sb.Append( CultureInfo.InvariantCulture, $"BottomHeight: {BottomHeight}\n" );
         
         return sb.ToString();
     }

@@ -86,12 +86,12 @@ public abstract class TextureDataBase : ITextureData
     /// <summary>
     /// Returns the Pixel Format of the pixel data.
     /// <para>
-    /// The default implementation in the base class returns <c><see cref="LughFormat.RGBA8888"/></c>.
+    /// The default implementation in the base class returns <c><see cref="PixFormat.RGBA8888"/></c>.
     /// </para>
     /// </summary>
     public virtual int GetPixelFormat()
     {
-        return LughFormat.RGBA8888;
+        return PixFormat.RGBA8888;
     }
 
     /// <summary>

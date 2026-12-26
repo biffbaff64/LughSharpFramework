@@ -99,7 +99,7 @@ public class TextureLoader : AsynchronousAssetLoader, IDisposable
 
         if ( p?.TextureData == null )
         {
-            int format     = LughFormat.RGBA8888;
+            int format     = PixFormat.RGBA8888;
             var genMipMaps = false;
 
             _loaderInfo.Texture = null;

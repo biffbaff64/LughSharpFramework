@@ -22,7 +22,7 @@
 // //  SOFTWARE.
 // // /////////////////////////////////////////////////////////////////////////////
 
-namespace LughSharp.Source.Graphics;
+namespace LughSharp.Source.Maths;
 
 /// <summary>
 /// A simple Rectangle shape struct, which contains only X, Y, Width, and Height

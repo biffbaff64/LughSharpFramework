@@ -46,7 +46,7 @@ public class SpriteBatchTests
         _spriteBatch = new SpriteBatch();
 
         // Create and verify the pixmap
-        var pixmap = new Pixmap( TestWidth, TestHeight, LughFormat.RGBA8888 );
+        var pixmap = new Pixmap( TestWidth, TestHeight, PixFormat.RGBA8888 );
 
 //        Assert.That( pixmap, Is.Not.Null, "Pixmap creation failed" );
 //        Assert.That( pixmap.GLPixmap, Is.Not.Null, "pixmap.GLPixmap is null" );
@@ -56,7 +56,7 @@ public class SpriteBatchTests
         pixmap.SetColor( Color.White );
         pixmap.FillWithCurrentColor();
 
-        var textureData = new PixmapTextureData( pixmap, LughFormat.RGBA8888, false, false );
+        var textureData = new PixmapTextureData( pixmap, PixFormat.RGBA8888, false, false );
 
 //        Assert.That( textureData, Is.Not.Null, "TextureData creation failed" );
 

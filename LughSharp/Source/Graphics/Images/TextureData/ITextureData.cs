@@ -158,7 +158,7 @@ public interface ITextureData : IManaged
         /// <exception cref="ArgumentNullException">Thrown when the file parameter is null.</exception>
         public static ITextureData LoadFromFile( FileInfo file, bool useMipMaps = true )
         {
-            return LoadFromFile( file, LughFormat.Default, useMipMaps );
+            return LoadFromFile( file, PixFormat.Default, useMipMaps );
         }
 
         /// <summary>

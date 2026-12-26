@@ -468,9 +468,9 @@ public class DesktopGLWindow : IDisposable
 
         for ( var i = 0; i < images.Length; i++ )
         {
-            if ( images[ i ].GetColorFormat() != LughFormat.RGBA8888 )
+            if ( images[ i ].GetColorFormat() != PixFormat.RGBA8888 )
             {
-                var rgba = new Pixmap( images[ i ].Width, images[ i ].Height, LughFormat.RGBA8888 );
+                var rgba = new Pixmap( images[ i ].Width, images[ i ].Height, PixFormat.RGBA8888 );
 
                 rgba.Blending = Pixmap.BlendType.None;
                 rgba.DrawPixmap( images[ i ], 0, 0 );

@@ -45,6 +45,7 @@ public class TextureRegionDrawable : BaseDrawable, ITransformDrawable
     /// Creates a new TextureRegionDrawable, initialised with a new <see cref="TextureRegion"/>
     /// from the supplied <see cref="Texture2D"/>
     /// </summary>
+    /// <param name="texture"> The texture to use. </param>
     public TextureRegionDrawable( Texture2D? texture )
         : this( new TextureRegion( texture ) )
     {
@@ -53,6 +54,7 @@ public class TextureRegionDrawable : BaseDrawable, ITransformDrawable
     /// <summary>
     /// Creates a new TextureRegionDrawable, initialised with the supplied <see cref="TextureRegion"/>
     /// </summary>
+    /// <param name="region"> The texture region to use. </param>
     public TextureRegionDrawable( TextureRegion? region )
     {
         Region = region;
@@ -67,6 +69,16 @@ public class TextureRegionDrawable : BaseDrawable, ITransformDrawable
         : base( drawable )
     {
         Region = drawable?.Region;
+    }
+
+    /// <summary>
+    /// Creates a new TextureRegionDrawable from the texture at the given path.
+    /// </summary>
+    /// <param name="path"> The path to the texture. </param>
+    public TextureRegionDrawable( string path )
+    {
+        var texture = new Texture2D( path );
+        Region = new TextureRegion( texture );
     }
 
     /// <summary>
@@ -134,8 +146,8 @@ public class TextureRegionDrawable : BaseDrawable, ITransformDrawable
         }
 
         Sprite2D sprite = Region is AtlasRegion region
-            ? new AtlasSprite( region )
-            : new Sprite2D( Region! );
+                              ? new AtlasSprite( region )
+                              : new Sprite2D( Region! );
 
         sprite.SetColor( tint );
         sprite.SetSize( MinWidth, MinHeight );

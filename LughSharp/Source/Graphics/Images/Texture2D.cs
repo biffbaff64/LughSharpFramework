@@ -84,20 +84,20 @@ public class Texture2D : GLTexture, IManaged
     /// <param name="file"> The file to load. </param>
     /// <param name="useMipMaps"> Whether or not to generate MipMaps. Default is false. </param>
     public Texture2D( FileInfo file, bool useMipMaps )
-        : this( file, LughFormat.RGBA8888, useMipMaps )
+        : this( file, PixFormat.RGBA8888, useMipMaps )
     {
     }
 
     /// <summary>
     /// Create a new Texture from the file specified in the given <see cref="FileInfo"/>.
     /// The Texture pixmap format will be set to the given format, which defaults to
-    /// <see cref="LughFormat.RGBA8888"/>.
+    /// <see cref="PixFormat.RGBA8888"/>.
     /// </summary>
     /// <param name="file"></param>
     /// <param name="format"> The pixmap format to use. </param>
     /// <param name="useMipMaps"> Whether or not to generate MipMaps. Default is false. </param>
     public Texture2D( FileInfo file,
-                      int format = LughFormat.RGBA8888,
+                      int format = PixFormat.RGBA8888,
                       bool useMipMaps = false )
         : this( ITextureData.Factory.LoadFromFile( file, format, useMipMaps ) )
     {
@@ -129,7 +129,7 @@ public class Texture2D : GLTexture, IManaged
     /// </summary>
     /// <param name="width"> The width in pixels. </param>
     /// <param name="height"> The Height in pixels. </param>
-    /// <param name="format"> The pixmap <c>GLPixmap.GDX_2D_FORMAT_XXX</c> </param>
+    /// <param name="format"> The pixmap <see cref="LughFormat"/> color format </param>
     /// <param name="managed"></param>
     public Texture2D( int width, int height, int format, bool managed = false )
         : this( new PixmapTextureData( new Pixmap( width, height, format ),
@@ -198,7 +198,7 @@ public class Texture2D : GLTexture, IManaged
 
         Engine.GL.BindTexture( GLTarget, 0 );
 
-        if ( ColorFormat == LughFormat.Alpha )
+        if ( ColorFormat == PixFormat.Alpha )
         {
             // Map Red -> Alpha, and force RGB to 1.0 (White)
             int[] swizzle = { IGL.GLOne, IGL.GLOne, IGL.GLOne, IGL.GLRed };
@@ -206,7 +206,7 @@ public class Texture2D : GLTexture, IManaged
                                       ( int )TextureParameter.TextureSwizzleRgba,
                                       swizzle );
         }
-        else if ( ColorFormat == LughFormat.LuminanceAlpha )
+        else if ( ColorFormat == PixFormat.LuminanceAlpha )
         {
             // Map Red -> RGB (Luminance), Green -> Alpha
             int[] swizzle = { IGL.GLRed, IGL.GLRed, IGL.GLRed, IGL.GLGreen };

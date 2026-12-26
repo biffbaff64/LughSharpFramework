@@ -30,19 +30,84 @@ using LughSharp.Source.Graphics.OpenGL;
 namespace LughSharp.Source.Graphics;
 
 /// <summary>
+/// Pixel formats used in graphics rendering. These formats describe the arrangement
+/// and size of color channels in an image.
+/// <para>
+/// Also:-
+/// <br/>
 /// Provides utility methods for converting between various pixel format representations
 /// and OpenGL-specific formats. Includes helpers for determining format names, data types,
 /// buffer alignment, and conversions between custom and system pixel formats.
+/// </para>
 /// </summary>
-/// <remarks>The methods in this class are primarily used to facilitate interoperability 
-/// between custom pixel format identifiers (such as LughFormat) and OpenGL or system-defined
+/// <remarks>
+/// The methods in this class are primarily used to facilitate interoperability between
+/// custom pixel format identifiers (such as LughFormat) and OpenGL or system-defined
 /// formats. This is useful when uploading textures, allocating buffers, or interpreting 
-/// image data in graphics applications. All methods are static and do not require instantiation
-/// of the class.
+/// image data in graphics applications.
+/// All methods are static and do not require instantiation of the class.
 /// </remarks>
 [PublicAPI]
-public class PixFormat
+public static class PixFormat
 {
+    /// <summary>
+    /// Represents a pixel format consisting solely of an 8-bit Alpha component.
+    /// Often used for transparency or masking, where the Alpha channel defines
+    /// the opacity level of the pixel.
+    /// </summary>
+    public const int Alpha = 1;
+
+    /// <summary>
+    /// A pixel format consisting of 8 bits for Luminance and 8 bits for Alpha.
+    /// <br/>
+    /// Stored as [LLLL] [LLLL] [AAAA] [AAAA], where the Luminance component is used
+    /// for brightness and the Alpha component for transparency.
+    /// </summary>
+    public const int LuminanceAlpha = 2;
+
+    /// <summary>
+    /// 8 bits each for Red, Green, and Blue, with no Alpha.
+    /// <br/>
+    /// Stored as [RRRR] [RRRR] [GGGG] [GGGG] [BBBB] [BBBB].
+    /// </summary>
+    public const int RGB888 = 3;
+
+    /// <summary>
+    /// The standard format, with 8 bits each for Red, Green, Blue, and Alpha.
+    /// <br/>
+    /// Stored as [RRRR] [RRRR] [GGGG] [GGGG] [BBBB] [BBBB] [AAAA] [AAAA].
+    /// </summary>
+    public const int RGBA8888 = 4;
+
+    /// <summary>
+    /// 5 bits for Red, 6 bits for Green, and 5 bits for Blue, with no Alpha.
+    /// <br/>
+    /// Stored as [RRRR] [RGGG] [GGGB] [BBBB].
+    /// </summary>
+    public const int RGB565 = 5;
+
+    /// <summary>
+    /// Similar to RGBA888 but with 4 bits each for Red, Green, Blue, and Alpha,
+    /// resulting in a lower color resolution.
+    /// <br/>
+    /// Stored as [RRRR] [GGGG] [BBBB] [AAAA].
+    /// </summary>
+    public const int RGBA4444 = 6;
+
+    /// <summary>
+    /// Represents an 8-bit indexed color format where each pixel value is used
+    /// as an index into a color palette. This format is compact and suitable
+    /// for images with a limited number of distinct colors.
+    /// </summary>
+    public const int IndexedColor = 7;
+
+    public const int Default   = RGBA8888;
+    public const int Invalid   = -1;
+    public const int Undefined = 0;
+
+    // ========================================================================
+    // ========================================================================
+
     /// <summary>
     /// Returns the Internal Format (how GPU stores the data).
     /// Modern GL requires sized formats for consistency.
@@ -52,17 +117,17 @@ public class PixFormat
         return format switch
                {
                    // Color data should use SRGB for automatic gamma correction
-                   LughFormat.RGB888   => IGL.GLSrgb8,
-                   LughFormat.RGBA8888 => IGL.GLSrgb8Alpha8,
+                   RGB888   => IGL.GLSrgb8,
+                   RGBA8888 => IGL.GLSrgb8Alpha8,
 
                    // Modern GL Core uses R8 for single channel. 
                    // We use Swizzle on the texture unit to treat Red as Alpha.
-                   LughFormat.Alpha          => IGL.GLR8,
-                   LughFormat.LuminanceAlpha => IGL.GLRg8, // R=Luminance, G=Alpha
+                   Alpha          => IGL.GLR8,
+                   LuminanceAlpha => IGL.GLRg8, // R=Luminance, G=Alpha
 
                    // Legacy packed formats (Optional, but better as RGBA8)
-                   LughFormat.RGB565   => IGL.GLRGB565,
-                   LughFormat.RGBA4444 => IGL.GLRGBA4,
+                   RGB565   => IGL.GLRGB565,
+                   RGBA4444 => IGL.GLRGBA4,
 
                    // ---------------------------
 
@@ -77,12 +142,12 @@ public class PixFormat
     {
         return format switch
                {
-                   LughFormat.RGB888         => IGL.GLRGB,
-                   LughFormat.RGBA8888       => IGL.GLRGBA,
-                   LughFormat.Alpha          => IGL.GLRed, // Data comes in as 1 channel
-                   LughFormat.LuminanceAlpha => IGL.GLRg,  // Data comes in as 2 channels
-                   LughFormat.RGB565         => IGL.GLRGB,
-                   LughFormat.RGBA4444       => IGL.GLRGBA,
+                   RGB888         => IGL.GLRGB,
+                   RGBA8888       => IGL.GLRGBA,
+                   Alpha          => IGL.GLRed, // Data comes in as 1 channel
+                   LuminanceAlpha => IGL.GLRg,  // Data comes in as 2 channels
+                   RGB565         => IGL.GLRGB,
+                   RGBA4444       => IGL.GLRGBA,
 
                    // ---------------------------
 
@@ -97,8 +162,8 @@ public class PixFormat
     {
         return format switch
                {
-                   LughFormat.RGB565   => IGL.GLUnsignedShort565,
-                   LughFormat.RGBA4444 => IGL.GLUnsignedShort4444,
+                   RGB565   => IGL.GLUnsignedShort565,
+                   RGBA4444 => IGL.GLUnsignedShort4444,
 
                    // ---------------------------
 
@@ -115,16 +180,16 @@ public class PixFormat
     {
         return format switch
                {
-                   LughFormat.Alpha          => 1,
-                   LughFormat.LuminanceAlpha => 2,
-                   LughFormat.RGB565         => 2,
-                   LughFormat.RGBA4444       => 2,
-                   LughFormat.RGB888         => 3,
-                   LughFormat.RGBA8888       => 4,
+                   Alpha          => 1,
+                   LuminanceAlpha => 2,
+                   RGB565         => 2,
+                   RGBA4444       => 2,
+                   RGB888         => 3,
+                   RGBA8888       => 4,
 
                    // ---------------------------
 
-                   var _ => throw new LughRuntimeException( $"Invalid format: {format}" )
+                   var _ => throw new LughRuntimeException( $"PixFormat.BytesPerPixel: Invalid format: {format}" )
                };
     }
 
@@ -217,18 +282,18 @@ public class PixFormat
     {
         return format switch
                {
-                   LughFormat.Alpha          => "Alpha",
-                   LughFormat.LuminanceAlpha => "LuminanceAlpha",
-                   LughFormat.RGB565         => "RGB565",
-                   LughFormat.RGBA4444       => "RGBA4444",
-                   LughFormat.RGB888         => "RGB888",
-                   LughFormat.RGBA8888       => "RGBA8888 ( DEFAULT )",
-                   LughFormat.IndexedColor   => "IndexedColor",
+                   Alpha          => "Alpha",
+                   LuminanceAlpha => "LuminanceAlpha",
+                   RGB565         => "RGB565",
+                   RGBA4444       => "RGBA4444",
+                   RGB888         => "RGB888",
+                   RGBA8888       => "RGBA8888 ( DEFAULT )",
+                   IndexedColor   => "IndexedColor",
 
                    // ----------------------------------
 
-                   LughFormat.Invalid   => "Invalid",
-                   LughFormat.Undefined => "Undefined",
+                   Invalid   => "Invalid",
+                   Undefined => "Undefined",
 
                    // ----------------------------------
 
@@ -312,12 +377,12 @@ public class PixFormat
     {
         return colorType switch
                {
-                   1 => LughFormat.Alpha,
-                   2 => LughFormat.LuminanceAlpha,
-                   3 => LughFormat.RGB888,
-                   4 => LughFormat.RGBA8888,
-                   5 => LughFormat.RGB565,
-                   6 => LughFormat.RGBA4444,
+                   1 => Alpha,
+                   2 => LuminanceAlpha,
+                   3 => RGB888,
+                   4 => RGBA8888,
+                   5 => RGB565,
+                   6 => RGBA4444,
 
                    // ----------------------------------
 
@@ -339,12 +404,12 @@ public class PixFormat
     {
         return format switch
                {
-                   LughFormat.Alpha          => System.Drawing.Imaging.PixelFormat.Alpha,
-                   LughFormat.LuminanceAlpha => System.Drawing.Imaging.PixelFormat.Alpha,
-                   LughFormat.RGB565         => System.Drawing.Imaging.PixelFormat.Format16bppRgb565,
-                   LughFormat.RGB888         => System.Drawing.Imaging.PixelFormat.Format32bppRgb,
-                   LughFormat.RGBA8888       => System.Drawing.Imaging.PixelFormat.Format32bppArgb,
-                   LughFormat.RGBA4444       => System.Drawing.Imaging.PixelFormat.Format32bppArgb,
+                   Alpha          => System.Drawing.Imaging.PixelFormat.Alpha,
+                   LuminanceAlpha => System.Drawing.Imaging.PixelFormat.Alpha,
+                   RGB565         => System.Drawing.Imaging.PixelFormat.Format16bppRgb565,
+                   RGB888         => System.Drawing.Imaging.PixelFormat.Format32bppRgb,
+                   RGBA8888       => System.Drawing.Imaging.PixelFormat.Format32bppArgb,
+                   RGBA4444       => System.Drawing.Imaging.PixelFormat.Format32bppArgb,
 
                    // ----------------------------------
 
@@ -355,7 +420,7 @@ public class PixFormat
     /// <summary>
     /// Converts a PNG color type and bit depth to a LughFormat value. If an
     /// invalid color type or bit depth is provided, the function returns
-    /// <see cref="LughFormat.Invalid"/>, and this must be handled by the caller.
+    /// <see cref="Invalid"/>, and this must be handled by the caller.
     /// <br/>
     /// For example:
     /// <code>
@@ -363,7 +428,7 @@ public class PixFormat
     /// var bitDepth = 8;<br/>
     /// var format = LughFormat.FromPNGColorAndBitDepth( colorType, bitDepth );<br/>
     /// </code>
-    /// This code will result in the <see cref="LughFormat.RGBA8888"/> format
+    /// This code will result in the <see cref="RGBA8888"/> format
     /// being assigned to the <c>format</c> variable.
     /// <br/>
     /// </summary>
@@ -372,21 +437,31 @@ public class PixFormat
         // Map PNG color type and bit depth to the format
         int format = ( colorType, bitDepth ) switch
                      {
-                         (6, 8) => LughFormat.RGBA8888,       // Truecolor with alpha, 8 bits
-                         (6, 4) => LughFormat.RGBA4444,       // Truecolor with alpha, 4 bits
-                         (2, 8) => LughFormat.RGB888,         // Truecolor, 8 bits
-                         (0, 8) => LughFormat.Alpha,          // Grayscale, 8 bits
-                         (4, 8) => LughFormat.LuminanceAlpha, // Grayscale with alpha, 8 bits
-                         (2, 5) => LughFormat.RGB565,         // Truecolor, 5 bits
-                         (3, 8) => LughFormat.IndexedColor,   // Indexed color, 8 bits
+                         (6, 8) => RGBA8888,       // Truecolor with alpha, 8 bits
+                         (6, 4) => RGBA4444,       // Truecolor with alpha, 4 bits
+                         (2, 8) => RGB888,         // Truecolor, 8 bits
+                         (0, 8) => Alpha,          // Grayscale, 8 bits
+                         (4, 8) => LuminanceAlpha, // Grayscale with alpha, 8 bits
+                         (2, 5) => RGB565,         // Truecolor, 5 bits
+                         (3, 8) => IndexedColor,   // Indexed color, 8 bits
 
                          // ----------------------------------
 
                          // Invalid format, handled by caller
-                         var _ => LughFormat.Invalid
+                         var _ => Invalid
                      };
 
         return format;
+    }
+
+    /// <summary>
+    /// Determines whether the given format is valid.
+    /// </summary>
+    /// <param name="format">The format to check.</param>
+    /// <returns>True if the format is valid; otherwise, false.</returns>
+    public static bool IsValidFormat( int format )
+    {
+        return format is >= Alpha and <= IndexedColor;
     }
 }
 

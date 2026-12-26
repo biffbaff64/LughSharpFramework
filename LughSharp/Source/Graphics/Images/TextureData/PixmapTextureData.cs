@@ -55,12 +55,10 @@ public class PixmapTextureData : ITextureData
         UseMipMaps    = useMipMaps;
     }
 
-    public ITextureData.TextureType TextureDataType => ITextureData.TextureType.Pixmap;
-
-    /// <returns>
-    /// whether the caller of <see cref="ITextureData.ConsumePixmap"/> should dispose the
-    /// Pixmap returned by <see cref="ITextureData.ConsumePixmap"/>
-    /// </returns>
+    /// <summary>
+    /// Whether the caller of <see cref="ITextureData.ConsumePixmap"/> should
+    /// dispose the Pixmap returned by <see cref="ITextureData.ConsumePixmap"/>
+    /// </summary>
     public bool ShouldDisposePixmap()
     {
         return DisposePixmap;
@@ -78,12 +76,14 @@ public class PixmapTextureData : ITextureData
         return Pixmap;
     }
 
+    /// <inheritdoc/>
     public int Width
     {
         get => Pixmap.Width;
         set { }
     }
 
+    /// <inheritdoc/>
     public int Height
     {
         get => Pixmap.Height;
@@ -91,19 +91,32 @@ public class PixmapTextureData : ITextureData
     }
 
     /// <inheritdoc/>
+    public ITextureData.TextureType TextureDataType => ITextureData.TextureType.Pixmap;
+
+    /// <inheritdoc/>
     public void DebugPrint()
     {
+        TraceLog.Debug( $"PixmapTextureData: {Width}x{Height}" );
+        TraceLog.Debug( $"Format           : {_pixelFormat}" );
+        TraceLog.Debug( $"UseMipMaps       : {UseMipMaps}" );
+        TraceLog.Debug( $"DisposePixmap    : {DisposePixmap}" );
+        TraceLog.Debug( $"IsManaged        : {IsManaged}" );
+        TraceLog.Debug( $"IsOwned          : {IsOwned}" );
+        TraceLog.Debug( $"BitDepth         : {BitDepth}" );
+        TraceLog.Debug( $"BytesPerPixel    : {BytesPerPixel}" );
     }
 
+    /// <inheritdoc/>
     public void ConsumeCustomData( int target )
     {
         throw new LughRuntimeException( "This TextureData implementation does not upload data itself" );
     }
 
+    /// <inheritdoc/>
     public void Prepare()
     {
-        TraceLog.Error( "prepare() must not be called on a PixmapTextureData" +
-                      " instance as it is already prepared." );
+        throw new LughRuntimeException( "prepare() must not be called on a PixmapTextureData" +
+                                        " instance as it is already prepared." );
     }
 }
 

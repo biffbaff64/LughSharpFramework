@@ -49,11 +49,11 @@ namespace LughSharp.Source.Graphics.Images;
 [PublicAPI]
 public class Pixmap : IDisposable
 {
-    public bool        IsDisposed  { get; set; }                // 
-    public int         Scale       { get; set; } = 1;           // 
-    public Color       Color       { get; set; } = Color.Clear; // 
-    public GLPixmap GLPixmap { get; set; }                // 
-    public int         Stride      { get; set; }
+    public bool     IsDisposed { get; set; }                // 
+    public int      Scale      { get; set; } = 1;           // 
+    public Color    Color      { get; set; } = Color.Clear; // 
+    public GLPixmap GLPixmap   { get; set; }                // 
+    public int      Stride     { get; set; }
 
     /// <summary>
     /// Sets the type of <see cref="BlendType"/> to be used for all operations.
@@ -68,11 +68,19 @@ public class Pixmap : IDisposable
     /// </summary>
     /// <param name="width">The width in pixels.</param>
     /// <param name="height">The height in pixels.</param>
-    /// <param name="format">The <see cref="PixFormat"/> </param>
+    /// <param name="format">
+    /// The <see cref="PixFormat"/>. If an invalid format is provided,
+    /// <see cref="PixFormat.RGBA8888"/> will be used.
+    /// </param>
     public Pixmap( int width, int height, int format )
     {
         try
         {
+            if ( !PixFormat.IsValidFormat( format ) )
+            {
+                format = PixFormat.Default;
+            }
+
             GLPixmap = new GLPixmap( width, height, format );
 
             SetColor( Color.White );
@@ -195,13 +203,13 @@ public class Pixmap : IDisposable
         {
             return GLPixmap.ColorFormat switch
                    {
-                       LughFormat.Alpha          => IGL.GLUnsignedByte,
-                       LughFormat.LuminanceAlpha => IGL.GLUnsignedByte,
-                       LughFormat.RGB888         => IGL.GLUnsignedByte,
-                       LughFormat.RGBA8888       => IGL.GLUnsignedByte,
-                       LughFormat.RGB565         => IGL.GLUnsignedShort565,
-                       LughFormat.RGBA4444       => IGL.GLUnsignedShort4444,
-                       LughFormat.IndexedColor   => IGL.GLUnsignedByte,
+                       PixFormat.Alpha          => IGL.GLUnsignedByte,
+                       PixFormat.LuminanceAlpha => IGL.GLUnsignedByte,
+                       PixFormat.RGB888         => IGL.GLUnsignedByte,
+                       PixFormat.RGBA8888       => IGL.GLUnsignedByte,
+                       PixFormat.RGB565         => IGL.GLUnsignedShort565,
+                       PixFormat.RGBA4444       => IGL.GLUnsignedShort4444,
+                       PixFormat.IndexedColor   => IGL.GLUnsignedByte,
 
                        var _ => throw new Exception( $"Unsupported color format: {GLPixmap.ColorFormat}" )
                    };
@@ -332,7 +340,7 @@ public class Pixmap : IDisposable
     /// </summary>
     public bool IsRGBA8888()
     {
-        return GetColorFormat() == LughFormat.RGBA8888;
+        return GetColorFormat() == PixFormat.RGBA8888;
     }
 
     /// <summary>
@@ -420,14 +428,14 @@ public class Pixmap : IDisposable
         {
             SyncDrawState();
             GLPixmap.DrawPixmap( pixmap.GLPixmap,
-                                          srcx,
-                                          srcy,
-                                          srcWidth,
-                                          srcHeight,
-                                          dstx,
-                                          dsty,
-                                          dstWidth,
-                                          dstHeight );
+                                 srcx,
+                                 srcy,
+                                 srcWidth,
+                                 srcHeight,
+                                 dstx,
+                                 dsty,
+                                 dstWidth,
+                                 dstHeight );
         }
         catch ( Exception ex )
         {
@@ -557,7 +565,7 @@ public class Pixmap : IDisposable
     {
         Engine.GL.PixelStorei( IGL.GLPackAlignment, 1 );
 
-        Pixmap pixmap = new( width, height, LughFormat.RGBA8888 );
+        Pixmap pixmap = new( width, height, PixFormat.RGBA8888 );
 
         fixed ( void* ptr = &pixmap.PixelData[ 0 ] )
         {
@@ -586,7 +594,7 @@ public class Pixmap : IDisposable
             TraceLog.Debug( $"Saving pixmap to file: {file}" );
 
             PixmapIO.WritePNG( file, pixmap );
-            
+
             TraceLog.Debug( "Pixmap saved successfully." );
         }
         catch ( Exception ex )
@@ -601,8 +609,8 @@ public class Pixmap : IDisposable
     public void DebugPrint()
     {
         TraceLog.Debug( $"Format: {GetColorFormat()}, size : {Width * Height} "
-                    + $"( {Width} x {Height} ) : {GLPixmap.ColorFormat}: "
-                    + $"{PixFormat.LughFormatAsString( GLPixmap.ColorFormat )}" );
+                      + $"( {Width} x {Height} ) : {GLPixmap.ColorFormat}: "
+                      + $"{PixFormat.LughFormatAsString( GLPixmap.ColorFormat )}" );
         TraceLog.Debug( $"Color : {Color.R}, {Color.G}, {Color.B}, {Color.A}" );
 
         byte[] a = GLPixmap.PixmapBuffer.BackingArray();
@@ -617,7 +625,7 @@ public class Pixmap : IDisposable
         for ( var i = 0; i < ( 2 * 8 ); i += 8 )
         {
             TraceLog.Debug( $"{a[ i + 0 ]:X2},{a[ i + 1 ]:X2},{a[ i + 2 ]:X2},{a[ i + 3 ]:X2}," +
-                          $"{a[ i + 4 ]:X2},{a[ i + 5 ]:X2},{a[ i + 6 ]:X2},{a[ i + 7 ]:X2}," );
+                            $"{a[ i + 4 ]:X2},{a[ i + 5 ]:X2},{a[ i + 6 ]:X2},{a[ i + 7 ]:X2}," );
         }
 
         TraceLog.Divider();
@@ -634,7 +642,7 @@ public class Pixmap : IDisposable
         for ( var i = 0; i < ( 2 * 8 ); i += 8 )
         {
             TraceLog.Debug( $"{a[ i + 0 ]:X2},{a[ i + 1 ]:X2},{a[ i + 2 ]:X2},{a[ i + 3 ]:X2}," +
-                          $"{a[ i + 4 ]:X2},{a[ i + 5 ]:X2},{a[ i + 6 ]:X2},{a[ i + 7 ]:X2}," );
+                            $"{a[ i + 4 ]:X2},{a[ i + 5 ]:X2},{a[ i + 6 ]:X2},{a[ i + 7 ]:X2}," );
         }
     }
 

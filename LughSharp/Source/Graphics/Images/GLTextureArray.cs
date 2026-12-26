@@ -76,7 +76,7 @@ public class GLTextureArray : GLTexture, IManaged
     /// <param name="useMipMaps">True to generate mipmaps for the resulting texture array.</param>
     /// <param name="files">Files that provide the image data for each layer.</param>
     public GLTextureArray( bool useMipMaps, params FileInfo[] files )
-        : this( useMipMaps, LughFormat.RGBA8888, files )
+        : this( useMipMaps, PixFormat.RGBA8888, files )
     {
     }
 

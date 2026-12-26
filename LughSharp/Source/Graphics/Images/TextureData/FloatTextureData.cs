@@ -173,7 +173,7 @@ public class FloatTextureData : TextureDataBase
     /// <inheritdoc />
     public override int GetPixelFormat()
     {
-        return LughFormat.RGBA8888;
+        return PixFormat.RGBA8888;
     }
 
     /// <inheritdoc />
