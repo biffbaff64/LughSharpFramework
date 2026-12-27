@@ -155,6 +155,8 @@ public class ListBox< T > : Widget, IStyleable< ListBoxStyle > where T : notnull
 
         ItemHeight =  font.GetCapHeight() - ( font.GetDescent() * 2 );
         ItemHeight += selectedDrawable.TopHeight + selectedDrawable.BottomHeight;
+        
+        TraceLog.Debug( $"ItemHeight: {ItemHeight:F2}" );
 
         _prefWidth = 0;
 
@@ -454,7 +456,7 @@ public class ListBox< T > : Widget, IStyleable< ListBoxStyle > where T : notnull
             y      -= background.BottomHeight;
         }
 
-        var index = ( int )( ( height - y ) / ItemHeight );
+        int index = ( int )( ( height - y ) / ItemHeight );
 
         if ( ( index < 0 ) || ( index >= Items.Count ) )
         {

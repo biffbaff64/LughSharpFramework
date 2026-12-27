@@ -857,16 +857,16 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
             SetX( x );
             Validate();
 
-//            int idx;
-//
-//            if ( ( idx = ParentSelectBox.GetSelectedIndex() ) < 0 )
-//            {
-//                // If GetSelectedIndex returns -1 ( nothing selected )
-//                // set idx to the first item in the list.
-//                idx = 0;
-//            }
+            int idx;
 
-            int idx = ParentSelectBox.GetSelectedIndex();
+            if ( ( idx = ParentSelectBox.GetSelectedIndex() ) < 0 )
+            {
+                // If GetSelectedIndex returns -1 ( nothing selected )
+                // set idx to the first item in the list.
+                idx = 0;
+            }
+
+//            int idx = ParentSelectBox.GetSelectedIndex();
 
             ScrollTo
                 (
@@ -998,6 +998,10 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     // ========================================================================
     // ========================================================================
 
+    /// <summary>
+    /// Represents a scroll pane list box for the <see cref="SelectBox{T}"/> widget.
+    /// </summary>
+    /// <param name="selectBox">The select box associated with this scroll pane list box.</param>
     [PublicAPI]
     public class SelectBoxScrollPaneListBox( SelectBox< T > selectBox )
         : ListBox< T >( selectBox.GetStyle().ListBoxStyle )
@@ -1029,10 +1033,10 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         // ====================================================================
 
         /// <summary>
-        /// Represents a specialized extension of the <see cref="ArraySelection{T}"/> class that is tailored
-        /// for use within the <see cref="SelectBox{T}"/> widget. This selection functionality provides
-        /// behavior specifically integrated with the SelectBox, leveraging the widget's list of items for
-        /// selection operations.
+        /// Represents a specialized extension of the <see cref="ArraySelection{T}"/> class
+        /// that is tailored for use within the <see cref="SelectBox{T}"/> widget. This selection
+        /// functionality provides behavior specifically integrated with the SelectBox, leveraging
+        /// the widget's list of items for selection operations.
         /// </summary>
         public SelectBoxArraySelection( SelectBox< T > parent, List< T > array )
             : base( array )
@@ -1088,22 +1092,16 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         {
             if ( button != 0 )
             {
-                TraceLog.Checkpoint();
-
                 return false;
             }
 
             if ( parent.IsDisabled )
             {
-                TraceLog.Checkpoint();
-
                 return false;
             }
 
             if ( parent._scrollPane != null )
             {
-                TraceLog.Checkpoint();
-
                 if ( parent._scrollPane.HasParent() )
                 {
                     parent.HideScrollPane();
@@ -1167,13 +1165,10 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
         /// </summary>
         public override bool OnMouseMoved( InputEvent? ev, float x, float y )
         {
-            Vector2 coords = new( x, y );
-
-            parent.LocalToStageCoordinates( coords );
-            parent.ListBox.StageToLocalCoordinates( coords );
-
             int index = parent.ListBox.GetItemIndexAt( y );
 
+            TraceLog.Debug( $"XY: {x:F2}, {y:F2}  index: {index}" );
+            
             if ( index != -1 )
             {
                 parent.ListBox.SetSelectedIndex( index );

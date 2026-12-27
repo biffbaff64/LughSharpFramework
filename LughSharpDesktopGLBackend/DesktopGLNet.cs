@@ -22,10 +22,6 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using JetBrains.Annotations;
-
-using LughSharp.Source.Network;
-
 namespace LughSharpDesktopGLBackend;
 
 [PublicAPI]

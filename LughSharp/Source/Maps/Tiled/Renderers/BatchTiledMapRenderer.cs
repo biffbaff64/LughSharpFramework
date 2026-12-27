@@ -107,6 +107,23 @@ public class BatchTileMapRenderer : ITiledMapRenderer
     }
 
     /// <summary>
+    /// Draws all layers in the default <see cref="TiledMap"/>. This is the map
+    /// supplied on creation, or supplied by any extending classes.
+    /// <para>
+    /// This method differs from the others by internally setting the renderer
+    /// view using the supplied <see cref="OrthographicGameCamera.Camera"/> before
+    /// calling <see cref="Render()"/> to draw the layers.
+    /// </para>
+    /// </summary>
+    /// <param name="camera"> The OrthographicGameCamera to use for tiledmap rendering. </param>
+    public void Render( OrthographicGameCamera camera )
+    {
+        SetView( camera.Camera );
+
+        Render();
+    }
+    
+    /// <summary>
     /// Renders the specified layers.
     /// </summary>
     /// <param name="layers"> The array of layers to draw. </param>

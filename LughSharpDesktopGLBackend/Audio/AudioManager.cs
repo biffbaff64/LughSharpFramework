@@ -22,20 +22,23 @@
 //  SOFTWARE.
 // /////////////////////////////////////////////////////////////////////////////
 
-using JetBrains.Annotations;
-
-using LughSharp.Source.Audio;
 using LughSharp.Source.Audio.MockAudio;
-using LughSharp.Source.Utils.Logging;
 
 namespace LughSharpDesktopGLBackend.Audio;
 
+/// <summary>
+/// Class containing support methods and data for Desktop Audio support.
+/// </summary>
 [PublicAPI]
 public static class AudioManager
 {
     /// <summary>
     /// Creates the Audio device.
     /// </summary>
+    /// <param name="config">
+    /// A <see cref="DesktopGLApplicationConfiguration"/> instance providing relevant
+    /// flags to help with audio device creation.
+    /// </param>
     public static IAudio CreateAudioDevice( DesktopGLApplicationConfiguration config )
     {
         IAudio audio;

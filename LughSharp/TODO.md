@@ -1041,7 +1041,7 @@ LUGHSHARP/SOURCE/SCENE2D/UI
     - DONE - DONE - DONE - xxxx - ---- - IOnScreenKeyboard    - 
     - DONE - DONE - DONE - xxxx - ---- - IStyleable           - 
     - DONE - DONE - DONE - DONE - ---- - Label                - 
-    - DONE - DONE - DONE - DONE - ---- - ListBox              - 
+    - IP   - DONE - DONE - DONE - ---- - ListBox              - 
     - DONE - DONE - DONE - xxxx - ---- - ParticleEffectActor  - 
     - DONE - DONE - DONE - DONE - ---- - ProgressBar          - 
     - DONE - DONE - DONE - xxxx - ---- - Scene2DImage         - 
@@ -1271,23 +1271,6 @@ LUGHSHARP/SOURCE/UTILS/XML
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-
-LUGHSHARP/EXTENSIONS/SOURCE - TEMPORARILY SHELVED
----------------------------
-
-      CODE   DOCU   FOOTER
-      ----   ----   ------
-    -      -      - DONE - GameSprite
-    -      -      - DONE - GraphicID
-    -      -      - DONE - IGameSprite
-    -      -      - DONE - SpriteDescriptor
-    -      -      - DONE - TileID
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 LUGHSHARP/TESTS
 ---------------

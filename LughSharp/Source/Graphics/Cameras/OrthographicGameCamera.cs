@@ -235,11 +235,34 @@ public class OrthographicGameCamera : IGameCamera, IDisposable
     /// <param name="shake"> Indicates whether to apply a shake effect to the camera. </param>
     public void SetPosition( Vector3 position, float zoom, bool shake )
     {
+        SetPosition( position.X, position.Y, position.Z, zoom, shake );
+    }
+
+    /// <summary>
+    /// Sets the position and configuration of the camera in the scene. Updates the
+    /// camera's position and zoom settings. Optionally applies a shake effect to
+    /// simulate camera movement or vibration, if specified. This does not call
+    /// <see cref="Camera.Update"/>, which should be called after setting the position
+    /// to ensure the camera is updated.
+    /// </summary>
+    /// <param name="x">The new X position of the camera in 3D space.</param>
+    /// <param name="y">The new Y position of the camera in 3D space.</param>
+    /// <param name="z">The new Z position of the camera in 3D space.</param>
+    /// <param name="zoom">
+    /// The zoom level to apply to the camera. A positive value increases zoom. A
+    /// negative value decreases zoom. A zero value leaves the zoom unchanged.
+    /// Defaults to 0.0f.
+    /// </param>
+    /// <param name="shake">
+    /// Indicates whether to apply a shake effect to the camera. Defaults to false.
+    /// </param>
+    public void SetPosition( float x, float y, float z, float zoom = 0.0f, bool shake = false )
+    {
         if ( IsInUse )
         {
-            Camera.Position.X =  position.X;
-            Camera.Position.Y =  position.Y;
-            Camera.Position.Z =  position.Z;
+            Camera.Position.X =  x;
+            Camera.Position.Y =  y;
+            Camera.Position.Z =  z;
             Camera.Zoom       += zoom;
 
             if ( shake )

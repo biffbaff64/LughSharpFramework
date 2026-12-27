@@ -590,7 +590,7 @@ public class Stage : InputAdapter, IDisposable
             return false;
         }
 
-        ScreenToStageCoordinates( _tempCoords.Set( screenX, screenY ) );
+        _ = ScreenToStageCoordinates( _tempCoords.Set( screenX, screenY ) );
 
         var inputEvent = Pools.Obtain< InputEvent >();
 

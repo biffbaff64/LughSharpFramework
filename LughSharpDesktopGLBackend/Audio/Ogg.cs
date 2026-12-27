@@ -22,12 +22,6 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using JetBrains.Annotations;
-
-using LughSharp.Source.Utils.Exceptions;
-
-using NVorbis;
-
 namespace LughSharpDesktopGLBackend.Audio;
 
 [PublicAPI]
@@ -44,6 +38,11 @@ public static class Ogg
         private VorbisReader? _vorbis;
         private float[]       _samples = [];
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="audio"></param>
+        /// <param name="file"></param>
         public Music( OpenALAudio audio, FileInfo file )
             : base( audio, file )
         {
@@ -60,6 +59,12 @@ public static class Ogg
             Setup( probe.Channels, probe.SampleRate );
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="buffer"></param>
+        /// <returns></returns>
+        /// <exception cref="LughRuntimeException"></exception>
         public override int Read( byte[] buffer )
         {
             if ( _vorbis == null )
@@ -115,6 +120,9 @@ public static class Ogg
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         public override void Reset()
         {
             _vorbis?.Dispose();
@@ -145,6 +153,12 @@ public static class Ogg
     [PublicAPI]
     public class Sound : OpenALSound
     {
+        /// <summary>
+        /// Creates a new OGG sound effect from the supplied sound file.
+        /// </summary>
+        /// <param name="audio"> The <see cref="OpenALAudio"/> instance to use. </param>
+        /// <param name="file"> The sound file. </param>
+        /// <exception cref="LughRuntimeException"></exception>
         public Sound( OpenALAudio audio, FileInfo file )
             : base( audio )
         {

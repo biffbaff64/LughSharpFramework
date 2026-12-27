@@ -44,7 +44,6 @@ public class XmlReader
     private readonly StringBuilder   _textBuffer = new( 64 );
     private          Element?        _root;
     private          Element?        _current;
-    private          string?         _entitiesText;
 
     // ========================================================================
 
@@ -85,8 +84,8 @@ public class XmlReader
     {
         try
         {
-            var data   = new char[ 1024 ];
-            var offset = 0;
+            char[] data   = new char[ 1024 ];
+            int    offset = 0;
 
             while ( true )
             {
@@ -100,7 +99,7 @@ public class XmlReader
                         break;
                     }
 
-                    var newData = new char[ data.Length * 2 ];
+                    char[] newData = new char[ data.Length * 2 ];
 
                     Array.Copy( data, 0, newData, 0, data.Length );
                     data = newData;
@@ -191,370 +190,38 @@ public class XmlReader
     /// Thrown if the XML data is malformed, contains unclosed elements, or cannot be parsed
     /// successfully.
     /// </exception>
-    /// <remarks>
-    /// 15.03.2026<br/>
-    /// This method is not particularly pretty, I'm happy to admit that. I'm loath to touch
-    /// it because it works. I WILL get around to addressing it one day but, until then,
-    /// there are more important things to do in this framework!
-    /// </remarks>
     public Element? Parse( char[] data, int offset, int length )
     {
-        int     cs;
-        int     p             = offset;
-        int     pe            = length;
-        var     s             = 0;
-        string? attributeName = null;
-        var     hasBody       = false;
+        // Discard anything left over from a previous parse which threw.
+        _elements.Clear();
+        _current = null;
+        _root    = null;
 
-        cs = XmlStart;
+        int  pos       = offset;
+        int  end       = offset + length;
+        bool inContent = false; // True once the first tag or declaration has been read.
 
-        //TODO:
-        int klen;
-        var trans = 0;
-        int acts;
-        int nacts;
-        int keys;
-        var gotoTarg = 0;
+        SkipWhitespace( data, ref pos, end );
 
-        // Ragel State Machine Logic
-        while ( true )
+        while ( pos < end )
         {
-            switch ( gotoTarg )
+            if ( inContent && data[ pos ] != '<' )
             {
-                case 0:
-                    if ( p == pe )
-                    {
-                        gotoTarg = 4;
-
-                        continue;
-                    }
-
-                    if ( cs == 0 )
-                    {
-                        gotoTarg = 5;
-
-                        continue;
-                    }
-
-                    goto case 1;
-
-                case 1:
-                    keys  = _xmlKeyOffsets[ cs ];
-                    trans = _xmlIndexOffsets[ cs ];
-                    klen  = _xmlSingleLengths[ cs ];
-
-                    var matched = false;
-
-                    if ( klen > 0 )
-                    {
-                        int lower = keys;
-                        int upper = keys + klen - 1;
-
-                        while ( true )
-                        {
-                            if ( upper < lower )
-                            {
-                                break;
-                            }
-
-                            int mid = lower + ( ( upper - lower ) >> 1 );
-
-                            if ( data[ p ] < _xmlTransKeys[ mid ] )
-                            {
-                                upper = mid - 1;
-                            }
-                            else if ( data[ p ] > _xmlTransKeys[ mid ] )
-                            {
-                                lower = mid + 1;
-                            }
-                            else
-                            {
-                                trans   += mid - keys;
-                                matched =  true;
-
-                                break;
-                            }
-                        }
-
-                        if ( !matched )
-                        {
-                            keys  += klen;
-                            trans += klen;
-                        }
-                    }
-
-                    if ( !matched )
-                    {
-                        klen = _xmlRangeLengths[ cs ];
-
-                        if ( klen > 0 )
-                        {
-                            int lower = keys;
-                            int upper = keys + ( klen << 1 ) - 2;
-
-                            while ( true )
-                            {
-                                if ( upper < lower )
-                                {
-                                    break;
-                                }
-
-                                int mid = lower + ( ( ( upper - lower ) >> 1 ) & ~1 );
-
-                                if ( data[ p ] < _xmlTransKeys[ mid ] )
-                                {
-                                    upper = mid - 2;
-                                }
-                                else if ( data[ p ] > _xmlTransKeys[ mid + 1 ] )
-                                {
-                                    lower = mid + 2;
-                                }
-                                else
-                                {
-                                    trans   += ( mid - keys ) >> 1;
-                                    matched =  true;
-
-                                    break;
-                                }
-                            }
-
-                            if ( !matched )
-                            {
-                                trans += klen;
-                            }
-                        }
-                    }
-
-                    trans = _xmlIndicies[ trans ];
-                    cs    = _xmlTransTargs[ trans ];
-
-                    if ( _xmlTransActions[ trans ] != 0 )
-                    {
-                        acts  = _xmlTransActions[ trans ];
-                        nacts = _xmlActions[ acts++ ];
-
-                        while ( nacts-- > 0 )
-                        {
-                            switch ( _xmlActions[ acts++ ] )
-                            {
-                                case 0:
-                                    s = p;
-
-                                    break;
-
-                                case 1:
-                                    char c = data[ s ];
-
-                                    if ( c is '?' or '!' )
-                                    {
-                                        if ( s + 7 < pe && data[ s + 1 ] == '[' && data[ s + 2 ] == 'C'
-                                          && data[ s + 3 ] == 'D' && data[ s + 4 ] == 'A' && data[ s + 5 ] == 'T'
-                                          && data[ s + 6 ] == 'A' && data[ s + 7 ] == '[' )
-                                        {
-                                            s += 8;
-                                            p =  s + 2;
-
-                                            while ( data[ p - 2 ] != ']' || data[ p - 1 ] != ']' || data[ p ] != '>' )
-                                            {
-                                                p++;
-                                            }
-
-                                            Text( new string( data, s, p - s - 2 ) );
-                                        }
-                                        else if ( c == '!' && s + 2 < pe && data[ s + 1 ] == '-'
-                                               && data[ s + 2 ] == '-' )
-                                        {
-                                            p = s + 3;
-
-                                            while ( data[ p ] != '-' || data[ p + 1 ] != '-' || data[ p + 2 ] != '>' )
-                                            {
-                                                p++;
-                                            }
-
-                                            p += 2;
-                                        }
-                                        else
-                                        {
-                                            while ( data[ p ] != '>' )
-                                            {
-                                                p++;
-                                            }
-                                        }
-
-                                        cs       = 15;
-                                        gotoTarg = 2;
-
-                                        goto end_switch;
-                                    }
-
-                                    hasBody = true;
-                                    Open( new string( data, s, p - s ) );
-
-                                    break;
-
-                                case 2:
-                                    hasBody = false;
-                                    Close();
-                                    cs       = 15;
-                                    gotoTarg = 2;
-
-                                    goto end_switch;
-
-                                case 3:
-                                    Close();
-                                    cs       = 15;
-                                    gotoTarg = 2;
-
-                                    goto end_switch;
-
-                                case 4:
-                                    if ( hasBody )
-                                    {
-                                        cs       = 15;
-                                        gotoTarg = 2;
-
-                                        goto end_switch;
-                                    }
-
-                                    break;
-
-                                case 5:
-                                    attributeName = new string( data, s, p - s );
-
-                                    break;
-
-                                case 6:
-                                    int end = p;
-
-                                    while ( end != s )
-                                    {
-                                        char last = data[ end - 1 ];
-
-                                        if ( last == ' ' || last == '\t' || last == '\n' || last == '\r' )
-                                        {
-                                            end--;
-
-                                            continue;
-                                        }
-
-                                        break;
-                                    }
-
-                                    int currentPos  = s;
-                                    var entityFound = false;
-
-                                    while ( currentPos != end )
-                                    {
-                                        if ( data[ currentPos++ ] != '&' )
-                                        {
-                                            continue;
-                                        }
-
-                                        int entityStart = currentPos;
-
-                                        while ( currentPos != end )
-                                        {
-                                            if ( data[ currentPos++ ] != ';' )
-                                            {
-                                                continue;
-                                            }
-
-                                            _textBuffer.Append( data, s, entityStart - s - 1 );
-
-                                            var name = new string( data, entityStart, currentPos - entityStart - 1 );
-                                            string? value = Entity( name );
-
-                                            _textBuffer.Append( value ?? name );
-                                            s           = currentPos;
-                                            entityFound = true;
-
-                                            break;
-                                        }
-                                    }
-
-                                    if ( entityFound )
-                                    {
-                                        if ( s < end )
-                                        {
-                                            _textBuffer.Append( data, s, end - s );
-                                        }
-
-                                        _entitiesText      = _textBuffer.ToString();
-                                        _textBuffer.Length = 0;
-                                    }
-                                    else
-                                    {
-                                        _entitiesText = new string( data, s, end - s );
-                                    }
-
-                                    break;
-
-                                case 7:
-                                    Attribute( attributeName, _entitiesText );
-
-                                    break;
-
-                                case 8:
-                                    Text( _entitiesText );
-
-                                    break;
-                            }
-                        }
-                    }
-
-                    goto case 2;
-
-                case 2:
-                    if ( cs == 0 )
-                    {
-                        gotoTarg = 5;
-
-                        continue;
-                    }
-
-                    if ( ++p != pe )
-                    {
-                        gotoTarg = 1;
-
-                        continue;
-                    }
-
-                    goto case 4;
-
-                case 4:
-                case 5:
-                    goto end_loop;
+                ParseText( data, ref pos, end );
+            }
+            else
+            {
+                Expect( data, ref pos, end, '<' );
+                ParseMarkup( data, ref pos, end, inContent );
+                inContent = true;
             }
 
-        end_switch: ;
-        }
-
-    end_loop:
-
-        _entitiesText = null;
-
-        if ( p < pe )
-        {
-            var lineNumber = 1;
-
-            for ( var i = 0; i < p; i++ )
-            {
-                if ( data[ i ] == '\n' )
-                {
-                    lineNumber++;
-                }
-            }
-
-            throw new SerializationException( "Error parsing XML on line " + lineNumber + " near: " +
-                                              new string( data, p, Math.Min( 32, pe - p ) ) );
+            SkipWhitespace( data, ref pos, end );
         }
 
         if ( _elements.Count != 0 )
         {
-            Element element = _elements[ _elements.Count - 1 ];
-            _elements.Clear();
-
-            throw new SerializationException( "Error parsing XML, unclosed element: " + element.Name );
+            throw new SerializationException( "Error parsing XML, unclosed element: " + _elements[ ^1 ].Name );
         }
 
         Element? finalRoot = _root;
@@ -564,74 +231,319 @@ public class XmlReader
     }
 
     // ========================================================================
+    // Parsing helpers. Each one starts at 'pos' and leaves 'pos' just past what
+    // it consumed. Running out of input is not an error here: Parse reports any
+    // elements which were left open.
 
-    #region Ragel Data Arrays
-
-    //TODO: Add a brief description / explanation of Ragel data arrays here
-
-    private static readonly byte[] _xmlActions =
-        { 0, 1, 0, 1, 1, 1, 2, 1, 3, 1, 4, 1, 5, 2, 1, 4, 2, 2, 4, 2, 6, 7, 2, 6, 8, 3, 0, 6, 7 };
-
-    private static readonly byte[] _xmlKeyOffsets =
+    /// <summary>
+    /// Parses whatever follows a '&lt;': an end tag, a start tag, or a comment,
+    /// CDATA section, prolog or doctype.
+    /// </summary>
+    private void ParseMarkup( char[] data, ref int pos, int end, bool inContent )
     {
-        0, 0, 4, 9, 14, 20, 26, 30, 35, 36, 37, 42, 46, 50, 51, 52, 56, 57, 62, 67, 73, 79, 83, 88, 89, 90, 95, 99, 103,
-        104, 108, 109, 110, 111, 112, 115
-    };
+        SkipWhitespace( data, ref pos, end );
 
-    private static readonly char[] _xmlTransKeys =
+        // An end tag is only allowed after some other tag or declaration.
+        if ( inContent && pos < end && data[ pos ] == '/' )
+        {
+            ParseEndTag( data, ref pos, end );
+
+            return;
+        }
+
+        int nameStart = pos;
+
+        while ( pos < end && !IsWhitespace( data[ pos ] ) && data[ pos ] is not ('/' or '>') )
+        {
+            pos++;
+        }
+
+        if ( pos == end )
+        {
+            return; // Input ended part way through a name.
+        }
+
+        if ( pos == nameStart )
+        {
+            throw Error( data, pos, end );
+        }
+
+        if ( data[ nameStart ] is '?' or '!' )
+        {
+            SkipDeclaration( data, nameStart, ref pos, end );
+
+            return;
+        }
+
+        Open( new string( data, nameStart, pos - nameStart ) );
+        ParseAttributes( data, ref pos, end );
+    }
+
+    /// <summary>
+    /// Parses the attributes of a start tag, up to and including its '&gt;' or '/&gt;'.
+    /// </summary>
+    private void ParseAttributes( char[] data, ref int pos, int end )
     {
-        ( char )32, ( char )60, ( char )9, ( char )13, ( char )32, ( char )47, ( char )62, ( char )9, ( char )13,
-        ( char )32, ( char )47, ( char )62, ( char )9, ( char )13, ( char )32, ( char )47, ( char )61, ( char )62,
-        ( char )9, ( char )13, ( char )32, ( char )47, ( char )61, ( char )62, ( char )9, ( char )13, ( char )32,
-        ( char )61, ( char )9, ( char )13, ( char )32, ( char )34, ( char )39, ( char )9, ( char )13, ( char )34,
-        ( char )34, ( char )32, ( char )47, ( char )62, ( char )9, ( char )13, ( char )32, ( char )62, ( char )9,
-        ( char )13, ( char )32, ( char )62, ( char )9, ( char )13, ( char )39, ( char )39, ( char )32, ( char )60,
-        ( char )9, ( char )13, ( char )60, ( char )32, ( char )47, ( char )62, ( char )9, ( char )13, ( char )32,
-        ( char )47, ( char )62, ( char )9, ( char )13, ( char )32, ( char )47, ( char )61, ( char )62, ( char )9,
-        ( char )13, ( char )32, ( char )47, ( char )61, ( char )62, ( char )9, ( char )13, ( char )32, ( char )61,
-        ( char )9, ( char )13, ( char )32, ( char )34, ( char )39, ( char )9, ( char )13, ( char )34, ( char )34,
-        ( char )32, ( char )47, ( char )62, ( char )9, ( char )13, ( char )32, ( char )62, ( char )9, ( char )13,
-        ( char )32, ( char )62, ( char )9, ( char )13, ( char )60, ( char )32, ( char )47, ( char )9, ( char )13,
-        ( char )62, ( char )62, ( char )39, ( char )39, ( char )32, ( char )9, ( char )13, ( char )0
-    };
+        while ( pos < end )
+        {
+            bool separated = SkipWhitespace( data, ref pos, end );
 
-    private static readonly byte[] _xmlSingleLengths =
-        { 0, 2, 3, 3, 4, 4, 2, 3, 1, 1, 3, 2, 2, 1, 1, 2, 1, 3, 3, 4, 4, 2, 3, 1, 1, 3, 2, 2, 1, 2, 1, 1, 1, 1, 1, 0 };
+            if ( pos == end )
+            {
+                return;
+            }
 
-    private static readonly byte[] _xmlRangeLengths =
-        { 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0 };
+            switch ( data[ pos ] )
+            {
+                case '>':
+                    pos++;
 
-    private static readonly short[] _xmlIndexOffsets =
+                    return;
+
+                case '/':
+                    pos++;
+                    SkipWhitespace( data, ref pos, end );
+
+                    if ( pos < end )
+                    {
+                        Expect( data, ref pos, end, '>' );
+                        Close();
+                    }
+
+                    return;
+            }
+
+            // Attributes must be separated by whitespace.
+            if ( !separated || data[ pos ] == '=' )
+            {
+                throw Error( data, pos, end );
+            }
+
+            ParseAttribute( data, ref pos, end );
+        }
+    }
+
+    /// <summary>
+    /// Parses a single <c>name="value"</c> or <c>name='value'</c> pair.
+    /// </summary>
+    private void ParseAttribute( char[] data, ref int pos, int end )
     {
-        0, 0, 4, 9, 14, 20, 26, 30, 35, 37, 39, 44, 48, 52, 54, 56, 60, 62, 67, 72, 78, 84, 88, 93, 95, 97, 102, 106,
-        110, 112, 116, 118, 120, 122, 124, 127
-    };
+        int nameStart = pos;
 
-    private static readonly byte[] _xmlIndicies =
+        while ( pos < end && !IsWhitespace( data[ pos ] ) && data[ pos ] is not ('/' or '>' or '=') )
+        {
+            pos++;
+        }
+
+        int nameEnd = pos;
+
+        SkipWhitespace( data, ref pos, end );
+
+        if ( pos == end )
+        {
+            return;
+        }
+
+        Expect( data, ref pos, end, '=' );
+        SkipWhitespace( data, ref pos, end );
+
+        if ( pos == end )
+        {
+            return;
+        }
+
+        char quote = data[ pos ];
+
+        if ( quote is not ('"' or '\'') )
+        {
+            throw Error( data, pos, end );
+        }
+
+        int valueStart = ++pos;
+
+        while ( pos < end && data[ pos ] != quote )
+        {
+            pos++;
+        }
+
+        if ( pos == end )
+        {
+            return;
+        }
+
+        string name = new( data, nameStart, nameEnd - nameStart );
+
+        Attribute( name, DecodeText( data, valueStart, pos ) );
+        pos++; // Closing quote.
+    }
+
+    /// <summary>
+    /// Parses an end tag, starting at its '/'. The name is not checked against
+    /// the element being closed.
+    /// </summary>
+    private void ParseEndTag( char[] data, ref int pos, int end )
     {
-        0, 2, 0, 1, 2, 1, 1, 2, 3, 5, 6, 7, 5, 4, 9, 10, 1, 11, 9, 8, 13, 1, 14, 1, 13, 12, 15, 16, 15, 1, 16, 17, 18,
-        16, 1, 20, 19, 22, 21, 9, 10, 11, 9, 1, 23, 24, 23, 1, 25, 11, 25, 1, 20, 26, 22, 27, 29, 30, 29, 28, 32, 31,
-        30, 34, 1, 30, 33, 36, 37, 38, 36, 35, 40, 41, 1, 42, 40, 39, 44, 1, 45, 1, 44, 43, 46, 47, 46, 1, 47, 48, 49,
-        47, 1, 51, 50, 53, 52, 40, 41, 42, 40, 1, 54, 55, 54, 1, 56, 42, 56, 1, 57, 1, 57, 34, 57, 1, 1, 58, 59, 58, 51,
-        60, 53, 61, 62, 62, 1, 1, 0
-    };
+        int nameStart = ++pos;
 
-    private static readonly byte[] _xmlTransTargs =
+        while ( pos < end && data[ pos ] != '>' )
+        {
+            pos++;
+        }
+
+        if ( pos == end )
+        {
+            return;
+        }
+
+        // Reject "</>", and end tags with no element left to close.
+        if ( pos == nameStart || _elements.Count == 0 )
+        {
+            throw Error( data, pos, end );
+        }
+
+        pos++;
+        Close();
+    }
+
+    /// <summary>
+    /// Handles tags starting with '!' or '?'. CDATA content is added as text,
+    /// everything else is ignored.
+    /// </summary>
+    private void SkipDeclaration( char[] data, int start, ref int pos, int end )
     {
-        1, 0, 2, 3, 3, 4, 11, 34, 5, 4, 11, 34, 5, 6, 7, 6, 7, 8, 13, 9, 10, 9, 10, 12, 34, 12, 14, 14, 16, 15, 17, 16,
-        17, 18, 30, 18, 19, 26, 28, 20, 19, 26, 28, 20, 21, 22, 21, 22, 23, 32, 24, 25, 24, 25, 27, 28, 27, 29, 31, 35,
-        33, 33, 34
-    };
+        ReadOnlySpan< char > tag = data.AsSpan( start, end - start );
 
-    private static readonly byte[] _xmlTransActions =
+        if ( tag.StartsWith( "![CDATA[" ) )
+        {
+            int contentStart = start + "![CDATA[".Length;
+
+            pos = contentStart;
+            int contentEnd = SkipPast( data, ref pos, end, "]]>" );
+
+            Text( new string( data, contentStart, contentEnd - contentStart ) );
+        }
+        else if ( tag.StartsWith( "!--" ) )
+        {
+            pos = start + "!--".Length;
+            SkipPast( data, ref pos, end, "-->" );
+        }
+        else
+        {
+            SkipPast( data, ref pos, end, ">" );
+        }
+    }
+
+    /// <summary>
+    /// Reads text content up to the next '&lt;'. Text which is not followed by
+    /// another tag is discarded.
+    /// </summary>
+    private void ParseText( char[] data, ref int pos, int end )
     {
-        0, 0, 0, 1, 0, 3, 3, 13, 1, 0, 0, 9, 0, 11, 11, 0, 0, 0, 0, 1, 25, 0, 19, 5, 16, 0, 1, 0, 1, 0, 0, 0, 22, 1, 0,
-        0, 3, 3, 13, 1, 0, 0, 9, 0, 11, 11, 0, 0, 0, 0, 1, 25, 0, 19, 5, 16, 0, 0, 0, 7, 1, 0, 0
-    };
+        int start = pos;
 
-    private const int XmlStart = 1;
+        while ( pos < end && data[ pos ] != '<' )
+        {
+            pos++;
+        }
 
-    #endregion
+        if ( pos < end )
+        {
+            Text( DecodeText( data, start, pos ) );
+        }
+    }
+
+    /// <summary>
+    /// Returns the text in the range [start, end), with trailing whitespace removed
+    /// and entities replaced. Unrecognised entities are replaced by their name.
+    /// </summary>
+    private string DecodeText( char[] data, int start, int end )
+    {
+        while ( end > start && data[ end - 1 ] is ' ' or '\t' or '\n' or '\r' )
+        {
+            end--;
+        }
+
+        _textBuffer.Clear();
+
+        int copied = start; // Everything before this is already in the buffer.
+        int pos    = start;
+
+        while ( pos < end )
+        {
+            if ( data[ pos++ ] != '&' )
+            {
+                continue;
+            }
+
+            int semicolon = Array.IndexOf( data, ';', pos, end - pos );
+
+            if ( semicolon < 0 )
+            {
+                break;
+            }
+
+            string name = new( data, pos, semicolon - pos );
+
+            _textBuffer.Append( data, copied, pos - 1 - copied ).Append( Entity( name ) ?? name );
+            copied = pos = semicolon + 1;
+        }
+
+        return _textBuffer.Append( data, copied, end - copied ).ToString();
+    }
+
+    /// <summary>
+    /// Moves past the next occurrence of <paramref name="terminator"/> and returns
+    /// the index at which it starts.
+    /// </summary>
+    private static int SkipPast( char[] data, ref int pos, int end, string terminator )
+    {
+        int found = pos <= end ? data.AsSpan( pos, end - pos ).IndexOf( terminator ) : -1;
+
+        if ( found < 0 )
+        {
+            throw new SerializationException( "Error parsing XML, missing: " + terminator );
+        }
+
+        int index = pos + found;
+        pos = index + terminator.Length;
+
+        return index;
+    }
+
+    private static bool IsWhitespace( char c ) => c is ' ' or >= '\t' and <= '\r';
+
+    /// <summary>
+    /// Skips any whitespace, returning true if there was some.
+    /// </summary>
+    private static bool SkipWhitespace( char[] data, ref int pos, int end )
+    {
+        int start = pos;
+
+        while ( pos < end && IsWhitespace( data[ pos ] ) )
+        {
+            pos++;
+        }
+
+        return pos > start;
+    }
+
+    private static void Expect( char[] data, ref int pos, int end, char expected )
+    {
+        if ( data[ pos ] != expected )
+        {
+            throw Error( data, pos, end );
+        }
+
+        pos++;
+    }
+
+    private static SerializationException Error( char[] data, int pos, int end )
+    {
+        int line = data.AsSpan( 0, pos ).Count( '\n' ) + 1;
+
+        return new SerializationException( "Error parsing XML on line " + line + " near: " +
+                                           new string( data, pos, Math.Min( 32, end - pos ) ) );
+    }
 
     // ========================================================================
 
@@ -709,8 +621,8 @@ public class XmlReader
         }
 
         return name.StartsWith( "#x" )
-            ? ( ( char )Convert.ToInt32( name.Substring( 2 ), 16 ) ).ToString()
-            : null;
+                   ? ( ( char )Convert.ToInt32( name.Substring( 2 ), 16 ) ).ToString()
+                   : null;
     }
 
     /// <summary>
@@ -856,8 +768,8 @@ public class XmlReader
         public Element? GetChild( int index )
         {
             return _children == null
-                ? throw new Exception( "This element has no children" )
-                : _children[ index ];
+                       ? throw new Exception( "This element has no children" )
+                       : _children[ index ];
         }
 
         /// <summary>
@@ -1093,8 +1005,8 @@ public class XmlReader
         public float GetFloatAttribute( string name, float defaultValue = 0 )
         {
             return float.TryParse( GetAttribute( name, string.Empty ), out float res )
-                ? res
-                : defaultValue;
+                       ? res
+                       : defaultValue;
         }
 
         /// <summary>
@@ -1113,8 +1025,8 @@ public class XmlReader
         public int GetIntAttribute( string name, int defaultValue = 0 )
         {
             return int.TryParse( GetAttribute( name, string.Empty ), out int res )
-                ? res
-                : defaultValue;
+                       ? res
+                       : defaultValue;
         }
 
         /// <summary>
@@ -1134,8 +1046,8 @@ public class XmlReader
         public uint GetUIntAttribute( string name, uint defaultValue = 0 )
         {
             return uint.TryParse( GetAttribute( name, string.Empty ), out uint res )
-                ? res
-                : defaultValue;
+                       ? res
+                       : defaultValue;
         }
 
         /// <summary>
@@ -1251,7 +1163,7 @@ public class XmlReader
         }
 
         // ====================================================================
-        
+
         /// <summary>
         /// Returns a string that represents the current object.
         /// </summary>
