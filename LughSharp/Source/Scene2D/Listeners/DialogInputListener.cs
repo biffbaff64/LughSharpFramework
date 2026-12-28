@@ -26,6 +26,12 @@ using LughSharp.Source.Scene2D.UI;
 
 namespace LughSharp.Source.Scene2D.Listeners;
 
+/// <summary>
+/// Input listener for use with <see cref="Dialog"/> actors.
+/// </summary>
+/// <param name="dialog"> The parent dialog. </param>
+/// <param name="thisKey"></param>
+/// <param name="obj"></param>
 [PublicAPI]
 public class DialogInputListener( Dialog dialog, int thisKey, object? obj ) : InputListener
 {

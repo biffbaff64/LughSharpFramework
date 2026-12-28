@@ -645,7 +645,7 @@ LUGHSHARP/SOURCE/INPUT/MOBILE
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - IP   - IP   - DONE - GestureDetector
+    - DONE - DONE - DONE - GestureDetector
     -      -      - DONE - RemoteInput
     -      -      - DONE - RemoteSender
 
@@ -1007,14 +1007,14 @@ LUGHSHARP/SOURCE/SCENE2D/LISTENERS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - IP   - IP   - DONE - ActorGestureListener
+    - DONE - DONE - DONE - ActorGestureListener
     - DONE - IP   - DONE - ChangeListener
     - IP   - IP   - DONE - ClickListener
     - IP   - IP   - DONE - DialogChangeListener
     - IP   - IP   - DONE - DialogFocusListener
     - IP   - IP   - DONE - DialogInputListener
-    - IP   - IP   - DONE - DragListener
-    - IP   - IP   - DONE - DragScrollListener
+    - DONE - DONE - DONE - DragListener
+    - DONE - DONE - DONE - DragScrollListener
     - DONE - DONE - DONE - FocusListener
     - DONE - DONE - DONE - IEventListener
     - DONE - DONE - DONE - InputListener
@@ -1097,7 +1097,7 @@ LUGHSHARP/SOURCE/SCENE2D/UTPANELS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    - IP   - IP   - DONE - AbstractUIPanelManager
+    - DONE - DONE - DONE - AbstractUIPanelManager       - Additional methods pending
     - DONE - DONE - DONE - DefaultUIPanel
     - DONE - DONE - DONE - IUIPanel
 
@@ -1135,7 +1135,6 @@ LUGHSHARP/SOURCE/UTILS
       CODE   DOCU   FOOTER
       ----   ----   ------
     - DONE - DONE - DONE - Align
-    - DONE - DONE - DONE - AlignUtils
     - DONE - DONE - DONE - AsyncExecutor
     - DONE - DONE - DONE - AsyncResult
     - DONE - DONE - DONE - BaseClassFactory

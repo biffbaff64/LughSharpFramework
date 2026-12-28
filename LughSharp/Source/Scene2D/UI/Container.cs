@@ -46,9 +46,9 @@ public class Container< T > : WidgetGroup where T : Actor
     public bool Rounding { get; set; } = true;
 
     // ========================================================================
-    
+
     private T?              _actor;
-    private Align           _align;
+    private int             _align;
     private ISceneDrawable? _background;
     private bool            _clip;
     private float           _fillX;
@@ -1302,7 +1302,7 @@ public class Container< T > : WidgetGroup where T : Actor
     /// </summary>
     /// <param name="align">The alignment to set.</param>
     /// <returns>The container instance for method chaining.</returns>
-    public Container< T > SetAlignment( Align align )
+    public Container< T > SetAlignment( int align )
     {
         _align = align;
 
@@ -1377,7 +1377,7 @@ public class Container< T > : WidgetGroup where T : Actor
     /// Returns the alignment of the actor within the container.
     /// </summary>
     /// <returns>The alignment.</returns>
-    public Align GetAlignment()
+    public int GetAlignment()
     {
         return _align;
     }
@@ -1471,13 +1471,13 @@ public class Container< T > : WidgetGroup where T : Actor
                 float padBottom = _padBottom.Get( this );
 
                 bool draw = _background == null
-                    ? ClipBegin( 0, 0, GetWidth(), GetHeight() )
-                    : ClipBegin(
-                                padLeft,
-                                padBottom,
-                                GetWidth() - padLeft - _padRight.Get( this ),
-                                GetHeight() - padBottom - _padTop.Get( this )
-                               );
+                                ? ClipBegin( 0, 0, GetWidth(), GetHeight() )
+                                : ClipBegin(
+                                            padLeft,
+                                            padBottom,
+                                            GetWidth() - padLeft - _padRight.Get( this ),
+                                            GetHeight() - padBottom - _padTop.Get( this )
+                                           );
 
                 if ( draw )
                 {
@@ -1503,4 +1503,3 @@ public class Container< T > : WidgetGroup where T : Actor
 
 // ============================================================================
 // ============================================================================
-

@@ -198,6 +198,7 @@ public class DragScrollListener : DragListener
         return timer;
     }
 
+    // Cancel the scroll up action ( stops the timer and disposes of it. )
     private void CancelScrollUp()
     {
         _scrollUpTimer?.Stop();
@@ -205,6 +206,7 @@ public class DragScrollListener : DragListener
         _scrollUpTimer = null;
     }
 
+    // Cancel the scroll down action ( stops the timer and disposes of it. )
     private void CancelScrollDown()
     {
         _scrollDownTimer?.Stop();

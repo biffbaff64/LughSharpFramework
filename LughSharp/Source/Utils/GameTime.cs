@@ -25,7 +25,7 @@
 namespace LughSharp.Source.Utils;
 
 [PublicAPI]
-[UnstableApi( "GameTime class is not ready for use." )]
+[UnstableApi( "GameTime class is not ready for use, it may be abandoned." )]
 public class GameTime
 {
     /// <summary>

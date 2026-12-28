@@ -55,7 +55,7 @@ public class HorizontalGroup : WidgetGroup
     public bool  Wrap      { get; set; }
     public float Fill      { get; set; }
     public bool  Expand    { get; set; }
-    public Align Alignment { get; set; } = Align.Left;
+    public int   Alignment { get; set; } = Align.Left;
     public float PadTop    { get; set; }
     public float PadLeft   { get; set; }
     public float PadBottom { get; set; }
@@ -91,7 +91,7 @@ public class HorizontalGroup : WidgetGroup
     private float          _lastPrefHeight;
     private float          _prefHeight;
     private float          _prefWidth;
-    private Align          _rowAlign;
+    private int            _rowAlign;
     private List< float >? _rowSizes; // row width, row height, ...
     private bool           _sizeInvalid = true;
 
@@ -273,7 +273,7 @@ public class HorizontalGroup : WidgetGroup
         }
 
         bool  round     = Round;
-        Align align     = Alignment;
+        int   align     = Alignment;
         float space     = Space;
         float padBottom = PadBottom;
         float fill      = Fill;
@@ -407,7 +407,7 @@ public class HorizontalGroup : WidgetGroup
             InvalidateHierarchy();
         }
 
-        Align align      = Alignment;
+        int   align      = Alignment;
         bool  round      = Round;
         float space      = Space;
         float fill       = Fill;
@@ -725,21 +725,21 @@ public class HorizontalGroup : WidgetGroup
         shapes.Set( ShapeRenderer.ShapeRenderType.Lines );
 
         var stage = GetStage();
-        
+
         if ( stage != null )
         {
             shapes.Color = stage.DebugColor;
         }
 
         shapes.Rectangle( GetX() + PadLeft,
-                     GetY() + PadBottom,
-                     OriginX,
-                     OriginY,
-                     GetWidth() - PadLeft - PadRight,
-                     GetHeight() - PadBottom - PadTop,
-                     ScaleX,
-                     ScaleY,
-                     Rotation );
+                          GetY() + PadBottom,
+                          OriginX,
+                          OriginY,
+                          GetWidth() - PadLeft - PadRight,
+                          GetHeight() - PadBottom - PadTop,
+                          ScaleX,
+                          ScaleY,
+                          Rotation );
     }
 
     // ========================================================================
@@ -842,7 +842,7 @@ public class HorizontalGroup : WidgetGroup
     /// </para>
     /// </summary>
     /// <returns>This group for chaining.</returns>
-    public HorizontalGroup SetAlign( Align align )
+    public HorizontalGroup SetAlign( int align )
     {
         Alignment = align;
 
@@ -923,7 +923,7 @@ public class HorizontalGroup : WidgetGroup
     /// <see cref="Align.Top"/>, <see cref="Align.Bottom"/> or any combination of those.
     /// </param>
     /// <returns>This group for chaining.</returns>
-    public HorizontalGroup RowAlign( Align rowAlign )
+    public HorizontalGroup RowAlign( int rowAlign )
     {
         _rowAlign = rowAlign;
 

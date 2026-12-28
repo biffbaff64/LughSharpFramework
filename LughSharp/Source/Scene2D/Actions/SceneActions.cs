@@ -179,7 +179,7 @@ public static class SceneActions
     /// <exception cref="ArgumentException"></exception>
     public static MoveToAction MoveToAligned( float x,
                                               float y,
-                                              Align alignment,
+                                              int alignment,
                                               float duration = 0,
                                               IInterpolation? interpolation = null )
     {

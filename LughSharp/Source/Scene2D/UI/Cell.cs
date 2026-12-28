@@ -49,7 +49,7 @@ public class Cell : IPoolable, IResetable
     public Value? PadRight    { get; set; }
     public float  FillX       { get; set; }
     public float  FillY       { get; set; }
-    public Align? Alignment   { get; set; }
+    public int    Alignment   { get; set; }
     public int    ExpandX     { get; set; }
     public int    ExpandY     { get; set; }
     public int    Colspan     { get; set; }
@@ -1060,7 +1060,7 @@ public class Cell : IPoolable, IResetable
     /// <see cref="Align.Left"/>,
     /// <see cref="Align.Right"/>, or any combination of those.
     /// </summary>
-    public Cell SetAlignment( Align align )
+    public Cell SetAlignment( int align )
     {
         Alignment = align;
 
@@ -1329,7 +1329,7 @@ public class Cell : IPoolable, IResetable
     public virtual float GetPrefWidth()
     {
         PrefWidth ??= Value.PrefWidth;
-        
+
         return PrefWidth.Get( _actor );
     }
 
@@ -1339,7 +1339,7 @@ public class Cell : IPoolable, IResetable
     public virtual float GetPrefHeight()
     {
         PrefHeight ??= Value.PrefHeight;
-        
+
         return PrefHeight.Get( _actor );
     }
 
@@ -1349,7 +1349,7 @@ public class Cell : IPoolable, IResetable
     public float GetMinWidth()
     {
         MinWidth ??= Value.MinWidth;
-        
+
         return MinWidth.Get( _actor );
     }
 
@@ -1359,7 +1359,7 @@ public class Cell : IPoolable, IResetable
     public float GetMinHeight()
     {
         MinHeight ??= Value.MinHeight;
-        
+
         return MinHeight.Get( _actor );
     }
 
@@ -1369,7 +1369,7 @@ public class Cell : IPoolable, IResetable
     public float GetMaxWidth()
     {
         MaxWidth ??= Value.MaxWidth;
-        
+
         return MaxWidth.Get( _actor );
     }
 
@@ -1379,7 +1379,7 @@ public class Cell : IPoolable, IResetable
     public float GetMaxHeight()
     {
         MaxHeight ??= Value.MaxHeight;
-        
+
         return MaxHeight.Get( _actor );
     }
 
@@ -1389,7 +1389,7 @@ public class Cell : IPoolable, IResetable
     public float GetSpaceTop()
     {
         SpaceTop ??= Value.Zero;
-        
+
         return SpaceTop.Get( _actor );
     }
 
@@ -1419,7 +1419,7 @@ public class Cell : IPoolable, IResetable
     public float GetSpaceRight()
     {
         SpaceRight ??= Value.Zero;
-        
+
         return SpaceRight.Get( _actor );
     }
 
@@ -1429,7 +1429,7 @@ public class Cell : IPoolable, IResetable
     public float GetPadTop()
     {
         PadTop ??= Value.Zero;
-        
+
         return PadTop.Get( _actor );
     }
 
@@ -1449,7 +1449,7 @@ public class Cell : IPoolable, IResetable
     public float GetPadBottom()
     {
         PadBottom ??= Value.Zero;
-        
+
         return PadBottom.Get( _actor );
     }
 
@@ -1512,7 +1512,7 @@ public class Cell : IPoolable, IResetable
         PadRight    = null;
         FillX       = 0;
         FillY       = 0;
-        Alignment   = null;
+        Alignment   = 0;
         ExpandX     = 0;
         ExpandY     = 0;
         Colspan     = 0;

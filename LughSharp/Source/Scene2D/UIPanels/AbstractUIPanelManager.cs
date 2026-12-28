@@ -26,11 +26,15 @@
 namespace LughSharp.Source.Scene2D.UIPanels;
 
 /// <summary>
-/// 
+/// Helper methods for handling UI Panels.
 /// </summary>
 [PublicAPI]
 public abstract class AbstractUIPanelManager
 {
+    /// <summary>
+    /// A container for all currently active panels. Add newly created panels
+    /// and they can be updated by <see cref="Update()"/>.
+    /// </summary>
     public List< IUIPanel > UIPanels { get; set; } = new();
     
     // ========================================================================

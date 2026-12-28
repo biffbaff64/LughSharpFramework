@@ -78,7 +78,7 @@ public class Table : WidgetGroup
     public int          Columns      { get; set; }
     public Cell         CellDefaults { get; set; }
     public List< Cell > Cells        { get; private set; } = new( 4 );
-    public Align        Alignment    { get; private set; } = Align.Center;
+    public int          Alignment    { get; private set; } = Align.Center;
 
     /// <value>
     /// A reusable pool of <see cref="Cell"/> objects used by the table for efficient
@@ -983,7 +983,7 @@ public class Table : WidgetGroup
     /// </summary>
     /// <param name="align"> The alignment value. </param>
     /// <returns> The current instance of the table, allowing for method chaining. </returns>
-    public Table SetAlignment( Align align )
+    public Table SetAlignment( int align )
     {
         Alignment = align;
 
@@ -1936,7 +1936,7 @@ public class Table : WidgetGroup
                 }
             }
 
-            Align? cellAlign = c.Alignment;
+            int cellAlign = c.Alignment;
 
             if ( ( cellAlign & Align.Left ) != 0 )
             {

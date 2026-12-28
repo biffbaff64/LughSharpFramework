@@ -73,7 +73,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
 
     private SelectBoxArraySelection _selection;
     private SelectBoxStyle          _style     = null!;
-    private Align                   _alignment = Align.Left;
+    private int                     _alignment = Align.Left;
     private bool                    _selectedPrefWidth;
     private float                   _prefWidth;
     private float                   _prefHeight;
@@ -422,7 +422,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
     /// select box is open.
     /// </summary>
     /// <param name="alignment"> The <see cref="Align"/>ment of the selected item in the select box. </param>
-    public void SetAlignment( Align alignment )
+    public void SetAlignment( int alignment )
     {
         //TODO: Property?
         _alignment = alignment;
@@ -1168,7 +1168,7 @@ public class SelectBox< T > : Widget, IStyleable< SelectBoxStyle >, IDisableable
             int index = parent.ListBox.GetItemIndexAt( y );
 
             TraceLog.Debug( $"XY: {x:F2}, {y:F2}  index: {index}" );
-            
+
             if ( index != -1 )
             {
                 parent.ListBox.SetSelectedIndex( index );

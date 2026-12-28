@@ -38,7 +38,7 @@ namespace LughSharp.Source.Scene2D.UI;
 /// </para>
 /// </summary>
 [PublicAPI]
-public class Dialog : Window, IStyleable< WindowStyle >
+public class Dialog : Window
 {
     public Table? ContentTable          { get; private set; }
     public Table? ButtonTable           { get; private set; }
@@ -402,6 +402,8 @@ public class Dialog : Window, IStyleable< WindowStyle >
     /// <returns> This dialog, for chaining. </returns>
     public Dialog Key( int keycode, object? obj )
     {
+        //TODO: Is this right? Is it adding a new listener every time?
+        
         AddListener( new DialogInputListener( this, keycode, obj ) );
 
         return this;

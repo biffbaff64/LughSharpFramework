@@ -86,7 +86,7 @@ public class VerticalGroup : WidgetGroup
     /// <see cref="Align.Bottom"/>,
     /// <see cref="Align.Left"/>, <see cref="Align.Right"/>, or any combination of those.
     /// </summary>
-    public Align Alignment { get; set; } = Align.Top;
+    public int Alignment { get; set; } = Align.Top;
 
     /// <summary>
     /// Sets the amount of space to fill for each child along the vertical axis.
@@ -123,7 +123,7 @@ public class VerticalGroup : WidgetGroup
 
     // ========================================================================
 
-    private Align          _columnAlign;
+    private int            _columnAlign;
     private List< float >? _columnSizes;
     private float          _lastPrefWidth;
     private float          _prefHeight;
@@ -314,7 +314,7 @@ public class VerticalGroup : WidgetGroup
         }
 
         bool  round       = _round;
-        Align align       = Alignment;
+        int   align       = Alignment;
         float space       = Space;
         float padLeft     = PadLeft;
         float fill        = Fill;
@@ -443,7 +443,7 @@ public class VerticalGroup : WidgetGroup
             InvalidateHierarchy();
         }
 
-        Align align       = Alignment;
+        int   align       = Alignment;
         bool  round       = _round;
         float space       = Space;
         float padLeft     = PadLeft;
@@ -756,7 +756,7 @@ public class VerticalGroup : WidgetGroup
     /// <see cref="Align.Bottom"/>,
     /// <see cref="Align.Left"/>, <see cref="Align.Right"/>, or any combination of those.
     /// </summary>
-    public VerticalGroup ColumnAlign( Align columnAlign )
+    public VerticalGroup ColumnAlign( int columnAlign )
     {
         _columnAlign = columnAlign;
 
@@ -838,21 +838,21 @@ public class VerticalGroup : WidgetGroup
         shapes.Set( ShapeRenderer.ShapeRenderType.Lines );
 
         var stage = GetStage();
-        
+
         if ( stage != null )
         {
             shapes.Color = stage.DebugColor;
         }
 
         shapes.Rectangle( GetX() + PadLeft,
-                     GetY() + PadBottom,
-                     OriginX,
-                     OriginY,
-                     GetWidth() - PadLeft - PadRight,
-                     GetHeight() - PadBottom - PadTop,
-                     ScaleX,
-                     ScaleY,
-                     Rotation );
+                          GetY() + PadBottom,
+                          OriginX,
+                          OriginY,
+                          GetWidth() - PadLeft - PadRight,
+                          GetHeight() - PadBottom - PadTop,
+                          ScaleX,
+                          ScaleY,
+                          Rotation );
     }
 }
 

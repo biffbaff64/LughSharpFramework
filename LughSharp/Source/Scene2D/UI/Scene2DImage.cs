@@ -49,7 +49,7 @@ public class Scene2DImage : Widget
     /// <summary>
     /// The alignment of the image within the widget.
     /// </summary>
-    public Align Alignment
+    public int Alignment
     {
         get;
         set
@@ -127,7 +127,7 @@ public class Scene2DImage : Widget
     /// <param name="drawable"> The drawable to use for the image. </param>
     /// <param name="scaling"> The scaling mode to use for the image. </param>
     /// <param name="align"> The alignment to use for the image. Defaults to <see cref="Align.Center"/>. </param>
-    public Scene2DImage( ISceneDrawable? drawable, Scaling scaling, Align align = Align.Center )
+    public Scene2DImage( ISceneDrawable? drawable, Scaling scaling, int align = Align.Center )
     {
         SetDrawable( drawable );
 

@@ -16,8 +16,7 @@
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <!-- Single framework: clear the multi-target list inherited from Directory.Build.props. -->
-        <TargetFrameworks></TargetFrameworks>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFrameworks>net10.0</TargetFrameworks>
         <IsPackable>false</IsPackable>
         <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
         <RootNamespace>LughSharp.SmokeTest</RootNamespace>

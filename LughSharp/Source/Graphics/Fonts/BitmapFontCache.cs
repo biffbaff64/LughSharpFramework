@@ -797,13 +797,13 @@ public class BitmapFontCache : IDisposable
 
     /// <summary>
     /// Clears any cached glyphs and adds glyphs for the specified text.
-    /// <see cref="AddText(string, float, float, int, int, float, Align, bool, string)"/>
+    /// <see cref="AddText(string, float, float, int, int, float, int, bool, string)"/>
     /// </summary>
     public GlyphLayout SetText( string str,
                                 float x,
                                 float y,
                                 float targetWidth = 0,
-                                Align halign = Align.Left,
+                                int halign = Align.Left,
                                 bool wrap = false )
     {
         Clear();
@@ -813,7 +813,7 @@ public class BitmapFontCache : IDisposable
 
     /// <summary>
     /// Clears any cached glyphs and adds glyphs for the specified text.
-    /// <see cref="AddText(string, float, float, int, int, float, Align, bool, string)"/>
+    /// <see cref="AddText(string, float, float, int, int, float, int, bool, string)"/>
     /// </summary>
     public GlyphLayout SetText( string str,
                                 float x,
@@ -821,7 +821,7 @@ public class BitmapFontCache : IDisposable
                                 int start,
                                 int end,
                                 float targetWidth = 0,
-                                Align halign = Align.Left,
+                                int halign = Align.Left,
                                 bool wrap = false,
                                 string? truncate = null )
     {
@@ -832,7 +832,7 @@ public class BitmapFontCache : IDisposable
 
     /// <summary>
     /// Clears any cached glyphs and adds glyphs for the specified text.
-    /// <see cref="AddText(string, float, float, int, int, float, Align, bool, string)"/>
+    /// <see cref="AddText(string, float, float, int, int, float, int, bool, string)"/>
     /// </summary>
     public void SetText( GlyphLayout layout, float x, float y )
     {
@@ -849,7 +849,7 @@ public class BitmapFontCache : IDisposable
                                 float x,
                                 float y,
                                 float targetWidth = 0,
-                                Align halign = Align.Left,
+                                int halign = Align.Left,
                                 bool wrap = false )
     {
         return AddText( str, x, y, 0, str.Length, targetWidth, halign, wrap );
@@ -882,7 +882,7 @@ public class BitmapFontCache : IDisposable
                                 int start,
                                 int end,
                                 float targetWidth = 0,
-                                Align halign = Align.Left,
+                                int halign = Align.Left,
                                 bool wrap = false,
                                 string? truncate = null )
     {

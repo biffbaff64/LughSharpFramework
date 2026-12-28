@@ -34,10 +34,10 @@ public sealed class MoveToAction : TemporalAction
     public float StartY    { get; set; }
     public float EndX      { get; set; }
     public float EndY      { get; set; }
-    public Align Alignment { get; set; } = Align.BottomLeft;
+    public int   Alignment { get; set; } = Align.BottomLeft;
 
     // ========================================================================
-    
+
     protected override void BeginAction()
     {
         StartX = Target!.GetX( Alignment );
@@ -90,7 +90,7 @@ public sealed class MoveToAction : TemporalAction
         EndY = y;
     }
 
-    public void SetPosition( float x, float y, Align alignment )
+    public void SetPosition( float x, float y, int alignment )
     {
         EndX      = x;
         EndY      = y;
@@ -100,4 +100,3 @@ public sealed class MoveToAction : TemporalAction
 
 // ============================================================================
 // ============================================================================
-

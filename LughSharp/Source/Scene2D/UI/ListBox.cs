@@ -51,7 +51,7 @@ public class ListBox< T > : Widget, IStyleable< ListBoxStyle > where T : notnull
     public ArraySelection< T > Selection    { get; set; }
     public List< T >           Items        { get; set; } = [ ];
     public float               ItemHeight   { get; set; }
-    public Align               Alignment    { get; set; } = Align.Left;
+    public int                 Alignment    { get; set; } = Align.Left;
     public bool                TypeToSelect { get; set; }
 
     // ========================================================================
@@ -155,7 +155,7 @@ public class ListBox< T > : Widget, IStyleable< ListBoxStyle > where T : notnull
 
         ItemHeight =  font.GetCapHeight() - ( font.GetDescent() * 2 );
         ItemHeight += selectedDrawable.TopHeight + selectedDrawable.BottomHeight;
-        
+
         TraceLog.Debug( $"ItemHeight: {ItemHeight:F2}" );
 
         _prefWidth = 0;

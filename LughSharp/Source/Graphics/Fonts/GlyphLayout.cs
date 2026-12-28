@@ -60,7 +60,7 @@ public class GlyphLayout : IResetable, IPoolable
     /// Each run has the glyphs for a line of text.
     /// <para>
     /// Runs are pooled, so references should not be kept past the next call to
-    /// <see cref="SetText(BitmapFont, string, int, int, Color, float, Align, bool, string)"/>
+    /// <see cref="SetText(BitmapFont, string, int, int, Color, float, int, bool, string)"/>
     /// or <see cref="Reset()"/>.
     /// </para>
     /// </summary>
@@ -134,7 +134,7 @@ public class GlyphLayout : IResetable, IPoolable
     /// Horizontal alignment of the text, see also <see cref="Align"/>.
     /// </param>
     /// <param name="wrap"></param>
-    public GlyphLayout( BitmapFont font, string str, Color color, float targetWidth, Align halign, bool wrap )
+    public GlyphLayout( BitmapFont font, string str, Color color, float targetWidth, int halign, bool wrap )
     {
         _glyphRunPool = _poolsMap.Get< GlyphRun >( () => new GlyphRun() );
         SetText( font, str, color, targetWidth, halign, wrap );
@@ -174,7 +174,7 @@ public class GlyphLayout : IResetable, IPoolable
                         int end,
                         Color color,
                         float targetWidth,
-                        Align halign,
+                        int halign,
                         bool wrap,
                         string truncate )
     {
@@ -183,7 +183,7 @@ public class GlyphLayout : IResetable, IPoolable
     }
 
     /// <summary>
-    /// Calls <see cref="SetText(BitmapFont,string,int,int,Color,float,Align,bool,string?)"/>
+    /// Calls <see cref="SetText(BitmapFont,string,int,int,Color,float,int,bool,string?)"/>
     /// with the whole string, the font's current color, and with no alignment or wrapping.
     /// </summary>
     /// <param name="font"> The font to use. </param>
@@ -194,7 +194,7 @@ public class GlyphLayout : IResetable, IPoolable
     }
 
     /// <summary>
-    /// Calls <see cref="SetText(BitmapFont,string,int,int,Color,float,Align,bool,string?)"/>
+    /// Calls <see cref="SetText(BitmapFont,string,int,int,Color,float,int,bool,string?)"/>
     /// with the whole string and no truncation.
     /// </summary>
     /// <param name="font"> The font to use. </param>
@@ -212,7 +212,7 @@ public class GlyphLayout : IResetable, IPoolable
     /// Horizontal alignment of the text, see also <see cref="Align"/>.
     /// </param>
     /// <param name="wrap"></param>
-    public void SetText( BitmapFont font, string str, Color color, float targetWidth, Align halign, bool wrap )
+    public void SetText( BitmapFont font, string str, Color color, float targetWidth, int halign, bool wrap )
     {
         SetText( font, str, 0, str.Length, color, targetWidth, halign, wrap, null );
     }
@@ -247,7 +247,7 @@ public class GlyphLayout : IResetable, IPoolable
     /// not null.
     /// </param>
     public void SetText( BitmapFont? font, string str, int start, int end, Color color,
-                         float targetWidth, Align halign, bool wrap, string? truncate )
+                         float targetWidth, int halign, bool wrap, string? truncate )
     {
         Guard.Against.Null( font );
 
@@ -577,7 +577,7 @@ public class GlyphLayout : IResetable, IPoolable
     private void FinalizeRun( BitmapFontData fontData,
                               float y,
                               float targetWidth,
-                              Align halign,
+                              int halign,
                               bool markupEnabled )
     {
         Height = fontData.CapHeight + Math.Abs( y );
@@ -638,7 +638,7 @@ public class GlyphLayout : IResetable, IPoolable
     /// Align runs to center or right of targetWidth. Requires run.width of runs
     /// to be already set
     /// </summary>
-    private void AlignRuns( float targetWidth, Align halign )
+    private void AlignRuns( float targetWidth, int halign )
     {
         if ( ( halign & Align.Left ) == 0 )
         {

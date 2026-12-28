@@ -31,7 +31,8 @@ namespace LughSharp.Source.Utils;
 [PublicAPI]
 public class AsyncExecutor : IDisposable
 {
-    // A mechanism to limit the number of concurrent tasks (the maxConcurrent property)
+    // A mechanism to limit the number of concurrent tasks
+    // ( the maxConcurrent property )
     private readonly SemaphoreSlim _semaphore;
 
     private bool _isDisposed;

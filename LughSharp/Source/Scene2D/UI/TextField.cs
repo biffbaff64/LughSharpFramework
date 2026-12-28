@@ -85,7 +85,7 @@ public class TextField : Widget, IStyleable< TextFieldStyle >
 
     // ========================================================================
 
-    private readonly Align                _textAlign = Align.Left;
+    private readonly int                  _textAlign = Align.Left;
     private readonly Vector2              _tmp1      = new();
     private readonly Vector2              _tmp2      = new();
     private readonly Vector2              _tmp3      = new();
@@ -1078,7 +1078,7 @@ public class TextField : Widget, IStyleable< TextFieldStyle >
         {
             return text;
         }
-        
+
         return to.Substring( 0, position ) + text + to.Substring( position, to.Length - position );
     }
 

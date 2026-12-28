@@ -29,6 +29,7 @@ namespace LughSharp.Source.Input.Mobile;
 /// (tap, long press, fling, pan, zoom, pinch) and hands them to a
 /// <see cref="IGestureListener"/>.
 /// </summary>
+/// <remarks> Only the first two pointers (indices 0 and 1) are processed. </remarks>
 [PublicAPI]
 public class GestureDetector : InputAdapter
 {
@@ -39,7 +40,6 @@ public class GestureDetector : InputAdapter
     private readonly Vector2          _pointer2        = new();
     private readonly VelocityTracker  _velocityTracker = new();
 
-    private CancellationToken        _longPressCancellationToken;
     private CancellationTokenSource? _longPressTokenSource;
 
     private bool  _inTapRectangle;
@@ -50,7 +50,6 @@ public class GestureDetector : InputAdapter
     private float _lastTapY;
     private bool  _longPressFired;
     private float _longPressSeconds;
-    private Task? _longPressTask;
     private long  _maxFlingDelay;
     private bool  _panning;
     private bool  _pinching;
@@ -68,31 +67,31 @@ public class GestureDetector : InputAdapter
     /// Creates a new GestureDetector with default values: halfTapSquareSize=20,
     /// tapCountInterval=0.4f, longPressDuration=1.1f, maxFlingDelay=int.MaxValue.
     /// </summary>
+    /// <param name="listener"> The listener which receives the detected gestures. </param>
     public GestureDetector( IGestureListener listener )
         : this( 20, 0.4f, 1.1f, int.MaxValue, listener )
     {
     }
 
     /// <summary>
-    /// Constructor.
+    /// Creates a new GestureDetector with a square tap area.
     /// </summary>
     /// <param name="halfTapSquareSize">
-    /// half width in pixels of the square around an initial touch event, see
+    /// Half width in pixels of the square around an initial touch event, see
     /// <see cref="IGestureListener.Tap(float, float, int, int)"/>.
     /// </param>
     /// <param name="tapCountInterval">
-    /// time in seconds that must pass for two touch down/up sequences to
-    /// be detected as consecutive taps.
+    /// Maximum time in seconds between two taps for them to be counted as consecutive.
     /// </param>
     /// <param name="longPressDuration">
-    /// time in seconds that must pass for the detector to fire a
-    /// <see cref="IGestureListener.LongPress(float, float)"/> event.
+    /// Time in seconds that the pointer must be held down to trigger
+    /// <see cref="IGestureListener.LongPress(float, float)"/>.
     /// </param>
     /// <param name="maxFlingDelay">
-    /// no fling event is fired when the time in seconds the finger was dragged is
-    /// larger than this, see <see cref="IGestureListener.Fling(float, float, int)"/>
+    /// No fling is reported if more than this many seconds have passed since touch
+    /// down, see <see cref="IGestureListener.Fling(float, float, int)"/>.
     /// </param>
-    /// <param name="listener"></param>
+    /// <param name="listener"> The listener which receives the detected gestures. </param>
     public GestureDetector( float halfTapSquareSize,
                             float tapCountInterval,
                             float longPressDuration,
@@ -111,29 +110,29 @@ public class GestureDetector : InputAdapter
     }
 
     /// <summary>
-    /// Constructor.
+    /// Creates a new GestureDetector with a rectangular tap area.
     /// </summary>
     /// <param name="halfTapRectangleWidth">
-    /// half width in pixels of the rectangle around an initial touch event,
+    /// Half width in pixels of the rectangle around an initial touch event,
     /// see <see cref="IGestureListener.Tap(float, float, int, int)"/>.
     /// </param>
     /// <param name="halfTapRectangleHeight">
-    /// half height in pixels of the rectangle around an initial touch event,
+    /// Half height in pixels of the rectangle around an initial touch event,
     /// see <see cref="IGestureListener.Tap(float, float, int, int)"/>.
     /// </param>
     /// <param name="tapCountInterval">
-    /// time in seconds that must pass for two touch down/up sequences to be
-    /// detected as consecutive taps.
+    /// Maximum time in seconds between two taps for them to be counted as consecutive.
     /// </param>
     /// <param name="longPressDuration">
-    /// time in seconds that must pass for the detector to fire a
-    /// <see cref="IGestureListener.LongPress(float, float)"/> event.
+    /// Time in seconds that the pointer must be held down to trigger
+    /// <see cref="IGestureListener.LongPress(float, float)"/>.
     /// </param>
     /// <param name="maxFlingDelay">
-    /// no fling event is fired when the time in seconds the finger was dragged
-    /// is larger than this, see <see cref="IGestureListener.Fling(float, float, int)"/>
+    /// No fling is reported if more than this many seconds have passed since touch
+    /// down, see <see cref="IGestureListener.Fling(float, float, int)"/>.
     /// </param>
-    /// <param name="listener"></param>
+    /// <param name="listener"> The listener which receives the detected gestures. </param>
+    /// <exception cref="ArgumentException"> <paramref name="listener"/> is null. </exception>
     public GestureDetector( float halfTapRectangleWidth,
                             float halfTapRectangleHeight,
                             float tapCountInterval,
@@ -147,75 +146,72 @@ public class GestureDetector : InputAdapter
         _longPressSeconds     = longPressDuration;
         _maxFlingDelay        = ( long )( maxFlingDelay * 1000000000L );
         _listener             = listener ?? throw new ArgumentException( "listener cannot be null." );
-        _longPressTask        = null!;
-        _longPressTokenSource = null!;
     }
 
     /// <summary>
-    /// 
+    /// Cancels any pending long press and schedules a new one.
     /// </summary>
-    private async Task SetLongPressTask()
+    private void StartLongPressTask()
     {
-        _longPressTokenSource       ??= new CancellationTokenSource();
-        _longPressCancellationToken =   _longPressTokenSource.Token;
+        CancelLongPressTask();
 
-        _longPressTask = Task.Run
-            (
-             () =>
-             {
-                 if ( !_longPressFired )
-                 {
-                     _longPressFired = _listener.LongPress( _pointer1.X, _pointer1.Y );
-                 }
+        _longPressTokenSource = new CancellationTokenSource();
+        _                     = RunLongPressAsync( _longPressTokenSource.Token );
+    }
 
-                 if ( _longPressCancellationToken.IsCancellationRequested )
-                 {
-                     _longPressCancellationToken.ThrowIfCancellationRequested();
-                 }
-             },
-             _longPressCancellationToken
-            );
-
+    /// <summary>
+    /// Waits for the long press duration, then calls
+    /// <see cref="IGestureListener.LongPress"/> on the application's main loop.
+    /// </summary>
+    /// <param name="token"> Cancels the pending long press. </param>
+    private async Task RunLongPressAsync( CancellationToken token )
+    {
         try
         {
-            await _longPressTask;
+            await Task.Delay( TimeSpan.FromSeconds( _longPressSeconds ), token ).ConfigureAwait( false );
         }
         catch ( OperationCanceledException )
         {
-            // Ignore
+            return;
         }
-        finally
+
+        Engine.App.PostRunnable( () =>
         {
-            _longPressTokenSource.Dispose();
-            _longPressTokenSource = null;
-        }
+            // The touch may have ended while this was waiting to run.
+            if ( !token.IsCancellationRequested && !_longPressFired )
+            {
+                _longPressFired = _listener.LongPress( _pointer1.X, _pointer1.Y );
+            }
+        } );
     }
 
     /// <summary>
-    /// If _longPressTask is not null and is running, cancel it.
+    /// Cancels the pending long press, if there is one.
     /// </summary>
     private void CancelLongPressTask()
     {
-        if ( _longPressTask is { Status: TaskStatus.Running } )
-        {
-            _longPressTokenSource?.Cancel();
-        }
+        _longPressTokenSource?.Cancel();
+        _longPressTokenSource?.Dispose();
+        _longPressTokenSource = null;
     }
 
     /// <inheritdoc/>
     public override bool OnTouchDown( int screenX, int screenY, int ptrIndex, int button )
     {
-        return OnTouchDown( screenX, screenY, ptrIndex, button );
+        return OnTouchDown( ( float )screenX, ( float )screenY, ptrIndex, button );
     }
 
     /// <summary>
-    /// 
+    /// Processes a touch down, starting a possible tap, long press or pinch, and then
+    /// calls <see cref="IGestureListener.TouchDown"/>.
     /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="ptrIndex"></param>
-    /// <param name="button"></param>
-    /// <returns></returns>
+    /// <param name="x"> The X position of the touch. </param>
+    /// <param name="y"> The Y position of the touch. </param>
+    /// <param name="ptrIndex"> The pointer index. </param>
+    /// <param name="button"> The button pressed. </param>
+    /// <returns>
+    /// The listener's result, or <c>false</c> if <paramref name="ptrIndex"/> is above 1.
+    /// </returns>
     public bool OnTouchDown( float x, float y, int ptrIndex, int button )
     {
         if ( ptrIndex > 1 )
@@ -248,11 +244,7 @@ public class GestureDetector : InputAdapter
                 _tapRectangleCenterX = x;
                 _tapRectangleCenterY = y;
 
-                if ( _longPressTask?.Status != TaskStatus.Running ) //.IsScheduled() )
-                {
-//                    Timer.Schedule( _longPressTask, _longPressSeconds );
-                    SetLongPressTask().ConfigureAwait( false );
-                }
+                StartLongPressTask();
             }
         }
         else
@@ -273,16 +265,17 @@ public class GestureDetector : InputAdapter
     /// <inheritdoc/>
     public override bool OnTouchDragged( int screenX, int screenY, int ptrIndex )
     {
-        return OnTouchDragged( screenX, screenY, ptrIndex );
+        return OnTouchDragged( ( float )screenX, ( float )screenY, ptrIndex );
     }
 
     /// <summary>
-    /// 
+    /// Processes a drag, reporting pinch and zoom gestures while pinching, or a pan
+    /// once the pointer has left the tap rectangle.
     /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="ptrIndex"></param>
-    /// <returns></returns>
+    /// <param name="x"> The X position of the pointer. </param>
+    /// <param name="y"> The Y position of the pointer. </param>
+    /// <param name="ptrIndex"> The pointer index. </param>
+    /// <returns> <c>true</c> if the listener handled a resulting gesture. </returns>
     public bool OnTouchDragged( float x, float y, int ptrIndex )
     {
         if ( ptrIndex > 1 )
@@ -341,17 +334,17 @@ public class GestureDetector : InputAdapter
     /// <inheritdoc/>
     public override bool OnTouchUp( int screenX, int screenY, int ptrIndex, int button )
     {
-        return OnTouchUp( screenX, screenY, ptrIndex, button );
+        return OnTouchUp( ( float )screenX, ( float )screenY, ptrIndex, button );
     }
 
     /// <summary>
-    /// 
+    /// Processes a touch up, completing a tap, pinch, pan or fling.
     /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="ptrIndex"></param>
-    /// <param name="button"></param>
-    /// <returns></returns>
+    /// <param name="x"> The X position of the release. </param>
+    /// <param name="y"> The Y position of the release. </param>
+    /// <param name="ptrIndex"> The pointer index. </param>
+    /// <param name="button"> The button released. </param>
+    /// <returns> <c>true</c> if the listener handled a resulting gesture. </returns>
     public bool OnTouchUp( float x, float y, int ptrIndex, int button )
     {
         if ( ptrIndex > 1 )
@@ -464,9 +457,9 @@ public class GestureDetector : InputAdapter
     }
 
     /// <summary>
-    /// returns whether the user touched the screen for as much
-    /// or more than the given duration.
+    /// Returns whether the current touch has lasted longer than the given duration.
     /// </summary>
+    /// <param name="duration"> The duration in seconds. </param>
     public bool IsLongPressed( float duration )
     {
         if ( _touchDownTime == 0 )
@@ -478,19 +471,21 @@ public class GestureDetector : InputAdapter
     }
 
     /// <summary>
-    /// 
+    /// Returns whether the detector is currently in a panning state.
     /// </summary>
-    /// <returns></returns>
     public bool IsPanning()
     {
         return _panning;
     }
 
     /// <summary>
-    /// 
+    /// Cancels any pending long press and clears the touch down time, panning and tap rectangle states, and the velocity
+    /// tracker's last timestamp.
     /// </summary>
     public void Reset()
     {
+        CancelLongPressTask();
+
         _touchDownTime            = 0;
         _panning                  = false;
         _inTapRectangle           = false;
@@ -498,13 +493,12 @@ public class GestureDetector : InputAdapter
     }
 
     /// <summary>
-    /// 
+    /// Returns whether a point lies within the tap rectangle around a centre point.
     /// </summary>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="centerX"></param>
-    /// <param name="centerY"></param>
-    /// <returns></returns>
+    /// <param name="x"> The X position to test. </param>
+    /// <param name="y"> The Y position to test. </param>
+    /// <param name="centerX"> The X position of the centre. </param>
+    /// <param name="centerY"> The Y position of the centre. </param>
     private bool IsWithinTapRectangle( float x, float y, float centerX, float centerY )
     {
         return ( Math.Abs( x - centerX ) < _tapRectangleWidth )
@@ -520,19 +514,19 @@ public class GestureDetector : InputAdapter
     }
 
     /// <summary>
-    /// 
+    /// Sets the size of a square tap area.
     /// </summary>
-    /// <param name="halfTapSquareSize"></param>
+    /// <param name="halfTapSquareSize"> Half the width of the square. </param>
     public void SetTapSquareSize( float halfTapSquareSize )
     {
         SetTapRectangleSize( halfTapSquareSize, halfTapSquareSize );
     }
 
     /// <summary>
-    /// 
+    /// Sets the size of the tap rectangle.
     /// </summary>
-    /// <param name="halfTapRectangleWidth"></param>
-    /// <param name="halfTapRectangleHeight"></param>
+    /// <param name="halfTapRectangleWidth"> Half the width of the rectangle. </param>
+    /// <param name="halfTapRectangleHeight"> Half the height of the rectangle. </param>
     public void SetTapRectangleSize( float halfTapRectangleWidth, float halfTapRectangleHeight )
     {
         _tapRectangleWidth  = halfTapRectangleWidth;
@@ -540,27 +534,29 @@ public class GestureDetector : InputAdapter
     }
 
     /// <summary>
-    /// 
+    /// Sets the maximum time between consecutive taps.
     /// </summary>
-    /// <param name="tapCountInterval"></param>
+    /// <param name="tapCountInterval"> The interval in seconds. </param>
     public void SetTapCountInterval( float tapCountInterval )
     {
         _tapCountInterval = ( long )( tapCountInterval * 1000000000L );
     }
 
     /// <summary>
-    /// 
+    /// Sets the duration required for a long press.
     /// </summary>
-    /// <param name="longPressSeconds"></param>
+    /// <param name="longPressSeconds"> The duration in seconds. </param>
     public void SetLongPressSeconds( float longPressSeconds )
     {
         _longPressSeconds = longPressSeconds;
     }
 
     /// <summary>
-    /// 
+    /// Sets the maximum time after touch down in which a fling can be reported.
     /// </summary>
-    /// <param name="maxFlingDelay"></param>
+    /// <param name="maxFlingDelay">
+    /// The delay in <b>nanoseconds</b> (the constructors take seconds).
+    /// </param>
     public void SetMaxFlingDelay( long maxFlingDelay )
     {
         _maxFlingDelay = maxFlingDelay;
@@ -572,63 +568,66 @@ public class GestureDetector : InputAdapter
     /// <summary>
     /// Register an instance of this class with a <see cref="GestureDetector"/> to receive
     /// gestures such as taps, long presses, flings, panning or pinch zooming. Each method
-    /// returns a bool indicating if the event should be handed to the next listener (false
-    /// to hand it to the next listener, true otherwise).
+    /// returning a bool should return <c>true</c> if the event was handled, or <c>false</c>
+    /// to let it be handed to the next input processor.
     /// </summary>
     [PublicAPI]
     public interface IGestureListener
     {
         /// <summary>
-        /// 
+        /// Called when a pointer touches down.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <param name="pointerId"></param>
-        /// <param name="button"></param>
-        /// <returns></returns>
+        /// <param name="x"> The X position of the touch. </param>
+        /// <param name="y"> The Y position of the touch. </param>
+        /// <param name="pointerId"> The pointer index. </param>
+        /// <param name="button"> The button pressed. </param>
         bool TouchDown( float x, float y, int pointerId, int button );
 
         /// <summary>
-        /// Called when a tap occured. A tap happens if a touch went down on the
+        /// Called when a tap occurred. A tap happens if a touch went down on the
         /// screen and was lifted again without moving outside of the tap square.
         /// The tap square is a rectangular area around the initial touch position
         /// as specified on construction time of the <see cref="GestureDetector"/>.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <param name="count"> the number of taps. </param>
-        /// <param name="button"></param>
+        /// <param name="x"> The X position of the tap. </param>
+        /// <param name="y"> The Y position of the tap. </param>
+        /// <param name="count"> The number of consecutive taps. </param>
+        /// <param name="button"> The button used to tap. </param>
         bool Tap( float x, float y, int count, int button );
 
         /// <summary>
-        /// 
+        /// Called when a long press is detected. Returning <c>true</c> suppresses
+        /// further drag, tap, pan and fling handling for the touch.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <returns></returns>
+        /// <param name="x"> The X position of the press. </param>
+        /// <param name="y"> The Y position of the press. </param>
         bool LongPress( float x, float y );
 
         /// <summary>
         /// Called when the user dragged a finger over the screen and lifted it.
         /// Reports the last known velocity of the finger in pixels per second.
         /// </summary>
-        /// <param name="velocityX"> velocity on x in seconds </param>
-        /// <param name="velocityY"> velocity on y in seconds </param>
-        /// <param name="button"></param>
+        /// <param name="velocityX"> Velocity on x in pixels per second. </param>
+        /// <param name="velocityY"> Velocity on y in pixels per second. </param>
+        /// <param name="button"> The button used to fling. </param>
         bool Fling( float velocityX, float velocityY, int button );
 
         /// <summary>
         /// Called when the user drags a finger over the screen.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <param name="deltaX"> the difference in pixels to the last drag event on x. </param>
-        /// <param name="deltaY"> the difference in pixels to the last drag event on y. </param>
+        /// <param name="x"> The current X position. </param>
+        /// <param name="y"> The current Y position. </param>
+        /// <param name="deltaX"> The difference in pixels to the last drag event on x. </param>
+        /// <param name="deltaY"> The difference in pixels to the last drag event on y. </param>
         bool Pan( float x, float y, float deltaX, float deltaY );
 
         /// <summary>
         /// Called when no longer panning.
         /// </summary>
+        /// <param name="x"> The final X position. </param>
+        /// <param name="y"> The final Y position. </param>
+        /// <param name="pointerId"> The pointer index. </param>
+        /// <param name="button"> The button released. </param>
         bool PanStop( float x, float y, int pointerId, int button );
 
         /// <summary>
@@ -636,19 +635,19 @@ public class GestureDetector : InputAdapter
         /// distance is the distance in pixels when the gesture started.
         /// </summary>
         /// <param name="initialDistance">
-        /// distance between fingers when the gesture started.
+        /// Distance between fingers when the gesture started.
         /// </param>
-        /// <param name="distance"> current distance between fingers. </param>
+        /// <param name="distance"> Current distance between fingers. </param>
         bool Zoom( float initialDistance, float distance );
 
         /// <summary>
         /// Called when a user performs a pinch zoom gesture. Reports the initial
         /// positions of the two involved fingers and their current positions.
         /// </summary>
-        /// <param name="initialPointer1"> </param>
-        /// <param name="initialPointer2"> </param>
-        /// <param name="pointer1"> </param>
-        /// <param name="pointer2">  </param>
+        /// <param name="initialPointer1"> Starting position of the first finger. </param>
+        /// <param name="initialPointer2"> Starting position of the second finger. </param>
+        /// <param name="pointer1"> Current position of the first finger. </param>
+        /// <param name="pointer2"> Current position of the second finger. </param>
         bool Pinch( Vector2 initialPointer1, Vector2 initialPointer2, Vector2 pointer1, Vector2 pointer2 );
 
         /// <summary>
@@ -661,55 +660,56 @@ public class GestureDetector : InputAdapter
     // ========================================================================
 
     /// <summary>
-    /// Derrive from this if you only want to implement a subset of <see cref="IGestureListener"/>.
+    /// A do-nothing implementation of <see cref="IGestureListener"/>, in which every
+    /// method returning a bool returns <c>false</c>.
     /// </summary>
     [PublicAPI]
     public class GestureAdapter : IGestureListener
     {
         /// <inheritdoc/>
-        public bool TouchDown( float x, float y, int pointerId, int button )
+        public virtual bool TouchDown( float x, float y, int pointerId, int button )
         {
             return false;
         }
 
         /// <inheritdoc/>
-        public bool Tap( float x, float y, int count, int button )
+        public virtual bool Tap( float x, float y, int count, int button )
         {
             return false;
         }
 
         /// <inheritdoc/>
-        public bool LongPress( float x, float y )
+        public virtual bool LongPress( float x, float y )
         {
             return false;
         }
 
         /// <inheritdoc/>
-        public bool Fling( float velocityX, float velocityY, int button )
+        public virtual bool Fling( float velocityX, float velocityY, int button )
         {
             return false;
         }
 
         /// <inheritdoc/>
-        public bool Pan( float x, float y, float deltaX, float deltaY )
+        public virtual bool Pan( float x, float y, float deltaX, float deltaY )
         {
             return false;
         }
 
         /// <inheritdoc/>
-        public bool PanStop( float x, float y, int pointerId, int button )
+        public virtual bool PanStop( float x, float y, int pointerId, int button )
         {
             return false;
         }
 
         /// <inheritdoc/>
-        public bool Zoom( float initialDistance, float distance )
+        public virtual bool Zoom( float initialDistance, float distance )
         {
             return false;
         }
 
         /// <inheritdoc/>
-        public bool Pinch( Vector2 initialPointer1,
+        public virtual bool Pinch( Vector2 initialPointer1,
                            Vector2 initialPointer2,
                            Vector2 pointer1,
                            Vector2 pointer2 )
@@ -718,7 +718,7 @@ public class GestureDetector : InputAdapter
         }
 
         /// <inheritdoc/>
-        public void PinchStop()
+        public virtual void PinchStop()
         {
         }
     }
@@ -727,14 +727,19 @@ public class GestureDetector : InputAdapter
     // ========================================================================
 
     /// <summary>
-    /// 
+    /// Tracks pointer movement and calculates velocity from the most recent samples.
     /// </summary>
     [PublicAPI]
     public class VelocityTracker
     {
-        public float DeltaX   { get; set; }
-        public float DeltaY   { get; set; }
-        public long  LastTime { get; set; }
+        /// <summary> X movement between the last two positions. </summary>
+        public float DeltaX { get; set; }
+
+        /// <summary> Y movement between the last two positions. </summary>
+        public float DeltaY { get; set; }
+
+        /// <summary> Timestamp in nanoseconds of the last start or update. </summary>
+        public long LastTime { get; set; }
 
         // ====================================================================
 
@@ -749,7 +754,7 @@ public class GestureDetector : InputAdapter
         // ====================================================================
 
         /// <summary>
-        /// 
+        /// Creates a tracker which averages over up to 10 samples.
         /// </summary>
         public VelocityTracker()
         {
@@ -761,11 +766,11 @@ public class GestureDetector : InputAdapter
         }
 
         /// <summary>
-        /// 
+        /// Clears all samples and begins tracking from the given position.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <param name="timeStamp"></param>
+        /// <param name="x"> The starting X position. </param>
+        /// <param name="y"> The starting Y position. </param>
+        /// <param name="timeStamp"> The starting time in nanoseconds. </param>
         public void Start( float x, float y, long timeStamp )
         {
             _lastX      = x;
@@ -785,11 +790,11 @@ public class GestureDetector : InputAdapter
         }
 
         /// <summary>
-        /// 
+        /// Records a new position sample.
         /// </summary>
-        /// <param name="x"></param>
-        /// <param name="y"></param>
-        /// <param name="currTime"></param>
+        /// <param name="x"> The current X position. </param>
+        /// <param name="y"> The current Y position. </param>
+        /// <param name="currTime"> The current time in nanoseconds. </param>
         public void Update( float x, float y, long currTime )
         {
             DeltaX = x - _lastX;
@@ -810,9 +815,9 @@ public class GestureDetector : InputAdapter
         }
 
         /// <summary>
-        /// 
+        /// Gets the average X velocity, in units per second.
         /// </summary>
-        /// <returns></returns>
+        /// <returns> The velocity, or 0 if the average sample time is zero. </returns>
         public float GetVelocityX()
         {
             float meanX    = GetAverage( _meanX, _numSamples );
@@ -827,9 +832,9 @@ public class GestureDetector : InputAdapter
         }
 
         /// <summary>
-        /// 
+        /// Gets the average Y velocity, in units per second.
         /// </summary>
-        /// <returns></returns>
+        /// <returns> The velocity, or 0 if the average sample time is zero. </returns>
         public float GetVelocityY()
         {
             float meanY    = GetAverage( _meanY, _numSamples );
@@ -844,11 +849,11 @@ public class GestureDetector : InputAdapter
         }
 
         /// <summary>
-        /// 
+        /// Averages the recorded values.
         /// </summary>
-        /// <param name="values"></param>
-        /// <param name="numSamples"></param>
-        /// <returns></returns>
+        /// <param name="values"> The sample buffer. </param>
+        /// <param name="numSamples"> The number of samples recorded. </param>
+        /// <returns> The average, or NaN if there are no samples. </returns>
         private float GetAverage( float[] values, int numSamples )
         {
             numSamples = Math.Min( _sampleSize, numSamples );
@@ -863,11 +868,11 @@ public class GestureDetector : InputAdapter
         }
 
         /// <summary>
-        /// 
+        /// Averages the recorded values using integer division.
         /// </summary>
-        /// <param name="values"></param>
-        /// <param name="numSamples"></param>
-        /// <returns></returns>
+        /// <param name="values"> The sample buffer. </param>
+        /// <param name="numSamples"> The number of samples recorded. </param>
+        /// <returns> The average, or 0 if there are no samples. </returns>
         private long GetAverage( long[] values, int numSamples )
         {
             numSamples = Math.Min( _sampleSize, numSamples );
@@ -887,11 +892,11 @@ public class GestureDetector : InputAdapter
         }
 
         /// <summary>
-        /// 
+        /// Sums the recorded values.
         /// </summary>
-        /// <param name="values"></param>
-        /// <param name="numSamples"></param>
-        /// <returns></returns>
+        /// <param name="values"> The sample buffer. </param>
+        /// <param name="numSamples"> The number of samples recorded. </param>
+        /// <returns> The sum, or 0 if there are no samples. </returns>
         private float GetSum( float[] values, int numSamples )
         {
             numSamples = Math.Min( _sampleSize, numSamples );

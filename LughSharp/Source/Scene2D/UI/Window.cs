@@ -52,16 +52,16 @@ public class Window : Table, IStyleable< WindowStyle >
 
     // ========================================================================
 
-    protected bool  Dragging        { get; set; }
-    protected bool  KeepWithinStage { get; set; } = true;
-    protected Align Edge            { get; set; }
+    protected bool Dragging        { get; set; }
+    protected bool KeepWithinStage { get; set; } = true;
+    protected int  Edge            { get; set; }
 
     // ========================================================================
 
     private const string DefaultWindowTitle = "LughWindow";
     private const int    DefaultWidth       = 150;
     private const int    DefaultHeight      = 150;
-    private const Align  Move               = Align.Special;
+    private const int    Move               = Align.None;
 
     private static readonly Vector2     _tmpPosition = new();
     private static readonly Vector2     _tmpSize     = new();

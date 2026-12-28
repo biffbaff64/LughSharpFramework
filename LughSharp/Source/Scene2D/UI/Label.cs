@@ -36,8 +36,8 @@ namespace LughSharp.Source.Scene2D.UI;
 [ActorDefinition( Role = "UI" )]
 public class Label : Widget, IStyleable< LabelStyle >, IDisposable
 {
-    public Align       LabelAlignment { get; set; } = Align.Left;
-    public Align       LineAlignment  { get; set; } = Align.Left;
+    public int         LabelAlignment { get; set; } = Align.Left;
+    public int         LineAlignment  { get; set; } = Align.Left;
     public GlyphLayout GlyphLayout    { get; set; } = new();
 
     // ========================================================================
@@ -620,7 +620,7 @@ public class Label : Widget, IStyleable< LabelStyle >, IDisposable
     /// of text horizontally (default is left).
     /// </param>
     /// <see cref="Align"/>
-    public void SetAlignment( Align alignment )
+    public void SetAlignment( int alignment )
     {
         SetAlignment( alignment, alignment );
     }
@@ -631,7 +631,7 @@ public class Label : Widget, IStyleable< LabelStyle >, IDisposable
     /// <param name="labelAlign"> Aligns all the text within the label (default left center). </param>
     /// <param name="lineAlign"> Aligns each line of text horizontally (default left). </param>
     /// See also <see cref="Align "/>
-    public void SetAlignment( Align labelAlign, Align lineAlign )
+    public void SetAlignment( int labelAlign, int lineAlign )
     {
         LabelAlignment = labelAlign;
 

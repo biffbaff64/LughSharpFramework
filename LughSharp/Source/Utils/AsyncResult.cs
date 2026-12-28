@@ -90,9 +90,9 @@ public class AsyncResult< T >
             throw new LughRuntimeException( ex );
         }
 
-        // In C#, if a thread is interrupted/canceled while blocking on .Result, a TaskCanceledException
-        // (or OperationCanceledException) is usually wrapped inside the AggregateException,
-        // which is handled above.
+        // In C#, if a thread is interrupted/canceled while blocking on .Result, a
+        // TaskCanceledException (or OperationCanceledException) is usually wrapped
+        // inside the AggregateException, which is handled above.
     }
 }
 

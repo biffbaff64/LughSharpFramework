@@ -859,7 +859,7 @@ public class Actor : IComparable< Actor >
     /// Sets the position using the specified <see cref="Align"/> alignment.
     /// Note this may set the position to non-integer coordinates.
     /// </summary>
-    public Actor SetPosition( float x, float y, Align alignment )
+    public Actor SetPosition( float x, float y, int alignment )
     {
         if ( ( alignment & Align.Right ) != 0 )
         {
@@ -964,7 +964,7 @@ public class Actor : IComparable< Actor >
     /// <summary>
     /// Returns the X position of the specified <see cref="Align"/>.
     /// </summary>
-    public virtual float GetX( Align alignment )
+    public virtual float GetX( int alignment )
     {
         float x = _x;
 
@@ -993,7 +993,7 @@ public class Actor : IComparable< Actor >
     /// Sets the x position using the specified <see cref="Align"/>.
     /// Note this may set the position to non-integer coordinates.
     /// </summary>
-    public virtual void SetXWithAlignment( float x, Align alignment )
+    public virtual void SetXWithAlignment( float x, int alignment )
     {
         if ( ( alignment & Align.Right ) != 0 )
         {
@@ -1022,7 +1022,7 @@ public class Actor : IComparable< Actor >
     /// <summary>
     /// Returns the Y position of the specified <see cref="Align"/>.
     /// </summary>
-    public virtual float GetY( Align alignment )
+    public virtual float GetY( int alignment )
     {
         float y = _y;
 
@@ -1052,7 +1052,7 @@ public class Actor : IComparable< Actor >
     /// Note this may set the position to non-integer
     /// coordinates.
     /// </summary>
-    public virtual void SetYWithAlignment( float y, Align alignment )
+    public virtual void SetYWithAlignment( float y, int alignment )
     {
         if ( ( alignment & Align.Top ) != 0 )
         {
@@ -1206,7 +1206,7 @@ public class Actor : IComparable< Actor >
     /// <summary>
     /// Sets the origin position to the specified <see cref="Align"/> alignment.
     /// </summary>
-    public virtual void SetOrigin( Align alignment )
+    public virtual void SetOrigin( int alignment )
     {
         if ( ( alignment & Align.Left ) != 0 )
         {

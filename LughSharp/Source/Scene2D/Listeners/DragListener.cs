@@ -146,32 +146,35 @@ public class DragListener : InputListener
     }
 
     /// <summary>
+    /// Called when a drag event begins.
     /// </summary>
-    /// <param name="ev"></param>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="pointerId"></param>
-    public virtual void DragStart( InputEvent ev, float x, float y, int pointerId )
+    /// <param name="ev">The input event containing information about the drag event..</param>
+    /// <param name="x"> The x-coordinate of the drag event origin. </param>
+    /// <param name="y"> The y-coordinate of the drag event origin. </param>
+    /// <param name="ptr"> The pointer index of the event.</param>
+    public virtual void DragStart( InputEvent ev, float x, float y, int ptr )
     {
     }
 
     /// <summary>
+    /// Called during the drag event.
     /// </summary>
-    /// <param name="ev"></param>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="pointerId"></param>
-    public virtual void Drag( InputEvent ev, float x, float y, int pointerId )
+    /// <param name="ev">The input event containing information about the drag event..</param>
+    /// <param name="x"> The current x-coordinate of the touch event. </param>
+    /// <param name="y"> The current y-coordinate of the touch event </param>
+    /// <param name="ptr"> The pointer index of the event.</param>
+    public virtual void Drag( InputEvent ev, float x, float y, int ptr )
     {
     }
 
     /// <summary>
+    /// Called when the drag event ends.
     /// </summary>
-    /// <param name="ev"></param>
-    /// <param name="x"></param>
-    /// <param name="y"></param>
-    /// <param name="pointerId"></param>
-    public virtual void DragStop( InputEvent ev, float x, float y, int pointerId )
+    /// <param name="ev">The input event containing information about the drag event..</param>
+    /// <param name="x"> The current x-coordinate of the touch event. </param>
+    /// <param name="y"> The current y-coordinate of the touch event </param>
+    /// <param name="ptr"> The pointer index of the event.</param>
+    public virtual void DragStop( InputEvent ev, float x, float y, int ptr )
     {
     }
 

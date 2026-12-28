@@ -573,13 +573,13 @@ public class BitmapFont
 
     /// <summary>
     /// Draws text at the specified position.
-    /// </summary>
+    /// </summary>i8o
     public GlyphLayout Draw( IBatch batch,
                              string str,
                              float x,
                              float y,
                              int targetWidth,
-                             Align halign = Align.Left,
+                             int halign = Align.Left,
                              bool wrap = false )
     {
         Guard.Against.Null( Cache );
@@ -603,7 +603,7 @@ public class BitmapFont
                              int start,
                              int end,
                              float targetWidth,
-                             Align halign,
+                             int halign,
                              bool wrap )
     {
         Guard.Against.Null( Cache );
@@ -627,7 +627,7 @@ public class BitmapFont
                              int start,
                              int end,
                              float targetWidth,
-                             Align halign,
+                             int halign,
                              bool wrap,
                              string truncate )
     {
