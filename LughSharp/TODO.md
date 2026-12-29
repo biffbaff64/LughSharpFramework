@@ -624,8 +624,8 @@ LUGHSHARP/SOURCE/INPUT/CONTROLLERS
       ----   ----   ------
     - DONE - DONE - DONE - ControllerAdapter
     - DONE - DONE - DONE - ControllerManagerAdapter
-    - IP   - IP   - DONE - Controllers
-    - DONE - DONE - DONE - ControlType
+    - DONE - DONE - DONE - Controllers
+    - DONE - DONE - DONE - ControllerType
     - DONE - DONE - DONE - IController
     - DONE - DONE - DONE - IControllerListener
     - DONE - DONE - DONE - IControllerManager
@@ -636,14 +636,17 @@ LUGHSHARP/SOURCE/INPUT/CONTROLLERS/MAPPINGS
 
       CODE   DOCU   FOOTER
       ----   ----   ------
-    -      -      -      - 
-    -      -      -      - 
-    -      -      -      - 
+    - DONE - DONE - DONE - DefaultControllerMap
+    - DONE - DONE - DONE - IControlMapData
+    - DONE - DONE - DONE - Qumox3507Pad
+    - DONE - DONE - DONE - ShanwanPS3PCWiredPad
+    - DONE - DONE - DONE - USBControllerPad
+    - DONE - DONE - DONE - XBox360Pad
 
 LUGHSHARP/SOURCE/INPUT/MOBILE
 -----------------------------
 
-      CODE   DOCU   FOOTER
+                  CODE   DOCU   FOOTER
       ----   ----   ------
     - DONE - DONE - DONE - GestureDetector
     -      -      - DONE - RemoteInput
@@ -976,9 +979,9 @@ LUGHSHARP/SOURCE/SCENE2D/ACTIONS
     - DONE - DONE - DONE - CountdownEventAction
     - DONE - DONE - DONE - DelayAction
     - DONE - DONE - DONE - DelegateAction
-    - IP   - IP   - DONE - EventAction
-    - IP   - IP   - DONE - FloatAction
-    - IP   - IP   - DONE - IntegerAction
+    - DONE - DONE - DONE - EventAction
+    - DONE - DONE - DONE - FloatAction
+    - DONE - DONE - DONE - IntegerAction
     - IP   - IP   - DONE - LayoutAction
     - IP   - IP   - DONE - MoveByAction
     - IP   - IP   - DONE - MoveToAction
@@ -994,7 +997,7 @@ LUGHSHARP/SOURCE/SCENE2D/ACTIONS
     - IP   - IP   - DONE - ScaleByAction
     - IP   - IP   - DONE - ScaleToAction
     - IP   - IP   - DONE - SceneActions
-    - IP   - IP   - DONE - SequenceAction
+    - DONE - DONE - DONE - SequenceAction
     - DONE - DONE - DONE - SizeByAction
     - DONE - DONE - DONE - SizeToAction
     - DONE - DONE - DONE - TemporalAction
@@ -1137,13 +1140,13 @@ LUGHSHARP/SOURCE/UTILS
     - DONE - DONE - DONE - Align
     - DONE - DONE - DONE - AsyncExecutor
     - DONE - DONE - DONE - AsyncResult
-    - DONE - DONE - DONE - BaseClassFactory
     - DONE - DONE - DONE - BinaryHeap
     - DONE - DONE - DONE - Bits
     - DONE - DONE - DONE - BoundedValue
     - DONE - DONE - DONE - Buffer<T>
     - DONE - DONE - DONE - BufferUtils
     - DONE - DONE - DONE - ByteOrder
+    - DONE - DONE - DONE - ClassFactory
     - DONE - DONE - DONE - ComparableTimSort
     - DONE - DONE - DONE - DataOutput
     - DONE - DONE - DONE - DataUtils
@@ -1203,7 +1206,7 @@ LUGHSHARP/SOURCE/UTILS/JSON - POSSIBLY BEING SHELVED
 ---------------------------
 
     ///////////////////////////////////////////////
-    ALL JSON CLASSES NEED FULLY TESTING!!!
+    //// ALL JSON CLASSES NEED FULLY TESTING!! ////
     ///////////////////////////////////////////////
 
       CODE   DOCU   FOOTER

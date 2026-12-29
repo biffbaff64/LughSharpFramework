@@ -22,22 +22,42 @@
 // //  SOFTWARE.
 // // /////////////////////////////////////////////////////////////////////////////
 
-
-namespace LughSharp.Source.Input.Controllers;
+namespace LughSharp.Source.Input.Controllers.Mappings;
 
 /// <summary>
-/// An enumeration of the types of controls that a controller can have.
+/// Game Controller mappings for the Microsoft XBox360 Game Controller..
 /// </summary>
 [PublicAPI]
-public enum ControlType
+public class XBox360Pad : IControlMapData
 {
-    Button,
-    Axis,
-    Slider,
-    Pov,
-    Accelerometer
+    public const string Name = "XBox 360 Pad";
+
+    public const float MinRange         = -1.0f;
+    public const float MaxRange         = 1.0f;
+    public const float DeadZone         = 0.5f;
+    public const int   ButtonX          = 2;
+    public const int   ButtonY          = 3;
+    public const int   ButtonA          = 0;
+    public const int   ButtonB          = 1;
+    public const int   ButtonBack       = 6;
+    public const int   ButtonStart      = 7;
+    public const int   ButtonLb         = 4;
+    public const int   ButtonL3         = 8;
+    public const int   ButtonRb         = 5;
+    public const int   ButtonR3         = 9;
+    public const int   AxisLeftX        = 1; // -1 is left | +1 is right
+    public const int   AxisLeftY        = 0; // -1 is up | +1 is down
+    public const int   AxisRightX       = 3; // -1 is left | +1 is right
+    public const int   AxisRightY       = 2; // -1 is up | +1 is down
+    public const int   AxisLeftTrigger  = 4; // value 0 to 1f
+    public const int   AxisRightTrigger = 4; // value 0 to -1f
+    public const int   DpadUp           = 11;
+    public const int   DpadDown         = 12;
+    public const int   DpadLeft         = 13;
+    public const int   DpadRight        = 14;
+    public const int   LeftTrigger      = 4;
+    public const int   RightTrigger     = 4;
 }
 
 // ============================================================================
 // ============================================================================
-

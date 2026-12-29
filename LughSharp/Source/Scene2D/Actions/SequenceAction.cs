@@ -30,17 +30,17 @@ namespace LughSharp.Source.Scene2D.Actions;
 /// Executes a number of actions one at a time.
 /// </summary>
 [PublicAPI]
-public class SequenceAction : ParallelAction
+public class SequenceAction() : ParallelAction
 {
     private int _index;
 
     // ========================================================================
     
-    public SequenceAction()
-    {
-    }
-
-    public SequenceAction( params SceneAction[] actions )
+    /// <summary>
+    /// Creates a new SceneAction sequence from the provided action(s).
+    /// </summary>
+    /// <param name="actions"> A variable length list of SceneActions. </param>
+    public SequenceAction( params SceneAction[] actions ) : this()
     {
         foreach ( SceneAction action in actions )
         {

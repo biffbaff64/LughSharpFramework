@@ -180,13 +180,19 @@ public abstract class AbstractInput : IInput
     }
 
     /// <summary>
-    /// Returns if a native input field is currently open
+    /// Returns if a native input field is currently open. Returns <c>false</c> by default.
+    /// Override this method in backend implementations.
     /// </summary>
     public virtual bool IsTextInputFieldOpened()
     {
         return false;
     }
 
+    /// <summary>
+    /// Returns the fully qualified name of a Controller Manager class
+    /// </summary>
+    public abstract string GetControllerManagerClassName();
+    
     // ========================================================================
     // ========================================================================
 
@@ -279,7 +285,7 @@ public abstract class AbstractInput : IInput
     {
     }
     
-    #endregion // Mobile Devices
+    #endregion Mobile Devices
 }
 
 // ============================================================================

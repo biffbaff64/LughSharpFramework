@@ -34,16 +34,7 @@ public class CountdownEventAction< T >( T eventClass, int count )
 {
     private int _current;
 
-    /// <summary>
-    /// Handles the delegated event and evaluates whether the conditions for completion
-    /// are met. Increments the internal event count upon handling the provided event.
-    /// </summary>
-    /// <param name="e">The event instance to handle.</param>
-    /// <returns>
-    /// A bool value indicating whether the required count of events has been reached.
-    /// Returns <c>true</c> if the number of handled events is equal to or greater than
-    /// the specified count; otherwise, <c>false</c>.
-    /// </returns>
+    /// <inheritdoc />
     public override bool HandleDelegate( Event e )
     {
         _current++;

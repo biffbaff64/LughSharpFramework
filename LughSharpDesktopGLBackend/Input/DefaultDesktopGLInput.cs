@@ -217,6 +217,14 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
         listener.Canceled();
     }
 
+    /// <summary>
+    /// Returns the fully qualified name of a Controller Manager class
+    /// </summary>
+    public override string GetControllerManagerClassName()
+    {
+        return "LughSharpDesktopGLBackend.Input.IDesktopGLControllerManager";
+    }
+
     /// <inheritdoc/>
     public override long GetCurrentEventTime()
     {

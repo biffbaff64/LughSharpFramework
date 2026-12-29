@@ -28,7 +28,7 @@ namespace LughSharp.Source.Utils;
 /// Provides a base class for factory implementations that require initialization logic.
 /// </summary>
 [PublicAPI]
-public abstract class BaseClassFactory
+public abstract class ClassFactory
 {
     /// <summary>
     /// When implemented in a derived class, performs custom initialization logic.
@@ -40,18 +40,51 @@ public abstract class BaseClassFactory
     /// and returns the initialized instance.
     /// </summary>
     /// <typeparam name="T">
-    /// The type of the derived class to instantiate. Must inherit from <see cref="BaseClassFactory"/>
+    /// The type of the derived class to instantiate. Must inherit from <see cref="ClassFactory"/>
     /// and have a parameterless constructor.
     /// </typeparam>
     /// <returns>
     /// An initialized instance of the specified derived class.
     /// </returns>
-    public static T Create< T >() where T : BaseClassFactory, new()
+    public static T Create< T >() where T : ClassFactory, new()
     {
         var instance = new T();
         instance.InitializeInternal();
 
         return instance;
+    }
+
+    /// <summary>
+    /// Creates an instance of a class specified in the provided string.
+    /// <code>
+    /// var manager = CreateInstance&lt;object&gt;( "LughSharp.Source.Input.ControllerManager" );
+    /// </code>
+    /// </summary>
+    /// <param name="typeName"> A string holding the requested class. </param>
+    /// <typeparam name="T">
+    /// The type of class requested. Usually 'object', but replace object with a base class
+    /// or interface if you have one, so you can use the result without casting.
+    /// </typeparam>
+    /// <returns> The newly created instance. </returns>
+    /// <exception cref="ArgumentException">
+    /// Thrown if T is not assignable from typename's Type.
+    /// </exception>
+    public static T CreateInstance< T >( string typeName ) where T : class
+    {
+        // Type.GetType only searches the calling assembly and the core library
+        // (unless the name is assembly-qualified), so check the loaded assemblies too.
+        Type type = Type.GetType( typeName )
+                 ?? AppDomain.CurrentDomain.GetAssemblies()
+                             .Select( a => a.GetType( typeName ) )
+                             .FirstOrDefault( t => t != null )
+                 ?? throw new ArgumentException( $"Type not found: {typeName}" );
+
+        if ( !typeof( T ).IsAssignableFrom( type ) )
+        {
+            throw new ArgumentException( $"{typeName} is not a {typeof( T ).Name}" );
+        }
+
+        return ( T )Activator.CreateInstance( type )!;
     }
 }
 

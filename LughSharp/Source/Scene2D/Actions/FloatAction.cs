@@ -30,6 +30,10 @@ namespace LughSharp.Source.Scene2D.Actions;
 [PublicAPI]
 public class FloatAction : TemporalAction
 {
+    public float Start    { get; }
+    public float EndValue { get; }
+    public float Value    { get; set; }
+
     // ========================================================================
 
     /// <summary>
@@ -68,10 +72,6 @@ public class FloatAction : TemporalAction
         Start    = start;
         EndValue = end;
     }
-
-    public float Start    { get; }
-    public float EndValue { get; }
-    public float Value    { get; set; }
 
     /// <inheritdoc/>
     protected override void BeginAction()

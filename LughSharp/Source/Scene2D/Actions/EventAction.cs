@@ -31,17 +31,15 @@ namespace LughSharp.Source.Scene2D.Actions;
 /// until <see cref="Handle"/> returns true.
 /// </summary>
 [PublicAPI]
-public abstract class EventAction< T > : SceneAction, IEventListener where T : Event
+public abstract class EventAction< T >( T eventClass ) : SceneAction, IEventListener
+    where T : Event
 {
     public bool Active     { get; set; }
-    public T    EventClass { get; set; }
+    public T    EventClass { get; set; } = eventClass;
     public bool Result     { get; set; }
 
-    protected EventAction( T eventClass )
-    {
-        EventClass = eventClass;
-    }
-
+    // ========================================================================
+    
     /// <summary>
     /// Called when the specific type of event occurs on the actor.
     /// </summary>
@@ -86,13 +84,6 @@ public abstract class EventAction< T > : SceneAction, IEventListener where T : E
     }
 
     /// <summary>
-    /// 
-    /// </summary>
-    /// <param name="e"></param>
-    /// <returns></returns>
-    public abstract bool HandleDelegate( Event e );
-
-    /// <summary>
     /// Updates the action based on time.
     /// Typically this is called each frame by <see cref="Actor"/>.
     /// </summary>
@@ -107,6 +98,18 @@ public abstract class EventAction< T > : SceneAction, IEventListener where T : E
 
         return Result;
     }
+
+    /// <summary>
+    /// Handles the delegated event and evaluates whether the conditions for completion
+    /// are met. Increments the internal event count upon handling the provided event.
+    /// </summary>
+    /// <param name="e">The event instance to handle.</param>
+    /// <returns>
+    /// A bool value indicating whether the required count of events has been reached.
+    /// Returns <c>true</c> if the number of handled events is equal to or greater than
+    /// the specified count; otherwise, <c>false</c>.
+    /// </returns>
+    public abstract bool HandleDelegate( Event e );
 }
 
 // ============================================================================

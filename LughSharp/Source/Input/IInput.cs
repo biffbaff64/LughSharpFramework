@@ -100,6 +100,8 @@ public interface IInput : IDisposable
 
     long GetCurrentEventTime();
 
+    string GetControllerManagerClassName();
+    
     // ====================================================================
     // ====================================================================
 

@@ -35,23 +35,29 @@ namespace LughSharp.Source.Utils.Json;
 [PublicAPI]
 public class Json
 {
-    public string?                TypeName            { get; set; } = "class";
-    public bool                   UsePrototypes       { get; set; } = true;
-    public bool                   IgnoreUnknownFields { get; set; }
-    public bool                   IgnoreDeprecated    { get; set; }
-    public JsonOutputType         OutputType          { get; set; }
-    public bool                   QuoteLongValues     { get; set; }
-    public bool                   EnumNames           { get; set; } = true;
-    public bool                   ReadDeprecated      { get; set; }
-    public bool                   SortFields          { get; set; }
-    public ISerializer< object >? DefaultSerializer   { get; set; }
-    public JsonReader             Reader              { get; set; } = new();
-    public JsonWriter?            JsonWriter          { get; set; }
+    public string? TypeName            { get; set; } = "class";
+    public bool    UsePrototypes       { get; set; } = true;
+    public bool    IgnoreUnknownFields { get; set; } = false;
+    public bool    IgnoreDeprecated    { get; set; } = false;
+    public bool    QuoteLongValues     { get; set; } = false;
+    public bool    EnumNames           { get; set; } = true;
+    public bool    ReadDeprecated      { get; set; } = false;
+    public bool    SortFields          { get; set; } = false;
+
+    public JsonOutputType         OutputType        { get; set; }
+    public ISerializer< object >? DefaultSerializer { get; set; }
+    public JsonReader             Reader            { get; set; } = new();
+    public JsonWriter?            JsonWriter        { get; set; }
 
     // ========================================================================
 
     private readonly Dictionary< Type, Dictionary< string, FieldMetadata > > _typeToFields      = [ ];
     private readonly Dictionary< Type, ISerializer< object > >               _classToSerializer = [ ];
+    private readonly Dictionary< Type, Func< object > >                      _constructorCache  = new();
+    private readonly Dictionary< Type, Dictionary< string, FieldInfo > >     _fieldCache        = new();
+    private readonly Dictionary< Type, List< CachedField > >                 _typeCache         = new();
+    private readonly Dictionary< Type, Dictionary< string, object > >        _enumCache         = new();
+    private readonly Dictionary< string, Type >                              _typeAliases       = new();
 
     private readonly Dictionary< string, Type >   _tagToType            = [ ];
     private readonly Dictionary< Type, string >   _classToTag           = [ ];
@@ -59,12 +65,6 @@ public class Json
 
     private readonly object?[] _equals1 = new[] { ( object? )null };
     private readonly object?[] _equals2 = new[] { ( object? )null };
-
-    private readonly Dictionary< Type, Func< object > >                  _constructorCache = new();
-    private readonly Dictionary< Type, Dictionary< string, FieldInfo > > _fieldCache       = new();
-    private readonly Dictionary< Type, List< CachedField > >             _typeCache        = new();
-    private readonly Dictionary< Type, Dictionary< string, object > >    _enumCache        = new();
-    private readonly Dictionary< string, Type >                          _typeAliases      = new();
 
     // ========================================================================
     // ========================================================================
@@ -550,8 +550,8 @@ public class Json
             }
 
             return type == typeof( double )
-                ? jsonData.AsDouble()
-                : Convert.ChangeType( jsonData.AsShort(), type );
+                       ? jsonData.AsDouble()
+                       : Convert.ChangeType( jsonData.AsShort(), type );
         }
 
         if ( jsonData.IsBoolean() )
@@ -571,8 +571,8 @@ public class Json
                 }
 
                 return type.IsEnum
-                    ? ParseEnum( type, jsonData.AsString()! )
-                    : Convert.ChangeType( s, type );
+                           ? ParseEnum( type, jsonData.AsString()! )
+                           : Convert.ChangeType( s, type );
             }
         }
 
@@ -594,8 +594,8 @@ public class Json
         Type enumType = value.GetType();
 
         return Attribute.IsDefined( enumType, typeof( FlagsAttribute ) )
-            ? value.ToString()
-            : Enum.GetName( enumType, value );
+                   ? value.ToString()
+                   : Enum.GetName( enumType, value );
     }
 
     /// <summary>
@@ -689,9 +689,9 @@ public class Json
         }
 
         return nameMap.TryGetValue( value, out object? result )
-            ? result
-            // Fallback: Try standard C# parsing (handles integers or exact names)
-            : Enum.Parse( enumType, value, true );
+                   ? result
+                   // Fallback: Try standard C# parsing (handles integers or exact names)
+                   : Enum.Parse( enumType, value, true );
     }
 
     /// <summary>
@@ -1861,7 +1861,7 @@ public class Json
             Type fieldType = field.FieldType;
 
             bool isMap = typeof( IDictionary< , > ).IsAssignableFrom( fieldType );
-            int index = isMap ? 1 : 0;
+            int  index = isMap ? 1 : 0;
 
             if ( fieldType.IsGenericType )
             {

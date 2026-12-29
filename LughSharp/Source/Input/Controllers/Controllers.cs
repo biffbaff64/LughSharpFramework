@@ -22,12 +22,6 @@
 // //  SOFTWARE.
 // // /////////////////////////////////////////////////////////////////////////////
 
-using System.Net.Mime;
-
-using LughSharp.Source.Collections;
-using LughSharp.Source.Config;
-using LughSharp.Source.Input.Controllers;
-
 namespace LughSharp.Source.Input.Controllers;
 
 /// <summary>
@@ -54,7 +48,7 @@ namespace LughSharp.Source.Input.Controllers;
 [PublicAPI]
 public class Controllers
 {
-    public static readonly Dictionary< IApplication, IControllerManager > Managers = [ ];
+    public static readonly Dictionary< IApplication, IControllerManager? > Managers = [ ];
 
     /// <summary>
     /// The class name of a preferred <see cref="IControllerManager"/>. If this is null
@@ -67,12 +61,12 @@ public class Controllers
     /// Returns an array of connected <see cref="IController"/> instances. This method
     /// should only be called on the rendering thread.
     /// </summary>
-    /// <returns> The connected controllers </returns>
-    public static List< IController > GetControllers()
+    /// <returns> The connected controllers, or null if there are no controllers. </returns>
+    public static List< IController >? GetControllers()
     {
         Initialize();
 
-        return GetManager().Controllers;
+        return GetManager()?.Controllers;
     }
 
     /// <summary>
@@ -84,112 +78,97 @@ public class Controllers
     public static void AddListener( IControllerListener listener )
     {
         Initialize();
-        GetManager().AddListener( listener );
+
+        IControllerManager? manager = GetManager();
+
+        if ( manager == null )
+        {
+            TraceLog.Debug( "Cannot Add a new listener, Manager is null" );
+
+            return;
+        }
+
+        manager.AddListener( listener );
     }
 
-    /** Removes a global {@link IControllerListener}. The method must be called on the rendering thread.
-     * @param listener */
+    /// <summary>
+    /// Removes a global <see cref="IControllerListener"/>. The method must be
+    /// called on the rendering thread.
+    /// </summary>
+    /// <param name="listener"></param>
     public static void RemoveListener( IControllerListener listener )
     {
         Initialize();
-        GetManager().RemoveListener( listener );
+
+        IControllerManager? manager = GetManager();
+
+        if ( manager == null )
+        {
+            TraceLog.Debug( "Cannot Remove a listener, Manager is null" );
+
+            return;
+        }
+
+        manager.RemoveListener( listener );
     }
 
-    /** Removes every global {@link IControllerListener} previously added. */
+    /// <summary>
+    /// Removes every global <see cref="IControllerListener"/> previously added.
+    /// </summary>
     public static void ClearListeners()
     {
+        IControllerManager? manager = GetManager();
+
+        if ( manager == null ) return;
+
         Initialize();
-        GetManager().ClearListeners();
+        manager.ClearListeners();
     }
 
-    /** Returns all listeners currently registered. Modifying this array will result in undefined behaviour. **/
-    public static List< IControllerListener > GetListeners()
+    /// <summary>
+    /// Returns all listeners currently registered. Modifying this array will
+    /// result in undefined behaviour.
+    /// </summary>
+    public static List< IControllerListener >? GetListeners()
     {
         Initialize();
 
-        return GetManager().Listeners;
+        return GetManager()?.Listeners;
     }
 
-    private static IControllerManager GetManager()
+    /// <summary>
+    /// Gets the currently active <see cref="IControllerManager"/>, if it exists in
+    /// the <see cref="Managers"/> list. If not, <c>null</c> is returned.
+    /// </summary>
+    private static IControllerManager? GetManager()
     {
         return Managers[ Engine.App ];
     }
 
+    /// <summary>
+    /// Checks to see if the currently active <see cref="IControllerManager"/> exists in
+    /// the <see cref="Managers"/> list. If not, the backend will be queried for the
+    /// correct manager which will be added to the list.
+    /// </summary>
     private static void Initialize()
     {
-//        if ( Managers.ContainsKey( Engine.App ) ) return;
-//
-//        string              className = string.Empty;
-//        ApplicationType     type      = Engine.App.AppType;
-//        IControllerManager? manager   = null;
-//
-//        if ( !string.IsNullOrEmpty( PreferredManager ) )
-//        {
-//            className = PreferredManager;
-//        }
-//        else if ( type == ApplicationType.Android )
-//        {
-//            className = "com.badlogic.gdx.controllers.android.AndroidIControllers";
-//        }
-//        else if ( type == ApplicationType.Desktop )
-//        {
-//            if ( Gdx.graphics.getType() == GraphicsType.LWJGL3 )
-//            {
-//                className = "com.badlogic.gdx.controllers.lwjgl3.Lwjgl3IControllerManager";
-//            }
-//            else
-//            {
-//                className = "com.badlogic.gdx.controllers.desktop.DesktopIControllerManager";
-//            }
-//        }
-//        else if ( type == ApplicationType.WebGL )
-//        {
-//            className = "com.badlogic.gdx.controllers.gwt.GwtIControllers";
-//        }
-//        else
-//        {
-//            Gdx.app.log( TAG, "No controller manager is available for: " + Gdx.app.getType() );
-//            manager = new IControllerManagerStub();
-//        }
-//
-//        if ( manager == null )
-//        {
-//            try
-//            {
-//                Class controllerManagerClass = ClassReflection.forName( className );
-//                manager = ( IControlleManager )ClassReflection.newInstance( controllerManagerClass );
-//            }
-//            catch ( Throwable ex )
-//            {
-//                throw new GdxRuntimeException( "Error creating controller manager: " + className, ex );
-//            }
-//        }
-//
-//        Managers.Add( Engine.App, manager );
-//        IApplication app = Engine.App;
-//        
-//        Gdx.app.addLifecycleListener( new LifecycleListener()
-//        {
-//            @Override
-//            public void resume () {
-//        }
-//
-//        @Override
-//
-//        public void Pause()
-//        {
-//        }
-//
-//        @Override
-//
-//        public void Dispose()
-//        {
-//            managers.remove( app );
-//            Gdx.app.log( TAG, "removed manager for application, " + managers.size + " managers active" );
-//        }
-//
-//        });
-//        Gdx.app.log( TAG, "added manager for application, " + managers.size + " managers active" );
+        if ( Managers.ContainsKey( Engine.App ) ) return;
+
+        string className;
+
+        if ( !string.IsNullOrEmpty( PreferredManager ) )
+        {
+            className = PreferredManager;
+        }
+        else
+        {
+            // Get the backend to tell us the name of the controller manager
+            className = Engine.Input.GetControllerManagerClassName();
+        }
+
+        var manager = ( IControllerManager )ClassFactory.CreateInstance< object >( className );
+
+        Managers.Add( Engine.App, manager );
     }
 }
 

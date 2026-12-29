@@ -26,16 +26,9 @@ namespace LughSharp.Source.Utils.Json;
 
 [PublicAPI]
 [AttributeUsage( AttributeTargets.Field )]
-public class JsonNameAttribute : Attribute
+public class JsonNameAttribute( string name ) : Attribute
 {
-    public string Name { get; }
-
-    // ========================================================================
-    
-    public JsonNameAttribute( string name )
-    {
-        Name = name;
-    }
+    public string Name { get; } = name;
 }
 
 // ============================================================================

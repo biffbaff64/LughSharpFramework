@@ -42,6 +42,7 @@ BACKENDS/DESKTOPGL/INPUT
       CODE   DOCU   FOOTER
       ----   ----   ------
     - DONE - IP   - DONE - DefaultDesktopGLInput
+    -      -      - DONE - IDesktopGLControllerManager
     - DONE - DONE - DONE - IDesktopGLInput
 
 BACKENDS/DESKTOPGL/UTILS

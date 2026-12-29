@@ -30,6 +30,10 @@ namespace LughSharp.Source.Scene2D.Actions;
 [PublicAPI]
 public class IntegerAction : TemporalAction
 {
+    public int Start    { get; }
+    public int EndValue { get; }
+    public int Value    { get; set; }
+
     // ========================================================================
 
     /// <summary>
@@ -68,10 +72,6 @@ public class IntegerAction : TemporalAction
         Start    = start;
         EndValue = end;
     }
-
-    public int Start    { get; }
-    public int EndValue { get; }
-    public int Value    { get; set; }
 
     /// <inheritdoc/>
     protected override void BeginAction()
