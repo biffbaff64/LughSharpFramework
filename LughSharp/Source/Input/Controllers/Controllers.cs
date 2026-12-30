@@ -46,7 +46,7 @@ namespace LughSharp.Source.Input.Controllers;
 /// </para>
 /// </summary>
 [PublicAPI]
-public class Controllers
+public static class Controllers
 {
     public static readonly Dictionary< IApplication, IControllerManager? > Managers = [ ];
 
@@ -66,7 +66,7 @@ public class Controllers
     {
         Initialize();
 
-        return GetManager()?.Controllers;
+        return GetManager()?.ControllerList;
     }
 
     /// <summary>

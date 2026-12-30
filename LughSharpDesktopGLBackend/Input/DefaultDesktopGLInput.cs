@@ -22,18 +22,15 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
-using JetBrains.Annotations;
-
 using LughSharp.Source.Graphics.Utils;
-using LughSharp.Source.Input;
-using LughSharp.Source.Maths;
-using LughSharp.Source.Utils;
-using LughSharp.Source.Utils.Exceptions;
 
 using LughSharpDesktopGLBackend.Window;
 
 namespace LughSharpDesktopGLBackend.Input;
 
+/// <summary>
+/// Handles input actions for the DesktopGL backend.
+/// </summary>
 [PublicAPI]
 public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
 {
@@ -70,15 +67,15 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
     // ========================================================================
 
     /// <inheritdoc/>
-    public void WindowHandleChanged( DotGLFW.Window? windowHandle )
+    public void WindowHandleChanged( DotGLFW.Window? newWindowHandle )
     {
         ResetPollingStates();
 
-        DotGLFW.Glfw.SetKeyCallback( windowHandle, KeyCallback );
-        DotGLFW.Glfw.SetCharCallback( windowHandle, CharCallback );
-        DotGLFW.Glfw.SetMouseButtonCallback( windowHandle, MouseCallback );
-        DotGLFW.Glfw.SetScrollCallback( windowHandle, ScrollCallback );
-        DotGLFW.Glfw.SetCursorPosCallback( windowHandle, CursorPosCallback );
+        DotGLFW.Glfw.SetKeyCallback( newWindowHandle, KeyCallback );
+        DotGLFW.Glfw.SetCharCallback( newWindowHandle, CharCallback );
+        DotGLFW.Glfw.SetMouseButtonCallback( newWindowHandle, MouseCallback );
+        DotGLFW.Glfw.SetScrollCallback( newWindowHandle, ScrollCallback );
+        DotGLFW.Glfw.SetCursorPosCallback( newWindowHandle, CursorPosCallback );
     }
 
     /// <inheritdoc/>
@@ -163,12 +160,16 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
 
             return ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
                   == DotGLFW.InputState.Press )
+                   // ---------------------------
                 || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
                    == DotGLFW.InputState.Press )
+                   // ---------------------------
                 || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
                    == DotGLFW.InputState.Press )
+                   // ---------------------------
                 || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
                    == DotGLFW.InputState.Press )
+                   // ---------------------------
                 || ( DotGLFW.Glfw.GetMouseButton( _window.GlfwWindow, DotGLFW.MouseButton.Button1 )
                      == DotGLFW.InputState.Press );
         }
@@ -222,7 +223,7 @@ public class DefaultDesktopGLInput : AbstractInput, IDesktopGLInput
     /// </summary>
     public override string GetControllerManagerClassName()
     {
-        return "LughSharpDesktopGLBackend.Input.IDesktopGLControllerManager";
+        return "LughSharpDesktopGLBackend.Input.6DesktopGLControllerManager";
     }
 
     /// <inheritdoc/>

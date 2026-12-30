@@ -22,42 +22,42 @@
 // //  SOFTWARE.
 // // /////////////////////////////////////////////////////////////////////////////
 
+
 namespace LughSharp.Source.Input.Controllers;
 
+/// <summary>
+/// Specifies the type of an input on a game controller.
+/// </summary>
 [PublicAPI]
-public class ControllerManagerAdapter : IControllerManager
+public enum GameControllerInputType
 {
-    public List< IController >         Controllers { get; set; } = [ ];
-    public List< IControllerListener > Listeners   { get; set; } = [ ];
-
-    // ========================================================================
-    
     /// <summary>
-    /// Adds an <see cref="IControllerListener"/> to the controller manager.
+    /// A digital input which is either pressed or released.
     /// </summary>
-    /// <param name="listener"> The listener to add. </param>
-    public virtual void AddListener( IControllerListener listener )
-    {
-        Listeners.Add( listener );
-    }
+    Button,
 
     /// <summary>
-    /// Removes an <see cref="IControllerListener"/> from the controller manager.
+    /// An analogue input reporting a value within a range, such as one direction
+    /// of a thumbstick or a trigger.
     /// </summary>
-    /// <param name="listener"> The listener to remove. </param>
-    public virtual void RemoveListener( IControllerListener listener )
-    {
-        Listeners.Remove( listener );
-    }
+    Axis,
 
     /// <summary>
-    /// Clears all <see cref="IControllerListener"/>s from the controller manager.
+    /// A sliding control, separate from the standard axes.
     /// </summary>
-    public virtual void ClearListeners()
-    {
-        Listeners.Clear();
-    }
+    Slider,
+
+    /// <summary>
+    /// A point-of-view (POV) hat or directional pad, reporting a direction.
+    /// </summary>
+    Pov,
+
+    /// <summary>
+    /// A motion sensor which measures acceleration.
+    /// </summary>
+    Accelerometer
 }
 
 // ============================================================================
 // ============================================================================
+

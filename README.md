@@ -40,20 +40,20 @@ IN PROGRESS:
       3. Listbox currently has a bug where the indicated item does not match the
          selected item. It is the indicated item that is wrong. 27/12/26
 
-        - Something for consideration:
+    - Something for consideration:
 
-          All Styles should provide a fully defined default style. This will remove any possibility
-          of problems with the default style not being defined..
+      All Styles should provide a fully defined default style. This will remove any possibility
+      of problems with the default style not being defined..
 
-        - For SelectBox, ListBox and ScrollPane - consider adding a default background.
-    
-        - For SelectBox, ListBox and ScrollPane, I'm considering creating a new class that inherits from
-          ScrollPane and adds a ListBox to it. This will allow for easier use of these classes and will also
-          allow for easier customisation of the ListBox within the ScrollPane.
+    - For SelectBox, ListBox and ScrollPane - consider adding a default background.
 
-        - File GLBindings.cs needs splitting up into multiple files, using 'partial', because of
-          the size of it. It's far too big to be manageable.
-          I've begun arranging the methods into #regions to help with this.
+    - For SelectBox, ListBox and ScrollPane, I'm considering creating a new class that inherits from
+      ScrollPane and adds a ListBox to it. This will allow for easier use of these classes and will also
+      allow for easier customisation of the ListBox within the ScrollPane.
+
+    - File GLBindings.cs needs splitting up into multiple files, using 'partial', because of
+      the size of it. It's far too big to be manageable.
+      I've begun arranging the methods into #regions to help with this.
 
 TODO:
 -----
@@ -63,6 +63,7 @@ TODO:
 - Distance Field Font generation.
 - Full LughJson library.
 - Full LughXML library.
+- Tidy up the test classes. (Create LughTest project?)
 
 TESTS NEEDED:
 -------------

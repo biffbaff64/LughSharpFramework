@@ -22,6 +22,8 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
+using LughSharp.Source.Input.Controllers;
+
 namespace LughSharp.Source.Input;
 
 /// <summary>
@@ -50,6 +52,16 @@ public interface IInput : IDisposable
     /// The currently set <see cref="IInputProcessor"/>.
     /// </summary>
     IInputProcessor? InputProcessor { get; set; }
+
+    /// <summary>
+    /// A list of all currently available <see cref="ControlSchemes"/>.
+    /// </summary>
+    List< ControlSchemes > AvailableControlSchemes { get; }
+
+    /// <summary>
+    /// Returns <c>true</c> if compatible game controllers are fitted.
+    /// </summary>
+    bool GameControllersFitted { get; set; }
 
     /// <summary>
     /// Returns the maximum number of pointers.

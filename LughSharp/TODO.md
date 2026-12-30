@@ -623,9 +623,9 @@ LUGHSHARP/SOURCE/INPUT/CONTROLLERS
       CODE   DOCU   FOOTER
       ----   ----   ------
     - DONE - DONE - DONE - ControllerAdapter
-    - DONE - DONE - DONE - ControllerManagerAdapter
     - DONE - DONE - DONE - Controllers
-    - DONE - DONE - DONE - ControllerType
+    - DONE - DONE - DONE - ControlSchemes
+    - DONE - DONE - DONE - GameControllerInputType
     - DONE - DONE - DONE - IController
     - DONE - DONE - DONE - IControllerListener
     - DONE - DONE - DONE - IControllerManager

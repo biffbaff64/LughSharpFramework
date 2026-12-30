@@ -28,17 +28,17 @@ namespace LughSharp.Source.Input.Controllers;
 [PublicAPI]
 public interface IControllerManager
 {
-    List< IController >         Controllers { get; set; }
+    List< IController >         ControllerList { get; set; }
     List< IControllerListener > Listeners   { get; set; }
-    
+
     /// <summary>
-    /// Adds an <see cref="IControllerListener"/> to the controller manager.
+    /// Adds a <see cref="IControllerListener"/> to the controller manager.
     /// </summary>
     /// <param name="listener"> The listener to add. </param>
     void AddListener( IControllerListener listener );
 
     /// <summary>
-    /// Removes an <see cref="IControllerListener"/> from the controller manager.
+    /// Removes a <see cref="IControllerListener"/> from the controller manager.
     /// </summary>
     /// <param name="listener"> The listener to remove. </param>
     void RemoveListener( IControllerListener listener );
@@ -47,6 +47,23 @@ public interface IControllerManager
     /// Clears all <see cref="IControllerListener"/>s from the controller manager.
     /// </summary>
     void ClearListeners();
+
+    /// <summary>
+    /// Adds a <see cref="IController"/> to the controller manager.
+    /// </summary>
+    /// <param name="controller"> The controller to add. </param>
+    void AddController( IController controller );
+
+    /// <summary>
+    /// Removes a <see cref="IController"/> from the controller manager.
+    /// </summary>
+    /// <param name="controller"> The controller to remove. </param>
+    void RemoveController( IController controller );
+
+    /// <summary>
+    /// Clears all <see cref="IController"/>s from the controller manager.
+    /// </summary>
+    void ClearControllers();
 }
 
 // ============================================================================

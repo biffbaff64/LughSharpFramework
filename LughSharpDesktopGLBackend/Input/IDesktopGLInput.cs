@@ -35,8 +35,8 @@ public interface IDesktopGLInput : IInput
     /// Resets polling states and updates callbacks if the window
     /// handle has changed.
     /// </summary>
-    /// <param name="windowHandle"> The new handle. </param>
-    void WindowHandleChanged( DotGLFW.Window windowHandle );
+    /// <param name="newWindowHandle"> The new handle. </param>
+    void WindowHandleChanged( DotGLFW.Window newWindowHandle );
 
     /// <summary>
     /// Updates input states.

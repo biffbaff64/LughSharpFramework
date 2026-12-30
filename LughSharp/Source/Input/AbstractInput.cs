@@ -22,6 +22,8 @@
 // SOFTWARE.
 // ///////////////////////////////////////////////////////////////////////////////
 
+using LughSharp.Source.Input.Controllers;
+
 namespace LughSharp.Source.Input;
 
 /// <summary>
@@ -32,6 +34,14 @@ public abstract class AbstractInput : IInput
 {
     /// <inheritdoc/>
     public IInputProcessor? InputProcessor { get; set; }
+
+    /// <inheritdoc/>
+    public List< ControlSchemes > AvailableControlSchemes { get; } = new();
+
+    /// <summary>
+    /// Returns <c>true</c> if compatible game controllers are fitted.
+    /// </summary>
+    public bool GameControllersFitted { get; set; } = false;
 
     // ========================================================================
 

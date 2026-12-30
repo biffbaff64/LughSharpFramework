@@ -22,20 +22,53 @@
 // //  SOFTWARE.
 // // /////////////////////////////////////////////////////////////////////////////
 
+using LughSharp.Source.Input.Controllers;
 
-namespace LughSharp.Source.Input.Controllers;
+namespace LughSharpDesktopGLBackend.Input;
 
-/// <summary>
-/// An enumeration of the types of controls that a controller can have.
-/// </summary>
 [PublicAPI]
-public enum ControllerType
+public class DesktopGLControllerManager : IControllerManager
 {
-    Button,
-    Axis,
-    Slider,
-    Pov,
-    Accelerometer
+    public List< IController >         ControllerList { get; set; } = [ ];
+    public List< IControllerListener > Listeners      { get; set; } = [ ];
+
+    // ========================================================================
+
+    /// <inheritdoc />
+    public virtual void AddListener( IControllerListener listener )
+    {
+        Listeners.Add( listener );
+    }
+
+    /// <inheritdoc />
+    public virtual void RemoveListener( IControllerListener listener )
+    {
+        Listeners.Remove( listener );
+    }
+
+    /// <inheritdoc />
+    public virtual void ClearListeners()
+    {
+        Listeners.Clear();
+    }
+
+    /// <inheritdoc />
+    public void AddController( IController controller )
+    {
+        ControllerList.Add( controller );
+    }
+
+    /// <inheritdoc />
+    public void RemoveController( IController controller )
+    {
+        ControllerList.Remove( controller );
+    }
+
+    /// <inheritdoc />
+    public void ClearControllers()
+    {
+        ControllerList.Clear();
+    }
 }
 
 // ============================================================================
