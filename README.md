@@ -64,6 +64,7 @@ TODO:
 - Full LughJson library.
 - Full LughXML library.
 - Tidy up the test classes. (Create LughTest project?)
+- Adopt MIT-NC Licence?
 
 TESTS NEEDED:
 -------------
